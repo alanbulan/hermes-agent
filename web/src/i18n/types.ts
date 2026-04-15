@@ -43,6 +43,17 @@ export interface Translations {
     expand: string;
     general: string;
     messaging: string;
+    actions: string;
+    name: string;
+    description: string;
+    permissions: string;
+    view: string;
+    key: string;
+    source: string;
+    roles: string;
+    members: string;
+    updatedAt: string;
+    role: string;
   };
 
   // ── App shell ──
@@ -50,6 +61,9 @@ export interface Translations {
     brand: string;
     brandShort: string;
     webUi: string;
+    consoleTitle: string;
+    consoleSubtitle: string;
+    logout: string;
     footer: {
       name: string;
       org: string;
@@ -63,6 +77,10 @@ export interface Translations {
       skills: string;
       config: string;
       keys: string;
+      users: string;
+      teams: string;
+      roles: string;
+      audit: string;
     };
   };
 
@@ -101,6 +119,16 @@ export interface Translations {
     noMessages: string;
     untitledSession: string;
     deleteSession: string;
+    deleteConfirm: string;
+    details: string;
+    status: string;
+    source: string;
+    activity: string;
+    usage: string;
+    tokens: string;
+    startedAt: string;
+    lastActive: string;
+    endedAt: string;
     previousPage: string;
     nextPage: string;
     roles: {
@@ -155,6 +183,10 @@ export interface Translations {
     schedulePlaceholder: string;
     deliverTo: string;
     scheduledJobs: string;
+    description: string;
+    activeJobs: string;
+    pausedJobs: string;
+    needsAttention: string;
     noJobs: string;
     last: string;
     next: string;
@@ -173,8 +205,10 @@ export interface Translations {
   // ── Skills page ──
   skills: {
     title: string;
+    description: string;
     searchPlaceholder: string;
     enabledOf: string;
+    categories: string;
     all: string;
     noSkills: string;
     noSkillsMatch: string;
@@ -281,6 +315,50 @@ export interface Translations {
       external: string;
     };
     expiresIn: string;
+  };
+
+  teams: {
+    title: string;
+    description: string;
+    createTeam: string;
+    createDescription: string;
+    createSuccess: string;
+    noTeams: string;
+    totalMembers: string;
+    roleBindings: string;
+    availableUsers: string;
+    assignedRoles: string;
+    membersPreview: string;
+    emptyMembers: string;
+    keyRequired: string;
+    keyPattern: string;
+    keyPlaceholder: string;
+    nameRequired: string;
+    namePlaceholder: string;
+    descriptionPlaceholder: string;
+    rolesPlaceholder: string;
+    membersPlaceholder: string;
+  };
+
+  roles: {
+    title: string;
+    description: string;
+    createRole: string;
+    createDescription: string;
+    createSuccess: string;
+    noRoles: string;
+    permissionsCatalog: string;
+    systemManaged: string;
+    customManaged: string;
+    assignedUsers: string;
+    assignedTeams: string;
+    keyRequired: string;
+    keyPattern: string;
+    keyPlaceholder: string;
+    nameRequired: string;
+    namePlaceholder: string;
+    descriptionPlaceholder: string;
+    permissionsRequired: string;
   };
 
   // ── Language switcher ──

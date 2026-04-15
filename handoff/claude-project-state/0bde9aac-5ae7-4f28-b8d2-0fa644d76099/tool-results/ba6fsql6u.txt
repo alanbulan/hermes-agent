@@ -1,0 +1,469 @@
+Downloading chunk 0 (0-524287)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   803k      0 --:--:-- --:--:-- --:--:--  803k
+Downloading chunk 1 (524288-1048575)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   790k      0 --:--:-- --:--:-- --:--:--  791k
+Downloading chunk 2 (1048576-1572863)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   796k      0 --:--:-- --:--:-- --:--:--  796k
+Downloading chunk 3 (1572864-2097151)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   826k      0 --:--:-- --:--:-- --:--:--  825k
+Downloading chunk 4 (2097152-2621439)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 17  512k   17 90106    0     0   175k      0  0:00:02 --:--:--  0:00:02  175k100  512k  100  512k    0     0   821k      0 --:--:-- --:--:-- --:--:--  820k
+Downloading chunk 5 (2621440-3145727)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   816k      0 --:--:-- --:--:-- --:--:--  816k
+Downloading chunk 6 (3145728-3670015)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   802k      0 --:--:-- --:--:-- --:--:--  801k
+Downloading chunk 7 (3670016-4194303)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 17  512k   17 90106    0     0   170k      0  0:00:02 --:--:--  0:00:02  170k100  512k  100  512k    0     0   796k      0 --:--:-- --:--:-- --:--:--  796k
+Downloading chunk 8 (4194304-4718591)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   773k      0 --:--:-- --:--:-- --:--:--  774k
+Downloading chunk 9 (4718592-5242879)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   745k      0 --:--:-- --:--:-- --:--:--  746k
+Downloading chunk 10 (5242880-5767167)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   808k      0 --:--:-- --:--:-- --:--:--  808k
+Downloading chunk 11 (5767168-6291455)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 14  512k   14 75817    0     0   158k      0  0:00:03 --:--:--  0:00:03  157k100  512k  100  512k    0     0   854k      0 --:--:-- --:--:-- --:--:--  853k
+Downloading chunk 12 (6291456-6815743)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   778k      0 --:--:-- --:--:-- --:--:--  779k
+Downloading chunk 13 (6815744-7340031)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   788k      0 --:--:-- --:--:-- --:--:--  787k
+Downloading chunk 14 (7340032-7864319)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 16  512k   16 86947    0     0   160k      0  0:00:03 --:--:--  0:00:03  160k100  512k  100  512k    0     0   775k      0 --:--:-- --:--:-- --:--:--  774k
+Downloading chunk 15 (7864320-8388607)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   777k      0 --:--:-- --:--:-- --:--:--  778k
+Downloading chunk 16 (8388608-8912895)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   792k      0 --:--:-- --:--:-- --:--:--  792k
+Downloading chunk 17 (8912896-9437183)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 17  512k   17 89840    0     0   186k      0  0:00:02 --:--:--  0:00:02  185k100  512k  100  512k    0     0   853k      0 --:--:-- --:--:-- --:--:--  853k
+Downloading chunk 18 (9437184-9961471)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   791k      0 --:--:-- --:--:-- --:--:--  792k
+Downloading chunk 19 (9961472-10485759)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   805k      0 --:--:-- --:--:-- --:--:--  805k
+Downloading chunk 20 (10485760-11010047)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 16  512k   16 85026    0     0   162k      0  0:00:03 --:--:--  0:00:03  162k100  512k  100  512k    0     0   796k      0 --:--:-- --:--:-- --:--:--  796k
+Downloading chunk 21 (11010048-11534335)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   779k      0 --:--:-- --:--:-- --:--:--  780k
+Downloading chunk 22 (11534336-12058623)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   725k      0 --:--:-- --:--:-- --:--:--  726k
+Downloading chunk 23 (12058624-12582911)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   790k      0 --:--:-- --:--:-- --:--:--  790k
+Downloading chunk 24 (12582912-13107199)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2  512k    2 12984    0     0  28316      0  0:00:18 --:--:--  0:00:18 28287100  512k  100  512k    0     0   782k      0 --:--:-- --:--:-- --:--:--  781k
+Downloading chunk 25 (13107200-13631487)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 62  512k   62  320k    0     0   527k      0 --:--:-- --:--:-- --:--:--  527k
+curl: (18) transfer closed with 196608 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   783k      0 --:--:-- --:--:-- --:--:--  784k
+Downloading chunk 26 (13631488-14155775)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 68  512k   68  352k    0     0   590k      0 --:--:-- --:--:-- --:--:--  589k
+curl: (18) transfer closed with 163840 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 36  512k   36  185k    0     0   326k      0  0:00:01 --:--:--  0:00:01  326k 56  512k   56  291k    0     0   472k      0  0:00:01 --:--:--  0:00:01  472k
+curl: (18) transfer closed with 225953 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 4 seconds. 1 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 69  512k   69  355k    0     0   562k      0 --:--:-- --:--:-- --:--:--  561k100  512k  100  512k    0     0   775k      0 --:--:-- --:--:-- --:--:--  774k
+Downloading chunk 27 (14155776-14680063)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 70  512k   70  360k    0     0   572k      0 --:--:-- --:--:-- --:--:--  571k100  512k  100  512k    0     0   777k      0 --:--:-- --:--:-- --:--:--  776k
+Downloading chunk 28 (14680064-15204351)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 42  512k   42  218k    0     0   366k      0  0:00:01 --:--:--  0:00:01  366k100  512k  100  512k    0     0   774k      0 --:--:-- --:--:-- --:--:--  773k
+Downloading chunk 29 (15204352-15728639)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 75  512k   75  384k    0     0   643k      0 --:--:-- --:--:-- --:--:--  643k100  512k  100  512k    0     0   824k      0 --:--:-- --:--:-- --:--:--  824k
+Downloading chunk 30 (15728640-16252927)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 81  512k   81  416k    0     0   692k      0 --:--:-- --:--:-- --:--:--  693k
+curl: (18) transfer closed with 98304 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   821k      0 --:--:-- --:--:-- --:--:--  820k
+Downloading chunk 31 (16252928-16777215)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2  512k    2 14353    0     0  33233      0  0:00:15 --:--:--  0:00:15 33224100  512k  100  512k    0     0   817k      0 --:--:-- --:--:-- --:--:--  816k
+Downloading chunk 32 (16777216-17301503)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   809k      0 --:--:-- --:--:-- --:--:--  810k
+Downloading chunk 33 (17301504-17825791)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 92  512k   92  475k    0     0   696k      0 --:--:-- --:--:-- --:--:--  695k
+curl: (18) transfer closed with 37537 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  1  512k    1  6161    0     0  13690      0  0:00:38 --:--:--  0:00:38 13691 78  512k   78  403k    0     0   640k      0 --:--:-- --:--:-- --:--:--  639k
+curl: (18) transfer closed with 111265 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   844k      0 --:--:-- --:--:-- --:--:--  846k
+Downloading chunk 34 (17825792-18350079)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 87  512k   87  448k    0     0   722k      0 --:--:-- --:--:-- --:--:--  722k
+curl: (18) transfer closed with 65536 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 18  512k   18 99102    0     0   188k      0  0:00:02 --:--:--  0:00:02  187k100  512k  100  512k    0     0   808k      0 --:--:-- --:--:-- --:--:--  807k
+Downloading chunk 35 (18350080-18874367)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 94  512k   94  483k    0     0   748k      0 --:--:-- --:--:-- --:--:--  749k
+curl: (18) transfer closed with 29345 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 74  512k   74  379k    0     0   595k      0 --:--:-- --:--:-- --:--:--  595k
+curl: (18) transfer closed with 135841 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 75  512k   75  387k    0     0   686k      0 --:--:-- --:--:-- --:--:--  685k100  512k  100  512k    0     0   873k      0 --:--:-- --:--:-- --:--:--  872k
+Downloading chunk 36 (18874368-19398655)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 66  512k   66  339k    0     0   560k      0 --:--:-- --:--:-- --:--:--  560k
+curl: (18) transfer closed with 176448 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2  512k    2 13119    0     0  30071      0  0:00:17 --:--:--  0:00:17 30020100  512k  100  512k    0     0   810k      0 --:--:-- --:--:-- --:--:--  810k
+Downloading chunk 37 (19398656-19922943)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   804k      0 --:--:-- --:--:-- --:--:--  805k
+Downloading chunk 38 (19922944-20447231)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   779k      0 --:--:-- --:--:-- --:--:--  779k
+Downloading chunk 39 (20447232-20971519)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   776k      0 --:--:-- --:--:-- --:--:--  775k
+Downloading chunk 40 (20971520-21495807)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   807k      0 --:--:-- --:--:-- --:--:--  808k
+Downloading chunk 41 (21495808-22020095)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   805k      0 --:--:-- --:--:-- --:--:--  805k
+Downloading chunk 42 (22020096-22544383)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  512k    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   712k      0 --:--:-- --:--:-- --:--:--  712k
+Downloading chunk 43 (22544384-23068671)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   810k      0 --:--:-- --:--:-- --:--:--  810k
+Downloading chunk 44 (23068672-23592959)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   803k      0 --:--:-- --:--:-- --:--:--  802k
+Downloading chunk 45 (23592960-24117247)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2  512k    2 13006    0     0  28583      0  0:00:18 --:--:--  0:00:18 28584100  512k  100  512k    0     0   781k      0 --:--:-- --:--:-- --:--:--  780k
+Downloading chunk 46 (24117248-24641535)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   832k      0 --:--:-- --:--:-- --:--:--  833k
+Downloading chunk 47 (24641536-25165823)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   803k      0 --:--:-- --:--:-- --:--:--  802k
+Downloading chunk 48 (25165824-25690111)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   810k      0 --:--:-- --:--:-- --:--:--  810k
+Downloading chunk 49 (25690112-26214399)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  1  512k    1  8192    0     0  17307      0  0:00:30 --:--:--  0:00:30 17282100  512k  100  512k    0     0   766k      0 --:--:-- --:--:-- --:--:--  766k
+Downloading chunk 50 (26214400-26738687)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   870k      0 --:--:-- --:--:-- --:--:--  872k
+Downloading chunk 51 (26738688-27262975)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   830k      0 --:--:-- --:--:-- --:--:--  829k
+Downloading chunk 52 (27262976-27787263)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 15  512k   15 81920    0     0   175k      0  0:00:02 --:--:--  0:00:02  175k100  512k  100  512k    0     0   877k      0 --:--:-- --:--:-- --:--:--  876k
+Downloading chunk 53 (27787264-28311551)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   827k      0 --:--:-- --:--:-- --:--:--  828k
+Downloading chunk 54 (28311552-28835839)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   727k      0 --:--:-- --:--:-- --:--:--  727k
+Downloading chunk 55 (28835840-29360127)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   833k      0 --:--:-- --:--:-- --:--:--  833k
+Downloading chunk 56 (29360128-29884415)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 24  512k   24  124k    0     0   252k      0  0:00:02 --:--:--  0:00:02  252k100  512k  100  512k    0     0   839k      0 --:--:-- --:--:-- --:--:--  839k
+Downloading chunk 57 (29884416-30408703)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 68  512k   68  352k    0     0   577k      0 --:--:-- --:--:-- --:--:--  577k
+curl: (18) transfer closed with 163840 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   772k      0 --:--:-- --:--:-- --:--:--  772k
+Downloading chunk 58 (30408704-30932991)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 41  512k   41  212k    0     0   373k      0  0:00:01 --:--:--  0:00:01  373k100  512k  100  512k    0     0   807k      0 --:--:-- --:--:-- --:--:--  806k
+Downloading chunk 59 (30932992-31457279)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   781k      0 --:--:-- --:--:-- --:--:--  782k
+Downloading chunk 60 (31457280-31981567)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   830k      0 --:--:-- --:--:-- --:--:--  829k
+Downloading chunk 61 (31981568-32505855)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 85  512k   85  440k    0     0   754k      0 --:--:-- --:--:-- --:--:--  753k100  512k  100  512k    0     0   853k      0 --:--:-- --:--:-- --:--:--  853k
+Downloading chunk 62 (32505856-33030143)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   763k      0 --:--:-- --:--:-- --:--:--  764k
+Downloading chunk 63 (33030144-33554431)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   779k      0 --:--:-- --:--:-- --:--:--  778k
+Downloading chunk 64 (33554432-34078719)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 35  512k   35  180k    0     0   307k      0  0:00:01 --:--:--  0:00:01  307k100  512k  100  512k    0     0   750k      0 --:--:-- --:--:-- --:--:--  750k
+Downloading chunk 65 (34078720-34603007)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   696k      0 --:--:-- --:--:-- --:--:--  697k
+Downloading chunk 66 (34603008-35127295)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   788k      0 --:--:-- --:--:-- --:--:--  787k
+Downloading chunk 67 (35127296-35651583)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  512k    0   798    0     0   1728      0  0:05:03 --:--:--  0:05:03  1727100  512k  100  512k    0     0   784k      0 --:--:-- --:--:-- --:--:--  784k
+Downloading chunk 68 (35651584-36175871)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   806k      0 --:--:-- --:--:-- --:--:--  807k
+Downloading chunk 69 (36175872-36700159)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   777k      0 --:--:-- --:--:-- --:--:--  776k
+Downloading chunk 70 (36700160-37224447)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2  512k    2 10930    0     0  24509      0  0:00:21 --:--:--  0:00:21 24506 85  512k   85  440k    0     0   692k      0 --:--:-- --:--:-- --:--:--  691k
+curl: (18) transfer closed with 73728 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   788k      0 --:--:-- --:--:-- --:--:--  788k
+Downloading chunk 71 (37224448-37748735)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 56  512k   56  291k    0     0   473k      0  0:00:01 --:--:--  0:00:01  472k
+curl: (18) transfer closed with 225953 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 22  512k   22  115k    0     0   228k      0  0:00:02 --:--:--  0:00:02  228k100  512k  100  512k    0     0   822k      0 --:--:-- --:--:-- --:--:--  821k
+Downloading chunk 72 (37748736-38273023)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 86  512k   86  443k    0     0   628k      0 --:--:-- --:--:-- --:--:--  628k
+curl: (18) transfer closed with 70305 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (35) LibreSSL/3.3.6: error:1404B458:SSL routines:ST_CONNECT:tlsv1 unrecognized name
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   834k      0 --:--:-- --:--:-- --:--:--  835k
+Downloading chunk 73 (38273024-38797311)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 60  512k   60  312k    0     0   516k      0 --:--:-- --:--:-- --:--:--  515k
+curl: (18) transfer closed with 204800 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 57  512k   57  292k    0     0   488k      0  0:00:01 --:--:--  0:00:01  487k 88  512k   88  452k    0     0   710k      0 --:--:-- --:--:-- --:--:--  710k
+curl: (18) transfer closed with 60775 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   873k      0 --:--:-- --:--:-- --:--:--  875k
+Downloading chunk 74 (38797312-39321599)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2  512k    2 10930    0     0  23441      0  0:00:22 --:--:--  0:00:22 23404100  512k  100  512k    0     0   778k      0 --:--:-- --:--:-- --:--:--  778k
+Downloading chunk 75 (39321600-39845887)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   792k      0 --:--:-- --:--:-- --:--:--  793k
+Downloading chunk 76 (39845888-40370175)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   795k      0 --:--:-- --:--:-- --:--:--  796k
+Downloading chunk 77 (40370176-40894463)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2  512k    2 12991    0     0  29103      0  0:00:18 --:--:--  0:00:18 29062100  512k  100  512k    0     0   804k      0 --:--:-- --:--:-- --:--:--  803k
+Downloading chunk 78 (40894464-41418751)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 78  512k   78  403k    0     0   605k      0 --:--:-- --:--:-- --:--:--  604k100  512k  100  512k    0     0   750k      0 --:--:-- --:--:-- --:--:--  749k
+Downloading chunk 79 (41418752-41943039)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   802k      0 --:--:-- --:--:-- --:--:--  803k
+Downloading chunk 80 (41943040-42467327)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  512k  100  512k    0     0   805k      0 --:--:-- --:--:-- --:--:--  805k
+Downloading chunk 81 (42467328-42991615)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 89  512k   89  459k    0     0   734k      0 --:--:-- --:--:-- --:--:--  734k
+curl: (18) transfer closed with 53921 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 1 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 91  512k   91  467k    0     0   756k      0 --:--:-- --:--:-- --:--:--  756k
+curl: (18) transfer closed with 45729 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  3  512k    3 17091    0     0  43709      0  0:00:11 --:--:--  0:00:11 43710 89  512k   89  459k    0     0   818k      0 --:--:-- --:--:-- --:--:--  817k
+curl: (18) transfer closed with 53921 bytes remaining to read
+Warning: Problem (retrying all errors). Will retry in 4 seconds. 1 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 56  512k   56  291k    0     0   486k      0  0:00:01 --:--:--  0:00:01  486k
+curl: (18) transfer closed with 225953 bytes remaining to read

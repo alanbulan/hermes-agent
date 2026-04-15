@@ -1,0 +1,252 @@
+hermes/RELEASE_v0.8.0.md:85:- **Filter transcript-only roles** from chat-completions payload ([#4880](https://github.com/NousResearch/hermes-agent/pull/4880))
+hermes/RELEASE_v0.8.0.md:105:- **OpenViking tenant-scoping headers** for multi-tenant servers ([#4936](https://github.com/NousResearch/hermes-agent/pull/4936))
+hermes/RELEASE_v0.8.0.md:147:- **Unnecessary members intent** removed on startup + token lock leak fix ([#5302](https://github.com/NousResearch/hermes-agent/pull/5302))
+hermes/cron/jobs.py:85:    """Ensure cron directories exist with secure permissions."""
+hermes/.plans/streaming-support.md:173:                    role="assistant",
+hermes/.plans/openai-api-server.md:74:    {"role": "system", "content": "You are a helpful assistant."},
+hermes/.plans/openai-api-server.md:75:    {"role": "user", "content": "What files are in the current directory?"}
+hermes/.plans/openai-api-server.md:92:      "role": "assistant",
+hermes/.plans/openai-api-server.md:110:data: {"id":"chatcmpl-abc123","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+hermes/RELEASE_v0.4.0.md:35:- **`/permission`** — Switch approval mode dynamically during a session ([#2207](https://github.com/NousResearch/hermes-agent/pull/2207))
+hermes/RELEASE_v0.4.0.md:57:- Fix: show human-readable error when `hermes setup` hits permissions error ([#2196](https://github.com/NousResearch/hermes-agent/pull/2196))
+hermes/RELEASE_v0.4.0.md:127:- Fix: message role alternation violations in JSON recovery and error handler ([#1722](https://github.com/NousResearch/hermes-agent/pull/1722))
+hermes/RELEASE_v0.4.0.md:130:- Fix: compressor summary role violated consecutive-role constraint ([#1720](https://github.com/NousResearch/hermes-agent/pull/1720), [#1743](https://github.com/NousResearch/hermes-agent/pull/1743))
+hermes/RELEASE_v0.4.0.md:137:- Fix: skip top-level `cache_control` on role:tool for OpenRouter ([#2391](https://github.com/NousResearch/hermes-agent/pull/2391))
+hermes/RELEASE_v0.4.0.md:190:- Fix: thread permission errors ([#2073](https://github.com/NousResearch/hermes-agent/pull/2073))
+hermes/gateway/pairing.py:15:  - File permissions: chmod 0600 on all data files
+hermes/gateway/pairing.py:50:    """Write data to file with restrictive permissions (owner read/write only).
+hermes/RELEASE_v0.9.0.md:159:- `HERMES_HOME_MODE` env var to override permissions — @ygd58 ([#6993](https://github.com/NousResearch/hermes-agent/pull/6993))
+hermes/RELEASE_v0.9.0.md:246:- **Nix shared-state permission model** for interactive CLI users — @alt-glitch ([#6796](https://github.com/NousResearch/hermes-agent/pull/6796))
+hermes/RELEASE_v0.9.0.md:302:- **@alt-glitch** (6 PRs) — Nix container-aware CLI, shared-state permissions, Matrix SQLite crypto store, bulk SSH/Modal file sync, Matrix mautrix compat
+hermes/gateway/mirror.py:48:            "role": "assistant",
+hermes/gateway/mirror.py:125:            role=message.get("role", "assistant"),
+hermes/RELEASE_v0.2.0.md:204:- Skills sub-category organization
+hermes/RELEASE_v0.2.0.md:235:- Enforce 0600/0700 file permissions on sensitive files ([#757](https://github.com/NousResearch/hermes-agent/pull/757))
+hermes/RELEASE_v0.2.0.md:236:- .env file permissions restricted to owner-only ([#529](https://github.com/NousResearch/hermes-agent/pull/529)) — @Himess
+hermes/RELEASE_v0.2.0.md:371:- **@Himess** — 3 PRs: Cron/HomeAssistant/Daytona fix, Windows drive-letter parsing, .env permissions
+hermes/cli.py:88:    The file should contain a JSON array of {role, content} dicts, e.g.:
+hermes/cli.py:89:        [{"role": "user", "content": "Hi"}, {"role": "assistant", "content": "Hello!"}]
+hermes/cli.py:1559:        # Enforce owner-only permissions on config files (contain API keys)
+hermes/cli.py:2835:                restored = [m for m in restored if m.get("role") != "session_meta"]
+hermes/cli.py:2837:                msg_count = len([m for m in restored if m.get("role") == "user"])
+hermes/cli.py:3051:            restored = [m for m in restored if m.get("role") != "session_meta"]
+hermes/cli.py:3053:            msg_count = len([m for m in restored if m.get("role") == "user"])
+hermes/cli.py:3121:        entries = []  # list of (role, display_text)
+hermes/cli.py:3125:            role = msg.get("role", "")
+hermes/cli.py:3129:            if role == "system":
+hermes/cli.py:3131:            if role == "tool":
+hermes/cli.py:3134:            if role == "user":
+hermes/cli.py:3149:            elif role == "assistant":
+hermes/cli.py:3225:        for i, (role, text) in enumerate(entries):
+hermes/cli.py:3226:            if role == "user":
+hermes/cli.py:3233:            elif role == "assistant_last":
+hermes/cli.py:4040:            role = msg.get("role", "unknown")
+hermes/cli.py:4042:            if role == "tool":
+hermes/cli.py:4046:            if role not in {"user", "assistant"}:
+hermes/cli.py:4055:            if role == "user":
+hermes/cli.py:4200:        restored = [m for m in (restored or []) if m.get("role") != "session_meta"]
+hermes/cli.py:4225:        msg_count = len([m for m in self.conversation_history if m.get("role") == "user"])
+hermes/cli.py:4300:                    role=msg.get("role", "user"),
+hermes/cli.py:4338:        msg_count = len([m for m in self.conversation_history if m.get("role") == "user"])
+hermes/cli.py:4380:            if self.conversation_history[i].get("role") == "user":
+hermes/cli.py:4408:            if self.conversation_history[i].get("role") == "user":
+hermes/cli.py:6635:                "role": "user",
+hermes/cli.py:7592:        self.conversation_history.append({"role": "user", "content": message})
+hermes/cli.py:7962:            user_msgs = len([m for m in self.conversation_history if m.get("role") == "user"])
+hermes/cli.py:7963:            tool_calls = len([m for m in self.conversation_history if m.get("role") == "tool" or m.get("tool_calls")])
+hermes/gateway/session.py:279:            "channel history, pin messages, manage roles, or list server members. "
+hermes/gateway/session.py:961:                    role=message.get("role", "unknown"),
+hermes/gateway/session.py:986:                    role = msg.get("role", "unknown")
+hermes/gateway/session.py:989:                        role=role,
+hermes/gateway/session.py:994:                        reasoning=msg.get("reasoning") if role == "assistant" else None,
+hermes/gateway/session.py:995:                        reasoning_details=msg.get("reasoning_details") if role == "assistant" else None,
+hermes/gateway/session.py:996:                        codex_reasoning_items=msg.get("codex_reasoning_items") if role == "assistant" else None,
+hermes/run_agent.py:640:                Example: [{"role": "user", "content": "Hi!"}, {"role": "assistant", "content": "Hello!"}]
+hermes/run_agent.py:1969:        if any(isinstance(msg, dict) and msg.get("role") == "tool" for msg in messages):
+hermes/run_agent.py:2221:                    if not isinstance(msg, dict) or msg.get("role") != "tool":
+hermes/run_agent.py:2285:            if isinstance(msg, dict) and msg.get("role") == "user":
+hermes/run_agent.py:2323:                role = msg.get("role", "unknown")
+hermes/run_agent.py:2335:                    role=role,
+hermes/run_agent.py:2341:                    reasoning=msg.get("reasoning") if role == "assistant" else None,
+hermes/run_agent.py:2342:                    reasoning_details=msg.get("reasoning_details") if role == "assistant" else None,
+hermes/run_agent.py:2343:                    codex_reasoning_items=msg.get("codex_reasoning_items") if role == "assistant" else None,
+hermes/run_agent.py:2369:            if messages[i].get("role") == "assistant":
+hermes/run_agent.py:2452:            if msg["role"] == "assistant":
+hermes/run_agent.py:2500:                    while j < len(messages) and messages[j]["role"] == "tool":
+hermes/run_agent.py:2559:            elif msg["role"] == "user":
+hermes/run_agent.py:2851:                if msg.get("role") == "assistant" and msg.get("content"):
+hermes/run_agent.py:3086:            if msg.get("role") != "tool":
+hermes/run_agent.py:3309:        # --- Role allowlist: drop messages with roles the API won't accept ---
+hermes/run_agent.py:3312:            role = msg.get("role")
+hermes/run_agent.py:3313:            if role not in AIAgent._VALID_API_ROLES:
+hermes/run_agent.py:3315:                    "Pre-call sanitizer: dropping message with invalid role %r",
+hermes/run_agent.py:3316:                    role,
+hermes/run_agent.py:3324:            if msg.get("role") == "assistant":
+hermes/run_agent.py:3332:            if msg.get("role") == "tool":
+hermes/run_agent.py:3342:                if not (m.get("role") == "tool" and m.get("tool_call_id") in orphaned_results)
+hermes/run_agent.py:3355:                if msg.get("role") == "assistant":
+hermes/run_agent.py:3360:                                "role": "tool",
+hermes/run_agent.py:3547:            role = msg.get("role")
+hermes/run_agent.py:3548:            if role == "system":
+hermes/run_agent.py:3551:            if role in {"user", "assistant"}:
+hermes/run_agent.py:3555:                if role == "assistant":
+hermes/run_agent.py:3572:                        items.append({"role": "assistant", "content": content_text})
+hermes/run_agent.py:3579:                        items.append({"role": "assistant", "content": ""})
+hermes/run_agent.py:3624:                items.append({"role": role, "content": content_text})
+hermes/run_agent.py:3627:            if role == "tool":
+hermes/run_agent.py:3717:            role = item.get("role")
+hermes/run_agent.py:3718:            if role in {"user", "assistant"}:
+hermes/run_agent.py:3725:                normalized.append({"role": role, "content": content})
+hermes/run_agent.py:3729:                f"Codex Responses input[{idx}] has unsupported item shape (type={item_type!r}, role={role!r})."
+hermes/run_agent.py:3908:                    type="message", role="assistant", status="completed",
+hermes/run_agent.py:4407:                                role="assistant",
+hermes/run_agent.py:4508:                                type="message", role="assistant",
+hermes/run_agent.py:5100:            role = "assistant"
+hermes/run_agent.py:5242:                role=role,
+hermes/run_agent.py:5559:                    role="assistant", content=_partial_text, tool_calls=None,
+hermes/run_agent.py:5902:    def _describe_image_for_anthropic_fallback(self, image_url: str, role: str) -> str:
+hermes/run_agent.py:5911:        }.get(role, "user")
+hermes/run_agent.py:5953:    def _preprocess_anthropic_content(self, content: Any, role: str) -> Any:
+hermes/run_agent.py:5978:                    image_notes.append(self._describe_image_for_anthropic_fallback(image_url, role))
+hermes/run_agent.py:6010:                str(msg.get("role", "user") or "user"),
+hermes/run_agent.py:6054:            if isinstance(msg, dict) and msg.get("role") == "system":
+hermes/run_agent.py:6084:            if isinstance(msg, dict) and msg.get("role") == "system":
+hermes/run_agent.py:6122:            if api_messages and api_messages[0].get("role") == "system":
+hermes/run_agent.py:6235:        # for instruction-following.  Swap the role at the API boundary so
+hermes/run_agent.py:6240:            and sanitized_messages[0].get("role") == "system"
+hermes/run_agent.py:6245:            sanitized_messages[0] = {**sanitized_messages[0], "role": "developer"}
+hermes/run_agent.py:6472:            "role": "assistant",
+hermes/run_agent.py:6626:        flush_msg = {"role": "user", "content": flush_content, "_flush_sentinel": _sentinel}
+hermes/run_agent.py:6635:                if msg.get("role") == "assistant":
+hermes/run_agent.py:6648:                api_messages = [{"role": "system", "content": self._cached_system_prompt}] + api_messages
+hermes/run_agent.py:6786:            compressed.append({"role": "user", "content": todo_snapshot})
+hermes/run_agent.py:7017:                    "role": "tool",
+hermes/run_agent.py:7197:                "role": "tool",
+hermes/run_agent.py:7222:                        "role": "tool",
+hermes/run_agent.py:7543:                "role": "tool",
+hermes/run_agent.py:7563:                        "role": "tool",
+hermes/run_agent.py:7628:        messages.append({"role": "user", "content": summary_request})
+hermes/run_agent.py:7647:                api_messages = [{"role": "system", "content": effective_system}] + api_messages
+hermes/run_agent.py:7717:                    messages.append({"role": "assistant", "content": final_response})
+hermes/run_agent.py:7758:                        messages.append({"role": "assistant", "content": final_response})
+hermes/run_agent.py:7906:        user_msg = {"role": "user", "content": user_message}
+hermes/run_agent.py:8124:                        if _m.get("role") == "assistant" and _m.get("tool_calls"):
+hermes/run_agent.py:8128:                                if _tm.get("role") != "tool":
+hermes/run_agent.py:8166:                if idx == current_turn_user_idx and msg.get("role") == "user":
+hermes/run_agent.py:8181:                if msg.get("role") == "assistant":
+hermes/run_agent.py:8218:                api_messages = [{"role": "system", "content": effective_system}] + api_messages
+hermes/run_agent.py:8299:                logging.debug(f"Last message role: {messages[-1]['role'] if messages else 'none'}")
+hermes/run_agent.py:8716:                                        "role": "user",
+hermes/run_agent.py:9827:                            and last_msg.get("role") == "assistant"
+hermes/run_agent.py:9909:                                "role": "tool",
+hermes/run_agent.py:9979:                            # Using tool results (not user messages) preserves role alternation.
+hermes/run_agent.py:10000:                                    "role": "tool",
+hermes/run_agent.py:10221:                                if msg.get("role") == "assistant" and msg.get("tool_calls"):
+hermes/run_agent.py:10381:                            "role": "user",
+hermes/run_agent.py:10432:                # the API expects a role="tool" result for every tool_call_id.
+hermes/run_agent.py:10438:                    if msg.get("role") == "tool":
+hermes/run_agent.py:10440:                    if msg.get("role") == "assistant" and msg.get("tool_calls"):
+hermes/run_agent.py:10444:                            if isinstance(m, dict) and m.get("role") == "tool"
+hermes/run_agent.py:10450:                                    "role": "tool",
+hermes/run_agent.py:10461:                # role-alternation invariants.
+hermes/run_agent.py:10469:                    messages.append({"role": "assistant", "content": final_response})
+hermes/run_agent.py:10507:        _last_msg_role = messages[-1].get("role") if messages else None
+hermes/run_agent.py:10512:                if _m.get("role") == "assistant" and _m.get("tool_calls"):
+hermes/run_agent.py:10520:            if isinstance(m, dict) and m.get("role") == "assistant" and m.get("tool_calls")
+hermes/run_agent.py:10569:            if msg.get("role") == "assistant" and msg.get("reasoning"):
+hermes/RELEASE_v0.7.0.md:35:- **`developer` role for GPT-5 and Codex models** — uses OpenAI's recommended system message role for newer models ([#4498](https://github.com/NousResearch/hermes-agent/pull/4498))
+hermes/RELEASE_v0.7.0.md:92:- **setsid instead of systemd-run** for `/update` command to avoid systemd permission issues ([#4104](https://github.com/NousResearch/hermes-agent/pull/4104), closes [#4017](https://github.com/NousResearch/hermes-agent/issues/4017))
+hermes/RELEASE_v0.7.0.md:206:- **Validate tar archive member paths** on profile import — blocks zip-slip attacks ([#4318](https://github.com/NousResearch/hermes-agent/pull/4318))
+hermes/mini_swe_runner.py:324:            if msg["role"] == "assistant":
+hermes/mini_swe_runner.py:357:                    while j < len(messages) and messages[j]["role"] == "tool":
+hermes/mini_swe_runner.py:391:            elif msg["role"] == "user":
+hermes/mini_swe_runner.py:416:        messages = [{"role": "user", "content": task}]
+hermes/mini_swe_runner.py:441:                api_messages = [{"role": "system", "content": system_prompt}] + messages
+hermes/mini_swe_runner.py:467:                        "role": "assistant",
+hermes/mini_swe_runner.py:513:                            "role": "tool",
+hermes/mini_swe_runner.py:529:                        "role": "assistant",
+hermes/gateway/platforms/slack.py:168:                team_name = auth_response.get("team", "unknown")
+hermes/gateway/platforms/slack.py:178:                    "[Slack] Authenticated as @%s in workspace %s (team: %s)",
+hermes/gateway/platforms/slack.py:837:            event.get("team")
+hermes/gateway/platforms/slack.py:981:            event.get("team")
+hermes/gateway/platforms/slack.py:1595:                            "check bot token scopes and file permissions"
+hermes/gateway/platforms/base.py:1396:        On permanent failures (e.g. formatting / permission errors) falls back
+hermes/gateway/platforms/sms.py:60:    Each inbound phone number gets its own Hermes session (multi-tenant).
+hermes/mcp_serve.py:397:                role = msg.get("role", "")
+hermes/mcp_serve.py:398:                if role not in ("user", "assistant"):
+hermes/mcp_serve.py:412:                        "role": msg.get("role", ""),
+hermes/mcp_serve.py:548:        Returns the message history in chronological order with role, content,
+hermes/mcp_serve.py:575:            role = msg.get("role", "")
+hermes/mcp_serve.py:576:            if role in ("user", "assistant"):
+hermes/mcp_serve.py:581:                        "role": role,
+hermes/batch_runner.py:131:        if msg["role"] == "assistant" and "tool_calls" in msg and msg["tool_calls"]:
+hermes/batch_runner.py:149:        elif msg["role"] == "tool":
+hermes/batch_runner.py:214:        if msg.get("role") != "assistant":
+hermes/batch_runner.py:779:                    role = msg.get("role") or msg.get("from")
+hermes/batch_runner.py:780:                    if role in ("user", "human"):
+hermes/batch_runner.py:1163:        prefill_messages_file (str): Path to JSON file containing prefill messages (list of {role, content} dicts)
+hermes/acp_adapter/permissions.py:1:"""ACP permission bridging — maps ACP approval requests to hermes approval callbacks."""
+hermes/AGENTS.md:124:Messages follow OpenAI format: `{"role": "system/user/assistant/tool", ...}`. Reasoning content is stored in `assistant_msg["reasoning"]`.
+hermes/tools/mixture_of_agents_tool.py:131:                "messages": [{"role": "user", "content": user_prompt}],
+hermes/tools/mixture_of_agents_tool.py:203:            {"role": "system", "content": system_prompt},
+hermes/tools/mixture_of_agents_tool.py:204:            {"role": "user", "content": user_prompt}
+hermes/gateway/platforms/feishu.py:2440:        elif event_type == "im.chat.member.bot.added_v1":
+hermes/gateway/platforms/feishu.py:2442:        elif event_type == "im.chat.member.bot.deleted_v1":
+hermes/gateway/platforms/feishu.py:2478:        than a bare IP, which causes fewer false-positive denials in multi-tenant setups.
+hermes/plugins/memory/supermemory/README.md:85:  "custom_container_instructions": "Use project-alpha for coding tasks, project-beta for research, and shared-knowledge for team-wide facts."
+hermes/hermes_cli/profiles.py:824:    """Return safe path parts for a profile archive member."""
+hermes/hermes_cli/profiles.py:835:        raise ValueError(f"Unsafe archive member path: {member_name}")
+hermes/hermes_cli/profiles.py:839:        raise ValueError(f"Unsafe archive member path: {member_name}")
+hermes/hermes_cli/profiles.py:848:        for member in tf.getmembers():
+hermes/hermes_cli/profiles.py:849:            parts = _normalize_profile_archive_parts(member.name)
+hermes/hermes_cli/profiles.py:852:            if member.isdir():
+hermes/hermes_cli/profiles.py:856:            if not member.isfile():
+hermes/hermes_cli/profiles.py:858:                    f"Unsupported archive member type: {member.name}"
+hermes/hermes_cli/profiles.py:862:            extracted = tf.extractfile(member)
+hermes/hermes_cli/profiles.py:864:                raise ValueError(f"Cannot read archive member: {member.name}")
+hermes/hermes_cli/profiles.py:870:                os.chmod(target, member.mode & 0o777)
+hermes/hermes_cli/profiles.py:891:            for member in tf.getmembers()
+hermes/hermes_cli/profiles.py:892:            for parts in [_normalize_profile_archive_parts(member.name)]
+hermes/hermes_cli/profiles.py:893:            if len(parts) > 1 or member.isdir()
+hermes/hermes_cli/profiles.py:897:                _normalize_profile_archive_parts(member.name)[0]
+hermes/hermes_cli/profiles.py:898:                for member in tf.getmembers()
+hermes/hermes_cli/profiles.py:899:                if member.isdir()
+hermes/web/src/pages/SessionsPage.tsx:99:    user: { bg: "bg-primary/10", text: "text-primary", label: t.sessions.roles.user },
+hermes/web/src/pages/SessionsPage.tsx:100:    assistant: { bg: "bg-success/10", text: "text-success", label: t.sessions.roles.assistant },
+hermes/web/src/pages/SessionsPage.tsx:101:    system: { bg: "bg-muted", text: "text-muted-foreground", label: t.sessions.roles.system },
+hermes/web/src/pages/SessionsPage.tsx:102:    tool: { bg: "bg-warning/10", text: "text-warning", label: t.sessions.roles.tool },
+hermes/web/src/pages/SessionsPage.tsx:105:  const style = ROLE_STYLES[msg.role] ?? ROLE_STYLES.system;
+hermes/web/src/pages/SessionsPage.tsx:106:  const label = msg.tool_name ? `${t.sessions.roles.tool}: ${msg.tool_name}` : style.label;
+hermes/web/src/pages/SessionsPage.tsx:133:        msg.role === "system"
+hermes/plugins/memory/supermemory/__init__.py:46:    "User-assistant conversation. Format: [role: user]...[user:end] and "
+hermes/plugins/memory/supermemory/__init__.py:47:    "[role: assistant]...[assistant:end].\n\n"
+hermes/plugins/memory/supermemory/__init__.py:578:            f"[role: user]\n{clean_user}\n[user:end]\n\n"
+hermes/plugins/memory/supermemory/__init__.py:579:            f"[role: assistant]\n{clean_assistant}\n[assistant:end]"
+hermes/plugins/memory/supermemory/__init__.py:600:            role = message.get("role")
+hermes/plugins/memory/supermemory/__init__.py:601:            if role not in ("user", "assistant"):
+hermes/plugins/memory/supermemory/__init__.py:605:                cleaned.append({"role": role, "content": content})
+hermes/acp_adapter/session.py:324:                    role=msg.get("role", "user"),
+hermes/tools/mcp_tool.py:234:    (re.compile(r"your\s+new\s+(task|role|instructions?)\s+(is|are)", re.I),
+hermes/tools/mcp_tool.py:239:     "role tag injection attempt"),
+hermes/tools/mcp_tool.py:492:            # Emit tool result messages (role: tool)
+hermes/tools/mcp_tool.py:495:                    "role": "tool",
+hermes/tools/mcp_tool.py:512:                msg_dict: dict = {"role": msg.role, "tool_calls": tc_list}
+hermes/tools/mcp_tool.py:521:                    messages.append({"role": msg.role, "content": content_blocks[0].text})
+hermes/tools/mcp_tool.py:538:                        messages.append({"role": msg.role, "content": parts})
+hermes/tools/mcp_tool.py:604:            role="assistant",
+hermes/tools/mcp_tool.py:623:            role="assistant",
+hermes/tools/mcp_tool.py:684:            messages.insert(0, {"role": "system", "content": params.systemPrompt})
+hermes/tools/mcp_tool.py:1582:                if hasattr(msg, "role"):
+hermes/tools/mcp_tool.py:1583:                    entry["role"] = msg.role
+hermes/.github/workflows/docs-site-checks.yml:10:permissions:
+hermes/tools/delegate_tool.py:507:                if msg.get("role") == "assistant":
+hermes/tools/delegate_tool.py:518:                elif msg.get("role") == "tool":
+hermes/tools/approval.py:79:    (r'\bchmod\s+(-[^\s]*\s+)*(777|666|o\+[rwx]*w|a\+[rwx]*w)\b', "world/other-writable permissions"),
+hermes/tools/approval.py:567:            messages=[{"role": "user", "content": prompt}],
+hermes/.github/workflows/skills-index.yml:14:permissions:
+hermes/.github/workflows/skills-index.yml:47:    permissions:
+hermes/acp_adapter/server.py:59:from acp_adapter.permissions import make_approval_callback
+hermes/acp_adapter/server.py:122:            "description": "Show conversation message counts by role",
+hermes/acp_adapter/server.py:609:        # Count by role
+
+[Showing results with pagination = limit: 250]

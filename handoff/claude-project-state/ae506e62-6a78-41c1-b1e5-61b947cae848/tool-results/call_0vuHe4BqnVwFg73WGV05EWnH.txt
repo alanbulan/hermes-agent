@@ -1,0 +1,202 @@
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:99:- **Hindsight memory plugin overhaul** + memory setup wizard fixes ([#5094](https://github.com/NousResearch/hermes-agent/pull/5094))
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:187:- **Docs links added** to setup wizard sections ([#5283](https://github.com/NousResearch/hermes-agent/pull/5283))
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:251:- **Skill config interface** — skills can declare required config.yaml settings, prompted during setup, injected at load time ([#5635](https://github.com/NousResearch/hermes-agent/pull/5635))
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:318:- **Salvaged 4 docs PRs** — docker setup, post-update validation, local LLM guide, signal-cli install ([#5727](https://github.com/NousResearch/hermes-agent/pull/5727))
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:323:- **Obsidian Headless setup** for servers in llm-wiki ([#5660](https://github.com/NousResearch/hermes-agent/pull/5660))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:16:- **iMessage via BlueBubbles** — Full iMessage integration through BlueBubbles, bringing Hermes to Apple's messaging ecosystem. Auto-webhook registration, setup wizard integration, and crash resilience. ([#6437](https://github.com/NousResearch/hermes-agent/pull/6437), [#6460](https://github.com/NousResearch/hermes-agent/pull/6460), [#6494](https://github.com/NousResearch/hermes-agent/pull/6494))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:24:- **Native xAI & Xiaomi MiMo Providers** — First-class provider support for xAI (Grok) and Xiaomi MiMo, with direct API access, model catalogs, and setup wizard integration. Plus Qwen OAuth with portal request support. ([#7372](https://github.com/NousResearch/hermes-agent/pull/7372), [#7855](https://github.com/NousResearch/hermes-agent/pull/7855))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:44:- **Xiaomi MiMo as first-class provider** — setup wizard, model catalog, empty response recovery ([#7855](https://github.com/NousResearch/hermes-agent/pull/7855))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:78:- **Hindsight memory plugin** — feature parity, setup wizard, config improvements — @nicoloboschi ([#6428](https://github.com/NousResearch/hermes-agent/pull/6428))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:88:- **BlueBubbles (iMessage)** — full adapter with auto-webhook registration, setup wizard, and crash resilience ([#6437](https://github.com/NousResearch/hermes-agent/pull/6437), [#6460](https://github.com/NousResearch/hermes-agent/pull/6460), [#6494](https://github.com/NousResearch/hermes-agent/pull/6494), [#7107](https://github.com/NousResearch/hermes-agent/pull/7107))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:114:- **All missing platforms added to setup wizard** ([#7949](https://github.com/NousResearch/hermes-agent/pull/7949))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:140:- **`hermes dump`** — copy-pasteable setup summary for debugging ([#6550](https://github.com/NousResearch/hermes-agent/pull/6550))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:155:- Harden setup provider flows + live OpenRouter catalog refresh ([#7078](https://github.com/NousResearch/hermes-agent/pull/7078))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:193:- **`hermes dump`** command for setup summary ([#6550](https://github.com/NousResearch/hermes-agent/pull/6550))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:255:- Nix: `setupSecrets` optional, tirith runtime dep — @devorun, @ethernet8023 ([#6261](https://github.com/NousResearch/hermes-agent/pull/6261), [#6721](https://github.com/NousResearch/hermes-agent/pull/6721))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:324:- **@devorun** — Nix setupSecrets optional
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:35:- Nous Portal as first-class provider in setup ([#644](https://github.com/NousResearch/hermes-agent/issues/644))
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:108:- Service discovery and enhanced setup
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:148:- Modular setup wizard with section subcommands and tool-first UX
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:159:- Shell config detection improvement for PATH setup ([#317](https://github.com/NousResearch/hermes-agent/pull/317)) — @mehmetkr-31
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:290:- Fix setup wizard skipping API key prompts on first install ([#748](https://github.com/NousResearch/hermes-agent/pull/748))
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:291:- Fix setup wizard showing OpenRouter model list for Nous Portal ([#575](https://github.com/NousResearch/hermes-agent/pull/575)) — @PercyDikec
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:341:- Comprehensive platform setup guides for Telegram, Discord, Slack, WhatsApp, Signal, Email
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:367:- **@PercyDikec** — 7 PRs: DeepSeek V3 parser fix, /retry response discard, gateway transcript offset, Codex status/visibility, max-iterations retry, setup wizard fix
+/Users/mac/dev/hermes/AGENTS.md:30:├── hermes_cli/           # CLI subcommands and setup
+/Users/mac/dev/hermes/AGENTS.md:35:│   ├── setup.py          # Interactive setup wizard
+/Users/mac/dev/hermes/AGENTS.md:244:| `load_config()` | `hermes tools`, `hermes setup` | `hermes_cli/config.py` |
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:13:- **Hugging Face as a first-class inference provider** — Full integration with HF Inference API including curated agentic model picker that maps to OpenRouter analogues, live `/models` endpoint probe, and setup wizard flow ([#3419](https://github.com/NousResearch/hermes-agent/pull/3419), [#3440](https://github.com/NousResearch/hermes-agent/pull/3440))
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:34:- First-class Hugging Face Inference API integration with auth, setup wizard, and model picker ([#3419](https://github.com/NousResearch/hermes-agent/pull/3419))
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:188:- OpenClaw migration overwrites defaults and setup wizard skips imported sections — fixed ([#3282](https://github.com/NousResearch/hermes-agent/pull/3282))
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:195:- Reorder setup wizard providers — OpenRouter first ([untagged commit](https://github.com/NousResearch/hermes-agent))
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:263:- Regenerate `uv.lock` with hashes, use lockfile in setup ([#2812](https://github.com/NousResearch/hermes-agent/pull/2812))
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:295:- Fix returning-user setup menu dispatching wrong section ([#3083](https://github.com/NousResearch/hermes-agent/pull/3083))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:57:- Fix: show human-readable error when `hermes setup` hits permissions error ([#2196](https://github.com/NousResearch/hermes-agent/pull/2196))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:90:- **NeuTTS** — Local TTS provider backend with built-in setup flow, replacing the old optional skill ([#1657](https://github.com/NousResearch/hermes-agent/pull/1657), [#1664](https://github.com/NousResearch/hermes-agent/pull/1664))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:166:- **DingTalk** — Adapter with gateway wiring and setup docs ([#1685](https://github.com/NousResearch/hermes-agent/pull/1685), [#1690](https://github.com/NousResearch/hermes-agent/pull/1690), [#1692](https://github.com/NousResearch/hermes-agent/pull/1692))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:295:- **Hermes-agent-setup** skill ([#1905](https://github.com/NousResearch/hermes-agent/pull/1905))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:353:- Align Hermes setup and full-suite expectations ([#1710](https://github.com/NousResearch/hermes-agent/pull/1710))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:360:- Alibaba Cloud and DingTalk setup guides ([#1687](https://github.com/NousResearch/hermes-agent/pull/1687), [#1692](https://github.com/NousResearch/hermes-agent/pull/1692))
+/Users/mac/dev/hermes/acp_adapter/entry.py:23:def _setup_logging() -> None:
+/Users/mac/dev/hermes/acp_adapter/entry.py:60:    _setup_logging()
+/Users/mac/dev/hermes/skills/media/heartmula/SKILL.md:64:In the `setup_caches` method of the `HeartMuLa` class, add RoPE reinitialization after the `reset_caches` try/except block and before the `with device:` block:
+/Users/mac/dev/hermes/skills/media/heartmula/SKILL.md:95:HeartMuLa uses CUDA by default (`--mula_device cuda --codec_device cuda`). No extra setup needed if the user has an NVIDIA GPU with PyTorch CUDA support installed.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:11:- **Local admin login first**, SSO later
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:34:- [x] Add `admin_users` persistence
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:35:- [x] Add `auth_sessions` persistence
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:39:- [ ] Replace default weak bootstrap credentials with a first-run secure setup flow
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:64:- [x] First-run setup page
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:92:- [x] Add initialization / onboarding flow for first admin setup
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:98:- `hermes_cli/enterprise_auth.py` contains auth / permission / setup / audit helpers.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:99:- `hermes_cli/web_server_enterprise.py` contains auth/admin/audit plus setup/roles/teams enterprise routes.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:106:- `web/src/App.tsx` now uses an enterprise shell plus first-run setup gating.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:107:- `web/src/lib/auth.tsx` owns login/session/bootstrap/setup state.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:120:- [x] Add golden-path UX polish for setup, teams, roles, and admin flows
+/Users/mac/dev/hermes/.plans/streaming-support.md:479:- Test CLI streaming callback setup
+/Users/mac/dev/hermes/.plans/streaming-support.md:654:| `gateway/run.py` | 2 | +streaming config reader, +queue/callback setup, +stream_preview task, +skip-final-send logic |
+/Users/mac/dev/hermes/.plans/streaming-support.md:656:| `cli.py` | 3 | +streaming setup, +token display, +response box integration |
+/Users/mac/dev/hermes/gateway/platforms/bluebubbles.py:190:        await self._runner.setup()
+/Users/mac/dev/hermes/gateway/platforms/api_server.py:1873:            await self._runner.setup()
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:14:  const { bootstrap, setupAdmin } = useAuth();
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:18:  const recommendedUsername = useMemo(() => bootstrap?.default_username || "admin", [bootstrap?.default_username]);
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:27:                <Typography.Text type="secondary">Initial security setup</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:32:                  This console is not initialized yet. Create the first admin account to replace bootstrap access and unlock the enterprise overview.
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:45:                    await setupAdmin({
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:118:                    Secure first-run flow
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:121:                    The frontend expects the backend to disable fallback bootstrap credentials after successful setup and immediately issue an authenticated admin session.
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:129:              <ul className="enterprise-setup-list">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:131:                <li>The console should redirect into the enterprise overview after setup.</li>
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:139:                Required endpoints: <Typography.Text code>/api/auth/bootstrap</Typography.Text> should return <Typography.Text code>setup_required</Typography.Text> when no admin is initialized, and <Typography.Text code>/api/auth/setup</Typography.Text> should create the first admin, clear bootstrap mode, and return the authenticated user payload.
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:461:                                {toolset.enabled && !toolset.configured && <Tag color="gold">{t.skills.setupNeeded}</Tag>}
+/Users/mac/dev/hermes/gateway/platforms/ADDING_A_PLATFORM.md:247:    "setup_instructions": [...],
+/Users/mac/dev/hermes/gateway/platforms/ADDING_A_PLATFORM.md:252:If your platform needs custom setup logic (connectivity testing, QR codes,
+/Users/mac/dev/hermes/gateway/platforms/ADDING_A_PLATFORM.md:253:policy choices), add a `_setup_your_platform()` function and route to it
+/Users/mac/dev/hermes/gateway/platforms/ADDING_A_PLATFORM.md:275:| `website/docs/user-guide/messaging/<platform>.md` | **NEW** — Full setup guide (see existing platform docs for template) |
+/Users/mac/dev/hermes/cli.py:528:    from hermes_logging import setup_logging
+/Users/mac/dev/hermes/cli.py:529:    setup_logging(mode="cli")
+/Users/mac/dev/hermes/cli.py:531:    pass  # Logging setup is best-effort — don't crash the CLI
+/Users/mac/dev/hermes/cli.py:673:def _setup_worktree(repo_root: str = None) -> Optional[Dict[str, str]]:
+/Users/mac/dev/hermes/cli.py:1089:    """Return a realistic example media path for the current Termux setup."""
+/Users/mac/dev/hermes/cli.py:1650:        # authoritative.  This avoids conflicts in multi-agent setups where
+/Users/mac/dev/hermes/cli.py:2709:                      "Set OPENROUTER_API_KEY or run: hermes setup")
+/Users/mac/dev/hermes/cli.py:2713:                  "Check your provider config or run: hermes setup")
+/Users/mac/dev/hermes/cli.py:3624:                self.console.print("[dim]   Run 'hermes setup' to configure[/]")
+/Users/mac/dev/hermes/cli.py:4888:            print("  Run: hermes setup")
+/Users/mac/dev/hermes/cli.py:5938:                    "--no-first-run",
+/Users/mac/dev/hermes/cli.py:6026:                            " --no-first-run --no-default-browser-check"
+/Users/mac/dev/hermes/cli.py:6032:                            f" --no-first-run --no-default-browser-check"
+/Users/mac/dev/hermes/cli.py:6038:                            f" --no-first-run --no-default-browser-check"
+/Users/mac/dev/hermes/cli.py:7608:            # --- Streaming TTS setup ---
+/Users/mac/dev/hermes/cli.py:8273:        # Secure secret capture state for skill setup
+/Users/mac/dev/hermes/cli.py:9715:                "Try reinstalling Python via pyenv or Homebrew, then re-run: hermes setup"
+/Users/mac/dev/hermes/cli.py:9741:                    "Try reinstalling Python via pyenv or Homebrew, then re-run: hermes setup"
+/Users/mac/dev/hermes/cli.py:9892:            wt_info = _setup_worktree()
+/Users/mac/dev/hermes/cli.py:9898:                # Worktree was explicitly requested but setup failed —
+/Users/mac/dev/hermes/gateway/platforms/telegram.py:408:    async def _setup_dm_topics(self) -> None:
+/Users/mac/dev/hermes/gateway/platforms/telegram.py:522:            # during reconnect/bootstrap. Use safer defaults and allow env overrides.
+/Users/mac/dev/hermes/gateway/platforms/telegram.py:561:                # polling reconnect + bot API bootstrap/delete_webhook calls.
+/Users/mac/dev/hermes/gateway/platforms/telegram.py:717:                await self._setup_dm_topics()
+/Users/mac/dev/hermes/gateway/platforms/telegram.py:720:                    "[%s] DM topics setup failed (non-fatal): %s",
+/Users/mac/dev/hermes/gateway/platforms/sms.py:122:        await self._runner.setup()
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:3:description: Gmail, Calendar, Drive, Contacts, Sheets, and Docs integration for Hermes. Uses Hermes-managed OAuth2 setup, prefers the Google Workspace CLI (`gws`) when available for broader API coverage, and falls back to the Python client libraries otherwise.
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:24:- `scripts/setup.py` — OAuth2 setup (run once to authorize)
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:29:The setup is fully non-interactive — you drive it step by step so it works
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:35:GSETUP="python ~/.hermes/skills/productivity/google-workspace/scripts/setup.py"
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:44:If it prints `AUTHENTICATED`, skip to Usage — setup is already done.
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:48:Before starting OAuth setup, ask the user TWO questions:
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:56:  Load the himalaya skill and follow its setup instructions.
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:72:- **No / Not sure** → Normal setup. Continue below.
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:80:> You need a Google Cloud OAuth client. This is a one-time setup:
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:259:2. **Check auth before first use** — run `setup.py --check`. If it fails, guide the user through setup.
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:268:| `NOT_AUTHENTICATED` | Run setup Steps 2-5 above |
+/Users/mac/dev/hermes/RELEASE_v0.6.0.md:122:- **Auto-install matrix-nio** during `hermes setup` when Matrix is selected ([#3802](https://github.com/NousResearch/hermes-agent/pull/3802), [#3873](https://github.com/NousResearch/hermes-agent/pull/3873))
+/Users/mac/dev/hermes/web/src/i18n/types.ts:221:    setupNeeded: string;
+/Users/mac/dev/hermes/web/src/i18n/zh.ts:213:    setupNeeded: "需要配置",
+/Users/mac/dev/hermes/web/src/i18n/en.ts:213:    setupNeeded: "Setup needed",
+/Users/mac/dev/hermes/gateway/platforms/weixin.py:10:- QR login is exposed as a helper for the gateway setup wizard.
+/Users/mac/dev/hermes/hermes_state.py:207:CREATE TABLE IF NOT EXISTS admin_users (
+/Users/mac/dev/hermes/hermes_state.py:219:CREATE TABLE IF NOT EXISTS auth_sessions (
+/Users/mac/dev/hermes/hermes_state.py:221:    user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
+/Users/mac/dev/hermes/hermes_state.py:230:CREATE INDEX IF NOT EXISTS idx_auth_sessions_user ON auth_sessions(user_id);
+/Users/mac/dev/hermes/hermes_state.py:231:CREATE INDEX IF NOT EXISTS idx_auth_sessions_expires ON auth_sessions(expires_at);
+/Users/mac/dev/hermes/hermes_state.py:235:    actor_user_id TEXT REFERENCES admin_users(id) ON DELETE SET NULL,
+/Users/mac/dev/hermes/hermes_state.py:259:    user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
+/Users/mac/dev/hermes/hermes_state.py:278:    user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
+/Users/mac/dev/hermes/hermes_state.py:355:        self.bootstrap_enterprise_defaults()
+/Users/mac/dev/hermes/hermes_state.py:530:                    CREATE TABLE IF NOT EXISTS admin_users (
+/Users/mac/dev/hermes/hermes_state.py:542:                    CREATE TABLE IF NOT EXISTS auth_sessions (
+/Users/mac/dev/hermes/hermes_state.py:544:                        user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
+/Users/mac/dev/hermes/hermes_state.py:553:                    CREATE INDEX IF NOT EXISTS idx_auth_sessions_user ON auth_sessions(user_id);
+/Users/mac/dev/hermes/hermes_state.py:554:                    CREATE INDEX IF NOT EXISTS idx_auth_sessions_expires ON auth_sessions(expires_at);
+/Users/mac/dev/hermes/hermes_state.py:558:                        actor_user_id TEXT REFERENCES admin_users(id) ON DELETE SET NULL,
+/Users/mac/dev/hermes/hermes_state.py:587:                        user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
+/Users/mac/dev/hermes/hermes_state.py:606:                        user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
+/Users/mac/dev/hermes/hermes_state.py:627:        # FTS5 setup (separate because CREATE VIRTUAL TABLE can't be in executescript with IF NOT EXISTS reliably)
+/Users/mac/dev/hermes/hermes_state.py:1528:    def bootstrap_enterprise_defaults(self) -> None:
+/Users/mac/dev/hermes/hermes_state.py:1541:            cursor = self._conn.execute("SELECT id, role FROM admin_users")
+/Users/mac/dev/hermes/hermes_state.py:1766:                "UPDATE admin_users SET role = ?, updated_at = ? WHERE id = ?",
+/Users/mac/dev/hermes/hermes_state.py:1795:                    "UPDATE admin_users SET role = ?, updated_at = ? WHERE id = ?",
+/Users/mac/dev/hermes/hermes_state.py:1853:                        "UPDATE admin_users SET role = ?, updated_at = ? WHERE id = ?",
+/Users/mac/dev/hermes/hermes_state.py:1955:                   JOIN admin_users u ON u.id = tm.user_id
+/Users/mac/dev/hermes/hermes_state.py:2066:                """INSERT INTO admin_users (
+/Users/mac/dev/hermes/hermes_state.py:2094:                "SELECT * FROM admin_users WHERE username = ?",
+/Users/mac/dev/hermes/hermes_state.py:2103:                "SELECT * FROM admin_users ORDER BY created_at ASC LIMIT 1"
+/Users/mac/dev/hermes/hermes_state.py:2111:                "SELECT * FROM admin_users WHERE id = ?",
+/Users/mac/dev/hermes/hermes_state.py:2117:    def list_admin_users(self) -> List[Dict[str, Any]]:
+/Users/mac/dev/hermes/hermes_state.py:2121:                "FROM admin_users ORDER BY created_at ASC"
+/Users/mac/dev/hermes/hermes_state.py:2131:            cursor = self._conn.execute("SELECT COUNT(*) FROM admin_users")
+/Users/mac/dev/hermes/hermes_state.py:2139:                "UPDATE admin_users SET last_login_at = ?, updated_at = ? WHERE id = ?",
+/Users/mac/dev/hermes/hermes_state.py:2177:                """INSERT INTO auth_sessions (
+/Users/mac/dev/hermes/hermes_state.py:2206:                   FROM auth_sessions s
+/Users/mac/dev/hermes/hermes_state.py:2207:                   JOIN admin_users u ON u.id = s.user_id
+/Users/mac/dev/hermes/hermes_state.py:2226:                "UPDATE auth_sessions SET last_seen_at = ? WHERE session_token_hash = ?",
+/Users/mac/dev/hermes/hermes_state.py:2237:                "DELETE FROM auth_sessions WHERE session_token_hash = ?",
+/Users/mac/dev/hermes/hermes_state.py:2244:    def purge_expired_auth_sessions(self) -> int:
+/Users/mac/dev/hermes/hermes_state.py:2249:                "DELETE FROM auth_sessions WHERE expires_at <= ?",
+/Users/mac/dev/hermes/hermes_state.py:2304:                   LEFT JOIN admin_users u ON u.id = e.actor_user_id
+/Users/mac/dev/hermes/web/src/lib/api.ts:14:  getAuthBootstrap: () => fetchJSON<AuthBootstrapResponse>("/api/auth/bootstrap"),
+/Users/mac/dev/hermes/web/src/lib/api.ts:26:  setupAdmin: (payload: SetupAdminRequest) =>
+/Users/mac/dev/hermes/web/src/lib/api.ts:27:    fetchJSON<SetupAdminResponse>("/api/auth/setup", {
+/Users/mac/dev/hermes/web/src/lib/api.ts:205:  setup_required?: boolean;
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:8:  bootstrap: AuthBootstrapResponse | null;
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:9:  bootstrapLoading: boolean;
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:15:  setupAdmin: (payload: SetupAdminRequest) => Promise<void>;
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:24:  const [bootstrap, setBootstrap] = useState<AuthBootstrapResponse | null>(null);
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:25:  const [bootstrapLoading, setBootstrapLoading] = useState(true);
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:71:  const setupAdmin = useCallback(async (payload: SetupAdminRequest) => {
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:72:    await api.setupAdmin(payload);
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:80:    bootstrap,
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:81:    bootstrapLoading,
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:87:    setupAdmin,
+/Users/mac/dev/hermes/web/src/lib/auth.tsx:88:  }), [user, loading, bootstrap, bootstrapLoading, permissions, refresh, refreshBootstrap, login, logout, setupAdmin]);
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:2408:        # subscription setup works even before encrypt_key is wired.
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:2478:        than a bare IP, which causes fewer false-positive denials in multi-tenant setups.
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:3329:    # Connection internals — websocket / webhook setup
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:3395:        await self._webhook_runner.setup()
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:3669:# Called by `hermes gateway setup` via _setup_feishu() in hermes_cli/gateway.py.
+/Users/mac/dev/hermes/README.md:36:Works on Linux, macOS, WSL2, and Android via Termux. The installer handles the platform-specific setup for you.
+/Users/mac/dev/hermes/README.md:59:hermes setup        # Run the full setup wizard (configures everything at once)
+/Users/mac/dev/hermes/README.md:73:| Start chatting | `hermes` | Run `hermes gateway setup` + `hermes gateway start`, then send the bot a message |
+/Users/mac/dev/hermes/README.md:93:| [Quickstart](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart) | Install → setup → first conversation in 2 minutes |
+/Users/mac/dev/hermes/README.md:105:| [Contributing](https://hermes-agent.nousresearch.com/docs/developer-guide/contributing) | Development setup, PR process, code style |
+/Users/mac/dev/hermes/README.md:115:**During first-time setup:** The setup wizard (`hermes setup`) automatically detects `~/.openclaw` and offers to migrate before configuration begins.
+/Users/mac/dev/hermes/README.md:142:We welcome contributions! See the [Contributing Guide](https://hermes-agent.nousresearch.com/docs/developer-guide/contributing) for development setup, code style, and PR process.
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:49:- Anthropic OAuth flow improvements — auto-run `claude setup-token`, reauthentication, PKCE state persistence, identity fingerprinting ([#1132](https://github.com/NousResearch/hermes-agent/pull/1132), [#1360](https://github.com/NousResearch/hermes-agent/pull/1360), [#1396](https://github.com/NousResearch/hermes-agent/pull/1396), [#1597](https://github.com/NousResearch/hermes-agent/pull/1597))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:87:- **Gateway install scope prompts** — choose user vs system scope during setup ([#1374](https://github.com/NousResearch/hermes-agent/pull/1374))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:122:- Improve setup guidance ([#1387](https://github.com/NousResearch/hermes-agent/pull/1387))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:156:- **OpenClaw migration** during first-time setup — by @kshitijk4poor ([#981](https://github.com/NousResearch/hermes-agent/pull/981))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:158:- Smart vision setup that respects the user's chosen provider ([#1323](https://github.com/NousResearch/hermes-agent/pull/1323))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:159:- Handle headless setup flows end-to-end ([#1274](https://github.com/NousResearch/hermes-agent/pull/1274))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:160:- Prefer curses over `simple_term_menu` in setup.py ([#1487](https://github.com/NousResearch/hermes-agent/pull/1487))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:165:- Add missing packages to setuptools config — by @alt-glitch ([#912](https://github.com/NousResearch/hermes-agent/pull/912))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:184:- Improve browser cleanup, local browser PATH setup, and screenshot recovery ([#1333](https://github.com/NousResearch/hermes-agent/pull/1333))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:218:- Secure skill env setup on load ([#1153](https://github.com/NousResearch/hermes-agent/pull/1153))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:356:- **@0xbyt4** (4 PRs) — Anthropic adapter fixes (max_tokens, fallback crash, 429/529 retry), Slack file upload thread context, setup NameError fix
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:359:- **@alt-glitch** (2 PRs) — Persistent shell mode for local/SSH backends, setuptools packaging fix
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:361:- **@kshitijk4poor** (1 PR) — OpenClaw migration during setup wizard
+/Users/mac/dev/hermes/CONTRIBUTING.md:136:│   ├── setup.py                  # Interactive setup wizard
+/Users/mac/dev/hermes/CONTRIBUTING.md:333:required_environment_variables:    # Optional — secure setup-on-load metadata
+/Users/mac/dev/hermes/CONTRIBUTING.md:423:### Skill setup metadata
+/Users/mac/dev/hermes/CONTRIBUTING.md:425:Skills can declare secure setup-on-load metadata via the `required_environment_variables` frontmatter field. Missing values do not hide the skill from discovery; they trigger a CLI-only secure prompt when the skill is actually loaded.
+
+[Showing results with pagination = limit: 200]

@@ -1,0 +1,252 @@
+MacVdesktop/src-tauri/src/main.rs:1:fn main() {
+MacVdesktop/src-tauri/src/main.rs:2:    macvdesktop_lib::run();
+MacVdesktop/src-tauri/src/lib.rs:1:mod apple_smc;
+MacVdesktop/src-tauri/src/lib.rs:2:mod telemetry;
+MacVdesktop/src-tauri/src/lib.rs:4:use std::sync::Mutex;
+MacVdesktop/src-tauri/src/lib.rs:5:use telemetry::{
+MacVdesktop/src-tauri/src/lib.rs:6:    get_privileged_helper_status, get_telemetry_snapshot, start_privileged_helper,
+MacVdesktop/src-tauri/src/lib.rs:7:    stop_privileged_helper, TelemetryCollectorState,
+MacVdesktop/src-tauri/src/lib.rs:10:#[cfg_attr(mobile, tauri::mobile_entry_point)]
+MacVdesktop/src-tauri/src/lib.rs:11:pub fn run() {
+MacVdesktop/src-tauri/src/lib.rs:12:    tauri::Builder::default()
+MacVdesktop/src-tauri/src/lib.rs:13:        .manage(Mutex::new(TelemetryCollectorState::default()))
+MacVdesktop/src-tauri/src/lib.rs:14:        .invoke_handler(tauri::generate_handler![
+MacVdesktop/src-tauri/src/lib.rs:15:            get_telemetry_snapshot,
+MacVdesktop/src-tauri/src/lib.rs:16:            get_privileged_helper_status,
+MacVdesktop/src-tauri/src/lib.rs:17:            start_privileged_helper,
+MacVdesktop/src-tauri/src/lib.rs:18:            stop_privileged_helper
+MacVdesktop/src-tauri/src/lib.rs:20:        .run(tauri::generate_context!())
+MacVdesktop/src-tauri/src/lib.rs:21:        .expect("error while running tauri application");
+MacVdesktop/src-tauri/src/apple_smc.rs:1:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:2:use libc::{c_char, c_void, kern_return_t, mach_port_t, mach_task_self, size_t};
+MacVdesktop/src-tauri/src/apple_smc.rs:3:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:4:use std::ffi::CString;
+MacVdesktop/src-tauri/src/apple_smc.rs:6:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:7:type IoObject = mach_port_t;
+MacVdesktop/src-tauri/src/apple_smc.rs:8:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:9:type IoIterator = IoObject;
+MacVdesktop/src-tauri/src/apple_smc.rs:10:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:11:type IoService = IoObject;
+MacVdesktop/src-tauri/src/apple_smc.rs:12:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:13:type IoConnect = IoObject;
+MacVdesktop/src-tauri/src/apple_smc.rs:14:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:15:type CFMutableDictionaryRef = *mut c_void;
+MacVdesktop/src-tauri/src/apple_smc.rs:17:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:18:const KERNEL_INDEX_SMC: u32 = 2;
+MacVdesktop/src-tauri/src/apple_smc.rs:19:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:20:const SMC_CMD_READ_BYTES: u8 = 5;
+MacVdesktop/src-tauri/src/apple_smc.rs:21:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:22:const SMC_CMD_READ_KEYINFO: u8 = 9;
+MacVdesktop/src-tauri/src/apple_smc.rs:23:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:24:const SMC_MAX_DATA_SIZE: usize = 32;
+MacVdesktop/src-tauri/src/apple_smc.rs:25:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:26:const KIO_RETURN_SUCCESS: kern_return_t = 0;
+MacVdesktop/src-tauri/src/apple_smc.rs:27:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:28:const MACH_PORT_NULL: mach_port_t = 0;
+MacVdesktop/src-tauri/src/apple_smc.rs:30:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:31:#[repr(C)]
+MacVdesktop/src-tauri/src/apple_smc.rs:32:#[derive(Clone, Copy, Default)]
+MacVdesktop/src-tauri/src/apple_smc.rs:33:struct SMCKeyDataVers {
+MacVdesktop/src-tauri/src/apple_smc.rs:34:    major: u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:35:    minor: u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:36:    build: u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:37:    reserved: u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:38:    release: u16,
+MacVdesktop/src-tauri/src/apple_smc.rs:41:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:42:#[repr(C)]
+MacVdesktop/src-tauri/src/apple_smc.rs:43:#[derive(Clone, Copy, Default)]
+MacVdesktop/src-tauri/src/apple_smc.rs:44:struct SMCKeyDataPLimitData {
+MacVdesktop/src-tauri/src/apple_smc.rs:45:    version: u16,
+MacVdesktop/src-tauri/src/apple_smc.rs:46:    length: u16,
+MacVdesktop/src-tauri/src/apple_smc.rs:47:    cpu_plimit: u32,
+MacVdesktop/src-tauri/src/apple_smc.rs:48:    gpu_plimit: u32,
+MacVdesktop/src-tauri/src/apple_smc.rs:49:    mem_plimit: u32,
+MacVdesktop/src-tauri/src/apple_smc.rs:52:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:53:#[repr(C)]
+MacVdesktop/src-tauri/src/apple_smc.rs:54:#[derive(Clone, Copy, Default)]
+MacVdesktop/src-tauri/src/apple_smc.rs:55:struct SMCKeyDataKeyInfo {
+MacVdesktop/src-tauri/src/apple_smc.rs:56:    data_size: u32,
+MacVdesktop/src-tauri/src/apple_smc.rs:57:    data_type: u32,
+MacVdesktop/src-tauri/src/apple_smc.rs:58:    data_attributes: u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:61:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:62:#[repr(C)]
+MacVdesktop/src-tauri/src/apple_smc.rs:63:#[derive(Clone, Copy)]
+MacVdesktop/src-tauri/src/apple_smc.rs:64:struct SMCKeyData {
+MacVdesktop/src-tauri/src/apple_smc.rs:65:    key: u32,
+MacVdesktop/src-tauri/src/apple_smc.rs:66:    vers: SMCKeyDataVers,
+MacVdesktop/src-tauri/src/apple_smc.rs:67:    p_limit_data: SMCKeyDataPLimitData,
+MacVdesktop/src-tauri/src/apple_smc.rs:68:    key_info: SMCKeyDataKeyInfo,
+MacVdesktop/src-tauri/src/apple_smc.rs:69:    result: u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:70:    status: u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:71:    data8: u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:72:    data32: u32,
+MacVdesktop/src-tauri/src/apple_smc.rs:73:    bytes: [u8; SMC_MAX_DATA_SIZE],
+MacVdesktop/src-tauri/src/apple_smc.rs:76:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:77:impl Default for SMCKeyData {
+MacVdesktop/src-tauri/src/apple_smc.rs:78:    fn default() -> Self {
+MacVdesktop/src-tauri/src/apple_smc.rs:79:        Self {
+MacVdesktop/src-tauri/src/apple_smc.rs:81:            vers: SMCKeyDataVers::default(),
+MacVdesktop/src-tauri/src/apple_smc.rs:82:            p_limit_data: SMCKeyDataPLimitData::default(),
+MacVdesktop/src-tauri/src/apple_smc.rs:83:            key_info: SMCKeyDataKeyInfo::default(),
+MacVdesktop/src-tauri/src/apple_smc.rs:84:            result: 0,
+MacVdesktop/src-tauri/src/apple_smc.rs:85:            status: 0,
+MacVdesktop/src-tauri/src/apple_smc.rs:86:            data8: 0,
+MacVdesktop/src-tauri/src/apple_smc.rs:87:            data32: 0,
+MacVdesktop/src-tauri/src/apple_smc.rs:88:            bytes: [0; SMC_MAX_DATA_SIZE],
+MacVdesktop/src-tauri/src/apple_smc.rs:93:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:94:#[link(name = "IOKit", kind = "framework")]
+MacVdesktop/src-tauri/src/apple_smc.rs:95:extern "C" {
+MacVdesktop/src-tauri/src/apple_smc.rs:96:    fn IOMainPort(bootstrap_port: mach_port_t, main_port: *mut mach_port_t) -> kern_return_t;
+MacVdesktop/src-tauri/src/apple_smc.rs:97:    fn IOServiceMatching(name: *const c_char) -> CFMutableDictionaryRef;
+MacVdesktop/src-tauri/src/apple_smc.rs:98:    fn IOServiceGetMatchingServices(
+MacVdesktop/src-tauri/src/apple_smc.rs:99:        master_port: mach_port_t,
+MacVdesktop/src-tauri/src/apple_smc.rs:100:        matching: CFMutableDictionaryRef,
+MacVdesktop/src-tauri/src/apple_smc.rs:101:        existing: *mut IoIterator,
+MacVdesktop/src-tauri/src/apple_smc.rs:102:    ) -> kern_return_t;
+MacVdesktop/src-tauri/src/apple_smc.rs:103:    fn IOIteratorNext(iterator: IoIterator) -> IoObject;
+MacVdesktop/src-tauri/src/apple_smc.rs:104:    fn IOObjectRelease(object: IoObject) -> kern_return_t;
+MacVdesktop/src-tauri/src/apple_smc.rs:105:    fn IOServiceOpen(
+MacVdesktop/src-tauri/src/apple_smc.rs:106:        service: IoService,
+MacVdesktop/src-tauri/src/apple_smc.rs:107:        owning_task: mach_port_t,
+MacVdesktop/src-tauri/src/apple_smc.rs:108:        r#type: u32,
+MacVdesktop/src-tauri/src/apple_smc.rs:109:        connect: *mut IoConnect,
+MacVdesktop/src-tauri/src/apple_smc.rs:110:    ) -> kern_return_t;
+MacVdesktop/src-tauri/src/apple_smc.rs:111:    fn IOServiceClose(connect: IoConnect) -> kern_return_t;
+MacVdesktop/src-tauri/src/apple_smc.rs:112:    fn IOConnectCallStructMethod(
+MacVdesktop/src-tauri/src/apple_smc.rs:113:        connection: IoConnect,
+MacVdesktop/src-tauri/src/apple_smc.rs:114:        selector: u32,
+MacVdesktop/src-tauri/src/apple_smc.rs:115:        input_struct: *const c_void,
+MacVdesktop/src-tauri/src/apple_smc.rs:116:        input_struct_cnt: size_t,
+MacVdesktop/src-tauri/src/apple_smc.rs:117:        output_struct: *mut c_void,
+MacVdesktop/src-tauri/src/apple_smc.rs:118:        output_struct_cnt: *mut size_t,
+MacVdesktop/src-tauri/src/apple_smc.rs:119:    ) -> kern_return_t;
+MacVdesktop/src-tauri/src/apple_smc.rs:122:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:123:#[derive(Clone)]
+MacVdesktop/src-tauri/src/apple_smc.rs:124:pub struct AppleSmcFanSample {
+MacVdesktop/src-tauri/src/apple_smc.rs:125:    pub fan_count: usize,
+MacVdesktop/src-tauri/src/apple_smc.rs:126:    pub current_rpm: f64,
+MacVdesktop/src-tauri/src/apple_smc.rs:127:    pub min_rpm: Option<f64>,
+MacVdesktop/src-tauri/src/apple_smc.rs:128:    pub max_rpm: Option<f64>,
+MacVdesktop/src-tauri/src/apple_smc.rs:131:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:132:struct AppleSmcConnection {
+MacVdesktop/src-tauri/src/apple_smc.rs:133:    connection: IoConnect,
+MacVdesktop/src-tauri/src/apple_smc.rs:136:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:137:impl Drop for AppleSmcConnection {
+MacVdesktop/src-tauri/src/apple_smc.rs:138:    fn drop(&mut self) {
+MacVdesktop/src-tauri/src/apple_smc.rs:139:        unsafe {
+MacVdesktop/src-tauri/src/apple_smc.rs:140:            let _ = IOServiceClose(self.connection);
+MacVdesktop/src-tauri/src/apple_smc.rs:145:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:146:fn four_cc(key: &str) -> Result<u32, String> {
+MacVdesktop/src-tauri/src/apple_smc.rs:147:    let bytes = key.as_bytes();
+MacVdesktop/src-tauri/src/apple_smc.rs:148:    if bytes.len() != 4 {
+MacVdesktop/src-tauri/src/apple_smc.rs:149:        return Err(format!("invalid SMC key length for {key}"));
+MacVdesktop/src-tauri/src/apple_smc.rs:152:    Ok(((bytes[0] as u32) << 24) | ((bytes[1] as u32) << 16) | ((bytes[2] as u32) << 8) | bytes[3] as u32)
+MacVdesktop/src-tauri/src/apple_smc.rs:155:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:156:fn four_cc_to_string(value: u32) -> String {
+MacVdesktop/src-tauri/src/apple_smc.rs:157:    let bytes = [
+MacVdesktop/src-tauri/src/apple_smc.rs:158:        ((value >> 24) & 0xff) as u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:159:        ((value >> 16) & 0xff) as u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:160:        ((value >> 8) & 0xff) as u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:161:        (value & 0xff) as u8,
+MacVdesktop/src-tauri/src/apple_smc.rs:163:    String::from_utf8_lossy(&bytes).to_string()
+MacVdesktop/src-tauri/src/apple_smc.rs:166:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:167:fn decode_smc_numeric_value(data_type: &str, bytes: &[u8]) -> Option<f64> {
+MacVdesktop/src-tauri/src/apple_smc.rs:168:    match data_type {
+MacVdesktop/src-tauri/src/apple_smc.rs:169:        "ui8 " => bytes.first().map(|value| *value as f64),
+MacVdesktop/src-tauri/src/apple_smc.rs:170:        "ui16" => bytes.get(0..2).map(|slice| u16::from_be_bytes([slice[0], slice[1]]) as f64),
+MacVdesktop/src-tauri/src/apple_smc.rs:171:        "ui32" => bytes.get(0..4).map(|slice| u32::from_be_bytes([slice[0], slice[1], slice[2], slice[3]]) as f64),
+MacVdesktop/src-tauri/src/apple_smc.rs:172:        "flt " => bytes.get(0..4).map(|slice| f32::from_ne_bytes([slice[0], slice[1], slice[2], slice[3]]) as f64),
+MacVdesktop/src-tauri/src/apple_smc.rs:173:        "fpe2" => bytes.get(0..2).map(|slice| (((slice[0] as u16) << 6) + ((slice[1] as u16) >> 2)) as f64),
+MacVdesktop/src-tauri/src/apple_smc.rs:174:        "sp78" => bytes.get(0..2).map(|slice| i16::from_be_bytes([slice[0], slice[1]]) as f64 / 256.0),
+MacVdesktop/src-tauri/src/apple_smc.rs:175:        "sp5a" => bytes.get(0..2).map(|slice| u16::from_be_bytes([slice[0], slice[1]]) as f64 / 1024.0),
+MacVdesktop/src-tauri/src/apple_smc.rs:176:        "sp69" => bytes.get(0..2).map(|slice| u16::from_be_bytes([slice[0], slice[1]]) as f64 / 512.0),
+MacVdesktop/src-tauri/src/apple_smc.rs:177:        _ => None,
+MacVdesktop/src-tauri/src/apple_smc.rs:181:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:182:fn open_apple_smc() -> Result<AppleSmcConnection, String> {
+MacVdesktop/src-tauri/src/apple_smc.rs:183:    let mut master_port: mach_port_t = 0;
+MacVdesktop/src-tauri/src/apple_smc.rs:184:    let result = unsafe { IOMainPort(MACH_PORT_NULL, &mut master_port) };
+MacVdesktop/src-tauri/src/apple_smc.rs:185:    if result != KIO_RETURN_SUCCESS {
+MacVdesktop/src-tauri/src/apple_smc.rs:186:        return Err(format!("IOMainPort failed with status {result}"));
+MacVdesktop/src-tauri/src/apple_smc.rs:189:    let service_name = CString::new("AppleSMC").map_err(|_| "AppleSMC CString conversion failed".to_string())?;
+MacVdesktop/src-tauri/src/apple_smc.rs:190:    let matching = unsafe { IOServiceMatching(service_name.as_ptr()) };
+MacVdesktop/src-tauri/src/apple_smc.rs:191:    if matching.is_null() {
+MacVdesktop/src-tauri/src/apple_smc.rs:192:        return Err("IOServiceMatching(AppleSMC) returned null".to_string());
+MacVdesktop/src-tauri/src/apple_smc.rs:195:    let mut iterator: IoIterator = 0;
+MacVdesktop/src-tauri/src/apple_smc.rs:196:    let result = unsafe { IOServiceGetMatchingServices(master_port, matching, &mut iterator) };
+MacVdesktop/src-tauri/src/apple_smc.rs:197:    if result != KIO_RETURN_SUCCESS {
+MacVdesktop/src-tauri/src/apple_smc.rs:198:        return Err(format!("IOServiceGetMatchingServices failed with status {result}"));
+MacVdesktop/src-tauri/src/apple_smc.rs:201:    let device = unsafe { IOIteratorNext(iterator) };
+MacVdesktop/src-tauri/src/apple_smc.rs:202:    unsafe {
+MacVdesktop/src-tauri/src/apple_smc.rs:203:        let _ = IOObjectRelease(iterator);
+MacVdesktop/src-tauri/src/apple_smc.rs:205:    if device == 0 {
+MacVdesktop/src-tauri/src/apple_smc.rs:206:        return Err("AppleSMC service was not found on this host".to_string());
+MacVdesktop/src-tauri/src/apple_smc.rs:209:    let mut connection: IoConnect = 0;
+MacVdesktop/src-tauri/src/apple_smc.rs:210:    let result = unsafe { IOServiceOpen(device, unsafe { mach_task_self() }, 0, &mut connection) };
+MacVdesktop/src-tauri/src/apple_smc.rs:211:    unsafe {
+MacVdesktop/src-tauri/src/apple_smc.rs:212:        let _ = IOObjectRelease(device);
+MacVdesktop/src-tauri/src/apple_smc.rs:214:    if result != KIO_RETURN_SUCCESS {
+MacVdesktop/src-tauri/src/apple_smc.rs:215:        return Err(format!("IOServiceOpen(AppleSMC) failed with status {result}"));
+MacVdesktop/src-tauri/src/apple_smc.rs:218:    Ok(AppleSmcConnection { connection })
+MacVdesktop/src-tauri/src/apple_smc.rs:221:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:222:fn smc_call(connection: IoConnect, input: &SMCKeyData, output: &mut SMCKeyData) -> Result<(), String> {
+MacVdesktop/src-tauri/src/apple_smc.rs:223:    let mut output_size = std::mem::size_of::<SMCKeyData>();
+MacVdesktop/src-tauri/src/apple_smc.rs:224:    let result = unsafe {
+MacVdesktop/src-tauri/src/apple_smc.rs:225:        IOConnectCallStructMethod(
+MacVdesktop/src-tauri/src/apple_smc.rs:226:            connection,
+MacVdesktop/src-tauri/src/apple_smc.rs:227:            KERNEL_INDEX_SMC,
+MacVdesktop/src-tauri/src/apple_smc.rs:228:            input as *const _ as *const c_void,
+MacVdesktop/src-tauri/src/apple_smc.rs:229:            std::mem::size_of::<SMCKeyData>(),
+MacVdesktop/src-tauri/src/apple_smc.rs:230:            output as *mut _ as *mut c_void,
+MacVdesktop/src-tauri/src/apple_smc.rs:231:            &mut output_size,
+MacVdesktop/src-tauri/src/apple_smc.rs:234:    if result != KIO_RETURN_SUCCESS {
+MacVdesktop/src-tauri/src/apple_smc.rs:235:        return Err(format!("IOConnectCallStructMethod failed with status {result}"));
+MacVdesktop/src-tauri/src/apple_smc.rs:237:    Ok(())
+MacVdesktop/src-tauri/src/apple_smc.rs:240:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:241:fn read_smc_key(connection: IoConnect, key: &str) -> Result<(String, Vec<u8>), String> {
+MacVdesktop/src-tauri/src/apple_smc.rs:242:    let mut key_info_request = SMCKeyData::default();
+MacVdesktop/src-tauri/src/apple_smc.rs:243:    let mut key_info_response = SMCKeyData::default();
+MacVdesktop/src-tauri/src/apple_smc.rs:244:    key_info_request.key = four_cc(key)?;
+MacVdesktop/src-tauri/src/apple_smc.rs:245:    key_info_request.data8 = SMC_CMD_READ_KEYINFO;
+MacVdesktop/src-tauri/src/apple_smc.rs:246:    smc_call(connection, &key_info_request, &mut key_info_response)?;
+MacVdesktop/src-tauri/src/apple_smc.rs:248:    let data_size = key_info_response.key_info.data_size as usize;
+MacVdesktop/src-tauri/src/apple_smc.rs:249:    if data_size == 0 || data_size > SMC_MAX_DATA_SIZE {
+MacVdesktop/src-tauri/src/apple_smc.rs:250:        return Err(format!("AppleSMC returned an invalid data size for key {key}"));
+MacVdesktop/src-tauri/src/apple_smc.rs:253:    let mut read_request = SMCKeyData::default();
+MacVdesktop/src-tauri/src/apple_smc.rs:254:    let mut read_response = SMCKeyData::default();
+MacVdesktop/src-tauri/src/apple_smc.rs:255:    read_request.key = four_cc(key)?;
+MacVdesktop/src-tauri/src/apple_smc.rs:256:    read_request.key_info.data_size = data_size as u32;
+MacVdesktop/src-tauri/src/apple_smc.rs:257:    read_request.data8 = SMC_CMD_READ_BYTES;
+MacVdesktop/src-tauri/src/apple_smc.rs:258:    smc_call(connection, &read_request, &mut read_response)?;
+MacVdesktop/src-tauri/src/apple_smc.rs:260:    let data_type = four_cc_to_string(key_info_response.key_info.data_type);
+MacVdesktop/src-tauri/src/apple_smc.rs:261:    Ok((data_type, read_response.bytes[..data_size].to_vec()))
+MacVdesktop/src-tauri/src/apple_smc.rs:264:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:265:fn read_numeric_key(connection: IoConnect, key: &str) -> Result<f64, String> {
+MacVdesktop/src-tauri/src/apple_smc.rs:266:    let (data_type, bytes) = read_smc_key(connection, key)?;
+MacVdesktop/src-tauri/src/apple_smc.rs:267:    decode_smc_numeric_value(&data_type, &bytes)
+MacVdesktop/src-tauri/src/apple_smc.rs:268:        .ok_or_else(|| format!("AppleSMC key {key} used unsupported data type {data_type}"))
+MacVdesktop/src-tauri/src/apple_smc.rs:271:#[cfg(target_os = "macos")]
+MacVdesktop/src-tauri/src/apple_smc.rs:272:pub fn read_fan_sample() -> Result<AppleSmcFanSample, String> {
+MacVdesktop/src-tauri/src/apple_smc.rs:273:    let connection = open_apple_smc()?;
+MacVdesktop/src-tauri/src/apple_smc.rs:274:    let fan_count = read_numeric_key(connection.connection, "FNum")? as usize;
+MacVdesktop/src-tauri/src/apple_smc.rs:275:    if fan_count == 0 {
+MacVdesktop/src-tauri/src/apple_smc.rs:276:        return Err("AppleSMC reports zero fans on this host".to_string());
+MacVdesktop/src-tauri/src/apple_smc.rs:279:    let current_rpm = read_numeric_key(connection.connection, "F0Ac")?;
+MacVdesktop/src-tauri/src/apple_smc.rs:280:    let min_rpm = read_numeric_key(connection.connection, "F0Mn").ok();
+MacVdesktop/src-tauri/src/apple_smc.rs:281:    let max_rpm = read_numeric_key(connection.connection, "F0Mx").ok();
+MacVdesktop/src-tauri/src/apple_smc.rs:283:    Ok(AppleSmcFanSample {
+MacVdesktop/src-tauri/src/apple_smc.rs:284:        fan_count,
+MacVdesktop/src-tauri/src/apple_smc.rs:285:        current_rpm,
+MacVdesktop/src-tauri/src/apple_smc.rs:286:        min_rpm,
+MacVdesktop/src-tauri/src/apple_smc.rs:287:        max_rpm,
+MacVdesktop/src-tauri/src/apple_smc.rs:291:#[cfg(not(target_os = "macos"))]
+MacVdesktop/src-tauri/src/apple_smc.rs:292:#[derive(Clone)]
+MacVdesktop/src-tauri/src/apple_smc.rs:293:pub struct AppleSmcFanSample {
+MacVdesktop/src-tauri/src/apple_smc.rs:294:    pub fan_count: usize,
+MacVdesktop/src-tauri/src/apple_smc.rs:295:    pub current_rpm: f64,
+MacVdesktop/src-tauri/src/apple_smc.rs:296:    pub min_rpm: Option<f64>,
+MacVdesktop/src-tauri/src/apple_smc.rs:297:    pub max_rpm: Option<f64>,
+MacVdesktop/src-tauri/src/apple_smc.rs:300:#[cfg(not(target_os = "macos"))]
+MacVdesktop/src-tauri/src/apple_smc.rs:301:pub fn read_fan_sample() -> Result<AppleSmcFanSample, String> {
+MacVdesktop/src-tauri/src/apple_smc.rs:302:    Err("AppleSMC fan telemetry is only available on macOS".to_string())
+
+[Showing results with pagination = limit: 250]

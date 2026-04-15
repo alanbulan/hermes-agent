@@ -1,0 +1,222 @@
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:202:    for key, value in config.items():
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:244:    model_val = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:260:    config.pop("_model_meta", None)
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:262:    ctx_override = config.pop("model_context_length", 0)
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:269:    model_val = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:273:            disk_model = disk_config.get("model")
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:681:            or pconfig.portal_base_url
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:683:        client_id = pconfig.client_id
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:684:        scope = pconfig.scope
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:989:                platform.value for platform in gateway_config.get_connected_platforms()
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:1058:        return {k: v for k, v in config.items() if not k.startswith("_")}
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:1139:                action="config.update",
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:1142:                detail={"keys": sorted(list(body.config.keys()))[:50]},
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:1175:                action="env.set",
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:1195:                action="env.delete",
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:1227:            action="env.reveal",
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:1418:                action="config.raw_update",
+/Users/mac/dev/hermes/hermes_cli/profiles.py:5:config.yaml, .env, memory, sessions, skills, gateway, cron, and logs.
+/Users/mac/dev/hermes/hermes_cli/profiles.py:54:    "config.yaml",
+/Users/mac/dev/hermes/hermes_cli/profiles.py:283:    """Read model/provider from a profile's config.yaml. Returns (model, provider)."""
+/Users/mac/dev/hermes/hermes_cli/profiles.py:284:    config_path = profile_dir / "config.yaml"
+/Users/mac/dev/hermes/hermes_cli/profiles.py:400:        If True, copy only config files (config.yaml, .env, SOUL.md).
+/Users/mac/dev/hermes/hermes_cli/uninstall.py:46:        if config.exists():
+/Users/mac/dev/hermes/hermes_cli/uninstall.py:194:    print(f"  Config:  {hermes_home / 'config.yaml'}")
+/Users/mac/dev/hermes/hermes_cli/commands.py:259:    Reads ``config.yaml`` and walks the dot-separated key path for each
+/Users/mac/dev/hermes/hermes_cli/status.py:57:    """Return the configured default model from config.yaml."""
+/Users/mac/dev/hermes/hermes_cli/status.py:58:    model_cfg = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/model_normalize.py:88:# provider/ prefix when users copy the aggregator form into config.yaml.
+/Users/mac/dev/hermes/hermes_cli/model_normalize.py:302:        model_input: The model name as provided by the user or config.
+/Users/mac/dev/hermes/hermes_cli/skin_engine.py:103:Activate with ``/skin <name>`` in the CLI or ``display.skin: <name>`` in config.yaml.
+/Users/mac/dev/hermes/hermes_cli/skin_engine.py:711:    display = config.get("display", {})
+/Users/mac/dev/hermes/hermes_cli/env_loader.py:26:    We delegate to ``hermes_cli.config._sanitize_env_lines`` which
+/Users/mac/dev/hermes/hermes_cli/env_loader.py:83:    if user_env.exists():
+/Users/mac/dev/hermes/hermes_cli/env_loader.py:86:    if user_env.exists():
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:8:configuration in ~/.hermes/config.yaml under the ``mcp_servers`` key.
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:74:    servers = config.get("mcp_servers")
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:81:    """Add or update a server entry in config.yaml."""
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:83:    config.setdefault("mcp_servers", {})[name] = server_config
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:88:    """Remove a server from config.yaml.  Returns True if it existed."""
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:90:    servers = config.get("mcp_servers", {})
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:95:        config.pop("mcp_servers", None)
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:391:        server_config.setdefault("tools", {})["include"] = chosen_names
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:406:    _success(f"Saved '{name}' to {display_hermes_home()}/config.yaml ({tool_count}/{total} tools enabled)")
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:413:    """Remove an MCP server from config."""
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:418:        _error(f"Server '{name}' not found in config.")
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:517:        _error(f"Server '{name}' not found in config.")
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:592:        _error(f"Server '{name}' not found in config.")
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:660:    server_entry = config.get("mcp_servers", {}).get(name, {})
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:671:    config.setdefault("mcp_servers", {})[name] = server_entry
+/Users/mac/dev/hermes/hermes_cli/setup.py:38:    current_model = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/setup.py:47:    strategies = config.get("credential_pool_strategies")
+/Users/mac/dev/hermes/hermes_cli/setup.py:69:    return pconfig.auth_type in {"api_key", "oauth_device_code"}
+/Users/mac/dev/hermes/hermes_cli/setup.py:118:    agent_cfg = config.get("agent")
+/Users/mac/dev/hermes/hermes_cli/setup.py:125:    agent_cfg = config.get("agent")
+/Users/mac/dev/hermes/hermes_cli/setup.py:423:    tts_provider = config.get("tts", {}).get("provider", "edge")
+/Users/mac/dev/hermes/hermes_cli/setup.py:451:    elif config.get("terminal", {}).get("backend") == "modal":
+/Users/mac/dev/hermes/hermes_cli/setup.py:576:    terminal = config.setdefault("terminal", {})
+/Users/mac/dev/hermes/hermes_cli/setup.py:616:# Tool categories and provider config are now in tools_config.py (shared
+/Users/mac/dev/hermes/hermes_cli/setup.py:662:    config["model"] = _refreshed.get("model", config.get("model"))
+/Users/mac/dev/hermes/hermes_cli/setup.py:666:        config.pop("custom_providers", None)
+/Users/mac/dev/hermes/hermes_cli/setup.py:670:    _m = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/setup.py:814:                _vaux = config.setdefault("auxiliary", {}).setdefault("vision", {})
+/Users/mac/dev/hermes/hermes_cli/setup.py:840:        current_tts = str(config.get("tts", {}).get("provider") or "edge")
+/Users/mac/dev/hermes/hermes_cli/setup.py:915:    tts_config = config.get("tts", {})
+/Users/mac/dev/hermes/hermes_cli/setup.py:916:    current_provider = tts_config.get("provider", "edge")
+/Users/mac/dev/hermes/hermes_cli/setup.py:964:                "Direct OpenAI credentials are still configured and may take precedence until removed from ~/.hermes/.env."
+/Users/mac/dev/hermes/hermes_cli/setup.py:1068:    current_backend = config.get("terminal", {}).get("backend", "local")
+/Users/mac/dev/hermes/hermes_cli/setup.py:1104:    config.setdefault("terminal", {})["backend"] = selected_backend
+/Users/mac/dev/hermes/hermes_cli/setup.py:1117:        current_cwd = config.get("terminal", {}).get("cwd", "")
+/Users/mac/dev/hermes/hermes_cli/setup.py:1148:        current_image = config.get("terminal", {}).get(
+/Users/mac/dev/hermes/hermes_cli/setup.py:1170:        current_image = config.get("terminal", {}).get(
+/Users/mac/dev/hermes/hermes_cli/setup.py:1191:        modal_mode = normalize_modal_mode(config.get("terminal", {}).get("modal_mode"))
+/Users/mac/dev/hermes/hermes_cli/setup.py:1328:        current_image = config.get("terminal", {}).get(
+/Users/mac/dev/hermes/hermes_cli/setup.py:1386:    # config.yaml is the source of truth, but terminal_tool reads TERMINAL_ENV.
+/Users/mac/dev/hermes/hermes_cli/setup.py:1402:    config.setdefault("agent", {})["max_turns"] = 90
+/Users/mac/dev/hermes/hermes_cli/setup.py:1405:    config.setdefault("display", {})["tool_progress"] = "all"
+/Users/mac/dev/hermes/hermes_cli/setup.py:1407:    config.setdefault("compression", {})["enabled"] = True
+/Users/mac/dev/hermes/hermes_cli/setup.py:1410:    config.setdefault("session_reset", {}).update({
+/Users/mac/dev/hermes/hermes_cli/setup.py:1434:        config.get("agent", {}).get("max_turns", 90)
+/Users/mac/dev/hermes/hermes_cli/setup.py:1445:            config.setdefault("agent", {})["max_turns"] = max_iter
+/Users/mac/dev/hermes/hermes_cli/setup.py:1446:            config.pop("max_turns", None)
+/Users/mac/dev/hermes/hermes_cli/setup.py:1460:    current_mode = config.get("display", {}).get("tool_progress", "all")
+/Users/mac/dev/hermes/hermes_cli/setup.py:1478:    config.setdefault("compression", {})["enabled"] = True
+/Users/mac/dev/hermes/hermes_cli/setup.py:1480:    current_threshold = config.get("compression", {}).get("threshold", 0.50)
+/Users/mac/dev/hermes/hermes_cli/setup.py:1523:    current_policy = config.get("session_reset", {})
+/Users/mac/dev/hermes/hermes_cli/setup.py:1532:    config.setdefault("session_reset", {})
+/Users/mac/dev/hermes/hermes_cli/setup.py:2124:        print_warning("No secret set — you must configure per-route secrets in config.yaml")
+/Users/mac/dev/hermes/hermes_cli/setup.py:2130:    print_info(f"   1. Define webhook routes in {_dhh()}/config.yaml")
+/Users/mac/dev/hermes/hermes_cli/setup.py:2341:# Section 5: Tool Configuration (delegates to unified tools_config.py)
+/Users/mac/dev/hermes/hermes_cli/setup.py:2346:    """Configure tools — delegates to the unified tools_command() in tools_config.py.
+/Users/mac/dev/hermes/hermes_cli/setup.py:2388:        model = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/setup.py:2396:        backend = config.get("terminal", {}).get("backend", "local")
+/Users/mac/dev/hermes/hermes_cli/setup.py:2400:        max_turns = config.get("agent", {}).get("max_turns", 90)
+/Users/mac/dev/hermes/hermes_cli/setup.py:2618:    # Ensure config.yaml exists before migration tries to read it
+/Users/mac/dev/hermes/hermes_cli/setup.py:3004:    config.setdefault("terminal", {}).setdefault("backend", "local")
+/Users/mac/dev/hermes/hermes_cli/cli_output.py:4:functions previously duplicated across setup.py, tools_config.py,
+/Users/mac/dev/hermes/hermes_cli/cli_output.py:5:mcp_config.py, and memory_setup.py.
+/Users/mac/dev/hermes/hermes_cli/cli_output.py:52:    in setup.py, tools_config.py, mcp_config.py, and memory_setup.py.
+/Users/mac/dev/hermes/hermes_cli/auth_commands.py:94:            return str(cp_config.get("base_url") or "").strip()
+/Users/mac/dev/hermes/hermes_cli/auth_commands.py:97:    return pconfig.inference_base_url if pconfig else ""
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:75:    model_cfg = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:86:    platform_toolsets = config.get("platform_toolsets")
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:242:    web_cfg = config.get("web") if isinstance(config.get("web"), dict) else {}
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:243:    tts_cfg = config.get("tts") if isinstance(config.get("tts"), dict) else {}
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:244:    browser_cfg = config.get("browser") if isinstance(config.get("browser"), dict) else {}
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:245:    terminal_cfg = config.get("terminal") if isinstance(config.get("terminal"), dict) else {}
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:367:    raw_tts_cfg = config.get("tts")
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:462:    tts_cfg = config.get("tts")
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:490:    web_cfg = config.get("web")
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:495:    tts_cfg = config.get("tts")
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:500:    browser_cfg = config.get("browser")
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:8:Saves per-platform tool configuration to ~/.hermes/config.yaml under
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:495:    platform_toolsets = config.get("platform_toolsets", {})
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:536:        known_map = config.get("known_plugin_toolsets", {})
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:562:    mcp_servers = config.get("mcp_servers") or {}
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:588:    """Save the selected toolset keys for a platform to config.
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:593:    config.setdefault("platform_toolsets", {})
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:606:    existing_toolsets = config.get("platform_toolsets", {}).get(platform, [])
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:623:        config.setdefault("known_plugin_toolsets", {})
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:807:        tts_cfg = config.get("tts", {})
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:810:        web_cfg = config.get("web", {})
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:813:        browser_cfg = config.get("browser", {})
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:890:    """Check if a provider entry matches the currently active config."""
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:902:                and config.get("tts", {}).get("provider") == provider["tts_provider"]
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:905:            current = config.get("browser", {}).get("cloud_provider")
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:908:            current = config.get("web", {}).get("backend")
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:913:        return config.get("tts", {}).get("provider") == provider["tts_provider"]
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:915:        current = config.get("browser", {}).get("cloud_provider")
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:918:        current = config.get("web", {}).get("backend")
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:936:    """Configure a single provider - prompt for API keys and set config."""
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:948:        config.setdefault("tts", {})["provider"] = provider["tts_provider"]
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:954:            config.setdefault("browser", {})["cloud_provider"] = "local"
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:957:            config.setdefault("browser", {})["cloud_provider"] = bp
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:962:        config.setdefault("web", {})["backend"] = provider["web_backend"]
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:974:                    "  Direct credentials are still configured and may take precedence until you remove them from ~/.hermes/.env."
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1158:        config.setdefault("tts", {})["provider"] = provider["tts_provider"]
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1164:            config.setdefault("browser", {})["cloud_provider"] = "local"
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1167:            config.setdefault("browser", {})["cloud_provider"] = bp
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1172:        config.setdefault("web", {})["backend"] = provider["web_backend"]
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1184:                    "  Direct credentials are still configured and may take precedence until you remove them from ~/.hermes/.env."
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1349:    _has_mcp = bool(config.get("mcp_servers"))
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1462:    print(color(f"  Tool configuration saved to {display_hermes_home()}/config.yaml", Colors.DIM))
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1475:    entries in config.yaml.
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1479:    mcp_servers = config.get("mcp_servers") or {}
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1614:    Returns the set of server names that were not found in config.
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1617:    mcp_servers = config.get("mcp_servers") or {}
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1690:                          config.get("mcp_servers") or {}, platform)
+/Users/mac/dev/hermes/hermes_cli/main.py:223:        if pconfig.auth_type == "api_key":
+/Users/mac/dev/hermes/hermes_cli/main.py:224:            provider_env_vars.update(pconfig.api_key_env_vars)
+/Users/mac/dev/hermes/hermes_cli/main.py:246:            if pconfig.auth_type != "api_key":
+/Users/mac/dev/hermes/hermes_cli/main.py:269:    # Check config.yaml — if model is a dict with an explicit provider set,
+/Users/mac/dev/hermes/hermes_cli/main.py:272:    # config rather than .env.
+/Users/mac/dev/hermes/hermes_cli/main.py:1005:    current_model = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/main.py:1011:    # config.yaml model.provider > env var > auto-detect
+/Users/mac/dev/hermes/hermes_cli/main.py:1014:    model_cfg = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/main.py:1077:    # Add user-defined custom providers from config.yaml
+/Users/mac/dev/hermes/hermes_cli/main.py:1098:    _has_saved_custom_list = isinstance(config.get("custom_providers"), list) and bool(config.get("custom_providers"))
+/Users/mac/dev/hermes/hermes_cli/main.py:1132:                "It may have been removed from config.yaml. No change."
+/Users/mac/dev/hermes/hermes_cli/main.py:1393:        current_model_cfg = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/main.py:1417:            current_tts = str(config.get("tts", {}).get("provider") or "edge")
+/Users/mac/dev/hermes/hermes_cli/main.py:1533:    Automatically saves the endpoint to ``custom_providers`` in config.yaml
+/Users/mac/dev/hermes/hermes_cli/main.py:1668:        _caller_model = config.get("model")
+/Users/mac/dev/hermes/hermes_cli/main.py:1706:    """Save a custom endpoint to custom_providers in config.yaml.
+/Users/mac/dev/hermes/hermes_cli/main.py:1753:    print(f"  💾 Saved to custom providers as \"{name}\" (edit in config.yaml)")
+/Users/mac/dev/hermes/hermes_cli/main.py:1757:    """Let the user remove a saved custom provider from config.yaml."""
+/Users/mac/dev/hermes/hermes_cli/main.py:1814:    """Handle a named custom provider from config.yaml custom_providers list.
+/Users/mac/dev/hermes/hermes_cli/main.py:1957:    agent_cfg = config.get("agent")
+/Users/mac/dev/hermes/hermes_cli/main.py:1964:    agent_cfg = config.get("agent")
+/Users/mac/dev/hermes/hermes_cli/main.py:2151:    effective_base = pconfig.inference_base_url
+/Users/mac/dev/hermes/hermes_cli/main.py:2216:        print(f"Default model set to: {selected} (via {pconfig.name})")
+/Users/mac/dev/hermes/hermes_cli/main.py:2250:    effective_base = status.get("base_url") or pconfig.inference_base_url
+/Users/mac/dev/hermes/hermes_cli/main.py:2324:    print(f"Default model set to: {selected} (via {pconfig.name})")
+/Users/mac/dev/hermes/hermes_cli/main.py:2343:    key_env = pconfig.api_key_env_vars[0] if pconfig.api_key_env_vars else ""
+/Users/mac/dev/hermes/hermes_cli/main.py:2344:    base_url_env = pconfig.base_url_env_var or ""
+/Users/mac/dev/hermes/hermes_cli/main.py:2348:    for ev in pconfig.api_key_env_vars:
+/Users/mac/dev/hermes/hermes_cli/main.py:2354:        print(f"No {pconfig.name} API key configured.")
+/Users/mac/dev/hermes/hermes_cli/main.py:2370:        print(f"  {pconfig.name} API key: {existing_key[:8]}... ✓")
+/Users/mac/dev/hermes/hermes_cli/main.py:2379:        effective_base = pconfig.inference_base_url
+/Users/mac/dev/hermes/hermes_cli/main.py:2438:    key_env = pconfig.api_key_env_vars[0] if pconfig.api_key_env_vars else ""
+/Users/mac/dev/hermes/hermes_cli/main.py:2439:    base_url_env = pconfig.base_url_env_var or ""
+/Users/mac/dev/hermes/hermes_cli/main.py:2443:    for ev in pconfig.api_key_env_vars:
+/Users/mac/dev/hermes/hermes_cli/main.py:2449:        print(f"No {pconfig.name} API key configured.")
+/Users/mac/dev/hermes/hermes_cli/main.py:2464:        print(f"  {pconfig.name} API key: {existing_key[:8]}... ✓")
+/Users/mac/dev/hermes/hermes_cli/main.py:2471:    effective_base = current_base or pconfig.inference_base_url
+/Users/mac/dev/hermes/hermes_cli/main.py:2511:            print(f"  Found {len(model_list)} model(s) from {pconfig.name} API")
+/Users/mac/dev/hermes/hermes_cli/main.py:2552:        print(f"Default model set to: {selected} (via {pconfig.name})")
+/Users/mac/dev/hermes/hermes_cli/main.py:2581:            print(f"    Hermes will use Claude's credential store directly instead of copying a setup-token into {_dhh_fn()}/.env.")
+/Users/mac/dev/hermes/hermes_cli/main.py:5379:            if not isinstance(config.get("memory"), dict):
+/Users/mac/dev/hermes/hermes_cli/main.py:5384:            print("  Saved to config.yaml\n")
+/Users/mac/dev/hermes/hermes_cli/main.py:5906:                                help="Copy config.yaml, .env, SOUL.md from active profile")
+/Users/mac/dev/hermes/hermes_cli/providers.py:14:3. **User config** (``providers:`` section in config.yaml) — user-defined
+/Users/mac/dev/hermes/hermes_cli/providers.py:148:# The merged result of models.dev + overlay + user config.
+/Users/mac/dev/hermes/hermes_cli/providers.py:405:    """Resolve a provider from the user's config.yaml ``providers:`` section.
+/Users/mac/dev/hermes/hermes_cli/providers.py:409:        user_config: The ``providers:`` dict from config.yaml.
+/Users/mac/dev/hermes/hermes_cli/providers.py:417:    entry = user_config.get(name)
+/Users/mac/dev/hermes/hermes_cli/providers.py:457:    """Resolve a provider from the user's config.yaml ``custom_providers`` list."""
+/Users/mac/dev/hermes/hermes_cli/providers.py:502:    """Full resolution chain: built-in → models.dev → user config.
+/Users/mac/dev/hermes/hermes_cli/providers.py:508:        user_providers: The ``providers:`` dict from config.yaml (optional).
+/Users/mac/dev/hermes/hermes_cli/providers.py:509:        custom_providers: The ``custom_providers:`` list from config.yaml (optional).
+/Users/mac/dev/hermes/hermes_cli/doctor.py:261:        if fallback_env.exists():
+/Users/mac/dev/hermes/hermes_cli/doctor.py:275:    # Check ~/.hermes/config.yaml (primary) or project cli-config.yaml (fallback)
+/Users/mac/dev/hermes/hermes_cli/doctor.py:276:    config_path = HERMES_HOME / 'config.yaml'
+/Users/mac/dev/hermes/hermes_cli/doctor.py:278:        check_ok(f"{_DHH}/config.yaml exists")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:280:        fallback_config = PROJECT_ROOT / 'cli-config.yaml'
+/Users/mac/dev/hermes/hermes_cli/doctor.py:281:        if fallback_config.exists():
+/Users/mac/dev/hermes/hermes_cli/doctor.py:282:            check_ok("cli-config.yaml exists (in project directory)")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:284:            example_config = PROJECT_ROOT / 'cli-config.yaml.example'
+/Users/mac/dev/hermes/hermes_cli/doctor.py:285:            if should_fix and example_config.exists():
+/Users/mac/dev/hermes/hermes_cli/doctor.py:288:                check_ok(f"Created {_DHH}/config.yaml from cli-config.yaml.example")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:291:                check_warn("config.yaml not found and no example to copy from")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:292:                manual_issues.append(f"Create {_DHH}/config.yaml manually")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:294:                check_warn("config.yaml not found", "(using defaults)")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:297:    config_path = HERMES_HOME / 'config.yaml'
+/Users/mac/dev/hermes/hermes_cli/doctor.py:334:                    model_section = raw_config.setdefault("model", {})
+/Users/mac/dev/hermes/hermes_cli/doctor.py:337:                            model_section[k] = raw_config.pop(k)
+/Users/mac/dev/hermes/hermes_cli/doctor.py:339:                            raw_config.pop(k)
+/Users/mac/dev/hermes/hermes_cli/doctor.py:345:                    issues.append("Stale root-level provider/base_url in config.yaml — run 'hermes doctor --fix'")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:877:        _mem_cfg_path = HERMES_HOME / "config.yaml"
+/Users/mac/dev/hermes/hermes_cli/doctor.py:966:                if not (p.path / "config.yaml").exists():
+/Users/mac/dev/hermes/hermes_cli/claw.py:391:    # Ensure config.yaml exists before migration tries to read it
+
+[Showing results with pagination = limit: 220]

@@ -1,22 +1,8 @@
 const BASE = "";
 
-// Ephemeral session token for protected endpoints.
-// Injected into index.html by the server — never fetched via API.
-declare global {
-  interface Window {
-    __HERMES_SESSION_TOKEN__?: string;
-  }
-}
-let _sessionToken: string | null = null;
-
 async function fetchJSON<T>(url: string, init?: RequestInit): Promise<T> {
-  // Inject the session token into all /api/ requests.
   const headers = new Headers(init?.headers);
-  const token = window.__HERMES_SESSION_TOKEN__;
-  if (token && !headers.has("Authorization")) {
-    headers.set("Authorization", `Bearer ${token}`);
-  }
-  const res = await fetch(`${BASE}${url}`, { ...init, headers });
+  const res = await fetch(`${BASE}${url}`, { ...init, headers, credentials: "include" });
   if (!res.ok) {
     const text = await res.text().catch(() => res.statusText);
     throw new Error(`${res.status}: ${text}`);
@@ -24,17 +10,53 @@ async function fetchJSON<T>(url: string, init?: RequestInit): Promise<T> {
   return res.json();
 }
 
-async function getSessionToken(): Promise<string> {
-  if (_sessionToken) return _sessionToken;
-  const injected = window.__HERMES_SESSION_TOKEN__;
-  if (injected) {
-    _sessionToken = injected;
-    return _sessionToken;
-  }
-  throw new Error("Session token not available — page must be served by the Hermes dashboard server");
-}
-
 export const api = {
+  getAuthBootstrap: () => fetchJSON<AuthBootstrapResponse>("/api/auth/bootstrap"),
+  getAuthStatus: () => fetchJSON<AuthStatusResponse>("/api/auth/status"),
+  login: (username: string, password: string) =>
+    fetchJSON<LoginResponse>("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password }),
+    }),
+  logout: () =>
+    fetchJSON<{ ok: boolean }>("/api/auth/logout", {
+      method: "POST",
+    }),
+  setupAdmin: (payload: SetupAdminRequest) =>
+    fetchJSON<SetupAdminResponse>("/api/auth/setup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  getAdminUsers: () => fetchJSON<AdminUsersResponse>("/api/admin/users"),
+  createAdminUser: (payload: { username: string; password: string; role: string; display_name?: string }) =>
+    fetchJSON<{ ok: boolean; user: AdminUser }>("/api/admin/users", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  getRoles: () => fetchJSON<RolesResponse>("/api/admin/roles"),
+  createRole: (payload: { key: string; name: string; description?: string; permissions: string[] }) =>
+    fetchJSON<{ ok: boolean; role: RoleDefinition }>("/api/admin/roles", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  getTeams: () => fetchJSON<TeamsResponse>("/api/admin/teams"),
+  createTeam: (payload: {
+    key: string;
+    name: string;
+    description?: string;
+    role_keys?: string[];
+    member_user_ids?: string[];
+  }) =>
+    fetchJSON<{ ok: boolean; team: TeamSummary }>("/api/admin/teams", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  getAuditEvents: (limit = 100) => fetchJSON<AuditEventsResponse>(`/api/audit/events?limit=${limit}`),
   getStatus: () => fetchJSON<StatusResponse>("/api/status"),
   getSessions: (limit = 20, offset = 0) =>
     fetchJSON<PaginatedSessions>(`/api/sessions?limit=${limit}&offset=${offset}`),
@@ -84,17 +106,14 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ key }),
     }),
-  revealEnvVar: async (key: string) => {
-    const token = await getSessionToken();
-    return fetchJSON<{ key: string; value: string }>("/api/env/reveal", {
+  revealEnvVar: (key: string) =>
+    fetchJSON<{ key: string; value: string }>("/api/env/reveal", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({ key }),
-    });
-  },
+    }),
 
   // Cron jobs
   getCronJobs: () => fetchJSON<CronJob[]>("/api/cron/jobs"),
@@ -130,59 +149,169 @@ export const api = {
   // OAuth provider management
   getOAuthProviders: () =>
     fetchJSON<OAuthProvidersResponse>("/api/providers/oauth"),
-  disconnectOAuthProvider: async (providerId: string) => {
-    const token = await getSessionToken();
-    return fetchJSON<{ ok: boolean; provider: string }>(
+  disconnectOAuthProvider: (providerId: string) =>
+    fetchJSON<{ ok: boolean; provider: string }>(
       `/api/providers/oauth/${encodeURIComponent(providerId)}`,
       {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
       },
-    );
-  },
-  startOAuthLogin: async (providerId: string) => {
-    const token = await getSessionToken();
-    return fetchJSON<OAuthStartResponse>(
+    ),
+  startOAuthLogin: (providerId: string) =>
+    fetchJSON<OAuthStartResponse>(
       `/api/providers/oauth/${encodeURIComponent(providerId)}/start`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
         },
         body: "{}",
       },
-    );
-  },
-  submitOAuthCode: async (providerId: string, sessionId: string, code: string) => {
-    const token = await getSessionToken();
-    return fetchJSON<OAuthSubmitResponse>(
+    ),
+  submitOAuthCode: (providerId: string, sessionId: string, code: string) =>
+    fetchJSON<OAuthSubmitResponse>(
       `/api/providers/oauth/${encodeURIComponent(providerId)}/submit`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ session_id: sessionId, code }),
       },
-    );
-  },
+    ),
   pollOAuthSession: (providerId: string, sessionId: string) =>
     fetchJSON<OAuthPollResponse>(
       `/api/providers/oauth/${encodeURIComponent(providerId)}/poll/${encodeURIComponent(sessionId)}`,
     ),
-  cancelOAuthSession: async (sessionId: string) => {
-    const token = await getSessionToken();
-    return fetchJSON<{ ok: boolean }>(
+  cancelOAuthSession: (sessionId: string) =>
+    fetchJSON<{ ok: boolean }>(
       `/api/providers/oauth/sessions/${encodeURIComponent(sessionId)}`,
       {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
       },
-    );
-  },
+    ),
 };
+
+export interface AuthenticatedUser {
+  id: string;
+  username: string;
+  role: string;
+  display_name: string;
+}
+
+export interface AuthBootstrapResponse {
+  initialized: boolean;
+  default_username: string;
+  has_admin: boolean;
+  setup_required?: boolean;
+  setup_token?: string;
+}
+
+export interface SetupAdminRequest {
+  setup_token: string;
+  username: string;
+  password: string;
+  display_name?: string;
+}
+
+export interface SetupAdminResponse {
+  ok: boolean;
+  user: AuthenticatedUser;
+}
+
+export interface AuthStatusResponse {
+  authenticated: boolean;
+  user?: AuthenticatedUser;
+  permissions?: string[];
+}
+
+export interface LoginResponse {
+  ok: boolean;
+  user: AuthenticatedUser;
+}
+
+export interface AdminUser {
+  id: string;
+  username: string;
+  role: string;
+  display_name: string;
+  is_active: number;
+  created_at: number;
+  updated_at: number;
+  last_login_at: number | null;
+}
+
+export interface AdminUsersResponse {
+  items: AdminUser[];
+  current_user_id: string;
+}
+
+export interface RolePermissionGroup {
+  scope: string;
+  permissions: string[];
+}
+
+export interface RoleDefinition {
+  key: string;
+  name: string;
+  description?: string | null;
+  source?: "system" | "custom";
+  permissions: string[];
+  groups?: RolePermissionGroup[];
+  user_count?: number;
+  team_count?: number;
+  is_system?: boolean;
+}
+
+export interface RolesResponse {
+  items: RoleDefinition[];
+  available_permissions: string[];
+}
+
+export interface TeamRoleAssignment {
+  key: string;
+  name: string;
+}
+
+export interface TeamMemberSummary {
+  user_id: string;
+  username: string;
+  display_name: string;
+  role?: string | null;
+}
+
+export interface TeamSummary {
+  id: string;
+  key: string;
+  name: string;
+  description?: string | null;
+  member_count: number;
+  updated_at?: number | null;
+  roles: TeamRoleAssignment[];
+  members_preview: TeamMemberSummary[];
+}
+
+export interface TeamsResponse {
+  items: TeamSummary[];
+  available_roles: RoleDefinition[];
+  available_users: AdminUser[];
+}
+
+export interface AuditEvent {
+  id: string;
+  actor_user_id: string | null;
+  actor_username?: string | null;
+  actor_display_name?: string | null;
+  action: string;
+  resource_type: string;
+  resource_id: string | null;
+  detail?: Record<string, unknown> | string | null;
+  created_at: number;
+  ip_address?: string | null;
+}
+
+export interface AuditEventsResponse {
+  items: AuditEvent[];
+}
 
 export interface PlatformStatus {
   error_code?: string;

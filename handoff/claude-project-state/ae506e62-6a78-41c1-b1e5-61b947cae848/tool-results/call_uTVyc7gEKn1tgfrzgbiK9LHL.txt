@@ -1,0 +1,202 @@
+/Users/mac/dev/hermes/web/README.md:20:npm run dev
+/Users/mac/dev/hermes/web/README.md:23:The Vite dev server proxies `/api` requests to `http://127.0.0.1:9119` (the FastAPI backend).
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/reference/cli-commands.md:63:| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/reference/cli-commands.md:777:## `hermes dashboard`
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/reference/cli-commands.md:780:hermes dashboard [options]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/reference/cli-commands.md:787:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/reference/cli-commands.md:792:# Default — opens browser to http://127.0.0.1:9119
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/reference/cli-commands.md:793:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/reference/cli-commands.md:796:hermes dashboard --port 8080 --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/docker.md:57:  -p 9119:9119 \
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/docker.md:150:      - "9119:9119"
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:14:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:17:This starts a local web server and opens `http://127.0.0.1:9119` in your browser. The dashboard runs entirely on your machine — no data leaves localhost.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:23:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:29:hermes dashboard --port 8080
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:32:hermes dashboard --host 0.0.0.0
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:35:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:48:When you run `hermes dashboard` without the dependencies, it will tell you what to install. If the frontend hasn't been built yet and `npm` is available, it builds automatically on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:274:- `http://localhost:9119` / `http://127.0.0.1:9119` (production)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:276:- `http://localhost:5173` / `http://127.0.0.1:5173` (Vite dev server)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:286:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:291:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:294:The Vite dev server at `http://localhost:5173` proxies `/api` requests to the FastAPI backend at `http://127.0.0.1:9119`.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/website/docs/user-guide/features/web-dashboard.md:300:When you run `hermes update`, the web frontend is automatically rebuilt if `npm` is available. This keeps the dashboard in sync with code updates. If `npm` isn't installed, the update skips the frontend build and `hermes dashboard` will build it on first launch.
+/Users/mac/dev/hermes/website/docs/reference/cli-commands.md:63:| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. |
+/Users/mac/dev/hermes/website/docs/reference/cli-commands.md:777:## `hermes dashboard`
+/Users/mac/dev/hermes/website/docs/reference/cli-commands.md:780:hermes dashboard [options]
+/Users/mac/dev/hermes/website/docs/reference/cli-commands.md:787:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/website/docs/reference/cli-commands.md:792:# Default — opens browser to http://127.0.0.1:9119
+/Users/mac/dev/hermes/website/docs/reference/cli-commands.md:793:hermes dashboard
+/Users/mac/dev/hermes/website/docs/reference/cli-commands.md:796:hermes dashboard --port 8080 --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/web/README.md:20:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/web/README.md:23:The Vite dev server proxies `/api` requests to `http://127.0.0.1:9119` (the FastAPI backend).
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/web/README.md:20:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/web/README.md:23:The Vite dev server proxies `/api` requests to `http://127.0.0.1:9119` (the FastAPI backend).
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/reference/cli-commands.md:63:| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/reference/cli-commands.md:777:## `hermes dashboard`
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/reference/cli-commands.md:780:hermes dashboard [options]
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/reference/cli-commands.md:787:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/reference/cli-commands.md:792:# Default — opens browser to http://127.0.0.1:9119
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/reference/cli-commands.md:793:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/reference/cli-commands.md:796:hermes dashboard --port 8080 --no-open
+/Users/mac/dev/hermes/website/docs/user-guide/docker.md:57:  -p 9119:9119 \
+/Users/mac/dev/hermes/website/docs/user-guide/docker.md:150:      - "9119:9119"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/docker.md:57:  -p 9119:9119 \
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/docker.md:150:      - "9119:9119"
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:14:hermes dashboard
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:17:This starts a local web server and opens `http://127.0.0.1:9119` in your browser. The dashboard runs entirely on your machine — no data leaves localhost.
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:23:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:29:hermes dashboard --port 8080
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:32:hermes dashboard --host 0.0.0.0
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:35:hermes dashboard --no-open
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:48:When you run `hermes dashboard` without the dependencies, it will tell you what to install. If the frontend hasn't been built yet and `npm` is available, it builds automatically on first launch.
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:274:- `http://localhost:9119` / `http://127.0.0.1:9119` (production)
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:276:- `http://localhost:5173` / `http://127.0.0.1:5173` (Vite dev server)
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:286:hermes dashboard --no-open
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:291:npm run dev
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:294:The Vite dev server at `http://localhost:5173` proxies `/api` requests to the FastAPI backend at `http://127.0.0.1:9119`.
+/Users/mac/dev/hermes/website/docs/user-guide/features/web-dashboard.md:300:When you run `hermes update`, the web frontend is automatically rebuilt if `npm` is available. This keeps the dashboard in sync with code updates. If `npm` isn't installed, the update skips the frontend build and `hermes dashboard` will build it on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:14:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:17:This starts a local web server and opens `http://127.0.0.1:9119` in your browser. The dashboard runs entirely on your machine — no data leaves localhost.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:23:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:29:hermes dashboard --port 8080
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:32:hermes dashboard --host 0.0.0.0
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:35:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:48:When you run `hermes dashboard` without the dependencies, it will tell you what to install. If the frontend hasn't been built yet and `npm` is available, it builds automatically on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:274:- `http://localhost:9119` / `http://127.0.0.1:9119` (production)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:276:- `http://localhost:5173` / `http://127.0.0.1:5173` (Vite dev server)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:286:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:291:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:294:The Vite dev server at `http://localhost:5173` proxies `/api` requests to the FastAPI backend at `http://127.0.0.1:9119`.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/website/docs/user-guide/features/web-dashboard.md:300:When you run `hermes update`, the web frontend is automatically rebuilt if `npm` is available. This keeps the dashboard in sync with code updates. If `npm` isn't installed, the update skips the frontend build and `hermes dashboard` will build it on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/reference/cli-commands.md:63:| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/reference/cli-commands.md:777:## `hermes dashboard`
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/reference/cli-commands.md:780:hermes dashboard [options]
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/reference/cli-commands.md:787:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/reference/cli-commands.md:792:# Default — opens browser to http://127.0.0.1:9119
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/reference/cli-commands.md:793:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/reference/cli-commands.md:796:hermes dashboard --port 8080 --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/web/README.md:20:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/web/README.md:23:The Vite dev server proxies `/api` requests to `http://127.0.0.1:9119` (the FastAPI backend).
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/docker.md:57:  -p 9119:9119 \
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/docker.md:150:      - "9119:9119"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:14:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:17:This starts a local web server and opens `http://127.0.0.1:9119` in your browser. The dashboard runs entirely on your machine — no data leaves localhost.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:23:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:29:hermes dashboard --port 8080
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:32:hermes dashboard --host 0.0.0.0
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:35:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:48:When you run `hermes dashboard` without the dependencies, it will tell you what to install. If the frontend hasn't been built yet and `npm` is available, it builds automatically on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:274:- `http://localhost:9119` / `http://127.0.0.1:9119` (production)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:276:- `http://localhost:5173` / `http://127.0.0.1:5173` (Vite dev server)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:286:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:291:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:294:The Vite dev server at `http://localhost:5173` proxies `/api` requests to the FastAPI backend at `http://127.0.0.1:9119`.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/features/web-dashboard.md:300:When you run `hermes update`, the web frontend is automatically rebuilt if `npm` is available. This keeps the dashboard in sync with code updates. If `npm` isn't installed, the update skips the frontend build and `hermes dashboard` will build it on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/reference/cli-commands.md:63:| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/reference/cli-commands.md:777:## `hermes dashboard`
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/reference/cli-commands.md:780:hermes dashboard [options]
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/reference/cli-commands.md:787:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/reference/cli-commands.md:792:# Default — opens browser to http://127.0.0.1:9119
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/reference/cli-commands.md:793:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/reference/cli-commands.md:796:hermes dashboard --port 8080 --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/docker.md:57:  -p 9119:9119 \
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/docker.md:150:      - "9119:9119"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/reference/cli-commands.md:63:| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/reference/cli-commands.md:777:## `hermes dashboard`
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/reference/cli-commands.md:780:hermes dashboard [options]
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/reference/cli-commands.md:787:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/reference/cli-commands.md:792:# Default — opens browser to http://127.0.0.1:9119
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/reference/cli-commands.md:793:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/reference/cli-commands.md:796:hermes dashboard --port 8080 --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:14:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:17:This starts a local web server and opens `http://127.0.0.1:9119` in your browser. The dashboard runs entirely on your machine — no data leaves localhost.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:23:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:29:hermes dashboard --port 8080
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:32:hermes dashboard --host 0.0.0.0
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:35:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:48:When you run `hermes dashboard` without the dependencies, it will tell you what to install. If the frontend hasn't been built yet and `npm` is available, it builds automatically on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:274:- `http://localhost:9119` / `http://127.0.0.1:9119` (production)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:276:- `http://localhost:5173` / `http://127.0.0.1:5173` (Vite dev server)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:286:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:291:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:294:The Vite dev server at `http://localhost:5173` proxies `/api` requests to the FastAPI backend at `http://127.0.0.1:9119`.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/features/web-dashboard.md:300:When you run `hermes update`, the web frontend is automatically rebuilt if `npm` is available. This keeps the dashboard in sync with code updates. If `npm` isn't installed, the update skips the frontend build and `hermes dashboard` will build it on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/web/README.md:20:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/web/README.md:23:The Vite dev server proxies `/api` requests to `http://127.0.0.1:9119` (the FastAPI backend).
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/docker.md:57:  -p 9119:9119 \
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/docker.md:150:      - "9119:9119"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:14:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:17:This starts a local web server and opens `http://127.0.0.1:9119` in your browser. The dashboard runs entirely on your machine — no data leaves localhost.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:23:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:29:hermes dashboard --port 8080
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:32:hermes dashboard --host 0.0.0.0
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:35:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:48:When you run `hermes dashboard` without the dependencies, it will tell you what to install. If the frontend hasn't been built yet and `npm` is available, it builds automatically on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:274:- `http://localhost:9119` / `http://127.0.0.1:9119` (production)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:276:- `http://localhost:5173` / `http://127.0.0.1:5173` (Vite dev server)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:286:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:291:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:294:The Vite dev server at `http://localhost:5173` proxies `/api` requests to the FastAPI backend at `http://127.0.0.1:9119`.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/features/web-dashboard.md:300:When you run `hermes update`, the web frontend is automatically rebuilt if `npm` is available. This keeps the dashboard in sync with code updates. If `npm` isn't installed, the update skips the frontend build and `hermes dashboard` will build it on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/web/README.md:20:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/web/README.md:23:The Vite dev server proxies `/api` requests to `http://127.0.0.1:9119` (the FastAPI backend).
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/reference/cli-commands.md:63:| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/reference/cli-commands.md:777:## `hermes dashboard`
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/reference/cli-commands.md:780:hermes dashboard [options]
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/reference/cli-commands.md:787:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/reference/cli-commands.md:792:# Default — opens browser to http://127.0.0.1:9119
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/reference/cli-commands.md:793:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/reference/cli-commands.md:796:hermes dashboard --port 8080 --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/docker.md:57:  -p 9119:9119 \
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/docker.md:150:      - "9119:9119"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:14:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:17:This starts a local web server and opens `http://127.0.0.1:9119` in your browser. The dashboard runs entirely on your machine — no data leaves localhost.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:23:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:29:hermes dashboard --port 8080
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:32:hermes dashboard --host 0.0.0.0
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:35:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:48:When you run `hermes dashboard` without the dependencies, it will tell you what to install. If the frontend hasn't been built yet and `npm` is available, it builds automatically on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:274:- `http://localhost:9119` / `http://127.0.0.1:9119` (production)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:276:- `http://localhost:5173` / `http://127.0.0.1:5173` (Vite dev server)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:286:hermes dashboard --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:291:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:294:The Vite dev server at `http://localhost:5173` proxies `/api` requests to the FastAPI backend at `http://127.0.0.1:9119`.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/features/web-dashboard.md:300:When you run `hermes update`, the web frontend is automatically rebuilt if `npm` is available. This keeps the dashboard in sync with code updates. If `npm` isn't installed, the update skips the frontend build and `hermes dashboard` will build it on first launch.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/web/README.md:20:npm run dev
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/web/README.md:23:The Vite dev server proxies `/api` requests to `http://127.0.0.1:9119` (the FastAPI backend).
+website/docs/reference/cli-commands.md:63:| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. |
+website/docs/reference/cli-commands.md:777:## `hermes dashboard`
+website/docs/reference/cli-commands.md:780:hermes dashboard [options]
+website/docs/reference/cli-commands.md:787:| `--port` | `9119` | Port to run the web server on |
+website/docs/reference/cli-commands.md:792:# Default — opens browser to http://127.0.0.1:9119
+website/docs/reference/cli-commands.md:793:hermes dashboard
+website/docs/reference/cli-commands.md:796:hermes dashboard --port 8080 --no-open
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/website/docs/reference/cli-commands.md:63:| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/website/docs/reference/cli-commands.md:777:## `hermes dashboard`
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/website/docs/reference/cli-commands.md:780:hermes dashboard [options]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/website/docs/reference/cli-commands.md:787:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/website/docs/reference/cli-commands.md:792:# Default — opens browser to http://127.0.0.1:9119
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/website/docs/reference/cli-commands.md:793:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/website/docs/reference/cli-commands.md:796:hermes dashboard --port 8080 --no-open
+website/docs/user-guide/docker.md:57:  -p 9119:9119 \
+website/docs/user-guide/docker.md:150:      - "9119:9119"
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/website/docs/reference/cli-commands.md:63:| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/website/docs/reference/cli-commands.md:777:## `hermes dashboard`
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/website/docs/reference/cli-commands.md:780:hermes dashboard [options]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/website/docs/reference/cli-commands.md:787:| `--port` | `9119` | Port to run the web server on |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/website/docs/reference/cli-commands.md:792:# Default — opens browser to http://127.0.0.1:9119
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/website/docs/reference/cli-commands.md:793:hermes dashboard
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/website/docs/reference/cli-commands.md:796:hermes dashboard --port 8080 --no-open
+website/docs/user-guide/features/web-dashboard.md:14:hermes dashboard
+website/docs/user-guide/features/web-dashboard.md:17:This starts a local web server and opens `http://127.0.0.1:9119` in your browser. The dashboard runs entirely on your machine — no data leaves localhost.
+website/docs/user-guide/features/web-dashboard.md:23:| `--port` | `9119` | Port to run the web server on |
+website/docs/user-guide/features/web-dashboard.md:29:hermes dashboard --port 8080
+website/docs/user-guide/features/web-dashboard.md:32:hermes dashboard --host 0.0.0.0
+website/docs/user-guide/features/web-dashboard.md:35:hermes dashboard --no-open
+website/docs/user-guide/features/web-dashboard.md:48:When you run `hermes dashboard` without the dependencies, it will tell you what to install. If the frontend hasn't been built yet and `npm` is available, it builds automatically on first launch.
+website/docs/user-guide/features/web-dashboard.md:274:- `http://localhost:9119` / `http://127.0.0.1:9119` (production)
+website/docs/user-guide/features/web-dashboard.md:276:- `http://localhost:5173` / `http://127.0.0.1:5173` (Vite dev server)
+
+[Showing results with pagination = limit: 200]

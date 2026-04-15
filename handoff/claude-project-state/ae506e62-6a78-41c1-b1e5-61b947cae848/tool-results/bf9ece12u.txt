@@ -1,0 +1,859 @@
+diff --git a/hermes_cli/web_server.py b/hermes_cli/web_server.py
+index 22265faa..956dc944 100644
+--- a/hermes_cli/web_server.py
++++ b/hermes_cli/web_server.py
+@@ -10,7 +10,6 @@ Usage:
+ """
+ 
+ import asyncio
+-import hmac
+ import json
+ import logging
+ import os
+@@ -30,6 +29,20 @@ if str(PROJECT_ROOT) not in sys.path:
+     sys.path.insert(0, str(PROJECT_ROOT))
+ 
+ from hermes_cli import __version__, __release_date__
++from hermes_cli.enterprise_auth import (
++    AUTH_COOKIE_NAME,
++    DEFAULT_ADMIN_USERNAME,
++    PUBLIC_API_PATHS,
++    SESSION_TTL_SECONDS,
++    ensure_default_admin,
++    get_db,
++    get_request_ip,
++    get_request_user_agent,
++    permissions_for_role,
++    record_audit,
++    require_admin,
++    resolve_identity_from_request,
++)
+ from hermes_cli.config import (
+     DEFAULT_CONFIG,
+     OPTIONAL_ENV_VARS,
+@@ -47,7 +60,7 @@ from hermes_cli.config import (
+ from gateway.status import get_running_pid, read_runtime_status
+ 
+ try:
+-    from fastapi import FastAPI, HTTPException, Request
++    from fastapi import FastAPI, HTTPException, Request, Response
+     from fastapi.middleware.cors import CORSMiddleware
+     from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+     from fastapi.staticfiles import StaticFiles
+@@ -64,9 +77,8 @@ _log = logging.getLogger(__name__)
+ app = FastAPI(title="Hermes Agent", version=__version__)
+ 
+ # ---------------------------------------------------------------------------
+-# Session token for protecting sensitive endpoints (reveal).
+-# Generated fresh on every server start — dies when the process exits.
+-# Injected into the SPA HTML so only the legitimate web UI can use it.
++# Legacy session token kept only for transitional compatibility in tests and
++# local bootstrap flows. Enterprise auth uses cookie-backed admin sessions.
+ # ---------------------------------------------------------------------------
+ _SESSION_TOKEN = secrets.token_urlsafe(32)
+ 
+@@ -86,42 +98,27 @@ app.add_middleware(
+     allow_headers=["*"],
+ )
+ 
+-# ---------------------------------------------------------------------------
+-# Endpoints that do NOT require the session token.  Everything else under
+-# /api/ is gated by the auth middleware below.  Keep this list minimal —
+-# only truly non-sensitive, read-only endpoints belong here.
+-# ---------------------------------------------------------------------------
+-_PUBLIC_API_PATHS: frozenset = frozenset({
+-    "/api/status",
+-    "/api/config/defaults",
+-    "/api/config/schema",
+-    "/api/model/info",
+-})
+-
+-
+-def _require_token(request: Request) -> None:
+-    """Validate the ephemeral session token.  Raises 401 on mismatch.
+-
+-    Uses ``hmac.compare_digest`` to prevent timing side-channels.
+-    """
+-    auth = request.headers.get("authorization", "")
+-    expected = f"Bearer {_SESSION_TOKEN}"
+-    if not hmac.compare_digest(auth.encode(), expected.encode()):
+-        raise HTTPException(status_code=401, detail="Unauthorized")
++@app.on_event("startup")
++async def ensure_enterprise_bootstrap():
++    db = get_db()
++    try:
++        ensure_default_admin(db)
++        db.purge_expired_auth_sessions()
++    finally:
++        db.close()
+ 
+ 
+ @app.middleware("http")
+ async def auth_middleware(request: Request, call_next):
+-    """Require the session token on all /api/ routes except the public list."""
+     path = request.url.path
+-    if path.startswith("/api/") and path not in _PUBLIC_API_PATHS:
+-        auth = request.headers.get("authorization", "")
+-        expected = f"Bearer {_SESSION_TOKEN}"
+-        if not hmac.compare_digest(auth.encode(), expected.encode()):
++    if path.startswith("/api/") and path not in PUBLIC_API_PATHS:
++        identity = await resolve_identity_from_request(request, _SESSION_TOKEN)
++        if identity is None:
+             return JSONResponse(
+                 status_code=401,
+                 content={"detail": "Unauthorized"},
+             )
++        request.state.admin_identity = identity
+     return await call_next(request)
+ 
+ 
+@@ -320,6 +317,18 @@ class EnvVarReveal(BaseModel):
+     key: str
+ 
+ 
++class LoginRequest(BaseModel):
++    username: str
++    password: str
++
++
++class CreateAdminUserRequest(BaseModel):
++    username: str
++    password: str
++    role: str = "viewer"
++    display_name: str = ""
++
++
+ _GATEWAY_HEALTH_URL = os.getenv("GATEWAY_HEALTH_URL")
+ _GATEWAY_HEALTH_TIMEOUT = float(os.getenv("GATEWAY_HEALTH_TIMEOUT", "3"))
+ 
+@@ -360,6 +369,156 @@ def _probe_gateway_health() -> tuple[bool, dict | None]:
+     return False, None
+ 
+ 
++@app.get("/api/auth/bootstrap")
++async def auth_bootstrap():
++    db = get_db()
++    try:
++        ensure_default_admin(db)
++        user = db.get_admin_user_by_username(DEFAULT_ADMIN_USERNAME)
++        return {
++            "initialized": db.admin_user_count() > 0,
++            "default_username": DEFAULT_ADMIN_USERNAME,
++            "has_admin": user is not None,
++        }
++    finally:
++        db.close()
++
++
++@app.get("/api/auth/status")
++async def auth_status(request: Request):
++    identity = await resolve_identity_from_request(request, _SESSION_TOKEN)
++    if identity is None:
++        return {"authenticated": False}
++    return {
++        "authenticated": True,
++        "user": {
++            "id": identity.user_id,
++            "username": identity.username,
++            "role": identity.role,
++            "display_name": identity.display_name,
++        },
++        "permissions": sorted(list(permissions_for_role(identity.role))),
++    }
++
++
++@app.post("/api/auth/login")
++async def auth_login(body: LoginRequest, request: Request, response: Response):
++    db = get_db()
++    try:
++        ensure_default_admin(db)
++        user = db.authenticate_admin(body.username, body.password)
++        if not user:
++            record_audit(
++                action="auth.login_failed",
++                resource_type="auth_session",
++                request=request,
++                detail={"username": body.username.strip().lower()},
++                actor=None,
++            )
++            raise HTTPException(status_code=401, detail="Invalid username or password")
++        session = db.create_auth_session(
++            user_id=user["id"],
++            ttl_seconds=SESSION_TTL_SECONDS,
++            created_ip=get_request_ip(request),
++            user_agent=get_request_user_agent(request),
++        )
++        db.update_admin_last_login(user["id"])
++        response.set_cookie(
++            key=AUTH_COOKIE_NAME,
++            value=session["token"],
++            httponly=True,
++            samesite="lax",
++            secure=False,
++            max_age=SESSION_TTL_SECONDS,
++            path="/",
++        )
++        record_audit(
++            action="auth.login",
++            resource_type="auth_session",
++            request=request,
++            resource_id=session["id"],
++            detail={"username": user["username"]},
++            actor=None,
++        )
++        return {
++            "ok": True,
++            "user": {
++                "id": user["id"],
++                "username": user["username"],
++                "role": user["role"],
++                "display_name": user.get("display_name") or user["username"],
++            },
++        }
++    finally:
++        db.close()
++
++
++@app.post("/api/auth/logout")
++async def auth_logout(request: Request, response: Response):
++    identity = await require_admin(request, _SESSION_TOKEN)
++    token = request.cookies.get(AUTH_COOKIE_NAME)
++    db = get_db()
++    try:
++        if token:
++            db.delete_auth_session(token)
++    finally:
++        db.close()
++    response.delete_cookie(AUTH_COOKIE_NAME, path="/")
++    record_audit(
++        action="auth.logout",
++        resource_type="auth_session",
++        request=request,
++        actor=identity,
++    )
++    return {"ok": True}
++
++
++@app.get("/api/admin/users")
++async def list_admin_users(request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "users:view")
++    db = get_db()
++    try:
++        users = db.list_admin_users()
++    finally:
++        db.close()
++    return {"items": users, "current_user_id": identity.user_id}
++
++
++@app.post("/api/admin/users")
++async def create_admin_user(request: Request, body: CreateAdminUserRequest):
++    identity = await require_admin(request, _SESSION_TOKEN, "users:edit")
++    db = get_db()
++    try:
++        user = db.create_admin_user(
++            username=body.username,
++            password=body.password,
++            role=body.role,
++            display_name=body.display_name or body.username,
++        )
++    finally:
++        db.close()
++    record_audit(
++        action="admin_user.create",
++        resource_type="admin_user",
++        request=request,
++        resource_id=user["id"],
++        detail={"username": user["username"], "role": user["role"]},
++        actor=identity,
++    )
++    return {"ok": True, "user": user}
++
++
++@app.get("/api/audit/events")
++async def list_audit_events(request: Request, limit: int = 100):
++    await require_admin(request, _SESSION_TOKEN, "audit:view")
++    db = get_db()
++    try:
++        items = db.list_audit_events(limit=min(max(limit, 1), 200))
++    finally:
++        db.close()
++    return {"items": items}
++
++
+ @app.get("/api/status")
+ async def get_status():
+     current_ver, latest_ver = check_config_version()
+@@ -466,7 +625,8 @@ async def get_status():
+ 
+ 
+ @app.get("/api/sessions")
+-async def get_sessions(limit: int = 20, offset: int = 0):
++async def get_sessions(request: Request, limit: int = 20, offset: int = 0):
++    await require_admin(request, _SESSION_TOKEN, "sessions:view")
+     try:
+         from hermes_state import SessionDB
+         db = SessionDB()
+@@ -488,7 +648,8 @@ async def get_sessions(limit: int = 20, offset: int = 0):
+ 
+ 
+ @app.get("/api/sessions/search")
+-async def search_sessions(q: str = "", limit: int = 20):
++async def search_sessions(request: Request, q: str = "", limit: int = 20):
++    await require_admin(request, _SESSION_TOKEN, "sessions:view")
+     """Full-text search across session message content using FTS5."""
+     if not q or not q.strip():
+         return {"results": []}
+@@ -553,7 +714,8 @@ def _normalize_config_for_web(config: Dict[str, Any]) -> Dict[str, Any]:
+ 
+ 
+ @app.get("/api/config")
+-async def get_config():
++async def get_config(request: Request):
++    await require_admin(request, _SESSION_TOKEN, "config:view")
+     config = _normalize_config_for_web(load_config())
+     # Strip internal keys that the frontend shouldn't see or send back
+     return {k: v for k, v in config.items() if not k.startswith("_")}
+@@ -710,9 +872,17 @@ def _denormalize_config_from_web(config: Dict[str, Any]) -> Dict[str, Any]:
+ 
+ 
+ @app.put("/api/config")
+-async def update_config(body: ConfigUpdate):
++async def update_config(body: ConfigUpdate, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "config:edit")
+     try:
+         save_config(_denormalize_config_from_web(body.config))
++        record_audit(
++            action="config.update",
++            resource_type="config",
++            request=request,
++            detail={"keys": sorted(list(body.config.keys()))[:50]},
++            actor=identity,
++        )
+         return {"ok": True}
+     except Exception as e:
+         _log.exception("PUT /api/config failed")
+@@ -720,7 +890,8 @@ async def update_config(body: ConfigUpdate):
+ 
+ 
+ @app.get("/api/env")
+-async def get_env_vars():
++async def get_env_vars(request: Request):
++    await require_admin(request, _SESSION_TOKEN, "env:view")
+     env_on_disk = load_env()
+     result = {}
+     for var_name, info in OPTIONAL_ENV_VARS.items():
+@@ -739,9 +910,18 @@ async def get_env_vars():
+ 
+ 
+ @app.put("/api/env")
+-async def set_env_var(body: EnvVarUpdate):
++async def set_env_var(body: EnvVarUpdate, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+     try:
+         save_env_value(body.key, body.value)
++        record_audit(
++            action="env.set",
++            resource_type="env_var",
++            request=request,
++            resource_id=body.key,
++            detail={"key": body.key},
++            actor=identity,
++        )
+         return {"ok": True, "key": body.key}
+     except Exception as e:
+         _log.exception("PUT /api/env failed")
+@@ -749,11 +929,20 @@ async def set_env_var(body: EnvVarUpdate):
+ 
+ 
+ @app.delete("/api/env")
+-async def remove_env_var(body: EnvVarDelete):
++async def remove_env_var(body: EnvVarDelete, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+     try:
+         removed = remove_env_value(body.key)
+         if not removed:
+             raise HTTPException(status_code=404, detail=f"{body.key} not found in .env")
++        record_audit(
++            action="env.delete",
++            resource_type="env_var",
++            request=request,
++            resource_id=body.key,
++            detail={"key": body.key},
++            actor=identity,
++        )
+         return {"ok": True, "key": body.key}
+     except HTTPException:
+         raise
+@@ -764,15 +953,8 @@ async def remove_env_var(body: EnvVarDelete):
+ 
+ @app.post("/api/env/reveal")
+ async def reveal_env_var(body: EnvVarReveal, request: Request):
+-    """Return the real (unredacted) value of a single env var.
+-
+-    Protected by:
+-    - Ephemeral session token (generated per server start, injected into SPA)
+-    - Rate limiting (max 5 reveals per 30s window)
+-    - Audit logging
+-    """
+-    # --- Token check ---
+-    _require_token(request)
++    """Return the real (unredacted) value of a single env var."""
++    identity = await require_admin(request, _SESSION_TOKEN, "env:reveal")
+ 
+     # --- Rate limit ---
+     now = time.time()
+@@ -789,6 +971,14 @@ async def reveal_env_var(body: EnvVarReveal, request: Request):
+         raise HTTPException(status_code=404, detail=f"{body.key} not found in .env")
+ 
+     _log.info("env/reveal: %s", body.key)
++    record_audit(
++        action="env.reveal",
++        resource_type="env_var",
++        request=request,
++        resource_id=body.key,
++        detail={"key": body.key},
++        actor=identity,
++    )
+     return {"key": body.key, "value": value}
+ 
+ 
+@@ -1009,7 +1199,8 @@ def _resolve_provider_status(provider_id: str, status_fn) -> Dict[str, Any]:
+ 
+ 
+ @app.get("/api/providers/oauth")
+-async def list_oauth_providers():
++async def list_oauth_providers(request: Request):
++    await require_admin(request, _SESSION_TOKEN, "env:view")
+     """Enumerate every OAuth-capable LLM provider with current status.
+ 
+     Response shape (per provider):
+@@ -1042,8 +1233,7 @@ async def list_oauth_providers():
+ 
+ @app.delete("/api/providers/oauth/{provider_id}")
+ async def disconnect_oauth_provider(provider_id: str, request: Request):
+-    """Disconnect an OAuth provider. Token-protected (matches /env/reveal)."""
+-    _require_token(request)
++    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+ 
+     valid_ids = {p["id"] for p in _OAUTH_PROVIDER_CATALOG}
+     if provider_id not in valid_ids:
+@@ -1071,12 +1261,29 @@ async def disconnect_oauth_provider(provider_id: str, request: Request):
+         except Exception:
+             pass
+         _log.info("oauth/disconnect: %s", provider_id)
++        record_audit(
++            action="oauth.disconnect",
++            resource_type="oauth_provider",
++            request=request,
++            resource_id=provider_id,
++            detail={"provider_id": provider_id},
++            actor=identity,
++        )
+         return {"ok": True, "provider": provider_id}
+ 
+     try:
+         from hermes_cli.auth import clear_provider_auth
+         cleared = clear_provider_auth(provider_id)
+         _log.info("oauth/disconnect: %s (cleared=%s)", provider_id, cleared)
++        if cleared:
++            record_audit(
++                action="oauth.disconnect",
++                resource_type="oauth_provider",
++                request=request,
++                resource_id=provider_id,
++                detail={"provider_id": provider_id},
++                actor=identity,
++            )
+         return {"ok": bool(cleared), "provider": provider_id}
+     except Exception as e:
+         _log.exception("disconnect %s failed", provider_id)
+@@ -1614,8 +1821,7 @@ def _codex_full_login_worker(session_id: str) -> None:
+ 
+ @app.post("/api/providers/oauth/{provider_id}/start")
+ async def start_oauth_login(provider_id: str, request: Request):
+-    """Initiate an OAuth login flow. Token-protected."""
+-    _require_token(request)
++    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+     _gc_oauth_sessions()
+     valid = {p["id"] for p in _OAUTH_PROVIDER_CATALOG}
+     if provider_id not in valid:
+@@ -1628,9 +1834,27 @@ async def start_oauth_login(provider_id: str, request: Request):
+         )
+     try:
+         if catalog_entry["flow"] == "pkce":
+-            return _start_anthropic_pkce()
++            result = _start_anthropic_pkce()
++            record_audit(
++                action="oauth.start",
++                resource_type="oauth_provider",
++                request=request,
++                resource_id=provider_id,
++                detail={"flow": "pkce"},
++                actor=identity,
++            )
++            return result
+         if catalog_entry["flow"] == "device_code":
+-            return await _start_device_code_flow(provider_id)
++            result = await _start_device_code_flow(provider_id)
++            record_audit(
++                action="oauth.start",
++                resource_type="oauth_provider",
++                request=request,
++                resource_id=provider_id,
++                detail={"flow": "device_code"},
++                actor=identity,
++            )
++            return result
+     except HTTPException:
+         raise
+     except Exception as e:
+@@ -1646,12 +1870,21 @@ class OAuthSubmitBody(BaseModel):
+ 
+ @app.post("/api/providers/oauth/{provider_id}/submit")
+ async def submit_oauth_code(provider_id: str, body: OAuthSubmitBody, request: Request):
+-    """Submit the auth code for PKCE flows. Token-protected."""
+-    _require_token(request)
++    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+     if provider_id == "anthropic":
+-        return await asyncio.get_event_loop().run_in_executor(
++        result = await asyncio.get_event_loop().run_in_executor(
+             None, _submit_anthropic_pkce, body.session_id, body.code,
+         )
++        if result.get("ok"):
++            record_audit(
++                action="oauth.submit",
++                resource_type="oauth_provider",
++                request=request,
++                resource_id=provider_id,
++                detail={"flow": "pkce", "status": result.get("status")},
++                actor=identity,
++            )
++        return result
+     raise HTTPException(status_code=400, detail=f"submit not supported for {provider_id}")
+ 
+ 
+@@ -1674,12 +1907,19 @@ async def poll_oauth_session(provider_id: str, session_id: str):
+ 
+ @app.delete("/api/providers/oauth/sessions/{session_id}")
+ async def cancel_oauth_session(session_id: str, request: Request):
+-    """Cancel a pending OAuth session. Token-protected."""
+-    _require_token(request)
++    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+     with _oauth_sessions_lock:
+         sess = _oauth_sessions.pop(session_id, None)
+     if sess is None:
+         return {"ok": False, "message": "session not found"}
++    record_audit(
++        action="oauth.cancel",
++        resource_type="oauth_session",
++        request=request,
++        resource_id=session_id,
++        detail={"provider": sess.get("provider")},
++        actor=identity,
++    )
+     return {"ok": True, "session_id": session_id}
+ 
+ 
+@@ -1689,7 +1929,8 @@ async def cancel_oauth_session(session_id: str, request: Request):
+ 
+ 
+ @app.get("/api/sessions/{session_id}")
+-async def get_session_detail(session_id: str):
++async def get_session_detail(session_id: str, request: Request):
++    await require_admin(request, _SESSION_TOKEN, "sessions:view")
+     from hermes_state import SessionDB
+     db = SessionDB()
+     try:
+@@ -1703,7 +1944,8 @@ async def get_session_detail(session_id: str):
+ 
+ 
+ @app.get("/api/sessions/{session_id}/messages")
+-async def get_session_messages(session_id: str):
++async def get_session_messages(session_id: str, request: Request):
++    await require_admin(request, _SESSION_TOKEN, "sessions:view")
+     from hermes_state import SessionDB
+     db = SessionDB()
+     try:
+@@ -1717,12 +1959,21 @@ async def get_session_messages(session_id: str):
+ 
+ 
+ @app.delete("/api/sessions/{session_id}")
+-async def delete_session_endpoint(session_id: str):
++async def delete_session_endpoint(session_id: str, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "sessions:delete")
+     from hermes_state import SessionDB
+     db = SessionDB()
+     try:
+         if not db.delete_session(session_id):
+             raise HTTPException(status_code=404, detail="Session not found")
++        record_audit(
++            action="session.delete",
++            resource_type="session",
++            request=request,
++            resource_id=session_id,
++            detail={"session_id": session_id},
++            actor=identity,
++        )
+         return {"ok": True}
+     finally:
+         db.close()
+@@ -1735,12 +1986,14 @@ async def delete_session_endpoint(session_id: str):
+ 
+ @app.get("/api/logs")
+ async def get_logs(
++    request: Request,
+     file: str = "agent",
+     lines: int = 100,
+     level: Optional[str] = None,
+     component: Optional[str] = None,
+     search: Optional[str] = None,
+ ):
++    await require_admin(request, _SESSION_TOKEN, "logs:view")
+     from hermes_cli.logs import _read_tail, LOG_FILES
+ 
+     log_name = LOG_FILES.get(file)
+@@ -1803,13 +2056,15 @@ class CronJobUpdate(BaseModel):
+ 
+ 
+ @app.get("/api/cron/jobs")
+-async def list_cron_jobs():
++async def list_cron_jobs(request: Request):
++    await require_admin(request, _SESSION_TOKEN, "cron:view")
+     from cron.jobs import list_jobs
+     return list_jobs(include_disabled=True)
+ 
+ 
+ @app.get("/api/cron/jobs/{job_id}")
+-async def get_cron_job(job_id: str):
++async def get_cron_job(job_id: str, request: Request):
++    await require_admin(request, _SESSION_TOKEN, "cron:view")
+     from cron.jobs import get_job
+     job = get_job(job_id)
+     if not job:
+@@ -1818,11 +2073,20 @@ async def get_cron_job(job_id: str):
+ 
+ 
+ @app.post("/api/cron/jobs")
+-async def create_cron_job(body: CronJobCreate):
++async def create_cron_job(body: CronJobCreate, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+     from cron.jobs import create_job
+     try:
+         job = create_job(prompt=body.prompt, schedule=body.schedule,
+                          name=body.name, deliver=body.deliver)
++        record_audit(
++            action="cron.create",
++            resource_type="cron_job",
++            request=request,
++            resource_id=job.get("id") if isinstance(job, dict) else None,
++            detail={"name": body.name, "schedule": body.schedule, "deliver": body.deliver},
++            actor=identity,
++        )
+         return job
+     except Exception as e:
+         _log.exception("POST /api/cron/jobs failed")
+@@ -1830,46 +2094,87 @@ async def create_cron_job(body: CronJobCreate):
+ 
+ 
+ @app.put("/api/cron/jobs/{job_id}")
+-async def update_cron_job(job_id: str, body: CronJobUpdate):
++async def update_cron_job(job_id: str, body: CronJobUpdate, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+     from cron.jobs import update_job
+     job = update_job(job_id, body.updates)
+     if not job:
+         raise HTTPException(status_code=404, detail="Job not found")
++    record_audit(
++        action="cron.update",
++        resource_type="cron_job",
++        request=request,
++        resource_id=job_id,
++        detail={"updates": body.updates},
++        actor=identity,
++    )
+     return job
+ 
+ 
+ @app.post("/api/cron/jobs/{job_id}/pause")
+-async def pause_cron_job(job_id: str):
++async def pause_cron_job(job_id: str, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+     from cron.jobs import pause_job
+     job = pause_job(job_id)
+     if not job:
+         raise HTTPException(status_code=404, detail="Job not found")
++    record_audit(
++        action="cron.pause",
++        resource_type="cron_job",
++        request=request,
++        resource_id=job_id,
++        actor=identity,
++    )
+     return job
+ 
+ 
+ @app.post("/api/cron/jobs/{job_id}/resume")
+-async def resume_cron_job(job_id: str):
++async def resume_cron_job(job_id: str, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+     from cron.jobs import resume_job
+     job = resume_job(job_id)
+     if not job:
+         raise HTTPException(status_code=404, detail="Job not found")
++    record_audit(
++        action="cron.resume",
++        resource_type="cron_job",
++        request=request,
++        resource_id=job_id,
++        actor=identity,
++    )
+     return job
+ 
+ 
+ @app.post("/api/cron/jobs/{job_id}/trigger")
+-async def trigger_cron_job(job_id: str):
++async def trigger_cron_job(job_id: str, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+     from cron.jobs import trigger_job
+     job = trigger_job(job_id)
+     if not job:
+         raise HTTPException(status_code=404, detail="Job not found")
++    record_audit(
++        action="cron.trigger",
++        resource_type="cron_job",
++        request=request,
++        resource_id=job_id,
++        actor=identity,
++    )
+     return job
+ 
+ 
+ @app.delete("/api/cron/jobs/{job_id}")
+-async def delete_cron_job(job_id: str):
++async def delete_cron_job(job_id: str, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+     from cron.jobs import remove_job
+     if not remove_job(job_id):
+         raise HTTPException(status_code=404, detail="Job not found")
++    record_audit(
++        action="cron.delete",
++        resource_type="cron_job",
++        request=request,
++        resource_id=job_id,
++        actor=identity,
++    )
+     return {"ok": True}
+ 
+ 
+@@ -1884,7 +2189,8 @@ class SkillToggle(BaseModel):
+ 
+ 
+ @app.get("/api/skills")
+-async def get_skills():
++async def get_skills(request: Request):
++    await require_admin(request, _SESSION_TOKEN, "skills:view")
+     from tools.skills_tool import _find_all_skills
+     from hermes_cli.skills_config import get_disabled_skills
+     config = load_config()
+@@ -1896,7 +2202,8 @@ async def get_skills():
+ 
+ 
+ @app.put("/api/skills/toggle")
+-async def toggle_skill(body: SkillToggle):
++async def toggle_skill(body: SkillToggle, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "skills:edit")
+     from hermes_cli.skills_config import get_disabled_skills, save_disabled_skills
+     config = load_config()
+     disabled = get_disabled_skills(config)
+@@ -1905,11 +2212,20 @@ async def toggle_skill(body: SkillToggle):
+     else:
+         disabled.add(body.name)
+     save_disabled_skills(config, disabled)
++    record_audit(
++        action="skill.toggle",
++        resource_type="skill",
++        request=request,
++        resource_id=body.name,
++        detail={"enabled": body.enabled},
++        actor=identity,
++    )
+     return {"ok": True, "name": body.name, "enabled": body.enabled}
+ 
+ 
+ @app.get("/api/tools/toolsets")
+-async def get_toolsets():
++async def get_toolsets(request: Request):
++    await require_admin(request, _SESSION_TOKEN, "skills:view")
+     from hermes_cli.tools_config import (
+         _get_effective_configurable_toolsets,
+         _get_platform_tools,
+@@ -1950,7 +2266,8 @@ class RawConfigUpdate(BaseModel):
+ 
+ 
+ @app.get("/api/config/raw")
+-async def get_config_raw():
++async def get_config_raw(request: Request):
++    await require_admin(request, _SESSION_TOKEN, "config:view")
+     path = get_config_path()
+     if not path.exists():
+         return {"yaml": ""}
+@@ -1958,12 +2275,20 @@ async def get_config_raw():
+ 
+ 
+ @app.put("/api/config/raw")
+-async def update_config_raw(body: RawConfigUpdate):
++async def update_config_raw(body: RawConfigUpdate, request: Request):
++    identity = await require_admin(request, _SESSION_TOKEN, "config:edit")
+     try:
+         parsed = yaml.safe_load(body.yaml_text)
+         if not isinstance(parsed, dict):
+             raise HTTPException(status_code=400, detail="YAML must be a mapping")
+         save_config(parsed)
++        record_audit(
++            action="config.raw_update",
++            resource_type="config",
++            request=request,
++            detail={"top_level_keys": sorted(list(parsed.keys()))[:50]},
++            actor=identity,
++        )
+         return {"ok": True}
+     except yaml.YAMLError as e:
+         raise HTTPException(status_code=400, detail=f"Invalid YAML: {e}")
+@@ -1975,7 +2300,8 @@ async def update_config_raw(body: RawConfigUpdate):
+ 
+ 
+ @app.get("/api/analytics/usage")
+-async def get_usage_analytics(days: int = 30):
++async def get_usage_analytics(request: Request, days: int = 30):
++    await require_admin(request, _SESSION_TOKEN, "analytics:view")
+     from hermes_state import SessionDB
+     db = SessionDB()
+     try:
+@@ -2023,12 +2349,7 @@ async def get_usage_analytics(days: int = 30):
+ 
+ 
+ def mount_spa(application: FastAPI):
+-    """Mount the built SPA. Falls back to index.html for client-side routing.
+-
+-    The session token is injected into index.html via a ``<script>`` tag so
+-    the SPA can authenticate against protected API endpoints without a
+-    separate (unauthenticated) token-dispensing endpoint.
+-    """
++    """Mount the built SPA. Falls back to index.html for client-side routing."""
+     if not WEB_DIST.exists():
+         @application.get("/{full_path:path}")
+         async def no_frontend(full_path: str):
+@@ -2041,12 +2362,8 @@ def mount_spa(application: FastAPI):
+     _index_path = WEB_DIST / "index.html"
+ 
+     def _serve_index():
+-        """Return index.html with the session token injected."""
++        """Return index.html with no-store headers for the authenticated SPA."""
+         html = _index_path.read_text()
+-        token_script = (
+-            f'<script>window.__HERMES_SESSION_TOKEN__="{_SESSION_TOKEN}";</script>'
+-        )
+-        html = html.replace("</head>", f"{token_script}</head>", 1)
+         return HTMLResponse(
+             html,
+             headers={"Cache-Control": "no-store, no-cache, must-revalidate"},

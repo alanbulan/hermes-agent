@@ -6,6 +6,8 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch, MagicMock
 
+from hermes_state import SessionDB
+
 import pytest
 
 from hermes_cli.config import (
@@ -101,16 +103,25 @@ class TestWebServerEndpoints:
     """Test the FastAPI REST endpoints using Starlette TestClient."""
 
     @pytest.fixture(autouse=True)
-    def _setup_test_client(self):
+    def _setup_test_client(self, tmp_path, monkeypatch):
         """Create a TestClient — import is deferred to avoid requiring fastapi."""
         try:
             from starlette.testclient import TestClient
         except ImportError:
             pytest.skip("fastapi/starlette not installed")
 
+        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+
         from hermes_cli.web_server import app, _SESSION_TOKEN
         self.client = TestClient(app)
         self.client.headers["Authorization"] = f"Bearer {_SESSION_TOKEN}"
+
+        db = SessionDB()
+        try:
+            if db.admin_user_count() == 0:
+                db.create_admin_user("admin", "admin12345", role="platform_admin", display_name="Admin")
+        finally:
+            db.close()
 
     def test_get_status(self):
         resp = self.client.get("/api/status")
@@ -309,6 +320,483 @@ class TestWebServerEndpoints:
 
 
 # ---------------------------------------------------------------------------
+# Enterprise auth/admin/audit endpoint tests
+# ---------------------------------------------------------------------------
+
+
+class TestEnterpriseAuthAdminAudit:
+    """Focused coverage for enterprise auth, setup, admin user, roles, teams, and audit flows."""
+
+    @pytest.fixture(autouse=True)
+    def _setup(self, tmp_path, monkeypatch):
+        try:
+            from starlette.testclient import TestClient
+        except ImportError:
+            pytest.skip("fastapi/starlette not installed")
+
+        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+
+        from hermes_cli.enterprise_auth import AUTH_COOKIE_NAME
+        from hermes_cli.web_server import app
+
+        self.TestClient = TestClient
+        self.app = app
+        self.auth_cookie_name = AUTH_COOKIE_NAME
+        self.admin_password = "admin12345"
+
+    def _create_admin(self, username="admin", password=None, role="platform_admin", display_name="Admin"):
+        db = SessionDB()
+        try:
+            return db.create_admin_user(
+                username,
+                password or self.admin_password,
+                role=role,
+                display_name=display_name,
+            )
+        finally:
+            db.close()
+
+    def _login(self, client, username="admin", password=None, headers=None):
+        return client.post(
+            "/api/auth/login",
+            json={"username": username, "password": password or self.admin_password},
+            headers=headers,
+        )
+
+    def test_first_run_setup_creates_admin_and_session(self):
+        with self.TestClient(self.app) as client:
+            bootstrap = client.get("/api/auth/bootstrap")
+            assert bootstrap.status_code == 200
+            payload = bootstrap.json()
+            assert payload["setup_required"] is True
+            assert payload["initialized"] is False
+            assert payload["default_username"] == "admin"
+            assert payload["available_permissions"]
+            assert payload["available_roles"]
+            setup_token = payload["setup_token"]
+
+            pre_status = client.get("/api/auth/status")
+            assert pre_status.status_code == 200
+            assert pre_status.json() == {"authenticated": False, "setup_required": True}
+
+            setup_resp = client.post(
+                "/api/auth/setup",
+                json={
+                    "setup_token": setup_token,
+                    "username": "FoundingAdmin",
+                    "password": "super-secure-pass-123",
+                    "display_name": "Founding Admin",
+                },
+            )
+            assert setup_resp.status_code == 200
+            setup_data = setup_resp.json()
+            assert setup_data["ok"] is True
+            assert setup_data["user"]["username"] == "foundingadmin"
+            assert setup_data["user"]["role"] == "platform_admin"
+            assert setup_data["user"]["role_slugs"] == ["platform_admin"]
+            assert "roles:edit" in setup_data["user"]["permissions"]
+            assert client.cookies.get(self.auth_cookie_name)
+
+            post_bootstrap = client.get("/api/auth/bootstrap")
+            assert post_bootstrap.status_code == 200
+            assert post_bootstrap.json()["setup_required"] is False
+            assert "setup_token" not in post_bootstrap.json()
+
+        db = SessionDB()
+        try:
+            user = db.get_admin_user_by_username("foundingadmin")
+            assert user is not None
+            assert db.authenticate_admin("foundingadmin", "super-secure-pass-123") is not None
+            roles = db.list_user_roles(user["id"])
+            assert [role["slug"] for role in roles] == ["platform_admin"]
+            events = db.list_audit_events(limit=10)
+            assert any(event["action"] == "auth.setup_completed" for event in events)
+        finally:
+            db.close()
+
+    def test_login_blocked_until_setup_complete(self):
+        with self.TestClient(self.app) as client:
+            resp = self._login(client, password="anything")
+            assert resp.status_code == 409
+            assert "Initial setup is required" in resp.text
+
+    def test_cookie_login_status_and_logout_flow(self):
+        self._create_admin()
+
+        with self.TestClient(self.app) as client:
+            initial_status = client.get("/api/auth/status")
+            assert initial_status.status_code == 200
+            assert initial_status.json() == {"authenticated": False, "setup_required": False}
+
+            login_resp = self._login(
+                client,
+                headers={
+                    "x-forwarded-for": "198.51.100.10",
+                    "user-agent": "enterprise-test/1.0",
+                },
+            )
+            assert login_resp.status_code == 200
+            login_data = login_resp.json()
+            assert login_data["ok"] is True
+            assert login_data["user"]["username"] == "admin"
+            assert login_data["user"]["role"] == "platform_admin"
+            assert "role_assignments" in login_data["user"]
+
+            cookie_header = login_resp.headers.get("set-cookie", "")
+            assert f"{self.auth_cookie_name}=" in cookie_header
+            assert "httponly" in cookie_header.lower()
+            assert "samesite=lax" in cookie_header.lower()
+
+            token = client.cookies.get(self.auth_cookie_name)
+            assert token
+
+            authed_status = client.get("/api/auth/status")
+            assert authed_status.status_code == 200
+            authed_data = authed_status.json()
+            assert authed_data["authenticated"] is True
+            assert authed_data["setup_required"] is False
+            assert authed_data["user"]["username"] == "admin"
+            assert authed_data["user"]["role_slugs"] == ["platform_admin"]
+            assert "users:edit" in authed_data["permissions"]
+            assert "audit:view" in authed_data["permissions"]
+            assert "roles:edit" in authed_data["permissions"]
+            assert "teams:edit" in authed_data["permissions"]
+
+            db = SessionDB()
+            try:
+                session = db.get_auth_session(token)
+                assert session is not None
+                assert session["username"] == "admin"
+                assert session["created_ip"] == "198.51.100.10"
+                assert session["user_agent"] == "enterprise-test/1.0"
+                stored_admin = db.get_admin_user_by_username("admin")
+                assert stored_admin["last_login_at"] is not None
+            finally:
+                db.close()
+
+            logout_resp = client.post("/api/auth/logout")
+            assert logout_resp.status_code == 200
+            assert logout_resp.json() == {"ok": True}
+            assert client.cookies.get(self.auth_cookie_name) is None
+
+            final_status = client.get("/api/auth/status")
+            assert final_status.status_code == 200
+            assert final_status.json() == {"authenticated": False, "setup_required": False}
+
+            db = SessionDB()
+            try:
+                assert db.get_auth_session(token) is None
+                actions = [event["action"] for event in db.list_audit_events(limit=10)]
+                assert "auth.login" in actions
+                assert "auth.logout" in actions
+            finally:
+                db.close()
+
+    def test_login_failure_records_audit_event(self):
+        self._create_admin()
+
+        with self.TestClient(self.app) as client:
+            resp = self._login(
+                client,
+                password="wrong-password",
+                headers={"x-forwarded-for": "203.0.113.7"},
+            )
+            assert resp.status_code == 401
+            assert client.cookies.get(self.auth_cookie_name) is None
+
+        db = SessionDB()
+        try:
+            events = db.list_audit_events(limit=5)
+            assert events[0]["action"] == "auth.login_failed"
+            assert events[0]["detail"] == {"username": "admin"}
+            assert events[0]["actor_user_id"] is None
+            assert events[0]["ip_address"] == "203.0.113.7"
+        finally:
+            db.close()
+
+    def test_admin_user_creation_hides_password_hash_and_records_assignments(self):
+        admin_user = self._create_admin()
+
+        with self.TestClient(self.app) as client:
+            assert self._login(client).status_code == 200
+
+            resp = client.post(
+                "/api/admin/users",
+                json={
+                    "username": "OpsLead",
+                    "password": "ops-password-123",
+                    "role": "viewer",
+                },
+            )
+            assert resp.status_code == 200
+            data = resp.json()
+            assert data["ok"] is True
+            assert data["user"]["username"] == "opslead"
+            assert data["user"]["role"] == "viewer"
+            assert data["user"]["role_slugs"] == ["viewer"]
+            assert data["user"]["display_name"] == "OpsLead"
+            assert "password_hash" not in data["user"]
+
+            list_resp = client.get("/api/admin/users")
+            assert list_resp.status_code == 200
+            users_by_name = {item["username"]: item for item in list_resp.json()["items"]}
+            assert "opslead" in users_by_name
+            assert users_by_name["opslead"]["role_assignments"][0]["slug"] == "viewer"
+            assert "password_hash" not in users_by_name["opslead"]
+
+        db = SessionDB()
+        try:
+            stored_user = db.get_admin_user_by_username("opslead")
+            assert stored_user is not None
+            assert stored_user["password_hash"] != "ops-password-123"
+            assert db.authenticate_admin("opslead", "ops-password-123") is not None
+            roles = db.list_user_roles(stored_user["id"])
+            assert [role["slug"] for role in roles] == ["viewer"]
+
+            create_event = next(
+                event for event in db.list_audit_events(limit=10)
+                if event["action"] == "admin_user.create"
+            )
+            assert create_event["detail"] == {
+                "username": "opslead",
+                "role": "viewer",
+                "role_slugs": ["viewer"],
+            }
+            assert create_event["actor_user_id"] == admin_user["id"]
+        finally:
+            db.close()
+
+    def test_roles_and_team_management_endpoints_persist_relationships(self):
+        self._create_admin()
+
+        with self.TestClient(self.app) as client:
+            assert self._login(client).status_code == 200
+
+            create_role_resp = client.post(
+                "/api/admin/roles",
+                json={
+                    "name": "Incident Commander",
+                    "description": "Handles incidents",
+                    "permissions": ["logs:view", "teams:view", "audit:view"],
+                },
+            )
+            assert create_role_resp.status_code == 200
+            role = create_role_resp.json()["role"]
+            assert role["slug"] == "incident-commander"
+            assert role["permissions"] == ["audit:view", "logs:view", "teams:view"]
+
+            create_user_resp = client.post(
+                "/api/admin/users",
+                json={
+                    "username": "responder",
+                    "password": "responder-pass-123",
+                    "role": "viewer",
+                },
+            )
+            assert create_user_resp.status_code == 200
+            responder_id = create_user_resp.json()["user"]["id"]
+
+            assign_role_resp = client.post(
+                f"/api/admin/users/{responder_id}/roles",
+                json={"role_slug": "incident-commander", "set_as_primary": True},
+            )
+            assert assign_role_resp.status_code == 200
+            assigned_roles = assign_role_resp.json()["roles"]
+            assert {item["slug"] for item in assigned_roles} == {"viewer", "incident-commander"}
+            primary = next(item for item in assigned_roles if item["is_primary"])
+            assert primary["slug"] == "incident-commander"
+            assert set(assign_role_resp.json()["permissions"]) >= {"logs:view", "teams:view", "audit:view"}
+
+            list_roles_resp = client.get("/api/admin/roles")
+            assert list_roles_resp.status_code == 200
+            roles_by_slug = {item["slug"]: item for item in list_roles_resp.json()["items"]}
+            assert roles_by_slug["incident-commander"]["user_count"] == 1
+            assert "teams:edit" in list_roles_resp.json()["available_permissions"]
+
+            create_team_resp = client.post(
+                "/api/admin/teams",
+                json={"name": "Incident Response", "description": "Handles incidents"},
+            )
+            assert create_team_resp.status_code == 200
+            team_id = create_team_resp.json()["team"]["id"]
+            assert create_team_resp.json()["team"]["slug"] == "incident-response"
+
+            add_member_resp = client.post(
+                f"/api/admin/teams/{team_id}/members",
+                json={"user_id": responder_id, "membership_role": "lead"},
+            )
+            assert add_member_resp.status_code == 200
+            members = add_member_resp.json()["members"]
+            assert len(members) == 1
+            assert members[0]["membership_role"] == "lead"
+            assert members[0]["username"] == "responder"
+
+            teams_resp = client.get("/api/admin/teams")
+            assert teams_resp.status_code == 200
+            payload = teams_resp.json()
+            assert payload["items"][0]["member_count"] == 1
+            assert payload["items"][0]["members"][0]["username"] == "responder"
+            assert payload["available_roles"]
+            assert any(user["username"] == "responder" for user in payload["available_users"])
+
+            remove_role_resp = client.delete(f"/api/admin/users/{responder_id}/roles/viewer")
+            assert remove_role_resp.status_code == 200
+            assert [item["slug"] for item in remove_role_resp.json()["roles"]] == ["incident-commander"]
+
+            remove_member_resp = client.delete(f"/api/admin/teams/{team_id}/members/{responder_id}")
+            assert remove_member_resp.status_code == 200
+            assert remove_member_resp.json()["members"] == []
+
+        db = SessionDB()
+        try:
+            responder = db.get_admin_user_by_username("responder")
+            assert responder is not None
+            assert responder["role"] == "incident-commander"
+            assert [item["slug"] for item in db.list_user_roles(responder["id"])] == ["incident-commander"]
+            teams = db.list_teams()
+            assert teams[0]["members"] == []
+            actions = [event["action"] for event in db.list_audit_events(limit=20)]
+            for action in ["role.create", "user_role.assign", "team.create", "team_member.add", "team_member.remove"]:
+                assert action in actions
+        finally:
+            db.close()
+
+    def test_audit_event_listing_returns_actor_details_and_limit(self):
+        admin_user = self._create_admin()
+        db = SessionDB()
+        try:
+            session = db.create_auth_session(user_id=admin_user["id"])
+            older = db.record_audit_event(
+                action="admin_user.create",
+                resource_type="admin_user",
+                resource_id="user-1",
+                detail={"index": 1},
+                actor_user_id=admin_user["id"],
+                ip_address="198.51.100.1",
+            )
+            newer = db.record_audit_event(
+                action="auth.login_failed",
+                resource_type="auth_session",
+                resource_id="session-2",
+                detail={"index": 2},
+                actor_user_id=None,
+                ip_address="198.51.100.2",
+            )
+        finally:
+            db.close()
+
+        with self.TestClient(self.app) as client:
+            client.cookies.set(self.auth_cookie_name, session["token"])
+
+            limited_resp = client.get("/api/audit/events?limit=1")
+            assert limited_resp.status_code == 200
+            limited_items = limited_resp.json()["items"]
+            assert len(limited_items) == 1
+            assert limited_items[0]["id"] == newer["id"]
+            assert limited_items[0]["action"] == "auth.login_failed"
+            assert limited_items[0]["detail"] == {"index": 2}
+            assert limited_items[0]["actor_username"] is None
+
+            full_resp = client.get("/api/audit/events?limit=10")
+            assert full_resp.status_code == 200
+            items_by_id = {item["id"]: item for item in full_resp.json()["items"]}
+            assert items_by_id[older["id"]]["actor_username"] == "admin"
+            assert items_by_id[older["id"]]["actor_display_name"] == admin_user["display_name"]
+            assert items_by_id[older["id"]]["detail"] == {"index": 1}
+
+    def test_viewer_cookie_cannot_manage_users_roles_teams_or_read_audit_events(self):
+        self._create_admin()
+        db = SessionDB()
+        try:
+            viewer = db.create_admin_user(
+                "viewer1",
+                "viewer-pass-123",
+                role="viewer",
+                display_name="Viewer One",
+            )
+            team = db.create_team("Read Only Team")
+            session = db.create_auth_session(user_id=viewer["id"])
+        finally:
+            db.close()
+
+        with self.TestClient(self.app) as client:
+            client.cookies.set(self.auth_cookie_name, session["token"])
+
+            create_resp = client.post(
+                "/api/admin/users",
+                json={
+                    "username": "blocked-user",
+                    "password": "blocked-pass-123",
+                    "role": "viewer",
+                },
+            )
+            assert create_resp.status_code == 403
+
+            audit_resp = client.get("/api/audit/events")
+            assert audit_resp.status_code == 403
+
+            role_resp = client.get("/api/admin/roles")
+            assert role_resp.status_code == 403
+
+            token_resp = client.post(
+                "/api/admin/api-tokens",
+                json={"name": "blocked", "scopes": ["logs:view"]},
+            )
+            assert token_resp.status_code == 403
+
+            team_resp = client.post(
+                f"/api/admin/teams/{team['id']}/members",
+                json={"user_id": viewer["id"]},
+            )
+            assert team_resp.status_code == 403
+
+    def test_api_token_lifecycle_endpoints(self):
+        admin_user = self._create_admin()
+
+        with self.TestClient(self.app) as client:
+            assert self._login(client).status_code == 200
+
+            create_resp = client.post(
+                "/api/admin/api-tokens",
+                json={
+                    "name": "CI access",
+                    "description": "Token for CI checks",
+                    "scopes": ["config:view", "logs:view"],
+                },
+            )
+            assert create_resp.status_code == 200
+            payload = create_resp.json()
+            assert payload["ok"] is True
+            token = payload["token"]
+            assert token["name"] == "CI access"
+            assert token["token"].startswith("ha_")
+            assert token["created_by_username"] == admin_user["username"]
+            assert token["scopes"] == ["config:view", "logs:view"]
+
+            list_resp = client.get("/api/admin/api-tokens")
+            assert list_resp.status_code == 200
+            items = list_resp.json()["items"]
+            assert items[0]["name"] == "CI access"
+            assert "token" not in items[0]
+
+            revoke_resp = client.delete(f"/api/admin/api-tokens/{token['id']}")
+            assert revoke_resp.status_code == 200
+            assert revoke_resp.json() == {"ok": True}
+
+        db = SessionDB()
+        try:
+            stored = db.list_api_tokens()
+            assert stored[0]["revoked_at"] is not None
+            assert stored[0]["is_active"] is False
+            assert db.get_api_token_by_secret(token["token"]) is None
+            actions = [event["action"] for event in db.list_audit_events(limit=20)]
+            assert "api_token.create" in actions
+            assert "api_token.revoke" in actions
+        finally:
+            db.close()
+
+
+# ---------------------------------------------------------------------------
 # _build_schema_from_config tests
 # ---------------------------------------------------------------------------
 
@@ -378,14 +866,22 @@ class TestConfigRoundTrip:
     """Verify config survives GET → edit → PUT without data loss."""
 
     @pytest.fixture(autouse=True)
-    def _setup(self):
+    def _setup(self, tmp_path, monkeypatch):
         try:
             from starlette.testclient import TestClient
         except ImportError:
             pytest.skip("fastapi/starlette not installed")
+        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
         from hermes_cli.web_server import app, _SESSION_TOKEN
         self.client = TestClient(app)
         self.client.headers["Authorization"] = f"Bearer {_SESSION_TOKEN}"
+
+        db = SessionDB()
+        try:
+            if db.admin_user_count() == 0:
+                db.create_admin_user("admin", "admin12345", role="platform_admin", display_name="Admin")
+        finally:
+            db.close()
 
     def test_get_config_no_internal_keys(self):
         """GET /api/config should not expose _config_version or _model_meta."""
@@ -511,14 +1007,22 @@ class TestNewEndpoints:
     """Tests for session detail, logs, cron, skills, tools, raw config, analytics."""
 
     @pytest.fixture(autouse=True)
-    def _setup(self):
+    def _setup(self, tmp_path, monkeypatch):
         try:
             from starlette.testclient import TestClient
         except ImportError:
             pytest.skip("fastapi/starlette not installed")
+        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
         from hermes_cli.web_server import app, _SESSION_TOKEN
         self.client = TestClient(app)
         self.client.headers["Authorization"] = f"Bearer {_SESSION_TOKEN}"
+
+        db = SessionDB()
+        try:
+            if db.admin_user_count() == 0:
+                db.create_admin_user("admin", "admin12345", role="platform_admin", display_name="Admin")
+        finally:
+            db.close()
 
     def test_get_logs_default(self):
         resp = self.client.get("/api/logs")
@@ -863,11 +1367,12 @@ class TestModelInfoEndpoint:
     """Tests for GET /api/model/info endpoint."""
 
     @pytest.fixture(autouse=True)
-    def _setup(self):
+    def _setup(self, tmp_path, monkeypatch):
         try:
             from starlette.testclient import TestClient
         except ImportError:
             pytest.skip("fastapi/starlette not installed")
+        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
         from hermes_cli.web_server import app
         self.client = TestClient(app)
 
@@ -1092,15 +1597,23 @@ class TestStatusRemoteGateway:
     """Tests for /api/status with remote gateway health fallback."""
 
     @pytest.fixture(autouse=True)
-    def _setup_test_client(self):
+    def _setup_test_client(self, tmp_path, monkeypatch):
         try:
             from starlette.testclient import TestClient
         except ImportError:
             pytest.skip("fastapi/starlette not installed")
 
+        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
         from hermes_cli.web_server import app, _SESSION_TOKEN
         self.client = TestClient(app)
         self.client.headers["Authorization"] = f"Bearer {_SESSION_TOKEN}"
+
+        db = SessionDB()
+        try:
+            if db.admin_user_count() == 0:
+                db.create_admin_user("admin", "admin12345", role="platform_admin", display_name="Admin")
+        finally:
+            db.close()
 
     def test_status_falls_back_to_remote_probe(self, monkeypatch):
         """When local PID check fails and remote probe succeeds, gateway shows running."""

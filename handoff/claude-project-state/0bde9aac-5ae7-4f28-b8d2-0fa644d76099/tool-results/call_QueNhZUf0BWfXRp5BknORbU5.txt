@@ -1,0 +1,202 @@
+MacVdesktop/src/domain/telemetry/summary.test.ts:8:    name: 'CPU Cluster',
+MacVdesktop/src/domain/telemetry/summary.test.ts:9:    summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:10:    status: 'healthy',
+MacVdesktop/src/domain/telemetry/summary.test.ts:26:        metric: {
+MacVdesktop/src/domain/telemetry/summary.test.ts:43:  it('returns richer real-telemetry detail lines for live modules', () => {
+MacVdesktop/src/domain/telemetry/summary.test.ts:48:        'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:62:        status: 'unavailable',
+MacVdesktop/src/domain/telemetry/summary.test.ts:67:          reason: 'GPU activity telemetry requires a Metal counter collector.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:77:        'GPU activity telemetry requires a Metal counter collector.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:84:  it('marks stale live secondary metrics as cached host telemetry in detail lines', () => {
+MacVdesktop/src/domain/telemetry/summary.test.ts:91:            metric: {
+MacVdesktop/src/domain/telemetry/layout.ts:24:    status: 'unavailable',
+MacVdesktop/src/domain/telemetry/layout.ts:33:export const telemetryChamberLayout = {
+MacVdesktop/src/domain/telemetry/layout.ts:41:  createUnavailableModule('cpu-cluster', 'CPU 簇', '需要 Tauri 桌面宿主才能提供实时处理器遥测。', 0, 0),
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:2:import { createTelemetryProvider } from '../../integrations/telemetry/provider'
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:6:  it('marks mac-only telemetry modules as unavailable in browser mode', () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:14:      name: 'CPU 簇',
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:16:      status: 'unavailable',
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:28:      status: 'unavailable',
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:36:  it('adds truthful browser-fallback metadata to unavailable metrics', () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:58:describe('browser telemetry module coverage', () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:59:  it('exposes the full truthful telemetry module layout', () => {
+MacVdesktop/src/domain/telemetry/types.ts:25:  state: 'loading'
+MacVdesktop/src/domain/telemetry/types.ts:35:  state: 'error'
+MacVdesktop/src/domain/telemetry/types.ts:52:  metric: TelemetryMetric
+MacVdesktop/src/domain/telemetry/types.ts:65:  status: TelemetryModuleStatus
+MacVdesktop/src/domain/telemetry/summary.ts:26:  statusLabel: string
+MacVdesktop/src/domain/telemetry/summary.ts:30:function formatMetricValue(metric: TelemetryMetric): string {
+MacVdesktop/src/domain/telemetry/summary.ts:31:  if (metric.state === 'live') {
+MacVdesktop/src/domain/telemetry/summary.ts:32:    return metric.value
+MacVdesktop/src/domain/telemetry/summary.ts:35:  if (metric.state === 'loading') {
+MacVdesktop/src/domain/telemetry/summary.ts:39:  if (metric.state === 'error') {
+MacVdesktop/src/domain/telemetry/summary.ts:47:  const unavailableModuleCount = snapshot.modules.filter((module) => module.status === 'unavailable').length
+MacVdesktop/src/domain/telemetry/summary.ts:48:  const loadingModuleCount = snapshot.modules.filter((module) => module.primaryMetric.state === 'loading').length
+MacVdesktop/src/domain/telemetry/summary.ts:50:  const allLoading = loadingModuleCount === snapshot.modules.length && snapshot.modules.length > 0
+MacVdesktop/src/domain/telemetry/summary.ts:63:    statusLabel: allLoading
+MacVdesktop/src/domain/telemetry/summary.ts:82:  if (module.primaryMetric.state === 'loading') {
+MacVdesktop/src/domain/telemetry/summary.ts:94:  if (module.primaryMetric.state === 'error') {
+MacVdesktop/src/domain/telemetry/summary.ts:101:      ...module.secondaryMetrics.map((metric) => {
+MacVdesktop/src/domain/telemetry/summary.ts:102:        if (metric.metric.state === 'live') {
+MacVdesktop/src/domain/telemetry/summary.ts:103:          const freshnessSuffix = metric.metric.freshness === 'stale' ? ' · 缓存' : ' · 实时'
+MacVdesktop/src/domain/telemetry/summary.ts:104:          return `${metric.label}: ${metric.metric.value} · ${metric.metric.source}${freshnessSuffix}`
+MacVdesktop/src/domain/telemetry/summary.ts:107:        return `${metric.label}: ${formatMetricValue(metric.metric)} · ${metric.metric.source}`
+MacVdesktop/src/domain/telemetry/history.test.ts:19:  it('records a new live numeric sample for a module metric', () => {
+MacVdesktop/src/domain/telemetry/history.test.ts:25:        metricId: 'primary',
+MacVdesktop/src/domain/telemetry/history.test.ts:34:  it('ignores metrics that are not live numeric samples', () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.ts:12:      secondaryMetrics: module.secondaryMetrics.map((metric) => ({
+MacVdesktop/src/domain/telemetry/browserSnapshot.ts:13:        ...metric,
+MacVdesktop/src/domain/telemetry/browserSnapshot.ts:14:        metric: { ...metric.metric },
+MacVdesktop/src/domain/telemetry/history.ts:9:  metricId: string,
+MacVdesktop/src/domain/telemetry/history.ts:10:  metric: TelemetryMetric,
+MacVdesktop/src/domain/telemetry/history.ts:12:  if (metric.state !== 'live' || metric.numericValue === undefined) {
+MacVdesktop/src/domain/telemetry/history.ts:16:  const historyKey = `${moduleId}:${metricId}`
+MacVdesktop/src/domain/telemetry/history.ts:19:  if (currentSamples[currentSamples.length - 1]?.updatedAt === metric.updatedAt) {
+MacVdesktop/src/domain/telemetry/history.ts:27:      metricId,
+MacVdesktop/src/domain/telemetry/history.ts:28:      value: metric.value,
+MacVdesktop/src/domain/telemetry/history.ts:29:      numericValue: metric.numericValue,
+MacVdesktop/src/domain/telemetry/history.ts:30:      updatedAt: metric.updatedAt,
+MacVdesktop/src/domain/telemetry/history.ts:31:      freshness: metric.freshness,
+MacVdesktop/src/lib/inspectionAgents.test.ts:7:    name: 'CPU Cluster',
+MacVdesktop/src/lib/inspectionAgents.test.ts:8:    summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/lib/inspectionAgents.test.ts:9:    status: 'healthy' as const,
+MacVdesktop/src/lib/inspectionAgents.test.ts:27:  it('moves patrol agents across phases for the same telemetry module', () => {
+MacVdesktop/src/lib/inspectionAgents.test.ts:34:    expect(third.status).toBe('working')
+MacVdesktop/src/lib/inspectionAgents.test.ts:37:  it('derives richer action detail from live module telemetry', () => {
+MacVdesktop/src/lib/inspectionAgents.test.ts:40:    expect(first.task).toBe('巡检 CPU Cluster')
+MacVdesktop/src/lib/inspectionAgents.test.ts:59:    expect(phaseZero.status).toBe('idle')
+MacVdesktop/src/lib/inspectionAgents.test.ts:60:    expect(phaseFour.status).toBe('working')
+MacVdesktop/src/lib/inspectionAgents.ts:1:import { telemetryChamberLayout } from '../domain/telemetry/layout'
+MacVdesktop/src/lib/inspectionAgents.ts:31:  if (module.primaryMetric.state === 'loading') {
+MacVdesktop/src/lib/inspectionAgents.ts:51:  if (module.primaryMetric.state === 'loading') {
+MacVdesktop/src/lib/inspectionAgents.ts:55:  if (module.primaryMetric.state === 'error') {
+MacVdesktop/src/lib/inspectionAgents.ts:62:function getStatus(module: DashboardModule, phase: number): InspectionAgent['status'] {
+MacVdesktop/src/lib/inspectionAgents.ts:63:  if (module.primaryMetric.state === 'loading') {
+MacVdesktop/src/lib/inspectionAgents.ts:67:  if (module.status === 'warning' || module.status === 'critical') {
+MacVdesktop/src/lib/inspectionAgents.ts:93:      x: telemetryChamberLayout.anchorX + module.x * telemetryChamberLayout.spacing + patrolStep.x + spreadX,
+MacVdesktop/src/lib/inspectionAgents.ts:94:      y: telemetryChamberLayout.anchorY + module.y * telemetryChamberLayout.spacing + patrolStep.y + spreadY,
+MacVdesktop/src/lib/inspectionAgents.ts:95:      status: getStatus(module, phase),
+MacVdesktop/src/hooks/useTelemetry.ts:2:import { createBrowserTelemetrySnapshot } from '../domain/telemetry/browserSnapshot'
+MacVdesktop/src/hooks/useTelemetry.ts:3:import { appendMetricHistory } from '../domain/telemetry/history'
+MacVdesktop/src/hooks/useTelemetry.ts:4:import type { TelemetrySnapshot } from '../domain/telemetry/types'
+MacVdesktop/src/hooks/useTelemetry.ts:5:import { createTelemetryProvider } from '../integrations/telemetry/provider'
+MacVdesktop/src/hooks/useTelemetry.ts:24:      status: 'warning',
+MacVdesktop/src/hooks/useTelemetry.ts:27:        state: 'loading',
+MacVdesktop/src/hooks/useTelemetry.ts:42:    status: initialSnapshot.runtime.kind === 'browser' ? 'ready' : 'loading',
+MacVdesktop/src/hooks/useTelemetry.ts:43:    error: null,
+MacVdesktop/src/hooks/useTelemetry.ts:72:            status: 'ready',
+MacVdesktop/src/hooks/useTelemetry.ts:73:            error: null,
+MacVdesktop/src/hooks/useTelemetry.ts:79:      } catch (error) {
+MacVdesktop/src/hooks/useTelemetry.ts:84:        const message = error instanceof Error ? error.message : 'Failed to load telemetry snapshot'
+MacVdesktop/src/hooks/useTelemetry.ts:89:          status: 'error',
+MacVdesktop/src/hooks/useTelemetry.ts:90:          error: message,
+MacVdesktop/src/hooks/useSimulation.ts:6:  status: 'online' | 'offline' | 'high-load';
+MacVdesktop/src/hooks/useSimulation.ts:24:  status: 'idle' | 'moving' | 'working';
+MacVdesktop/src/hooks/useSimulation.ts:45:      status: isHighLoad ? 'high-load' : 'online',
+MacVdesktop/src/hooks/useSimulation.ts:60:  { id: 'agent-1', name: 'kernel_task', task: '内核线程调度', role: 'admin', x: 9.5, y: 9.5, targetX: 13.5, targetY: 9.5, status: 'idle' },
+MacVdesktop/src/hooks/useSimulation.ts:61:  { id: 'agent-2', name: 'WindowServer', task: 'UI 渲染合成', role: 'engineer', x: 15.5, y: 11.5, targetX: 15.5, targetY: 15.5, status: 'idle' },
+MacVdesktop/src/hooks/useSimulation.ts:62:  { id: 'agent-3', name: 'sysmond', task: '系统性能监控', role: 'security', x: 11.5, y: 15.5, targetX: 9.5, targetY: 15.5, status: 'idle' },
+MacVdesktop/src/hooks/useSimulation.ts:63:  { id: 'agent-4', name: 'coreml_daemon', task: 'CoreML 推理加速', role: 'courier', x: 17.5, y: 9.5, targetX: 17.5, targetY: 11.5, status: 'idle' },
+MacVdesktop/src/hooks/useSimulation.ts:64:  { id: 'agent-5', name: 'VTDecoder', task: '视频硬件解码', role: 'courier', x: 11.5, y: 11.5, targetX: 13.5, targetY: 9.5, status: 'idle' },
+MacVdesktop/src/hooks/useSimulation.ts:71:  // Simulate server metrics changing
+MacVdesktop/src/hooks/useSimulation.ts:75:        if (server.status === 'offline') return server;
+MacVdesktop/src/hooks/useSimulation.ts:85:        let newStatus = server.status;
+MacVdesktop/src/hooks/useSimulation.ts:97:          status: newStatus,
+MacVdesktop/src/hooks/useSimulation.ts:117:              status: 'moving'
+MacVdesktop/src/hooks/useSimulation.ts:120:            return { ...agent, status: Math.random() > 0.5 ? 'working' : 'idle' };
+MacVdesktop/src/hooks/useSimulation.ts:137:          status: 'moving'
+MacVdesktop/src/components/ServerRack.tsx:3:import { telemetryChamberLayout } from '../domain/telemetry/layout'
+MacVdesktop/src/components/ServerRack.tsx:12:function getStatusStyles(status: DashboardModule['status']) {
+MacVdesktop/src/components/ServerRack.tsx:13:  if (status === 'critical') {
+MacVdesktop/src/components/ServerRack.tsx:23:  if (status === 'warning') {
+MacVdesktop/src/components/ServerRack.tsx:33:  if (status === 'unavailable') {
+MacVdesktop/src/components/ServerRack.tsx:68:      glowClass: module.status === 'critical' ? 'shadow-[0_0_20px_rgba(236,72,153,0.45)]' : module.status === 'warning' ? 'shadow-[0_0_20px_rgba(245,158,11,0.35)]' : 'shadow-[0_0_20px_rgba(34,211,238,0.3)]',
+MacVdesktop/src/components/ServerRack.tsx:69:      borderClass: module.status === 'critical' ? 'border-pink-500/40' : module.status === 'warning' ? 'border-amber-400/40' : 'border-cyan-400/40',
+MacVdesktop/src/components/ServerRack.tsx:73:  if (module.primaryMetric.state === 'loading') {
+MacVdesktop/src/components/ServerRack.tsx:89:  const styles = getStatusStyles(module.status)
+MacVdesktop/src/components/ServerRack.tsx:91:  const telemetryAccent = getTelemetryAccent(module)
+MacVdesktop/src/components/ServerRack.tsx:98:        left: `${(telemetryChamberLayout.anchorX + module.x * telemetryChamberLayout.spacing) * telemetryChamberLayout.pixelUnit}px`,
+MacVdesktop/src/components/ServerRack.tsx:99:        top: `${(telemetryChamberLayout.anchorY + module.y * telemetryChamberLayout.spacing) * telemetryChamberLayout.pixelUnit}px`,
+MacVdesktop/src/components/ServerRack.tsx:106:          : Math.floor((telemetryChamberLayout.anchorY + module.y * telemetryChamberLayout.spacing) * telemetryChamberLayout.pixelUnit + 68),
+MacVdesktop/src/components/ServerRack.tsx:109:      aria-label={`Select telemetry module ${module.name}`}
+MacVdesktop/src/components/ServerRack.tsx:113:          <span className="text-[9px] font-tech text-white/90 tracking-wider block truncate px-1">{module.name}</span>
+MacVdesktop/src/components/ServerRack.tsx:119:          <div className={`${styles.icon} ${module.status === 'healthy' ? 'drop-shadow-[0_0_5px_currentColor]' : ''}`}>
+MacVdesktop/src/components/ServerRack.tsx:123:          <div className="mt-2 text-[8px] font-tech tracking-[0.2em] text-center text-white/70 uppercase">
+MacVdesktop/src/components/ServerRack.tsx:124:            {module.primaryMetric.state === 'loading'
+MacVdesktop/src/components/ServerRack.tsx:126:              : module.status === 'unavailable'
+MacVdesktop/src/components/ServerRack.tsx:133:          <div className={`h-full rounded-md border ${telemetryAccent.borderClass} bg-black/60 flex items-center justify-center ${telemetryAccent.glowClass}`}>
+MacVdesktop/src/components/ServerRack.tsx:134:            <span className="text-[8px] font-mono tracking-[0.2em] text-white/75 uppercase">{telemetryAccent.label}</span>
+MacVdesktop/src/components/MetricsPanel.tsx:3:import type { TelemetryMetric } from '../domain/telemetry/types'
+MacVdesktop/src/components/MetricsPanel.tsx:22:function formatPrimaryMetric(metric: TelemetryMetric): MetricDisplay {
+MacVdesktop/src/components/MetricsPanel.tsx:23:  if (metric.state === 'live') {
+MacVdesktop/src/components/MetricsPanel.tsx:24:    const value = metric.value
+MacVdesktop/src/components/MetricsPanel.tsx:25:    const description = metric.freshness === 'fresh' ? '真实宿主遥测读数' : '真实宿主遥测读数（缓存，可能已过期）'
+MacVdesktop/src/components/MetricsPanel.tsx:36:  if (metric.state === 'loading') {
+MacVdesktop/src/components/MetricsPanel.tsx:40:      description: metric.reason ?? '遥测加载中',
+MacVdesktop/src/components/MetricsPanel.tsx:46:  if (metric.state === 'error') {
+MacVdesktop/src/components/MetricsPanel.tsx:50:      description: metric.reason,
+MacVdesktop/src/components/MetricsPanel.tsx:59:    description: metric.reason,
+MacVdesktop/src/components/MetricsPanel.tsx:65:function formatSecondaryMetric(metric: TelemetryMetric, label: string): MetricDisplay {
+MacVdesktop/src/components/MetricsPanel.tsx:66:  if (metric.state === 'live') {
+MacVdesktop/src/components/MetricsPanel.tsx:67:    const freshnessDescription = metric.freshness === 'stale' ? '来源：tauri-host（缓存样本）' : `来源：${metric.source}`
+MacVdesktop/src/components/MetricsPanel.tsx:71:      value: metric.value,
+MacVdesktop/src/components/MetricsPanel.tsx:80:    value: metric.state === 'error' ? '错误' : metric.state === 'loading' ? '加载中' : '不可用',
+MacVdesktop/src/components/MetricsPanel.tsx:81:    description: 'reason' in metric && metric.reason ? metric.reason : `来源：${metric.source}`,
+MacVdesktop/src/components/MetricsPanel.tsx:82:    colorClass: metric.state === 'error' ? 'text-pink-400' : metric.state === 'loading' ? 'text-amber-300' : 'text-gray-300',
+MacVdesktop/src/components/MetricsPanel.tsx:83:    icon: metric.state === 'error' ? CircleAlert : metric.state === 'loading' ? Activity : Info,
+MacVdesktop/src/components/MetricsPanel.tsx:97:        <p className="text-center tracking-widest text-sm font-tech">
+MacVdesktop/src/components/MetricsPanel.tsx:109:  const secondaryMetrics = module.secondaryMetrics.map((metric) =>
+MacVdesktop/src/components/MetricsPanel.tsx:110:    formatSecondaryMetric(metric.metric, metric.label),
+MacVdesktop/src/components/MetricsPanel.tsx:117:      <h2 className="text-2xl mb-2 text-cyan-300 font-tech tracking-widest">{module.name}</h2>
+MacVdesktop/src/components/MetricsPanel.tsx:119:      <div className="flex items-center space-x-2 mb-8 text-sm font-tech tracking-wider">
+MacVdesktop/src/components/MetricsPanel.tsx:121:        <span className={module.status === 'healthy' ? 'text-cyan-400 text-glow' : module.status === 'warning' ? 'text-amber-300' : module.status === 'critical' ? 'text-pink-400' : 'text-gray-300'}>
+MacVdesktop/src/components/MetricsPanel.tsx:122:          ● {module.status === 'healthy' ? '健康' : module.status === 'warning' ? '警告' : module.status === 'critical' ? '严重' : '不可用'}
+MacVdesktop/src/components/MetricsPanel.tsx:128:          <h3 className="text-xs text-cyan-500/80 mb-4 font-tech tracking-widest uppercase">主遥测</h3>
+MacVdesktop/src/components/MetricsPanel.tsx:131:              <div className="flex items-center space-x-2 text-xs tracking-widest text-gray-300 uppercase font-tech">
+MacVdesktop/src/components/MetricsPanel.tsx:144:          <h3 className="text-xs text-cyan-500/80 mb-4 font-tech tracking-widest uppercase">遥测摘要</h3>
+MacVdesktop/src/components/MetricsPanel.tsx:148:              secondaryMetrics.map((metric) => (
+MacVdesktop/src/components/MetricsPanel.tsx:149:                <div key={`${module.id}-${metric.label}`} className="flex items-start justify-between gap-3 border-t border-white/5 pt-3 first:border-t-0 first:pt-0">
+MacVdesktop/src/components/MetricsPanel.tsx:151:                    <div className="text-xs uppercase tracking-[0.2em] text-cyan-500/80 font-tech">{metric.label}</div>
+MacVdesktop/src/components/MetricsPanel.tsx:152:                    <p className="mt-1 text-xs text-gray-400">{metric.description}</p>
+MacVdesktop/src/components/MetricsPanel.tsx:154:                  <div className={`font-mono ${metric.colorClass}`}>{metric.value}</div>
+MacVdesktop/src/components/MetricsPanel.tsx:160:            {helperMessage && module.status === 'unavailable' ? (
+MacVdesktop/src/components/MetricsPanel.tsx:162:                <div className="text-xs uppercase tracking-[0.2em] text-cyan-500/80 font-tech">高权限宿主遥测</div>
+MacVdesktop/src/components/MetricsPanel.tsx:177:                <div className="text-xs uppercase tracking-[0.2em] text-cyan-500/80 font-tech">宿主告警</div>
+MacVdesktop/src/components/MetricsPanel.tsx:192:          <h3 className="text-xs text-cyan-500/80 mb-3 font-tech tracking-widest uppercase flex items-center space-x-2">
+MacVdesktop/src/components/MetricsPanel.tsx:198:            <div className="opacity-70">&gt; 上报状态：{module.status === 'healthy' ? '健康' : module.status === 'warning' ? '警告' : module.status === 'critical' ? '严重' : '不可用'}</div>
+MacVdesktop/src/components/Agent.test.tsx:3:import { telemetryChamberLayout } from '../domain/telemetry/layout'
+MacVdesktop/src/components/Agent.test.tsx:10:    expect(position).toEqual({ x: 10 * telemetryChamberLayout.pixelUnit, y: 10 * telemetryChamberLayout.pixelUnit })
+MacVdesktop/src/components/Agent.test.tsx:13:  it('shows richer working-state action copy for live telemetry modules', () => {
+MacVdesktop/src/components/Agent.test.tsx:18:          name: 'CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:19:          task: '巡检 CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:23:          status: 'working',
+MacVdesktop/src/components/Agent.test.tsx:29:    expect(screen.getByText('巡检 CPU Cluster')).toBeTruthy()
+MacVdesktop/src/components/Agent.test.tsx:44:            status: 'working',
+MacVdesktop/src/components/Agent.test.tsx:51:            name: 'CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:52:            task: '复核 CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:56:            status: 'idle',
+MacVdesktop/src/components/Agent.test.tsx:64:    expect(screen.getByText('复核 CPU Cluster')).toBeTruthy()
+MacVdesktop/src/components/Agent.test.tsx:74:          name: 'CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:75:          task: '巡检 CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:79:          status: 'moving',
+MacVdesktop/src/components/MetricsPanel.test.tsx:9:    metricId: 'primary',
+MacVdesktop/src/components/MetricsPanel.test.tsx:17:    metricId: 'primary',
+MacVdesktop/src/components/MetricsPanel.test.tsx:25:    metricId: 'primary',
+MacVdesktop/src/components/MetricsPanel.test.tsx:38:  it('renders Chinese unavailable metric reasons', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:46:          status: 'unavailable',
+MacVdesktop/src/components/MetricsPanel.test.tsx:64:  it('renders live secondary metrics and alerts for native telemetry', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:70:          name: 'CPU Cluster',
+MacVdesktop/src/components/MetricsPanel.test.tsx:71:          summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:72:          status: 'warning',
+MacVdesktop/src/components/MetricsPanel.test.tsx:88:              metric: {
+MacVdesktop/src/components/MetricsPanel.test.tsx:103:              message: 'CPU usage is above the warning threshold.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:112:    expect(screen.getByText('CPU usage is above the warning threshold.')).toBeTruthy()
+MacVdesktop/src/components/MetricsPanel.test.tsx:115:  it('renders GPU power as secondary telemetry while GPU activity stays unavailable', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:122:          summary: 'GPU activity is unavailable, but GPU power was sampled from powermetrics SMC output.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:123:          status: 'unavailable',
+MacVdesktop/src/components/MetricsPanel.test.tsx:128:            reason: 'GPU activity telemetry requires a Metal counter collector.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:135:              metric: {
+MacVdesktop/src/components/MetricsPanel.test.tsx:154:    expect(screen.getByText('GPU activity telemetry requires a Metal counter collector.')).toBeTruthy()
+MacVdesktop/src/components/MetricsPanel.test.tsx:157:  it('renders stale live metrics as cached host telemetry', () => {
+
+[Showing results with pagination = limit: 200]

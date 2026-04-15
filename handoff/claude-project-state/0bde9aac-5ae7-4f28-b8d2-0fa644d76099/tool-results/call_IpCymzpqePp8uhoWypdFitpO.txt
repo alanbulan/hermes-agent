@@ -1,0 +1,202 @@
+MacVdesktop/src-tauri/src/lib.rs:8:#[tauri::command]
+MacVdesktop/src-tauri/src/lib.rs:13:#[tauri::command]
+MacVdesktop/src-tauri/src/lib.rs:18:#[tauri::command]
+MacVdesktop/src-tauri/src/helper_manager.rs:3:use std::process::Command;
+MacVdesktop/src-tauri/src/helper_manager.rs:5:fn helper_process_running() -> bool {
+MacVdesktop/src-tauri/src/helper_manager.rs:28:                let state = if helper_process_running() { "running" } else { "stale" };
+MacVdesktop/src-tauri/src/helper_manager.rs:42:    if helper_process_running() {
+MacVdesktop/src-tauri/src/helper_manager.rs:58:    let command = format!(
+MacVdesktop/src-tauri/src/helper_manager.rs:68:            &format!("do shell script {} with administrator privileges", serde_json::to_string(&command).map_err(|_| "无法构造授权命令。".to_string())?),
+MacVdesktop/src-tauri/src/helper_manager.rs:81:    let command = "pkill -f 'powermetrics_helper.py|npm run powermetrics:helper' || true";
+MacVdesktop/src-tauri/src/helper_manager.rs:85:            &format!("do shell script {} with administrator privileges", serde_json::to_string(command).map_err(|_| "无法构造停止命令。".to_string())?),
+MacVdesktop/src-tauri/src/telemetry.rs:10:use std::process::Command;
+MacVdesktop/src-tauri/src/telemetry.rs:17:    c_void, host_processor_info, host_statistics64, integer_t, mach_msg_type_number_t,
+MacVdesktop/src-tauri/src/telemetry.rs:18:    natural_t, processor_info_array_t, size_t, sysctlbyname, vm_deallocate, xsw_usage,
+MacVdesktop/src-tauri/src/telemetry.rs:373:fn normalize_process_cpu(cpu_usage: f64, logical_cores: usize) -> f64 {
+MacVdesktop/src-tauri/src/telemetry.rs:650:fn collect_processor_ticks() -> Result<Vec<[u32; CPU_STATE_MAX as usize]>, String> {
+MacVdesktop/src-tauri/src/telemetry.rs:652:    let mut processor_count: natural_t = 0;
+MacVdesktop/src-tauri/src/telemetry.rs:653:    let mut processor_info: processor_info_array_t = std::ptr::null_mut();
+MacVdesktop/src-tauri/src/telemetry.rs:654:    let mut processor_info_count: mach_msg_type_number_t = 0;
+MacVdesktop/src-tauri/src/telemetry.rs:656:        host_processor_info(
+MacVdesktop/src-tauri/src/telemetry.rs:659:            &mut processor_count,
+MacVdesktop/src-tauri/src/telemetry.rs:660:            &mut processor_info,
+MacVdesktop/src-tauri/src/telemetry.rs:661:            &mut processor_info_count,
+MacVdesktop/src-tauri/src/telemetry.rs:666:        return Err(format!("host_processor_info 调用失败，状态码 {result}"));
+MacVdesktop/src-tauri/src/telemetry.rs:671:            processor_info,
+MacVdesktop/src-tauri/src/telemetry.rs:672:            processor_info_count as usize,
+MacVdesktop/src-tauri/src/telemetry.rs:676:    let mut ticks = Vec::with_capacity(processor_count as usize);
+MacVdesktop/src-tauri/src/telemetry.rs:687:            processor_info as usize,
+MacVdesktop/src-tauri/src/telemetry.rs:688:            (processor_info_count as usize * std::mem::size_of::<integer_t>()) as usize,
+MacVdesktop/src-tauri/src/telemetry.rs:774:    let current_ticks = match collect_processor_ticks() {
+MacVdesktop/src-tauri/src/telemetry.rs:1318:fn collect_top_process_module(system: &mut System) -> TelemetryModuleSnapshot {
+MacVdesktop/src-tauri/src/telemetry.rs:1319:    let _ = system.refresh_processes(ProcessesToUpdate::All, true);
+MacVdesktop/src-tauri/src/telemetry.rs:1321:    let maybe_process = system.processes().values().max_by(|left, right| {
+MacVdesktop/src-tauri/src/telemetry.rs:1328:    let (process_name, cpu_percent) = if let Some(process) = maybe_process {
+MacVdesktop/src-tauri/src/telemetry.rs:1330:            process.name().to_string_lossy().into_owned(),
+MacVdesktop/src-tauri/src/telemetry.rs:1331:            normalize_process_cpu(process.cpu_usage() as f64, logical_cores),
+MacVdesktop/src-tauri/src/telemetry.rs:1341:        id: "top-process",
+MacVdesktop/src-tauri/src/telemetry.rs:1343:        summary: format!("当前 CPU 占用最高的进程：{process_name}"),
+MacVdesktop/src-tauri/src/telemetry.rs:1355:            "top-process-name",
+MacVdesktop/src-tauri/src/telemetry.rs:1357:            metric_snapshot(process_name, None, None, &stamp, Duration::from_secs(10)),
+MacVdesktop/src-tauri/src/telemetry.rs:1359:        alerts: alerts_for_status("top-process-alert", "高占用进程", status, &primary_value),
+MacVdesktop/src-tauri/src/telemetry.rs:1365:    let process_info = NSProcessInfo::processInfo();
+MacVdesktop/src-tauri/src/telemetry.rs:1366:    let thermal_state = process_info.thermalState();
+MacVdesktop/src-tauri/src/telemetry.rs:1642:    let command_queue = device
+MacVdesktop/src-tauri/src/telemetry.rs:1646:    let command_buffer = command_queue
+MacVdesktop/src-tauri/src/telemetry.rs:1647:        .commandBuffer()
+MacVdesktop/src-tauri/src/telemetry.rs:1650:    let blit_encoder = command_buffer
+MacVdesktop/src-tauri/src/telemetry.rs:1658:    command_buffer.commit();
+MacVdesktop/src-tauri/src/telemetry.rs:1659:    command_buffer.waitUntilCompleted();
+MacVdesktop/src-tauri/src/telemetry.rs:1661:    match command_buffer.status() {
+MacVdesktop/src-tauri/src/telemetry.rs:1663:        MTLCommandBufferStatus::Error => Err(command_buffer
+MacVdesktop/src-tauri/src/telemetry.rs:1912:            collect_top_process_module(&mut system),
+MacVdesktop/src-tauri/src/telemetry.rs:1920:#[tauri::command]
+MacVdesktop/src-tauri/src/telemetry.rs:1931:        memory_pressure_state_label, normalize_process_cpu, parse_powermetrics_output,
+MacVdesktop/src-tauri/src/telemetry.rs:1957:        assert!(ids.contains(&"top-process"));
+MacVdesktop/src-tauri/src/telemetry.rs:1965:    fn normalize_process_cpu_scales_to_host_capacity() {
+MacVdesktop/src-tauri/src/telemetry.rs:1966:        assert_eq!(normalize_process_cpu(240.0, 8), 30.0);
+MacVdesktop/src-tauri/src/telemetry.rs:1967:        assert_eq!(normalize_process_cpu(400.0, 4), 100.0);
+MacVdesktop/src-tauri/gen/schemas/acl-manifests.json:1:[Omitted long matching line]
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:15:      "description": "A list of capabilities.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:22:      "description": "A list of capabilities.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:25:        "capabilities"
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:28:        "capabilities": {
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:29:          "description": "The list of capabilities.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:40:[Omitted long matching line]
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:44:        "permissions"
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:52:          "description": "Description of what the capability is intended to allow on associated windows.\n\nIt should contain a description of what the grouped permissions should allow.\n\n## Example\n\nThis capability allows the `main` window access to `filesystem` write related commands and `dialog` commands to enable programmatic access to files selected by the user.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:57:          "description": "Configure remote URLs that can use the capability permissions.\n\nThis setting is optional and defaults to not being set, as our default use case is that the content is served from our local application.\n\n:::caution Make sure you understand the security implications of providing remote sources with local system access. :::\n\n## Example\n\n```json { \"urls\": [\"https://*.mydomain.dev\"] } ```",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:86:        "permissions": {
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:87:          "description": "List of permissions attached to this capability.\n\nMust include the plugin name as prefix in the form of `${plugin-name}:${permission-name}`. For commands directly implemented in the application itself only `${permission-name}` is required.\n\n## Example\n\n```json [ \"core:default\", \"shell:allow-open\", \"dialog:open\", { \"identifier\": \"fs:allow-write-text-file\", \"allow\": [{ \"path\": \"$HOME/test.txt\" }] } ] ```",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:186:          "description": "Default permissions for the plugin.\n#### This default permission set includes:\n\n- `allow-version`\n- `allow-name`\n- `allow-tauri-version`\n- `allow-identifier`\n- `allow-bundle-type`\n- `allow-register-listener`\n- `allow-remove-listener`",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:189:          "markdownDescription": "Default permissions for the plugin.\n#### This default permission set includes:\n\n- `allow-version`\n- `allow-name`\n- `allow-tauri-version`\n- `allow-identifier`\n- `allow-bundle-type`\n- `allow-register-listener`\n- `allow-remove-listener`"
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:192:          "description": "Enables the app_hide command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:195:          "markdownDescription": "Enables the app_hide command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:198:          "description": "Enables the app_show command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:201:          "markdownDescription": "Enables the app_show command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:204:          "description": "Enables the bundle_type command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:207:          "markdownDescription": "Enables the bundle_type command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:210:          "description": "Enables the default_window_icon command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:213:          "markdownDescription": "Enables the default_window_icon command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:216:          "description": "Enables the fetch_data_store_identifiers command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:219:          "markdownDescription": "Enables the fetch_data_store_identifiers command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:222:          "description": "Enables the identifier command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:225:          "markdownDescription": "Enables the identifier command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:228:          "description": "Enables the name command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:231:          "markdownDescription": "Enables the name command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:234:          "description": "Enables the register_listener command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:237:          "markdownDescription": "Enables the register_listener command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:240:          "description": "Enables the remove_data_store command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:243:          "markdownDescription": "Enables the remove_data_store command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:246:          "description": "Enables the remove_listener command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:249:          "markdownDescription": "Enables the remove_listener command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:252:          "description": "Enables the set_app_theme command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:255:          "markdownDescription": "Enables the set_app_theme command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:258:          "description": "Enables the set_dock_visibility command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:261:          "markdownDescription": "Enables the set_dock_visibility command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:264:          "description": "Enables the tauri_version command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:267:          "markdownDescription": "Enables the tauri_version command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:270:          "description": "Enables the version command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:273:          "markdownDescription": "Enables the version command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:276:          "description": "Denies the app_hide command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:279:          "markdownDescription": "Denies the app_hide command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:282:          "description": "Denies the app_show command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:285:          "markdownDescription": "Denies the app_show command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:288:          "description": "Denies the bundle_type command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:291:          "markdownDescription": "Denies the bundle_type command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:294:          "description": "Denies the default_window_icon command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:297:          "markdownDescription": "Denies the default_window_icon command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:300:          "description": "Denies the fetch_data_store_identifiers command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:303:          "markdownDescription": "Denies the fetch_data_store_identifiers command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:306:          "description": "Denies the identifier command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:309:          "markdownDescription": "Denies the identifier command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:312:          "description": "Denies the name command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:315:          "markdownDescription": "Denies the name command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:318:          "description": "Denies the register_listener command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:321:          "markdownDescription": "Denies the register_listener command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:324:          "description": "Denies the remove_data_store command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:327:          "markdownDescription": "Denies the remove_data_store command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:330:          "description": "Denies the remove_listener command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:333:          "markdownDescription": "Denies the remove_listener command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:336:          "description": "Denies the set_app_theme command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:339:          "markdownDescription": "Denies the set_app_theme command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:342:          "description": "Denies the set_dock_visibility command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:345:          "markdownDescription": "Denies the set_dock_visibility command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:348:          "description": "Denies the tauri_version command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:351:          "markdownDescription": "Denies the tauri_version command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:354:          "description": "Denies the version command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:357:          "markdownDescription": "Denies the version command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:360:          "description": "Default permissions for the plugin, which enables all commands.\n#### This default permission set includes:\n\n- `allow-listen`\n- `allow-unlisten`\n- `allow-emit`\n- `allow-emit-to`",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:363:          "markdownDescription": "Default permissions for the plugin, which enables all commands.\n#### This default permission set includes:\n\n- `allow-listen`\n- `allow-unlisten`\n- `allow-emit`\n- `allow-emit-to`"
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:366:          "description": "Enables the emit command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:369:          "markdownDescription": "Enables the emit command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:372:          "description": "Enables the emit_to command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:375:          "markdownDescription": "Enables the emit_to command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:378:          "description": "Enables the listen command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:381:          "markdownDescription": "Enables the listen command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:384:          "description": "Enables the unlisten command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:387:          "markdownDescription": "Enables the unlisten command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:390:          "description": "Denies the emit command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:393:          "markdownDescription": "Denies the emit command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:396:          "description": "Denies the emit_to command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:399:          "markdownDescription": "Denies the emit_to command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:402:          "description": "Denies the listen command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:405:          "markdownDescription": "Denies the listen command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:408:          "description": "Denies the unlisten command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:411:          "markdownDescription": "Denies the unlisten command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:414:          "description": "Default permissions for the plugin, which enables all commands.\n#### This default permission set includes:\n\n- `allow-new`\n- `allow-from-bytes`\n- `allow-from-path`\n- `allow-rgba`\n- `allow-size`",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:417:          "markdownDescription": "Default permissions for the plugin, which enables all commands.\n#### This default permission set includes:\n\n- `allow-new`\n- `allow-from-bytes`\n- `allow-from-path`\n- `allow-rgba`\n- `allow-size`"
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:420:          "description": "Enables the from_bytes command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:423:          "markdownDescription": "Enables the from_bytes command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:426:          "description": "Enables the from_path command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:429:          "markdownDescription": "Enables the from_path command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:432:          "description": "Enables the new command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:435:          "markdownDescription": "Enables the new command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:438:          "description": "Enables the rgba command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:441:          "markdownDescription": "Enables the rgba command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:444:          "description": "Enables the size command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:447:          "markdownDescription": "Enables the size command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:450:          "description": "Denies the from_bytes command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:453:          "markdownDescription": "Denies the from_bytes command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:456:          "description": "Denies the from_path command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:459:          "markdownDescription": "Denies the from_path command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:462:          "description": "Denies the new command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:465:          "markdownDescription": "Denies the new command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:468:          "description": "Denies the rgba command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:471:          "markdownDescription": "Denies the rgba command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:474:          "description": "Denies the size command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:477:          "markdownDescription": "Denies the size command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:480:[Omitted long matching line]
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:483:[Omitted long matching line]
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:486:          "description": "Enables the append command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:489:          "markdownDescription": "Enables the append command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:492:          "description": "Enables the create_default command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:495:          "markdownDescription": "Enables the create_default command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:498:          "description": "Enables the get command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:501:          "markdownDescription": "Enables the get command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:504:          "description": "Enables the insert command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:507:          "markdownDescription": "Enables the insert command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:510:          "description": "Enables the is_checked command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:513:          "markdownDescription": "Enables the is_checked command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:516:          "description": "Enables the is_enabled command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:519:          "markdownDescription": "Enables the is_enabled command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:522:          "description": "Enables the items command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:525:          "markdownDescription": "Enables the items command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:528:          "description": "Enables the new command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:531:          "markdownDescription": "Enables the new command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:534:          "description": "Enables the popup command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:537:          "markdownDescription": "Enables the popup command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:540:          "description": "Enables the prepend command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:543:          "markdownDescription": "Enables the prepend command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:546:          "description": "Enables the remove command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:549:          "markdownDescription": "Enables the remove command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:552:          "description": "Enables the remove_at command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:555:          "markdownDescription": "Enables the remove_at command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:558:          "description": "Enables the set_accelerator command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:561:          "markdownDescription": "Enables the set_accelerator command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:564:          "description": "Enables the set_as_app_menu command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:567:          "markdownDescription": "Enables the set_as_app_menu command without any pre-configured scope."
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:570:          "description": "Enables the set_as_help_menu_for_nsapp command without any pre-configured scope.",
+MacVdesktop/src-tauri/gen/schemas/windows-schema.json:573:          "markdownDescription": "Enables the set_as_help_menu_for_nsapp command without any pre-configured scope."
+
+[Showing results with pagination = limit: 200]

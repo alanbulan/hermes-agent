@@ -1,0 +1,156 @@
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/hermes_cli/web_server.py:110:@app.on_event("startup")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/web_server.py:110:@app.on_event("startup")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/hermes_cli/web_server.py:101:@app.on_event("startup")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a78b2dba/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/hermes_cli/web_server.py:110:@app.on_event("startup")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ab579fd4/hermes_cli/web_server.py:110:@app.on_event("startup")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a4560d0f/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a4560d0f/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a4560d0f/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a4560d0f/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-a4560d0f/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a4560d0f/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a4560d0f/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a4560d0f/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/hermes_cli/web_server.py:97:@app.on_event("startup")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a4560d0f/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a4560d0f/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)
+gateway/platforms/feishu.py:1214:                lambda data: self._on_reaction_event("im.message.reaction.created_v1", data)
+gateway/platforms/feishu.py:1217:                lambda data: self._on_reaction_event("im.message.reaction.deleted_v1", data)
+gateway/platforms/feishu.py:1823:    def _on_reaction_event(self, event_type: str, data: Any) -> None:
+gateway/platforms/feishu.py:1850:            self._handle_reaction_event(event_type, data),
+gateway/platforms/feishu.py:1877:        self._submit_on_loop(loop, self._handle_card_action_event(data))
+gateway/platforms/feishu.py:1932:    async def _handle_reaction_event(self, event_type: str, data: Any) -> None:
+gateway/platforms/feishu.py:2003:    async def _handle_card_action_event(self, data: Any) -> None:
+gateway/platforms/feishu.py:2445:            self._on_reaction_event(event_type, data)
+tests/gateway/test_feishu_approval_buttons.py:308:            await adapter._handle_card_action_event(data)
+tests/gateway/test_feishu.py:746:            adapter._on_reaction_event("im.message.reaction.created_v1", data)

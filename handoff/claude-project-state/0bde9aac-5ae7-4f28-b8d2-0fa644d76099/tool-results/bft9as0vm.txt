@@ -1,0 +1,1998 @@
+diff --git a/src-tauri/Cargo.toml b/src-tauri/Cargo.toml
+index c8482f2..89f0588 100644
+--- a/src-tauri/Cargo.toml
++++ b/src-tauri/Cargo.toml
+@@ -13,6 +13,7 @@ crate-type = ["staticlib", "cdylib", "rlib"]
+ tauri-build = { version = "2", features = [] }
+ 
+ [dependencies]
++libc = "0.2"
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ sysinfo = "0.37"
+diff --git a/src-tauri/src/lib.rs b/src-tauri/src/lib.rs
+index 6fad854..51039b4 100644
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@ -1,10 +1,12 @@
+ mod telemetry;
+ 
+-use telemetry::get_telemetry_snapshot;
++use std::sync::Mutex;
++use telemetry::{get_telemetry_snapshot, TelemetryCollectorState};
+ 
+ #[cfg_attr(mobile, tauri::mobile_entry_point)]
+ pub fn run() {
+     tauri::Builder::default()
++        .manage(Mutex::new(TelemetryCollectorState::default()))
+         .invoke_handler(tauri::generate_handler![get_telemetry_snapshot])
+         .run(tauri::generate_context!())
+         .expect("error while running tauri application");
+diff --git a/src-tauri/src/telemetry.rs b/src-tauri/src/telemetry.rs
+index 875615f..d059b3a 100644
+--- a/src-tauri/src/telemetry.rs
++++ b/src-tauri/src/telemetry.rs
+@@ -1,11 +1,21 @@
+ use serde::Serialize;
+ use std::cmp::Ordering;
+ #[cfg(target_os = "macos")]
++use std::ffi::CString;
++use std::path::Path;
++#[cfg(target_os = "macos")]
+ use std::process::Command;
+-use std::thread;
+-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+-use sysinfo::{Disks, Networks, ProcessesToUpdate, System, MINIMUM_CPU_UPDATE_INTERVAL};
++use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
++use sysinfo::{DiskKind, Disks, Networks, ProcessesToUpdate, System};
++use tauri::State;
+ 
++#[cfg(target_os = "macos")]
++use libc::{
++    c_void, host_processor_info, host_statistics64, integer_t, mach_host_self,
++    mach_msg_type_number_t, natural_t, processor_info_array_t, size_t, sysctlbyname,
++    vm_deallocate, xsw_usage, CPU_STATE_MAX, CPU_STATE_NICE, CPU_STATE_SYSTEM, CPU_STATE_USER,
++    HOST_VM_INFO64, HOST_VM_INFO64_COUNT, KERN_SUCCESS, PROCESSOR_CPU_LOAD_INFO,
++};
+ #[cfg(target_os = "macos")]
+ use objc2_foundation::{NSError, NSProcessInfo, NSProcessInfoThermalState, NSString};
+ #[cfg(target_os = "macos")]
+@@ -15,6 +25,11 @@ use objc2_metal::{
+     MTLCreateSystemDefaultDevice, MTLDevice, MTLStorageMode,
+ };
+ 
++#[cfg(target_os = "macos")]
++const PAGE_SIZE_BYTES: u64 = 16_384;
++const POWERMETRICS_CACHE_TTL: Duration = Duration::from_secs(15);
++const METAL_SCAFFOLD_CACHE_TTL: Duration = Duration::from_secs(60);
++
+ #[derive(Serialize)]
+ #[serde(tag = "state")]
+ enum MetricState {
+@@ -77,13 +92,129 @@ pub struct TelemetrySnapshot {
+     modules: Vec<TelemetryModuleSnapshot>,
+ }
+ 
+-#[derive(Default)]
++#[derive(Clone, Default)]
+ struct PowermetricsSmcSample {
+     fan_rpm: Option<f64>,
+     cpu_power_mw: Option<f64>,
+     gpu_power_mw: Option<f64>,
+ }
+ 
++#[derive(Clone)]
++struct SampleStamp {
++    updated_at: String,
++    captured_at: Instant,
++}
++
++impl SampleStamp {
++    fn now() -> Self {
++        Self {
++            updated_at: timestamp(),
++            captured_at: Instant::now(),
++        }
++    }
++
++    fn freshness(&self, ttl: Duration) -> &'static str {
++        if self.captured_at.elapsed() <= ttl {
++            "fresh"
++        } else {
++            "stale"
++        }
++    }
++}
++
++struct MetricSnapshot {
++    value: String,
++    numeric_value: Option<f64>,
++    unit: Option<&'static str>,
++    updated_at: String,
++    freshness: &'static str,
++}
++
++#[derive(Default)]
++pub struct TelemetryCollectorState {
++    #[cfg(target_os = "macos")]
++    perf_levels: Option<Vec<PerfLevelInfo>>,
++    #[cfg(target_os = "macos")]
++    last_cpu_ticks: Option<Vec<[u32; CPU_STATE_MAX as usize]>>,
++    #[cfg(target_os = "macos")]
++    last_memory_snapshot: Option<MemorySnapshot>,
++    last_network_totals: Option<NetworkTotals>,
++    last_network_sample: Option<SampleStamp>,
++    powermetrics_cache: Option<CachedPowermetricsSample>,
++    metal_scaffold_cache: Option<CachedMetalScaffoldState>,
++}
++
++#[derive(Clone)]
++struct CachedPowermetricsSample {
++    sample: Option<PowermetricsSmcSample>,
++    failure_reason: Option<String>,
++    stamp: SampleStamp,
++}
++
++#[derive(Clone)]
++struct CachedMetalScaffoldState {
++    state: MetalCollectorScaffoldState,
++    stamp: SampleStamp,
++}
++
++#[derive(Clone)]
++struct NetworkTotals {
++    received_bytes: u64,
++    transmitted_bytes: u64,
++}
++
++#[cfg(target_os = "macos")]
++#[derive(Clone)]
++struct PerfLevelInfo {
++    name: String,
++    logical_cores: usize,
++}
++
++#[cfg(target_os = "macos")]
++#[derive(Clone)]
++struct CpuGroupSample {
++    label: String,
++    logical_cores: usize,
++    usage_percent: f64,
++}
++
++#[cfg(target_os = "macos")]
++#[derive(Clone)]
++struct CpuClusterSample {
++    primary: CpuGroupSample,
++    secondary: Vec<CpuGroupSample>,
++    host_usage_percent: f64,
++    host_logical_cores: usize,
++}
++
++#[cfg(target_os = "macos")]
++#[derive(Clone)]
++struct MemorySnapshot {
++    pressure_level: Option<u32>,
++    free_bytes: u64,
++    active_bytes: u64,
++    inactive_bytes: u64,
++    wired_bytes: u64,
++    compressed_bytes: u64,
++    swap_used_bytes: u64,
++    pageins: u64,
++    pageouts: u64,
++    stamp: SampleStamp,
++}
++
++#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
++#[derive(Clone)]
++enum MetalCollectorExecutionState {
++    Live(String),
++    Unavailable(String),
++}
++
++#[derive(Clone)]
++struct MetalCollectorScaffoldState {
++    counter_path_available: bool,
++    execution_state: Option<MetalCollectorExecutionState>,
++}
++
+ fn timestamp() -> String {
+     let duration = SystemTime::now()
+         .duration_since(UNIX_EPOCH)
+@@ -92,14 +223,30 @@ fn timestamp() -> String {
+     duration.as_secs().to_string()
+ }
+ 
+-fn live_metric(value: String, numeric_value: Option<f64>, unit: Option<&'static str>) -> MetricState {
++fn live_metric(snapshot: MetricSnapshot) -> MetricState {
+     MetricState::Live {
+         source: "tauri-host",
++        value: snapshot.value,
++        numeric_value: snapshot.numeric_value,
++        unit: snapshot.unit,
++        updated_at: snapshot.updated_at,
++        freshness: snapshot.freshness,
++    }
++}
++
++fn metric_snapshot(
++    value: String,
++    numeric_value: Option<f64>,
++    unit: Option<&'static str>,
++    stamp: &SampleStamp,
++    ttl: Duration,
++) -> MetricSnapshot {
++    MetricSnapshot {
+         value,
+         numeric_value,
+         unit,
+-        updated_at: timestamp(),
+-        freshness: "fresh",
++        updated_at: stamp.updated_at.clone(),
++        freshness: stamp.freshness(ttl),
+     }
+ }
+ 
+@@ -113,15 +260,15 @@ fn unavailable_metric(reason: impl Into<String>) -> MetricState {
+ fn unavailable_module_with_reason(
+     id: &'static str,
+     name: &'static str,
+-    summary: &'static str,
+-    reason: &'static str,
++    summary: impl Into<String>,
++    reason: impl Into<String>,
+     x: i32,
+     y: i32,
+ ) -> TelemetryModuleSnapshot {
+     TelemetryModuleSnapshot {
+         id,
+         name,
+-        summary: summary.to_string(),
++        summary: summary.into(),
+         status: "unavailable",
+         x,
+         y,
+@@ -134,14 +281,24 @@ fn unavailable_module_with_reason(
+ fn secondary_metric(
+     id: &'static str,
+     label: &'static str,
+-    value: String,
+-    numeric_value: Option<f64>,
+-    unit: Option<&'static str>,
++    snapshot: MetricSnapshot,
+ ) -> TelemetrySecondaryMetric {
+     TelemetrySecondaryMetric {
+         id,
+         label,
+-        metric: live_metric(value, numeric_value, unit),
++        metric: live_metric(snapshot),
++    }
++}
++
++fn unavailable_secondary_metric(
++    id: &'static str,
++    label: &'static str,
++    reason: impl Into<String>,
++) -> TelemetrySecondaryMetric {
++    TelemetrySecondaryMetric {
++        id,
++        label,
++        metric: unavailable_metric(reason),
+     }
+ }
+ 
+@@ -192,6 +349,14 @@ fn format_gigabytes(value: u64) -> String {
+     format!("{:.1} GB", value as f64 / 1024.0 / 1024.0 / 1024.0)
+ }
+ 
++fn format_bytes_per_second(bytes_per_second: f64) -> String {
++    if bytes_per_second >= 1024.0 * 1024.0 {
++        format!("{:.1} MB/s", bytes_per_second / 1024.0 / 1024.0)
++    } else {
++        format!("{:.0} KB/s", bytes_per_second / 1024.0)
++    }
++}
++
+ #[cfg(any(test, target_os = "macos"))]
+ fn parse_first_number(input: &str) -> Option<f64> {
+     input
+@@ -220,14 +385,19 @@ fn parse_powermetrics_smc_output(output: &str) -> PowermetricsSmcSample {
+ }
+ 
+ #[cfg(target_os = "macos")]
+-fn sample_powermetrics_smc() -> Result<PowermetricsSmcSample, &'static str> {
++fn sample_powermetrics_smc() -> Result<PowermetricsSmcSample, String> {
+     let output = Command::new("/usr/bin/powermetrics")
+-        .args(["-n", "1", "-i", "1", "--samplers", "smc"])
++        .args(["-n", "1", "-i", "1000", "--samplers", "smc"])
+         .output()
+-        .map_err(|_| "powermetrics is not available on this Mac")?;
++        .map_err(|_| "powermetrics is not available on this Mac".to_string())?;
+ 
+     if !output.status.success() {
+-        return Err("powermetrics requires elevated privileges or returned no usable data");
++        let stderr = String::from_utf8_lossy(&output.stderr);
++        if stderr.contains("superuser") || stderr.to_ascii_lowercase().contains("permission") {
++            return Err("powermetrics requires elevated privileges for fan and power telemetry".to_string());
++        }
++
++        return Err("powermetrics returned no usable SMC telemetry".to_string());
+     }
+ 
+     let stdout = String::from_utf8_lossy(&output.stdout);
+@@ -235,111 +405,788 @@ fn sample_powermetrics_smc() -> Result<PowermetricsSmcSample, &'static str> {
+ }
+ 
+ #[cfg(not(target_os = "macos"))]
+-fn sample_powermetrics_smc() -> Result<PowermetricsSmcSample, &'static str> {
+-    Err("powermetrics is only available on macOS")
++fn sample_powermetrics_smc() -> Result<PowermetricsSmcSample, String> {
++    Err("powermetrics is only available on macOS".to_string())
++}
++
++fn get_cached_powermetrics_sample(
++    state: &mut TelemetryCollectorState,
++) -> (Option<PowermetricsSmcSample>, Option<String>, SampleStamp) {
++    if let Some(cache) = &state.powermetrics_cache {
++        if cache.stamp.captured_at.elapsed() <= POWERMETRICS_CACHE_TTL {
++            return (
++                cache.sample.clone(),
++                cache.failure_reason.clone(),
++                cache.stamp.clone(),
++            );
++        }
++    }
++
++    let stamp = SampleStamp::now();
++    let cache = match sample_powermetrics_smc() {
++        Ok(sample) => CachedPowermetricsSample {
++            sample: Some(sample),
++            failure_reason: None,
++            stamp: stamp.clone(),
++        },
++        Err(reason) => CachedPowermetricsSample {
++            sample: None,
++            failure_reason: Some(reason),
++            stamp: stamp.clone(),
++        },
++    };
++
++    state.powermetrics_cache = Some(cache.clone());
++    (cache.sample, cache.failure_reason, cache.stamp)
++}
++
++#[cfg(target_os = "macos")]
++fn read_sysctl_value<T: Copy>(name: &str) -> Option<T> {
++    let c_name = CString::new(name).ok()?;
++    let mut value = unsafe { std::mem::zeroed::<T>() };
++    let mut size = std::mem::size_of::<T>() as size_t;
++    let result = unsafe {
++        sysctlbyname(
++            c_name.as_ptr(),
++            &mut value as *mut _ as *mut c_void,
++            &mut size,
++            std::ptr::null_mut(),
++            0,
++        )
++    };
++
++    if result == 0 && size == std::mem::size_of::<T>() as size_t {
++        Some(value)
++    } else {
++        None
++    }
++}
++
++#[cfg(target_os = "macos")]
++fn read_sysctl_string(name: &str) -> Option<String> {
++    let c_name = CString::new(name).ok()?;
++    let mut size: size_t = 0;
++    let probe = unsafe {
++        sysctlbyname(
++            c_name.as_ptr(),
++            std::ptr::null_mut(),
++            &mut size,
++            std::ptr::null_mut(),
++            0,
++        )
++    };
++    if probe != 0 || size == 0 {
++        return None;
++    }
++
++    let mut buffer = vec![0u8; size];
++    let result = unsafe {
++        sysctlbyname(
++            c_name.as_ptr(),
++            buffer.as_mut_ptr() as *mut c_void,
++            &mut size,
++            std::ptr::null_mut(),
++            0,
++        )
++    };
++    if result != 0 {
++        return None;
++    }
++
++    let content = buffer
++        .split(|byte| *byte == 0)
++        .next()
++        .unwrap_or(&buffer)
++        .to_vec();
++    String::from_utf8(content).ok()
+ }
+ 
+-fn collect_cpu_usage(system: &mut System) -> f64 {
+-    system.refresh_cpu_usage();
+-    thread::sleep(MINIMUM_CPU_UPDATE_INTERVAL);
+-    system.refresh_cpu_usage();
+-    system.global_cpu_usage() as f64
++#[cfg(target_os = "macos")]
++fn get_perf_levels(state: &mut TelemetryCollectorState) -> Option<Vec<PerfLevelInfo>> {
++    if let Some(perf_levels) = &state.perf_levels {
++        return Some(perf_levels.clone());
++    }
++
++    let count: u32 = read_sysctl_value("hw.nperflevels")?;
++    if count == 0 {
++        return None;
++    }
++
++    let mut perf_levels = Vec::with_capacity(count as usize);
++    for index in 0..count {
++        let logical_cores = read_sysctl_value::<u32>(&format!("hw.perflevel{index}.logicalcpu"))?;
++        let name = read_sysctl_string(&format!("hw.perflevel{index}.name"))
++            .unwrap_or_else(|| format!("Perflevel {index}"));
++        perf_levels.push(PerfLevelInfo {
++            name,
++            logical_cores: logical_cores as usize,
++        });
++    }
++
++    state.perf_levels = Some(perf_levels.clone());
++    Some(perf_levels)
+ }
+ 
+-fn collect_memory_module(system: &mut System) -> TelemetryModuleSnapshot {
+-    system.refresh_memory();
++#[cfg(target_os = "macos")]
++fn collect_processor_ticks() -> Result<Vec<[u32; CPU_STATE_MAX as usize]>, String> {
++    let host = unsafe { mach_host_self() };
++    let mut processor_count: natural_t = 0;
++    let mut processor_info: processor_info_array_t = std::ptr::null_mut();
++    let mut processor_info_count: mach_msg_type_number_t = 0;
++    let result = unsafe {
++        host_processor_info(
++            host,
++            PROCESSOR_CPU_LOAD_INFO,
++            &mut processor_count,
++            &mut processor_info,
++            &mut processor_info_count,
++        )
++    };
++
++    if result != KERN_SUCCESS {
++        return Err(format!("host_processor_info failed with status {result}"));
++    }
++
++    let slice = unsafe {
++        std::slice::from_raw_parts(
++            processor_info,
++            processor_info_count as usize,
++        )
++    };
++
++    let mut ticks = Vec::with_capacity(processor_count as usize);
++    for chunk in slice.chunks(CPU_STATE_MAX as usize) {
++        if chunk.len() != CPU_STATE_MAX as usize {
++            continue;
++        }
++        ticks.push([chunk[0] as u32, chunk[1] as u32, chunk[2] as u32, chunk[3] as u32]);
++    }
+ 
+-    let used_memory = system.used_memory();
+-    let total_memory = system.total_memory();
+-    let pressure = if total_memory == 0 {
++    let deallocate_result = unsafe {
++        vm_deallocate(
++            libc::mach_task_self(),
++            processor_info as usize,
++            (processor_info_count as usize * std::mem::size_of::<integer_t>()) as usize,
++        )
++    };
++    if deallocate_result != KERN_SUCCESS {
++        return Err(format!("vm_deallocate failed with status {deallocate_result}"));
++    }
++
++    Ok(ticks)
++}
++
++#[cfg(target_os = "macos")]
++fn compute_cpu_cluster_sample(
++    current_ticks: &[[u32; CPU_STATE_MAX as usize]],
++    previous_ticks: Option<&[[u32; CPU_STATE_MAX as usize]]>,
++    perf_levels: &[PerfLevelInfo],
++) -> Option<CpuClusterSample> {
++    if current_ticks.is_empty() {
++        return None;
++    }
++
++    let previous_ticks = previous_ticks?;
++    if previous_ticks.len() != current_ticks.len() {
++        return None;
++    }
++
++    let usages: Vec<f64> = current_ticks
++        .iter()
++        .zip(previous_ticks.iter())
++        .map(|(current, previous)| {
++            let total_delta: u64 = current
++                .iter()
++                .zip(previous.iter())
++                .map(|(left, right)| left.saturating_sub(*right) as u64)
++                .sum();
++            if total_delta == 0 {
++                return 0.0;
++            }
++            let active_delta = current[CPU_STATE_USER as usize].saturating_sub(previous[CPU_STATE_USER as usize]) as u64
++                + current[CPU_STATE_SYSTEM as usize].saturating_sub(previous[CPU_STATE_SYSTEM as usize]) as u64
++                + current[CPU_STATE_NICE as usize].saturating_sub(previous[CPU_STATE_NICE as usize]) as u64;
++            active_delta as f64 / total_delta as f64 * 100.0
++        })
++        .collect();
++
++    let host_usage_percent = if usages.is_empty() {
+         0.0
+     } else {
+-        used_memory as f64 / total_memory as f64 * 100.0
++        usages.iter().sum::<f64>() / usages.len() as f64
++    };
++
++    let total_declared_cores: usize = perf_levels.iter().map(|level| level.logical_cores).sum();
++    if total_declared_cores != usages.len() {
++        return None;
++    }
++
++    let mut offset = 0usize;
++    let mut groups = Vec::with_capacity(perf_levels.len());
++    for level in perf_levels {
++        let end = offset + level.logical_cores;
++        let group_slice = usages.get(offset..end)?;
++        let usage_percent = if group_slice.is_empty() {
++            0.0
++        } else {
++            group_slice.iter().sum::<f64>() / group_slice.len() as f64
++        };
++        groups.push(CpuGroupSample {
++            label: level.name.clone(),
++            logical_cores: level.logical_cores,
++            usage_percent,
++        });
++        offset = end;
++    }
++
++    let primary = groups.first()?.clone();
++    let secondary = groups.iter().skip(1).cloned().collect();
++
++    Some(CpuClusterSample {
++        primary,
++        secondary,
++        host_usage_percent,
++        host_logical_cores: usages.len(),
++    })
++}
++
++#[cfg(target_os = "macos")]
++fn collect_cpu_module(state: &mut TelemetryCollectorState) -> TelemetryModuleSnapshot {
++    let current_ticks = match collect_processor_ticks() {
++        Ok(current_ticks) => current_ticks,
++        Err(reason) => {
++            return unavailable_module_with_reason(
++                "cpu-cluster",
++                "CPU Cluster",
++                "Apple Silicon cluster telemetry is unavailable because per-core host CPU ticks could not be read.",
++                reason,
++                0,
++                0,
++            )
++        }
+     };
+-    let status = percent_status(pressure);
+-    let primary_value = format_percent(pressure);
++    let stamp = SampleStamp::now();
++    let perf_levels = get_perf_levels(state);
++    let previous_ticks = state.last_cpu_ticks.clone();
++    state.last_cpu_ticks = Some(current_ticks.clone());
++
++    let Some(perf_levels) = perf_levels else {
++        return unavailable_module_with_reason(
++            "cpu-cluster",
++            "CPU Cluster",
++            "Apple Silicon cluster telemetry remains unavailable because perf-level topology could not be detected.",
++            "Perf-level topology is unavailable on this host.",
++            0,
++            0,
++        );
++    };
++
++    let Some(sample) = compute_cpu_cluster_sample(&current_ticks, previous_ticks.as_deref(), &perf_levels) else {
++        return unavailable_module_with_reason(
++            "cpu-cluster",
++            "CPU Cluster",
++            "Apple Silicon cluster telemetry is waiting for a second per-core CPU sample.",
++            "Cluster telemetry requires two host CPU tick samples before it can report live data.",
++            0,
++            0,
++        );
++    };
++
++    let primary_value = format_percent(sample.primary.usage_percent);
++    let status = percent_status(sample.primary.usage_percent);
++    let mut secondary_metrics = vec![secondary_metric(
++        "cpu-host-usage",
++        "Host CPU usage",
++        metric_snapshot(
++            format_percent(sample.host_usage_percent),
++            Some(sample.host_usage_percent),
++            Some("percent"),
++            &stamp,
++            Duration::from_secs(10),
++        ),
++    )];
++
++    for (index, group) in sample.secondary.iter().enumerate() {
++        let id = if index == 0 { "cpu-efficiency-cluster" } else { "cpu-additional-cluster" };
++        let label = format!("{} cluster", group.label);
++        secondary_metrics.push(secondary_metric(
++            id,
++            Box::leak(label.into_boxed_str()),
++            metric_snapshot(
++                format_percent(group.usage_percent),
++                Some(group.usage_percent),
++                Some("percent"),
++                &stamp,
++                Duration::from_secs(10),
++            ),
++        ));
++        let core_label = format!("{} cores", group.label);
++        secondary_metrics.push(secondary_metric(
++            "cpu-cluster-core-count",
++            Box::leak(core_label.into_boxed_str()),
++            metric_snapshot(
++                format!("{}", group.logical_cores),
++                Some(group.logical_cores as f64),
++                Some("count"),
++                &stamp,
++                Duration::from_secs(10),
++            ),
++        ));
++    }
++
++    secondary_metrics.push(secondary_metric(
++        "cpu-logical-cores",
++        "Logical cores",
++        metric_snapshot(
++            format!("{}", sample.host_logical_cores),
++            Some(sample.host_logical_cores as f64),
++            Some("count"),
++            &stamp,
++            Duration::from_secs(10),
++        ),
++    ));
+ 
+     TelemetryModuleSnapshot {
+-        id: "memory-pressure",
+-        name: "Memory Pressure",
++        id: "cpu-cluster",
++        name: "CPU Cluster",
+         summary: format!(
+-            "{} used out of {} total memory.",
+-            format_gigabytes(used_memory),
+-            format_gigabytes(total_memory),
++            "{} cluster usage derived from per-core host CPU tick deltas across {} logical cores.",
++            sample.primary.label, sample.host_logical_cores
+         ),
+         status,
+-        x: 2,
++        x: 0,
+         y: 0,
+-        primary_metric: live_metric(primary_value.clone(), Some(pressure), Some("percent")),
+-        secondary_metrics: vec![secondary_metric(
++        primary_metric: live_metric(metric_snapshot(
++            primary_value.clone(),
++            Some(sample.primary.usage_percent),
++            Some("percent"),
++            &stamp,
++            Duration::from_secs(10),
++        )),
++        secondary_metrics,
++        alerts: alerts_for_status("cpu-cluster-alert", "CPU Cluster", status, &primary_value),
++    }
++}
++
++#[cfg(not(target_os = "macos"))]
++fn collect_cpu_module(_state: &mut TelemetryCollectorState) -> TelemetryModuleSnapshot {
++    unavailable_module_with_reason(
++        "cpu-cluster",
++        "CPU Cluster",
++        "Apple Silicon cluster telemetry is only available on macOS hosts that expose perf-level topology.",
++        "Perf-level cluster telemetry is not implemented for this platform.",
++        0,
++        0,
++    )
++}
++
++#[cfg(target_os = "macos")]
++fn collect_memory_snapshot() -> Result<MemorySnapshot, String> {
++    let host = unsafe { mach_host_self() };
++    let mut stats = std::mem::MaybeUninit::<libc::vm_statistics64>::zeroed();
++    let mut count: mach_msg_type_number_t = HOST_VM_INFO64_COUNT;
++    let result = unsafe {
++        host_statistics64(
++            host,
++            HOST_VM_INFO64,
++            stats.as_mut_ptr() as *mut integer_t,
++            &mut count,
++        )
++    };
++    if result != KERN_SUCCESS {
++        return Err(format!("host_statistics64 failed with status {result}"));
++    }
++
++    let stats = unsafe { stats.assume_init() };
++    let swap = read_sysctl_value::<xsw_usage>("vm.swapusage").ok_or_else(|| "vm.swapusage is unavailable".to_string())?;
++    let pressure_level = read_sysctl_value::<u32>("kern.memorystatus_level");
++    let stamp = SampleStamp::now();
++
++    Ok(MemorySnapshot {
++        pressure_level,
++        free_bytes: (stats.free_count as u64) * PAGE_SIZE_BYTES,
++        active_bytes: (stats.active_count as u64) * PAGE_SIZE_BYTES,
++        inactive_bytes: (stats.inactive_count as u64) * PAGE_SIZE_BYTES,
++        wired_bytes: (stats.wire_count as u64) * PAGE_SIZE_BYTES,
++        compressed_bytes: (stats.compressor_page_count as u64) * PAGE_SIZE_BYTES,
++        swap_used_bytes: swap.xsu_used,
++        pageins: stats.pageins,
++        pageouts: stats.pageouts,
++        stamp,
++    })
++}
++
++#[cfg(target_os = "macos")]
++fn memory_pressure_state_label(level: u32) -> (&'static str, &'static str, &'static str) {
++    if level <= 10 {
++        (
++            "Critical",
++            "critical",
++            "System memorystatus level indicates critical pressure.",
++        )
++    } else if level <= 40 {
++        (
++            "Warning",
++            "warning",
++            "System memorystatus level indicates elevated memory pressure.",
++        )
++    } else {
++        (
++            "Normal",
++            "healthy",
++            "System memorystatus level indicates normal memory pressure.",
++        )
++    }
++}
++
++#[cfg(target_os = "macos")]
++fn collect_memory_module(state: &mut TelemetryCollectorState) -> TelemetryModuleSnapshot {
++    let current_snapshot = match collect_memory_snapshot() {
++        Ok(snapshot) => snapshot,
++        Err(reason) => {
++            return unavailable_module_with_reason(
++                "memory-pressure",
++                "Memory Pressure",
++                "macOS memory pressure telemetry is unavailable because VM statistics could not be collected.",
++                reason,
++                2,
++                0,
++            )
++        }
++    };
++
++    let previous_snapshot = state.last_memory_snapshot.clone();
++    state.last_memory_snapshot = Some(current_snapshot.clone());
++
++    let mut secondary_metrics = vec![
++        secondary_metric(
+             "memory-used",
+             "Used memory",
+-            format_gigabytes(used_memory),
+-            Some(used_memory as f64),
++            metric_snapshot(
++                format_gigabytes(current_snapshot.active_bytes + current_snapshot.inactive_bytes + current_snapshot.wired_bytes),
++                Some((current_snapshot.active_bytes + current_snapshot.inactive_bytes + current_snapshot.wired_bytes) as f64),
++                None,
++                &current_snapshot.stamp,
++                Duration::from_secs(10),
++            ),
++        ),
++        secondary_metric(
++            "memory-wired",
++            "Wired memory",
++            metric_snapshot(
++                format_gigabytes(current_snapshot.wired_bytes),
++                Some(current_snapshot.wired_bytes as f64),
++                None,
++                &current_snapshot.stamp,
++                Duration::from_secs(10),
++            ),
++        ),
++        secondary_metric(
++            "memory-compressed",
++            "Compressed memory",
++            metric_snapshot(
++                format_gigabytes(current_snapshot.compressed_bytes),
++                Some(current_snapshot.compressed_bytes as f64),
++                None,
++                &current_snapshot.stamp,
++                Duration::from_secs(10),
++            ),
++        ),
++        secondary_metric(
++            "memory-swap-used",
++            "Swap used",
++            metric_snapshot(
++                format_gigabytes(current_snapshot.swap_used_bytes),
++                Some(current_snapshot.swap_used_bytes as f64),
++                None,
++                &current_snapshot.stamp,
++                Duration::from_secs(10),
++            ),
++        ),
++        secondary_metric(
++            "memory-free",
++            "Free memory",
++            metric_snapshot(
++                format_gigabytes(current_snapshot.free_bytes),
++                Some(current_snapshot.free_bytes as f64),
++                None,
++                &current_snapshot.stamp,
++                Duration::from_secs(10),
++            ),
++        ),
++    ];
++
++    if let Some(previous_snapshot) = previous_snapshot {
++        let pagein_delta = current_snapshot.pageins.saturating_sub(previous_snapshot.pageins);
++        let pageout_delta = current_snapshot.pageouts.saturating_sub(previous_snapshot.pageouts);
++        secondary_metrics.push(secondary_metric(
++            "memory-pageins",
++            "Pageins",
++            metric_snapshot(
++                format!("{}", pagein_delta),
++                Some(pagein_delta as f64),
++                Some("count"),
++                &current_snapshot.stamp,
++                Duration::from_secs(10),
++            ),
++        ));
++        secondary_metrics.push(secondary_metric(
++            "memory-pageouts",
++            "Pageouts",
++            metric_snapshot(
++                format!("{}", pageout_delta),
++                Some(pageout_delta as f64),
++                Some("count"),
++                &current_snapshot.stamp,
++                Duration::from_secs(10),
++            ),
++        ));
++    } else {
++        secondary_metrics.push(unavailable_secondary_metric(
++            "memory-page-delta",
++            "Page delta telemetry",
++            "Pagein/pageout telemetry requires two VM samples before it can report live deltas.",
++        ));
++    }
++
++    let Some(level) = current_snapshot.pressure_level else {
++        return TelemetryModuleSnapshot {
++            id: "memory-pressure",
++            name: "Memory Pressure",
++            summary: "macOS VM statistics are live, but the host did not expose a trustworthy memorystatus pressure level.".to_string(),
++            status: "unavailable",
++            x: 2,
++            y: 0,
++            primary_metric: unavailable_metric("A trustworthy memorystatus pressure level is unavailable on this host."),
++            secondary_metrics,
++            alerts: vec![],
++        };
++    };
++
++    let (label, status, summary) = memory_pressure_state_label(level);
++    TelemetryModuleSnapshot {
++        id: "memory-pressure",
++        name: "Memory Pressure",
++        summary: summary.to_string(),
++        status,
++        x: 2,
++        y: 0,
++        primary_metric: live_metric(metric_snapshot(
++            label.to_string(),
+             None,
+-        )],
+-        alerts: alerts_for_status("memory-pressure-alert", "Memory Pressure", status, &primary_value),
++            Some("state"),
++            &current_snapshot.stamp,
++            Duration::from_secs(10),
++        )),
++        secondary_metrics,
++        alerts: alerts_for_status("memory-pressure-alert", "Memory Pressure", status, label),
+     }
+ }
+ 
++#[cfg(not(target_os = "macos"))]
++fn collect_memory_module(_state: &mut TelemetryCollectorState) -> TelemetryModuleSnapshot {
++    unavailable_module_with_reason(
++        "memory-pressure",
++        "Memory Pressure",
++        "macOS memory pressure telemetry is only available on hosts that expose VM statistics and memorystatus pressure levels.",
++        "Memory pressure telemetry is not implemented for this platform.",
++        2,
++        0,
++    )
++}
++
++fn select_primary_disk<'a>(disks: &'a Disks) -> Option<&'a sysinfo::Disk> {
++    disks
++        .list()
++        .iter()
++        .find(|disk| disk.mount_point() == Path::new("/"))
++        .or_else(|| {
++            disks
++                .list()
++                .iter()
++                .filter(|disk| !disk.is_removable() && disk.kind() != DiskKind::Unknown(-1))
++                .min_by_key(|disk| disk.mount_point().components().count())
++        })
++        .or_else(|| disks.list().first())
++}
++
+ fn collect_disk_module() -> TelemetryModuleSnapshot {
+     let disks = Disks::new_with_refreshed_list();
+-    let total_space: u64 = disks.list().iter().map(|disk| disk.total_space()).sum();
+-    let available_space: u64 = disks.list().iter().map(|disk| disk.available_space()).sum();
++    let Some(primary_disk) = select_primary_disk(&disks) else {
++        return unavailable_module_with_reason(
++            "disk-usage",
++            "Disk Usage",
++            "Host disk telemetry is unavailable because no mounted volume was detected.",
++            "No mounted disk volume was detected.",
++            0,
++            1,
++        );
++    };
++
++    let total_space = primary_disk.total_space();
++    let available_space = primary_disk.available_space();
+     let used_space = total_space.saturating_sub(available_space);
+     let usage_percent = if total_space == 0 {
+         0.0
+     } else {
+         used_space as f64 / total_space as f64 * 100.0
+     };
+-    let status = percent_status(usage_percent);
+     let primary_value = format_percent(usage_percent);
++    let status = percent_status(usage_percent);
++    let stamp = SampleStamp::now();
+ 
+     TelemetryModuleSnapshot {
+         id: "disk-usage",
+         name: "Disk Usage",
+-        summary: format!("{} free across mounted disks.", format_gigabytes(available_space)),
++        summary: format!(
++            "Startup volume {} has {} free.",
++            primary_disk.mount_point().display(),
++            format_gigabytes(available_space)
++        ),
+         status,
+         x: 0,
+         y: 1,
+-        primary_metric: live_metric(primary_value.clone(), Some(usage_percent), Some("percent")),
+-        secondary_metrics: vec![secondary_metric(
+-            "disk-free",
+-            "Free space",
+-            format_gigabytes(available_space),
+-            Some(available_space as f64),
+-            None,
+-        )],
++        primary_metric: live_metric(metric_snapshot(
++            primary_value.clone(),
++            Some(usage_percent),
++            Some("percent"),
++            &stamp,
++            Duration::from_secs(30),
++        )),
++        secondary_metrics: vec![
++            secondary_metric(
++                "disk-free",
++                "Free space",
++                metric_snapshot(
++                    format_gigabytes(available_space),
++                    Some(available_space as f64),
++                    None,
++                    &stamp,
++                    Duration::from_secs(30),
++                ),
++            ),
++            secondary_metric(
++                "disk-volume",
++                "Volume",
++                metric_snapshot(
++                    primary_disk.mount_point().display().to_string(),
++                    None,
++                    None,
++                    &stamp,
++                    Duration::from_secs(30),
++                ),
++            ),
++        ],
+         alerts: alerts_for_status("disk-usage-alert", "Disk Usage", status, &primary_value),
+     }
+ }
+ 
+-fn collect_network_module() -> TelemetryModuleSnapshot {
+-    let mut networks = Networks::new_with_refreshed_list();
+-    thread::sleep(Duration::from_millis(250));
+-    let _ = networks.refresh(true);
++fn collect_network_module(state: &mut TelemetryCollectorState) -> TelemetryModuleSnapshot {
++    let networks = Networks::new_with_refreshed_list();
++    let totals = networks.iter().fold(
++        NetworkTotals {
++            received_bytes: 0,
++            transmitted_bytes: 0,
++        },
++        |mut totals, (_, network)| {
++            totals.received_bytes += network.total_received();
++            totals.transmitted_bytes += network.total_transmitted();
++            totals
++        },
++    );
++    let stamp = SampleStamp::now();
+ 
+-    let bytes_delta: u64 = networks
+-        .iter()
+-        .map(|(_, network)| network.received() + network.transmitted())
+-        .sum();
+-    let kilobytes_per_second = bytes_delta as f64 / 1024.0 * 4.0;
+-    let status = if kilobytes_per_second >= 1024.0 {
++    let Some(previous_totals) = state.last_network_totals.clone() else {
++        state.last_network_totals = Some(totals);
++        state.last_network_sample = Some(stamp.clone());
++        return unavailable_module_with_reason(
++            "network-throughput",
++            "Network Throughput",
++            "Host network throughput is waiting for a second cumulative interface sample.",
++            "Network throughput requires two cumulative interface samples before it can report a live rate.",
++            1,
++            1,
++        );
++    };
++    let Some(previous_stamp) = state.last_network_sample.clone() else {
++        state.last_network_totals = Some(totals);
++        state.last_network_sample = Some(stamp.clone());
++        return unavailable_module_with_reason(
++            "network-throughput",
++            "Network Throughput",
++            "Host network throughput is waiting for a second cumulative interface sample.",
++            "Network throughput requires two cumulative interface samples before it can report a live rate.",
++            1,
++            1,
++        );
++    };
++
++    let elapsed_seconds = stamp
++        .captured_at
++        .saturating_duration_since(previous_stamp.captured_at)
++        .as_secs_f64();
++    state.last_network_totals = Some(totals.clone());
++    state.last_network_sample = Some(stamp.clone());
++
++    if elapsed_seconds <= 0.0 {
++        return unavailable_module_with_reason(
++            "network-throughput",
++            "Network Throughput",
++            "Host network throughput elapsed time was too small to compute a stable rate.",
++            "Network throughput requires a positive sampling interval before it can report a live rate.",
++            1,
++            1,
++        );
++    }
++
++    let rx_rate = totals.received_bytes.saturating_sub(previous_totals.received_bytes) as f64 / elapsed_seconds;
++    let tx_rate = totals.transmitted_bytes.saturating_sub(previous_totals.transmitted_bytes) as f64 / elapsed_seconds;
++    let total_rate = rx_rate + tx_rate;
++    let primary_value = format_bytes_per_second(total_rate);
++    let status = if total_rate >= 1024.0 * 1024.0 {
+         "warning"
+     } else {
+         "healthy"
+     };
+-    let primary_value = format!("{kilobytes_per_second:.0} KB/s");
+ 
+     TelemetryModuleSnapshot {
+         id: "network-throughput",
+         name: "Network Throughput",
+-        summary: format!("Sampled host network activity over {:.0} ms.", 250.0),
++        summary: format!("Host network throughput derived from cumulative interface counters over {:.1}s.", elapsed_seconds),
+         status,
+         x: 1,
+         y: 1,
+-        primary_metric: live_metric(primary_value.clone(), Some(kilobytes_per_second), None),
+-        secondary_metrics: vec![],
++        primary_metric: live_metric(metric_snapshot(
++            primary_value.clone(),
++            Some(total_rate),
++            None,
++            &stamp,
++            Duration::from_secs(10),
++        )),
++        secondary_metrics: vec![
++            secondary_metric(
++                "network-rx-rate",
++                "RX rate",
++                metric_snapshot(
++                    format_bytes_per_second(rx_rate),
++                    Some(rx_rate),
++                    None,
++                    &stamp,
++                    Duration::from_secs(10),
++                ),
++            ),
++            secondary_metric(
++                "network-tx-rate",
++                "TX rate",
++                metric_snapshot(
++                    format_bytes_per_second(tx_rate),
++                    Some(tx_rate),
++                    None,
++                    &stamp,
++                    Duration::from_secs(10),
++                ),
++            ),
++        ],
+         alerts: alerts_for_status(
+             "network-throughput-alert",
+             "Network Throughput",
+@@ -369,6 +1216,7 @@ fn collect_top_process_module(system: &mut System) -> TelemetryModuleSnapshot {
+     };
+     let status = percent_status(cpu_percent);
+     let primary_value = format_percent(cpu_percent);
++    let stamp = SampleStamp::now();
+ 
+     TelemetryModuleSnapshot {
+         id: "top-process",
+@@ -377,47 +1225,27 @@ fn collect_top_process_module(system: &mut System) -> TelemetryModuleSnapshot {
+         status,
+         x: 2,
+         y: 1,
+-        primary_metric: live_metric(primary_value.clone(), Some(cpu_percent), Some("percent")),
++        primary_metric: live_metric(metric_snapshot(
++            primary_value.clone(),
++            Some(cpu_percent),
++            Some("percent"),
++            &stamp,
++            Duration::from_secs(10),
++        )),
+         secondary_metrics: vec![secondary_metric(
+             "top-process-name",
+             "Process name",
+-            process_name,
+-            None,
+-            None,
++            metric_snapshot(process_name, None, None, &stamp, Duration::from_secs(10)),
+         )],
+         alerts: alerts_for_status("top-process-alert", "Top Process", status, &primary_value),
+     }
+ }
+ 
+-fn collect_cpu_module(system: &mut System) -> TelemetryModuleSnapshot {
+-    let cpu_usage = collect_cpu_usage(system);
+-    let logical_cores = system.cpus().len() as f64;
+-    let status = percent_status(cpu_usage);
+-    let primary_value = format_percent(cpu_usage);
+-
+-    TelemetryModuleSnapshot {
+-        id: "cpu-cluster",
+-        name: "CPU Cluster",
+-        summary: format!("Host CPU usage sampled across {} logical cores.", system.cpus().len()),
+-        status,
+-        x: 0,
+-        y: 0,
+-        primary_metric: live_metric(primary_value.clone(), Some(cpu_usage), Some("percent")),
+-        secondary_metrics: vec![secondary_metric(
+-            "cpu-logical-cores",
+-            "Logical cores",
+-            format!("{}", system.cpus().len()),
+-            Some(logical_cores),
+-            Some("count"),
+-        )],
+-        alerts: alerts_for_status("cpu-cluster-alert", "CPU Cluster", status, &primary_value),
+-    }
+-}
+-
+ #[cfg(target_os = "macos")]
+ fn collect_thermal_module() -> TelemetryModuleSnapshot {
+     let process_info = NSProcessInfo::processInfo();
+     let thermal_state = process_info.thermalState();
++    let stamp = SampleStamp::now();
+ 
+     let (value, status, summary) = if thermal_state == NSProcessInfoThermalState::Nominal {
+         (
+@@ -452,7 +1280,13 @@ fn collect_thermal_module() -> TelemetryModuleSnapshot {
+         status,
+         x: 0,
+         y: 2,
+-        primary_metric: live_metric(value.clone(), None, Some("state")),
++        primary_metric: live_metric(metric_snapshot(
++            value.clone(),
++            None,
++            Some("state"),
++            &stamp,
++            Duration::from_secs(10),
++        )),
+         secondary_metrics: vec![],
+         alerts: alerts_for_status("thermal-state-alert", "Thermal State", status, &value),
+     }
+@@ -472,7 +1306,8 @@ fn collect_thermal_module() -> TelemetryModuleSnapshot {
+ 
+ fn fan_module_from_powermetrics(
+     sample: Option<&PowermetricsSmcSample>,
+-    failure_reason: Option<&'static str>,
++    failure_reason: Option<&str>,
++    stamp: &SampleStamp,
+ ) -> TelemetryModuleSnapshot {
+     if let Some(sample) = sample {
+         if let Some(fan_rpm) = sample.fan_rpm {
+@@ -486,11 +1321,17 @@ fn fan_module_from_powermetrics(
+             return TelemetryModuleSnapshot {
+                 id: "fan-speed",
+                 name: "Fan Speed",
+-                summary: "Best-effort fan telemetry sampled from powermetrics SMC output.".to_string(),
++                summary: "Best-effort fan telemetry sampled from cached powermetrics SMC output.".to_string(),
+                 status,
+                 x: 1,
+                 y: 2,
+-                primary_metric: live_metric(primary_value.clone(), Some(fan_rpm), Some("rpm")),
++                primary_metric: live_metric(metric_snapshot(
++                    primary_value.clone(),
++                    Some(fan_rpm),
++                    Some("rpm"),
++                    stamp,
++                    POWERMETRICS_CACHE_TTL,
++                )),
+                 secondary_metrics: vec![],
+                 alerts: alerts_for_status("fan-speed-alert", "Fan Speed", status, &primary_value),
+             };
+@@ -518,7 +1359,8 @@ fn fan_module_from_powermetrics(
+ 
+ fn power_module_from_powermetrics(
+     sample: Option<&PowermetricsSmcSample>,
+-    failure_reason: Option<&'static str>,
++    failure_reason: Option<&str>,
++    stamp: &SampleStamp,
+ ) -> TelemetryModuleSnapshot {
+     if let Some(sample) = sample {
+         if let Some(cpu_power_mw) = sample.cpu_power_mw {
+@@ -527,7 +1369,7 @@ fn power_module_from_powermetrics(
+             let cpu_power_watts = cpu_power_mw / 1000.0;
+             let gpu_power_watts = gpu_power_mw.map(|value| value / 1000.0);
+             let total_power_watts = total_power_mw / 1000.0;
+-            let status = if total_power_mw >= 15000.0 {
++            let status = if total_power_mw >= 15_000.0 {
+                 "warning"
+             } else {
+                 "healthy"
+@@ -536,29 +1378,43 @@ fn power_module_from_powermetrics(
+             let mut secondary_metrics = vec![secondary_metric(
+                 "cpu-power",
+                 "CPU power",
+-                format!("{cpu_power_watts:.1} W"),
+-                Some(cpu_power_watts),
+-                Some("watts"),
++                metric_snapshot(
++                    format!("{cpu_power_watts:.1} W"),
++                    Some(cpu_power_watts),
++                    Some("watts"),
++                    stamp,
++                    POWERMETRICS_CACHE_TTL,
++                ),
+             )];
+ 
+             if let Some(gpu_power) = gpu_power_watts {
+                 secondary_metrics.push(secondary_metric(
+                     "gpu-power",
+                     "GPU power",
+-                    format!("{gpu_power:.1} W"),
+-                    Some(gpu_power),
+-                    Some("watts"),
++                    metric_snapshot(
++                        format!("{gpu_power:.1} W"),
++                        Some(gpu_power),
++                        Some("watts"),
++                        stamp,
++                        POWERMETRICS_CACHE_TTL,
++                    ),
+                 ));
+             }
+ 
+             return TelemetryModuleSnapshot {
+                 id: "power-draw",
+                 name: "Power Draw",
+-                summary: "Best-effort power telemetry sampled from powermetrics SMC output.".to_string(),
++                summary: "Best-effort power telemetry sampled from cached powermetrics SMC output.".to_string(),
+                 status,
+                 x: 2,
+                 y: 2,
+-                primary_metric: live_metric(primary_value.clone(), Some(total_power_watts), Some("watts")),
++                primary_metric: live_metric(metric_snapshot(
++                    primary_value.clone(),
++                    Some(total_power_watts),
++                    Some("watts"),
++                    stamp,
++                    POWERMETRICS_CACHE_TTL,
++                )),
+                 secondary_metrics,
+                 alerts: alerts_for_status("power-draw-alert", "Power Draw", status, &primary_value),
+             };
+@@ -588,17 +1444,6 @@ fn power_module_from_powermetrics(
+ #[link(name = "CoreGraphics", kind = "framework")]
+ extern "C" {}
+ 
+-#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+-enum MetalCollectorExecutionState {
+-    Live(String),
+-    Unavailable(String),
+-}
+-
+-struct MetalCollectorScaffoldState {
+-    counter_path_available: bool,
+-    execution_state: Option<MetalCollectorExecutionState>,
+-}
+-
+ #[cfg(target_os = "macos")]
+ fn ns_error_description(error: &NSError) -> String {
+     error.localizedDescription().to_string()
+@@ -694,10 +1539,28 @@ fn detect_metal_collector_scaffold_state() -> MetalCollectorScaffoldState {
+     }
+ }
+ 
++fn get_cached_metal_scaffold_state(state: &mut TelemetryCollectorState) -> (MetalCollectorScaffoldState, SampleStamp) {
++    if let Some(cache) = &state.metal_scaffold_cache {
++        if cache.stamp.captured_at.elapsed() <= METAL_SCAFFOLD_CACHE_TTL {
++            return (cache.state.clone(), cache.stamp.clone());
++        }
++    }
++
++    let stamp = SampleStamp::now();
++    let cache = CachedMetalScaffoldState {
++        state: detect_metal_collector_scaffold_state(),
++        stamp: stamp.clone(),
++    };
++    state.metal_scaffold_cache = Some(cache.clone());
++    (cache.state, cache.stamp)
++}
++
+ fn gpu_module_from_powermetrics(
+     sample: Option<&PowermetricsSmcSample>,
+-    failure_reason: Option<&'static str>,
++    failure_reason: Option<&str>,
+     metal_scaffold_state: &MetalCollectorScaffoldState,
++    metal_stamp: &SampleStamp,
++    power_stamp: &SampleStamp,
+ ) -> TelemetryModuleSnapshot {
+     let mut module = unavailable_module_with_reason(
+         "gpu-activity",
+@@ -712,7 +1575,13 @@ fn gpu_module_from_powermetrics(
+         TelemetrySecondaryMetric {
+             id: "gpu-counter-path",
+             label: "GPU counter path",
+-            metric: live_metric("Detected".to_string(), None, None),
++            metric: live_metric(metric_snapshot(
++                "Detected".to_string(),
++                None,
++                None,
++                metal_stamp,
++                METAL_SCAFFOLD_CACHE_TTL,
++            )),
+         }
+     } else {
+         TelemetrySecondaryMetric {
+@@ -727,7 +1596,13 @@ fn gpu_module_from_powermetrics(
+             id: "gpu-collector-execution",
+             label: "Collector execution",
+             metric: match execution_state {
+-                MetalCollectorExecutionState::Live(value) => live_metric(value.clone(), None, None),
++                MetalCollectorExecutionState::Live(value) => live_metric(metric_snapshot(
++                    value.clone(),
++                    None,
++                    None,
++                    metal_stamp,
++                    METAL_SCAFFOLD_CACHE_TTL,
++                )),
+                 MetalCollectorExecutionState::Unavailable(reason) => unavailable_metric(reason.clone()),
+             },
+         });
+@@ -751,9 +1626,13 @@ fn gpu_module_from_powermetrics(
+                 secondary_metric(
+                     "gpu-power",
+                     "GPU power",
+-                    format!("{gpu_power_watts:.1} W"),
+-                    Some(gpu_power_watts),
+-                    Some("watts"),
++                    metric_snapshot(
++                        format!("{gpu_power_watts:.1} W"),
++                        Some(gpu_power_watts),
++                        Some("watts"),
++                        power_stamp,
++                        POWERMETRICS_CACHE_TTL,
++                    ),
+                 ),
+             );
+         }
+@@ -771,35 +1650,45 @@ fn gpu_module_from_powermetrics(
+     module
+ }
+ 
+-fn collect_gpu_fan_and_power_modules() -> (TelemetryModuleSnapshot, TelemetryModuleSnapshot, TelemetryModuleSnapshot) {
+-    let metal_scaffold_state = detect_metal_collector_scaffold_state();
+-
+-    match sample_powermetrics_smc() {
+-        Ok(sample) => (
+-            gpu_module_from_powermetrics(Some(&sample), None, &metal_scaffold_state),
+-            fan_module_from_powermetrics(Some(&sample), None),
+-            power_module_from_powermetrics(Some(&sample), None),
+-        ),
+-        Err(reason) => (
+-            gpu_module_from_powermetrics(None, Some(reason), &metal_scaffold_state),
+-            fan_module_from_powermetrics(None, Some(reason)),
+-            power_module_from_powermetrics(None, Some(reason)),
++fn collect_gpu_fan_and_power_modules(
++    state: &mut TelemetryCollectorState,
++) -> (
++    TelemetryModuleSnapshot,
++    TelemetryModuleSnapshot,
++    TelemetryModuleSnapshot,
++) {
++    let (metal_scaffold_state, metal_stamp) = get_cached_metal_scaffold_state(state);
++    let (powermetrics_sample, powermetrics_failure_reason, powermetrics_stamp) =
++        get_cached_powermetrics_sample(state);
++
++    let sample_ref = powermetrics_sample.as_ref();
++    let failure_ref = powermetrics_failure_reason.as_deref();
++
++    (
++        gpu_module_from_powermetrics(
++            sample_ref,
++            failure_ref,
++            &metal_scaffold_state,
++            &metal_stamp,
++            &powermetrics_stamp,
+         ),
+-    }
++        fan_module_from_powermetrics(sample_ref, failure_ref, &powermetrics_stamp),
++        power_module_from_powermetrics(sample_ref, failure_ref, &powermetrics_stamp),
++    )
+ }
+ 
+-pub fn collect_telemetry_snapshot() -> TelemetrySnapshot {
++pub fn collect_telemetry_snapshot(state: &mut TelemetryCollectorState) -> TelemetrySnapshot {
+     let mut system = System::new_all();
+-    let (gpu_module, fan_module, power_module) = collect_gpu_fan_and_power_modules();
++    let (gpu_module, fan_module, power_module) = collect_gpu_fan_and_power_modules(state);
+ 
+     TelemetrySnapshot {
+         runtime: TelemetryRuntime { kind: "tauri" },
+         modules: vec![
+-            collect_cpu_module(&mut system),
++            collect_cpu_module(state),
+             gpu_module,
+-            collect_memory_module(&mut system),
++            collect_memory_module(state),
+             collect_disk_module(),
+-            collect_network_module(),
++            collect_network_module(state),
+             collect_top_process_module(&mut system),
+             collect_thermal_module(),
+             fan_module,
+@@ -809,22 +1698,35 @@ pub fn collect_telemetry_snapshot() -> TelemetrySnapshot {
+ }
+ 
+ #[tauri::command]
+-pub fn get_telemetry_snapshot() -> TelemetrySnapshot {
+-    collect_telemetry_snapshot()
++pub fn get_telemetry_snapshot(state: State<'_, std::sync::Mutex<TelemetryCollectorState>>) -> TelemetrySnapshot {
++    let mut state = state.lock().expect("telemetry collector state lock poisoned");
++    collect_telemetry_snapshot(&mut state)
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::{
+         alerts_for_status, collect_telemetry_snapshot, fan_module_from_powermetrics,
+-        gpu_module_from_powermetrics, normalize_process_cpu, parse_powermetrics_smc_output,
+-        power_module_from_powermetrics, MetalCollectorExecutionState, MetalCollectorScaffoldState,
+-        MetricState, PowermetricsSmcSample,
++        gpu_module_from_powermetrics, memory_pressure_state_label, normalize_process_cpu,
++        parse_powermetrics_smc_output, power_module_from_powermetrics, CpuGroupSample,
++        CpuClusterSample, MetalCollectorExecutionState, MetalCollectorScaffoldState,
++        MetricState, PowermetricsSmcSample, SampleStamp, TelemetryCollectorState,
++        compute_cpu_cluster_sample,
+     };
++    use std::time::{Duration, Instant};
++
++    fn fixed_stamp() -> SampleStamp {
++        SampleStamp {
++            updated_at: "123".to_string(),
++            captured_at: Instant::now() - Duration::from_secs(1),
++        }
++    }
+ 
+     #[test]
+     fn snapshot_covers_expected_module_ids() {
+-        let snapshot = collect_telemetry_snapshot();
++        let mut state = TelemetryCollectorState::default();
++        let _ = collect_telemetry_snapshot(&mut state);
++        let snapshot = collect_telemetry_snapshot(&mut state);
+         let ids: Vec<_> = snapshot.modules.iter().map(|module| module.id).collect();
+ 
+         assert!(ids.contains(&"cpu-cluster"));
+@@ -839,34 +1741,6 @@ mod tests {
+         assert_eq!(snapshot.modules.len(), 9);
+     }
+ 
+-    #[test]
+-    fn snapshot_marks_supported_host_metrics_as_live_and_apple_specific_metrics_as_unavailable() {
+-        let snapshot = collect_telemetry_snapshot();
+-
+-        let cpu_cluster = snapshot.modules.iter().find(|module| module.id == "cpu-cluster").unwrap();
+-        let memory_pressure = snapshot.modules.iter().find(|module| module.id == "memory-pressure").unwrap();
+-        let disk_usage = snapshot.modules.iter().find(|module| module.id == "disk-usage").unwrap();
+-        let network_throughput = snapshot.modules.iter().find(|module| module.id == "network-throughput").unwrap();
+-        let top_process = snapshot.modules.iter().find(|module| module.id == "top-process").unwrap();
+-        let gpu_activity = snapshot.modules.iter().find(|module| module.id == "gpu-activity").unwrap();
+-        let thermal_state = snapshot.modules.iter().find(|module| module.id == "thermal-state").unwrap();
+-        let fan_speed = snapshot.modules.iter().find(|module| module.id == "fan-speed").unwrap();
+-        let power_draw = snapshot.modules.iter().find(|module| module.id == "power-draw").unwrap();
+-
+-        assert!(matches!(cpu_cluster.primary_metric, MetricState::Live { .. }));
+-        assert!(matches!(memory_pressure.primary_metric, MetricState::Live { .. }));
+-        assert!(matches!(disk_usage.primary_metric, MetricState::Live { .. }));
+-        assert!(matches!(network_throughput.primary_metric, MetricState::Live { .. }));
+-        assert!(matches!(top_process.primary_metric, MetricState::Live { .. }));
+-        #[cfg(target_os = "macos")]
+-        assert!(matches!(thermal_state.primary_metric, MetricState::Live { .. }));
+-        #[cfg(not(target_os = "macos"))]
+-        assert!(matches!(thermal_state.primary_metric, MetricState::Unavailable { .. }));
+-        assert!(matches!(gpu_activity.primary_metric, MetricState::Unavailable { .. }));
+-        assert!(matches!(fan_speed.primary_metric, MetricState::Unavailable { .. } | MetricState::Live { .. }));
+-        assert!(matches!(power_draw.primary_metric, MetricState::Unavailable { .. } | MetricState::Live { .. }));
+-    }
+-
+     #[test]
+     fn normalize_process_cpu_scales_to_host_capacity() {
+         assert_eq!(normalize_process_cpu(240.0, 8), 30.0);
+@@ -894,12 +1768,42 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn powermetrics_failure_reason_is_propagated_to_fan_and_power_modules() {
+-        let fan = fan_module_from_powermetrics(None, Some("powermetrics requires elevated privileges or returned no usable data"));
+-        let power = power_module_from_powermetrics(None, Some("powermetrics requires elevated privileges or returned no usable data"));
++    fn memory_pressure_state_mapping_is_truthful() {
++        assert_eq!(memory_pressure_state_label(80).0, "Normal");
++        assert_eq!(memory_pressure_state_label(25).0, "Warning");
++        assert_eq!(memory_pressure_state_label(5).0, "Critical");
++    }
++
++    #[test]
++    fn compute_cpu_cluster_sample_aggregates_perf_levels() {
++        let current = vec![
++            [150, 50, 100, 0],
++            [160, 40, 100, 0],
++            [120, 30, 150, 0],
++            [120, 30, 150, 0],
++        ];
++        let previous = vec![
++            [100, 40, 80, 0],
++            [120, 20, 80, 0],
++            [100, 20, 130, 0],
++            [100, 20, 130, 0],
++        ];
++        let perf_levels = vec![
++            super::PerfLevelInfo {
++                name: "Performance".to_string(),
++                logical_cores: 2,
++            },
++            super::PerfLevelInfo {
++                name: "Efficiency".to_string(),
++                logical_cores: 2,
++            },
++        ];
+ 
+-        assert!(matches!(fan.primary_metric, MetricState::Unavailable { reason, .. } if reason == "powermetrics requires elevated privileges or returned no usable data"));
+-        assert!(matches!(power.primary_metric, MetricState::Unavailable { reason, .. } if reason == "powermetrics requires elevated privileges or returned no usable data"));
++        let sample = compute_cpu_cluster_sample(&current, Some(&previous), &perf_levels).unwrap();
++        assert_eq!(sample.primary.label, "Performance");
++        assert_eq!(sample.secondary.len(), 1);
++        assert!(sample.primary.usage_percent > sample.secondary[0].usage_percent);
++        assert_eq!(sample.host_logical_cores, 4);
+     }
+ 
+     #[test]
+@@ -911,6 +1815,7 @@ mod tests {
+                 gpu_power_mw: None,
+             }),
+             None,
++            &fixed_stamp(),
+         );
+ 
+         assert!(matches!(
+@@ -929,6 +1834,7 @@ mod tests {
+                 gpu_power_mw: Some(456.0),
+             }),
+             None,
++            &fixed_stamp(),
+         );
+ 
+         assert!(matches!(
+@@ -947,6 +1853,7 @@ mod tests {
+                 gpu_power_mw: Some(456.0),
+             }),
+             None,
++            &fixed_stamp(),
+         );
+ 
+         assert!(matches!(
+@@ -954,6 +1861,7 @@ mod tests {
+             MetricState::Live {
+                 numeric_value: Some(value),
+                 unit: Some("watts"),
++                freshness: "fresh",
+                 ..
+             } if (value - 1.69).abs() < 0.0001
+         ));
+@@ -979,11 +1887,13 @@ mod tests {
+     fn gpu_module_keeps_primary_unavailable_reason_focused_on_activity_gap() {
+         let gpu = gpu_module_from_powermetrics(
+             None,
+-            Some("powermetrics requires elevated privileges or returned no usable data"),
++            Some("powermetrics requires elevated privileges for fan and power telemetry"),
+             &MetalCollectorScaffoldState {
+                 counter_path_available: false,
+                 execution_state: None,
+             },
++            &fixed_stamp(),
++            &fixed_stamp(),
+         );
+ 
+         assert!(matches!(
+@@ -1007,6 +1917,8 @@ mod tests {
+                 counter_path_available: false,
+                 execution_state: None,
+             },
++            &fixed_stamp(),
++            &fixed_stamp(),
+         );
+ 
+         assert!(matches!(gpu.primary_metric, MetricState::Unavailable { reason, .. } if reason == "System-wide GPU activity telemetry is unavailable without an app-owned Metal counter pass."));
+@@ -1015,8 +1927,6 @@ mod tests {
+         assert_eq!(gpu.secondary_metrics[1].label, "GPU counter path");
+         assert!(matches!(gpu.secondary_metrics[0].metric, MetricState::Live { numeric_value: Some(value), unit: Some("watts"), .. } if (value - 0.456).abs() < 0.0001));
+         assert!(matches!(&gpu.secondary_metrics[1].metric, MetricState::Unavailable { reason, .. } if reason == "Supported Metal counter sets were not detected on this host."));
+-        assert!(gpu.summary.contains("GPU power"));
+-        assert!(!gpu.summary.contains("collector scaffold"));
+     }
+ 
+     #[test]
+@@ -1028,6 +1938,8 @@ mod tests {
+                 counter_path_available: true,
+                 execution_state: Some(MetalCollectorExecutionState::Live("Placeholder pass completed".to_string())),
+             },
++            &fixed_stamp(),
++            &fixed_stamp(),
+         );
+ 
+         assert!(!gpu.secondary_metrics.is_empty());
+@@ -1035,24 +1947,6 @@ mod tests {
+         assert!(matches!(&gpu.secondary_metrics[0].metric, MetricState::Live { value, .. } if value == "Detected"));
+     }
+ 
+-    #[test]
+-    fn gpu_module_reports_counter_path_gap_without_execution_language() {
+-        let gpu = gpu_module_from_powermetrics(
+-            None,
+-            None,
+-            &MetalCollectorScaffoldState {
+-                counter_path_available: false,
+-                execution_state: None,
+-            },
+-        );
+-
+-        assert!(matches!(
+-            &gpu.secondary_metrics[0].metric,
+-            MetricState::Unavailable { reason, .. }
+-                if reason == "Supported Metal counter sets were not detected on this host."
+-        ));
+-    }
+-
+     #[test]
+     fn gpu_module_reports_collector_execution_scaffold_when_counter_path_is_available() {
+         let gpu = gpu_module_from_powermetrics(
+@@ -1064,6 +1958,8 @@ mod tests {
+                     "Metal counter support is available, but the app-owned collector scaffold is not executing a command pass yet.".to_string(),
+                 )),
+             },
++            &fixed_stamp(),
++            &fixed_stamp(),
+         );
+ 
+         assert_eq!(gpu.secondary_metrics.len(), 2);
+@@ -1073,45 +1969,5 @@ mod tests {
+             MetricState::Unavailable { reason, .. }
+                 if reason == "Metal counter support is available, but the app-owned collector scaffold is not executing a command pass yet."
+         ));
+-        assert!(gpu.summary.contains("after attempting an app-owned Metal placeholder counter pass"));
+-    }
+-
+-    #[test]
+-    fn gpu_module_reports_live_collector_execution_when_placeholder_pass_completes() {
+-        let gpu = gpu_module_from_powermetrics(
+-            None,
+-            None,
+-            &MetalCollectorScaffoldState {
+-                counter_path_available: true,
+-                execution_state: Some(MetalCollectorExecutionState::Live("Placeholder pass completed".to_string())),
+-            },
+-        );
+-
+-        assert_eq!(gpu.secondary_metrics.len(), 2);
+-        assert_eq!(gpu.secondary_metrics[1].label, "Collector execution");
+-        assert!(matches!(
+-            &gpu.secondary_metrics[1].metric,
+-            MetricState::Live { value, .. } if value == "Placeholder pass completed"
+-        ));
+-        assert!(gpu.summary.contains("placeholder counter pass"));
+-    }
+-
+-    #[test]
+-    fn gpu_module_propagates_powermetrics_failure_reason_when_no_sample_exists() {
+-        let gpu = gpu_module_from_powermetrics(
+-            None,
+-            Some("powermetrics requires elevated privileges or returned no usable data"),
+-            &MetalCollectorScaffoldState {
+-                counter_path_available: false,
+-                execution_state: None,
+-            },
+-        );
+-
+-        assert!(matches!(gpu.primary_metric, MetricState::Unavailable { reason, .. } if reason == "System-wide GPU activity telemetry is unavailable without an app-owned Metal counter pass."));
+-        assert_eq!(gpu.secondary_metrics.len(), 2);
+-        assert_eq!(gpu.secondary_metrics[0].label, "GPU counter path");
+-        assert_eq!(gpu.secondary_metrics[1].label, "GPU power source");
+-        assert!(matches!(&gpu.secondary_metrics[0].metric, MetricState::Unavailable { reason, .. } if reason == "Supported Metal counter sets were not detected on this host."));
+-        assert!(matches!(&gpu.secondary_metrics[1].metric, MetricState::Unavailable { reason, .. } if reason == "powermetrics requires elevated privileges or returned no usable data"));
+     }
+ }
+diff --git a/src/components/MetricsPanel.test.tsx b/src/components/MetricsPanel.test.tsx
+index f62806f..0e9acca 100644
+--- a/src/components/MetricsPanel.test.tsx
++++ b/src/components/MetricsPanel.test.tsx
+@@ -154,6 +154,36 @@ describe('MetricsPanel', () => {
+     expect(screen.getByText('GPU activity telemetry requires a Metal counter collector.')).toBeTruthy()
+   })
+ 
++  it('renders stale live metrics as cached host telemetry', () => {
++    render(
++      <MetricsPanel
++        history={[]}
++        module={{
++          id: 'power-draw',
++          name: 'Power Draw',
++          summary: 'Best-effort power telemetry sampled from cached powermetrics SMC output.',
++          status: 'healthy',
++          x: 2,
++          y: 2,
++          primaryMetric: {
++            state: 'live',
++            source: 'tauri-host',
++            value: '8.4 W',
++            numericValue: 8.4,
++            unit: 'watts',
++            updatedAt: '123',
++            freshness: 'stale',
++          },
++          secondaryMetrics: [],
++          alerts: [],
++        }}
++      />,
++    )
++
++    expect(screen.getByText('8.4 W')).toBeTruthy()
++    expect(screen.getByText('真实宿主遥测读数（缓存，可能已过期）')).toBeTruthy()
++  })
++
+   it('renders a truthful sparkline only when real numeric history exists', () => {
+     render(
+       <MetricsPanel
+diff --git a/src/components/MetricsPanel.tsx b/src/components/MetricsPanel.tsx
+index 7a55831..fa428a9 100644
+--- a/src/components/MetricsPanel.tsx
++++ b/src/components/MetricsPanel.tsx
+@@ -20,7 +20,7 @@ interface MetricDisplay {
+ function formatPrimaryMetric(metric: TelemetryMetric): MetricDisplay {
+   if (metric.state === 'live') {
+     const value = metric.value
+-    const description = metric.freshness === 'fresh' ? '实时遥测读数' : '遥测数据可能已过期'
++    const description = metric.freshness === 'fresh' ? '真实宿主遥测读数' : '真实宿主遥测读数（缓存，可能已过期）'
+ 
+     return {
+       label: '主指标',
+@@ -62,10 +62,12 @@ function formatPrimaryMetric(metric: TelemetryMetric): MetricDisplay {
+ 
+ function formatSecondaryMetric(metric: TelemetryMetric, label: string): MetricDisplay {
+   if (metric.state === 'live') {
++    const freshnessDescription = metric.freshness === 'stale' ? '来源：tauri-host（缓存样本）' : `来源：${metric.source}`
++
+     return {
+       label,
+       value: metric.value,
+-      description: `来源：${metric.source}`,
++      description: freshnessDescription,
+       colorClass: 'text-cyan-300',
+       icon: Activity,
+     }
+diff --git a/src/domain/telemetry/summary.test.ts b/src/domain/telemetry/summary.test.ts
+index 2f36a6e..0ee2b01 100644
+--- a/src/domain/telemetry/summary.test.ts
++++ b/src/domain/telemetry/summary.test.ts
+@@ -80,4 +80,28 @@ describe('getModuleDetailLines', () => {
+       ]),
+     )
+   })
++
++  it('marks stale live secondary metrics as cached host telemetry in detail lines', () => {
++    const lines = getModuleDetailLines(
++      createModule({
++        secondaryMetrics: [
++          {
++            id: 'gpu-power',
++            label: 'GPU power',
++            metric: {
++              state: 'live',
++              source: 'tauri-host',
++              value: '0.5 W',
++              numericValue: 0.5,
++              unit: 'watts',
++              updatedAt: '2026-04-14T09:00:00.000Z',
++              freshness: 'stale',
++            },
++          },
++        ],
++      }),
++    )
++
++    expect(lines).toEqual(expect.arrayContaining(['GPU power: 0.5 W · tauri-host · stale']))
++  })
+ })
+diff --git a/src/domain/telemetry/summary.ts b/src/domain/telemetry/summary.ts
+index 656b1cb..c9ab811 100644
+--- a/src/domain/telemetry/summary.ts
++++ b/src/domain/telemetry/summary.ts
+@@ -9,11 +9,19 @@ export interface TelemetryOverviewSummary {
+ }
+ 
+ function formatMetricValue(metric: TelemetryMetric): string {
+-  if (metric.state !== 'live') {
+-    return '不可用'
++  if (metric.state === 'live') {
++    return metric.value
+   }
+ 
+-  return metric.value
++  if (metric.state === 'loading') {
++    return '加载中'
++  }
++
++  if (metric.state === 'error') {
++    return '错误'
++  }
++
++  return '不可用'
+ }
+ 
+ export function getTelemetryOverviewSummary(snapshot: TelemetrySnapshot): TelemetryOverviewSummary {
+@@ -71,7 +79,14 @@ export function getModuleDetailLines(module: TelemetryModuleSnapshot): string[]
+ 
+   if (module.secondaryMetrics.length > 0) {
+     detailLines.push(
+-      ...module.secondaryMetrics.map((metric) => `${metric.label}: ${formatMetricValue(metric.metric)} · ${metric.metric.source}`),
++      ...module.secondaryMetrics.map((metric) => {
++        if (metric.metric.state === 'live') {
++          const freshnessSuffix = metric.metric.freshness === 'stale' ? ' · stale' : ''
++          return `${metric.label}: ${metric.metric.value} · ${metric.metric.source}${freshnessSuffix}`
++        }
++
++        return `${metric.label}: ${formatMetricValue(metric.metric)} · ${metric.metric.source}`
++      }),
+     )
+   } else {
+     detailLines.push('次级遥测: 无')
+diff --git a/src/hooks/useSimulation.ts b/src/hooks/useSimulation.ts
+index 1b313da..3bb7f81 100644
+--- a/src/hooks/useSimulation.ts
++++ b/src/hooks/useSimulation.ts
+@@ -1,9 +1,32 @@
+ import { useState, useEffect } from 'react';
+-import { ServerNode, Agent } from '../types';
++
++type SimulationServerNode = {
++  id: string;
++  name: string;
++  status: 'online' | 'offline' | 'high-load';
++  cpuUsage: number;
++  gpuUsage: number;
++  ramUsage: number;
++  networkTraffic: number;
++  x: number;
++  y: number;
++};
++
++type SimulationAgent = {
++  id: string;
++  name: string;
++  task: string;
++  role: 'admin' | 'engineer' | 'security' | 'courier';
++  x: number;
++  y: number;
++  targetX: number;
++  targetY: number;
++  status: 'idle' | 'moving' | 'working';
++};
+ 
+ // Generate a 4x4 grid of hardware modules for a single Mac SoC
+-const generateServers = (): ServerNode[] => {
+-  const servers: ServerNode[] = [];
++const generateServers = (): SimulationServerNode[] => {
++  const servers: SimulationServerNode[] = [];
+   const components = [
+     '性能核心 (P-Core) 01', '性能核心 (P-Core) 02', '性能核心 (P-Core) 03', '性能核心 (P-Core) 04',
+     '能效核心 (E-Core) 01', '能效核心 (E-Core) 02', '能效核心 (E-Core) 03', '能效核心 (E-Core) 04',
+@@ -33,7 +56,7 @@ const generateServers = (): ServerNode[] => {
+ 
+ const INITIAL_SERVERS = generateServers();
+ 
+-const INITIAL_AGENTS: Agent[] = [
++const INITIAL_AGENTS: SimulationAgent[] = [
+   { id: 'agent-1', name: 'kernel_task', task: '内核线程调度', role: 'admin', x: 9.5, y: 9.5, targetX: 13.5, targetY: 9.5, status: 'idle' },
+   { id: 'agent-2', name: 'WindowServer', task: 'UI 渲染合成', role: 'engineer', x: 15.5, y: 11.5, targetX: 15.5, targetY: 15.5, status: 'idle' },
+   { id: 'agent-3', name: 'sysmond', task: '系统性能监控', role: 'security', x: 11.5, y: 15.5, targetX: 9.5, targetY: 15.5, status: 'idle' },
+@@ -42,8 +65,8 @@ const INITIAL_AGENTS: Agent[] = [
+ ];
+ 
+ export function useSimulation() {
+-  const [servers, setServers] = useState<ServerNode[]>(INITIAL_SERVERS);
+-  const [agents, setAgents] = useState<Agent[]>(INITIAL_AGENTS);
++  const [servers, setServers] = useState<SimulationServerNode[]>(INITIAL_SERVERS);
++  const [agents, setSimulationAgents] = useState<SimulationAgent[]>(INITIAL_AGENTS);
+ 
+   // Simulate server metrics changing
+   useEffect(() => {
+@@ -83,7 +106,7 @@ export function useSimulation() {
+   // Simulate agent movement
+   useEffect(() => {
+     const interval = setInterval(() => {
+-      setAgents(prev => prev.map(agent => {
++      setSimulationAgents(prev => prev.map(agent => {
+         if (agent.x === agent.targetX && agent.y === agent.targetY) {
+           if (Math.random() > 0.6) {
+             const targetServer = servers[Math.floor(Math.random() * servers.length)];

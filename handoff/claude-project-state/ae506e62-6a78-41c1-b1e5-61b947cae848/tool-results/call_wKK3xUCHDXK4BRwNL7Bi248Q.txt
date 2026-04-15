@@ -1,0 +1,146 @@
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:55:- [ ] Add service/API token management
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:115:- [ ] Add service/API token management
+/Users/mac/dev/hermes/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+/Users/mac/dev/hermes/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6e059e4/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a9543de7/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a899d644/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a101302e/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+gateway/platforms/wecom_callback.py:354:    # Access-token management
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a75843ea/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/wecom_callback.py:354:    # Access-token management
+website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/optional-skills/productivity/siyuan/SKILL.md:17:    prompt: SiYuan API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/optional-skills/productivity/siyuan/SKILL.md:26:Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/optional-skills/productivity/siyuan/SKILL.md:31:2. Get your API token: **Settings > About > API token**
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/optional-skills/productivity/canvas/SKILL.md:3:description: Canvas LMS integration — fetch enrolled courses and assignments using API token authentication.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/tests/gateway/test_session.py:897:    """Tests for the last_prompt_tokens field — actual API token tracking."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/tests/agent/test_auxiliary_client.py:376:            assert adapter._is_oauth is True, "Non-sk-ant-api token should set is_oauth=True"
+agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/website/docs/reference/optional-skills-catalog.md:119:| **canvas** | Canvas LMS integration — fetch enrolled courses and assignments using API token authentication. |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/agent/redact.py:42:    r"r8_[A-Za-z0-9]{10,}",             # Replicate API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/agent/redact.py:44:    r"pypi-[A-Za-z0-9_-]{10,}",         # PyPI API token
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/website/docs/user-guide/messaging/telegram.md:13:Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/website/docs/user-guide/messaging/telegram.md:19:5. BotFather replies with your **API token**. It looks like this:

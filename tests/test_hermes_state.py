@@ -935,7 +935,7 @@ class TestSchemaInit:
     def test_schema_version(self, db):
         cursor = db._conn.execute("SELECT version FROM schema_version")
         version = cursor.fetchone()[0]
-        assert version == 6
+        assert version == 9
 
     def test_title_column_exists(self, db):
         """Verify the title column was created in the sessions table."""
@@ -991,17 +991,21 @@ class TestSchemaInit:
         conn.commit()
         conn.close()
 
-        # Open with SessionDB — should migrate to v6
+        # Open with SessionDB — should migrate to v9
         migrated_db = SessionDB(db_path=db_path)
 
         # Verify migration
         cursor = migrated_db._conn.execute("SELECT version FROM schema_version")
-        assert cursor.fetchone()[0] == 6
+        assert cursor.fetchone()[0] == 9
 
         # Verify title column exists and is NULL for existing sessions
         session = migrated_db.get_session("existing")
         assert session is not None
         assert session["title"] is None
+
+        # Verify api_tokens table exists in v9
+        cursor = migrated_db._conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='api_tokens'")
+        assert cursor.fetchone()[0] == "api_tokens"
 
         # Verify we can set title on migrated session
         assert migrated_db.set_session_title("existing", "Migrated Title") is True
@@ -1364,14 +1368,103 @@ class TestConcurrentWriteSafety:
         assert len(msgs) == 1
         assert msgs[0]["content"] == "hello after lock"
 
-    def test_sqlite_timeout_is_at_least_30s(self, db):
-        """Connection timeout should be >= 30s to survive CLI/gateway contention."""
-        # Access the underlying connection timeout via sqlite3 introspection.
-        # There is no public API, so we check the kwarg via the module default.
-        import sqlite3
+    def test_sqlite_timeout_is_short_with_jitter_retry(self, db):
+        """Connection timeout stays short because application-level jitter handles contention."""
         import inspect
         from hermes_state import SessionDB as _SessionDB
         src = inspect.getsource(_SessionDB.__init__)
-        assert "30" in src, (
-            "SQLite timeout should be at least 30s to handle CLI/gateway lock contention"
+        assert "timeout=1.0" in src
+
+
+class TestEnterpriseState:
+    def test_bootstrap_roles_and_assignments(self, db):
+        roles = db.list_roles()
+        role_slugs = {role["slug"] for role in roles}
+        assert {"platform_admin", "org_admin", "operator", "analyst", "viewer"}.issubset(role_slugs)
+        assert any(role["is_system"] for role in roles)
+
+        user = db.create_admin_user("alice", "password-123", role="viewer", display_name="Alice")
+        assignments = db.list_user_roles(user["id"])
+        assert [role["slug"] for role in assignments] == ["viewer"]
+        assert assignments[0]["is_primary"] is True
+        assert "teams:view" in db.get_effective_permissions_for_user(user["id"])
+
+    def test_role_assignment_updates_primary_and_permissions(self, db):
+        user = db.create_admin_user("operator1", "password-123", role="viewer", display_name="Operator One")
+        created = db.create_role(
+            name="Incident Commander",
+            permissions=["logs:view", "audit:view", "teams:view"],
         )
+        assignments = db.assign_role_to_user(user["id"], created["slug"], set_as_primary=True)
+        assert {role["slug"] for role in assignments} == {"viewer", "incident-commander"}
+        primary = next(role for role in assignments if role["is_primary"])
+        assert primary["slug"] == "incident-commander"
+        assert db.get_admin_user(user["id"])["role"] == "incident-commander"
+        assert set(db.get_effective_permissions_for_user(user["id"])) >= {"logs:view", "audit:view", "teams:view"}
+
+    def test_remove_role_keeps_at_least_one_assignment(self, db):
+        user = db.create_admin_user("viewer2", "password-123", role="viewer", display_name="Viewer Two")
+        with pytest.raises(ValueError):
+            db.remove_role_from_user(user["id"], "viewer")
+
+        extra = db.create_role(name="Escalation", permissions=["logs:view"])
+        db.assign_role_to_user(user["id"], extra["slug"], set_as_primary=True)
+        assert db.remove_role_from_user(user["id"], "viewer") is True
+        assignments = db.list_user_roles(user["id"])
+        assert [role["slug"] for role in assignments] == ["escalation"]
+
+    def test_team_membership_round_trip(self, db):
+        owner = db.create_admin_user("owner1", "password-123", role="platform_admin", display_name="Owner")
+        member = db.create_admin_user("member1", "password-123", role="viewer", display_name="Member")
+        team = db.create_team("Reliability Engineering", description="SRE team")
+        members = db.add_team_member(team["id"], member["id"], membership_role="lead")
+        assert members[0]["username"] == "member1"
+        assert members[0]["membership_role"] == "lead"
+        listed = db.list_teams()
+        assert listed[0]["member_count"] == 1
+        assert listed[0]["members"][0]["username"] == "member1"
+        assert db.list_user_team_memberships(member["id"])[0]["slug"] == "reliability-engineering"
+        assert db.remove_team_member(team["id"], member["id"]) is True
+        assert db.list_team_members(team["id"]) == []
+
+    def test_bootstrap_backfills_legacy_primary_roles(self, db):
+        user = db.create_admin_user("legacy1", "password-123", role="operator", display_name="Legacy")
+        with db._lock:
+            db._conn.execute("DELETE FROM user_roles WHERE user_id = ?", (user["id"],))
+            db._conn.commit()
+        assert db.list_user_roles(user["id"]) == []
+        db.bootstrap_enterprise_defaults()
+        assignments = db.list_user_roles(user["id"])
+        assert [role["slug"] for role in assignments] == ["operator"]
+        assert assignments[0]["is_primary"] is True
+
+    def test_api_token_round_trip_and_revoke(self, db):
+        admin = db.create_admin_user("tokenadmin", "password-123", role="platform_admin", display_name="Token Admin")
+        created = db.create_api_token(
+            name="CI integration",
+            scopes=["config:view", "logs:view"],
+            created_by_user_id=admin["id"],
+            description="Used by CI",
+        )
+        assert created["token"].startswith("ha_")
+        assert created["token_prefix"] == created["token"][:12]
+        assert created["scopes"] == ["config:view", "logs:view"]
+        assert created["created_by_username"] == "tokenadmin"
+
+        listed = db.list_api_tokens()
+        assert listed[0]["name"] == "CI integration"
+        assert "token" not in listed[0]
+
+        by_secret = db.get_api_token_by_secret(created["token"])
+        assert by_secret is not None
+        assert by_secret["id"] == created["id"]
+
+        db.touch_api_token(created["id"])
+        touched = db.get_api_token(created["id"])
+        assert touched["last_used_at"] is not None
+
+        assert db.revoke_api_token(created["id"]) is True
+        revoked = db.get_api_token(created["id"])
+        assert revoked["is_active"] is False
+        assert revoked["revoked_at"] is not None
+        assert db.get_api_token_by_secret(created["token"]) is None

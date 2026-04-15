@@ -1,0 +1,849 @@
+* main                                                                     4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-a101302e                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-a6366e40                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-a6e059e4                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-a75843ea                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-a7b2e4c6                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-a899d644                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-a8f3157b                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-a9543de7                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-ab579fd4                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-ac5a440b                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-ad6dd627                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
++ worktree-agent-ae4c5200                                                  4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
+  remotes/origin/HEAD                                                      -> origin/main
+  remotes/origin/UI                                                        c2d5a28d1522d5f3a2db414c3194d568e22b37b1 Modularize frontend
+  remotes/origin/add-morph-snapshot                                        e7019d98bfbbe5d7a91ca42e3800a81ebb97403c support passing morph snapshot id
+  remotes/origin/add-prokletor                                             e578f976af18252680e33ccc726580bfd514ee0d gemini thinking script
+  remotes/origin/add-upstream-atropos-tool-use-changes                     5f9c02bb37dec3111fcb8d7502f0767037f65134 fix: skip tests when atroposlib/minisweagent unavailable in CI
+  remotes/origin/api-server-enforce-key                                    c45d18265cdb3de00599cf80548dd34187fc750f fix tests
+  remotes/origin/architecture-planning                                     a7a37249f75162623a7ecee729075f98eecb298e Merge branch 'main' into architecture-planning
+  remotes/origin/ascii-video/text-readability-and-layout-oracle            ab62614a89c568dfb10f78368570b36308a0b758 ascii-video: add text readability techniques and external layout oracle pattern
+  remotes/origin/asyncio                                                   7d9a1e119d44f63353c1e45fbc71b5a320ad0f1d add prokletor formatter
+  remotes/origin/atropos-hermes-agent                                      d999d9876d9bb2e091dcfdb585e1de9592bf96e9 Enhance async tool execution and error handling in Hermes agent for Atropos integration
+  remotes/origin/atropos-integrations                                      24c13bc412e1a2d74bbdd0221a5581e09f4f1265 Hermes parser: clarify string arguments comment (JSON vs plain)
+  remotes/origin/atropos-integrations-pr                                   ae6435f78745cbb4908be4f8fe4fbf8e84cbf356 Env robustness: context-safe prompting + tool arg normalization
+  remotes/origin/chore/remove-pkce-oauth                                   3fa65ebab0bb68a0d0d3109650657d9480f5fb27 chore: remove unused Hermes-native PKCE OAuth flow
+  remotes/origin/chore/remove-sha-docker-tag                               c52f6348b6c850dd18a6cf4fa5823bc1fac7f980 fix: list all available toolsets in delegate_task schema description (#8231)
+  remotes/origin/claude-code-inspired/context-breakdown                    08b97660c5543181d5998a559f55306ceb825b67 feat: /context command + /compress focus — inspired by Claude Code
+  remotes/origin/claude-code-inspired/session-branch                       ff8ec0d9cfc9bb4b4eb90c219a22aabb5e05489a feat: add /branch (/fork) command for session branching
+  remotes/origin/cluster-fail                                              31c733383be8fc2a751ff2f8b4f871588d95bc46 add tracking for cluster failurse
+  remotes/origin/codex-port/mcp-parallel-tool-calls                        64e7226068a97c2329af84be702747704a41634e feat: add supports_parallel_tool_calls for MCP servers
+  remotes/origin/compaction-secrets-preservation                           aaa2f78b1824154ca16c4e0a1d4457d31f927f53 Merge branch 'main' into compaction-secrets-preservation
+  remotes/origin/custom_auxiliary_models                                   f984cc335b5f914d73c0366549f993dfe8b6d978 feat: enhance auxiliary model configuration and environment variable handling
+  remotes/origin/docker                                                    2a7a7c509db9d5804daf6570a894c3be45b076fd Install whatsapp bridge deps in container
+  remotes/origin/docs/hooks-page-update                                    a18884a3d0a8b93781e3aa8fa8ed0ab9be101b8e fix(run_agent): enhance streaming error handling and retry logic
+  remotes/origin/endless-terminal-new                                      dff5481e584435a3f7ce3b69f4c44a8ec788cc25 Eval splits for holdout sets
+  remotes/origin/endless-terminals                                         735723803f931f3bcc1a03d2fa1ad3c81c341414 Adding finalized endless terminal
+  remotes/origin/endless_terminals_integration                             e3123be445d2891b97c71d34a93c81a4bda5cac2 Removing old patches
+  remotes/origin/feat/acp-mcp-server-registration                          e9d74c817bbb87704d825805a9d1356b2d86bd28 test(acp): add E2E tests for MCP registration and tool-result reporting
+  remotes/origin/feat/agent-resilience                                     2ce9edcb298722ea1830af08b908c152d900dd95 feat: agent resilience — handle truncated tool calls, empty responses, tool error sanitization
+  remotes/origin/feat/aux-delegation-direct-endpoints                      b3f5c6525abc863821de134104d235202582e23e feat: add direct endpoint overrides for auxiliary and delegation
+  remotes/origin/feat/bell-on-complete                                     37752ff1ac5e3bcda47b10e5eba164affb38f13e feat: bell_on_complete — terminal bell when agent finishes
+  remotes/origin/feat/budget-pressure-via-tool-result                      0ceb93e1077392fcac16bd0452d25b8bc200bd6b feat: iteration budget pressure via tool result injection
+  remotes/origin/feat/cache-aware-context-compaction                       a1a90f3f10893c20ae94cbf89b7d534f378d520e feat: require runway before prune-only compaction
+  remotes/origin/feat/checkpoint-rollback                                  c1775de56f9816f13bd974df846d951c8f144c5d feat: filesystem checkpoints and /rollback command
+  remotes/origin/feat/ci-improvements                                      86465152f2710aadaa1218c184375297542757ed feat: CI improvements — linting, PR labels, regression test enforcement
+  remotes/origin/feat/codex-compaction-prompt                              d9122ac93619237a4dc212db8a10e6c342395d37 feat: use Codex-style compaction prompt for context compression
+  remotes/origin/feat/codex-handoff-prefix                                 d63d7a58fe72dc3caf5e5362714b14d544c481fe feat: Codex-style handoff prefix for compressed context summaries
+  remotes/origin/feat/configurable-compaction-protection                   27e25c54194488e2e632d9f28b8ab9eb1e5ec34d feat(compression): configurable protect_first_n/protect_last_n turns
+  remotes/origin/feat/container-aware-cli                                  611b89c2a70e9040da2972c1ba47dc7c7eaf8486 feat(nix): container-aware CLI — auto-route hermes chat into managed container
+  remotes/origin/feat/context-file-priority                                beb54ffb9385385396a1b152569b204a078a680c feat: priority-based context file selection + CLAUDE.md support
+  remotes/origin/feat/cron-approval-mode                                   c9152d44addfe494d77c364014a8d042d82e2e38 feat: configurable approval mode for cron jobs (approvals.cron_mode)
+  remotes/origin/feat/cron-script-gate                                     a06b997158bd9a2172631454bd0864f1e96cbb6f feat: script gate for cron jobs (port from nanoclaw #1232)
+  remotes/origin/feat/cron-silent-suppression                              5d65520fd7c928c0374ca91c4ea3eca6b4ccbbe5 feat: add notify parameter to cronjob tool for delivery control
+  remotes/origin/feat/custom-compaction-prompt-config                      32c89fed18011b28dfbc2a0894878114d02a7341 feat: configurable custom compaction prompt for context compression
+  remotes/origin/feat/deep-research-skill                                  5f4561b652917623333bbbba7368edb850d7404a feat: deep-research skill
+  remotes/origin/feat/devex-help                                           f4d7e6a29e046d9eec15cd5067ee3a34cfc13cee feat: devex help, add Makefile, ruff, pre-commit, and modernize CI
+  remotes/origin/feat/devex-tooling                                        d2934036fee36c7769c75329678987bf7a3eb491 feat: devex, add Makefile, ruff config, pre-commit hooks, editorconfig, CI lint job
+  remotes/origin/feat/discord-allow-bots                                   f8240143b60f6e4635d4725dc0f7e47d6883732e feat(discord): add DISCORD_ALLOW_BOTS config for bot message filtering (inspired by openclaw)
+  remotes/origin/feat/docker-env-vars                                      2506d0eddeb6871c64c23bcc432547745bb7d645 feat: add docker_env config for explicit container environment variables
+  remotes/origin/feat/easter-egg-chrome-extension-skill                    9f8550153807e0bdc47008699dd0382349e67bd4 feat: add Easter Egg Hunt Chrome extension skill
+  remotes/origin/feat/file-permissions-hardening                           0ce190be0dd7b0d6e0b9ccc59f6cfc372b1cd835 security: enforce 0600/0700 file permissions on sensitive files (inspired by openclaw)
+  remotes/origin/feat/file-sync-back                                       6aba50f5baad9d5d20fae11bac2e8fda30d9f982 fix(file-sync): rollback _pushed_hashes on sync failure
+  remotes/origin/feat/firecrawl-browser-provider                           6f4b704af3d7ec00480c5dacff9208da33df3c18 fix: recognize Firecrawl in subscription browser detection
+  remotes/origin/feat/fix-plugin-cache-prefix                              cc66b666e5995ea0fb2d819bd3766bf32394e812 fix: inject plugin context after cache markers to preserve Anthropic prompt cache prefix stability
+  remotes/origin/feat/gateway-mcp-config-watcher                           8cf7e80fc523ecffa644b28139d32df32516208b feat(gateway): auto-reload MCP connections on config change
+  remotes/origin/feat/gpt-tool-steering                                    4a3370583803b4a20df474aee3c31f3579daceb8 feat: GPT tool-use steering + strip budget warnings from history
+  remotes/origin/feat/head-tail-truncation-execute-code                    67cf37fc26eb849b30ff8f2b97f43cdde117e725 fix: head+tail truncation for execute_code stdout (inspired by openclaw context-pruning)
+  remotes/origin/feat/ink-refactor                                         4cbf54fb332a85550f43118acc89277516c66ac7 chore: uptick
+  remotes/origin/feat/insights                                             e1369d1936037683792c2564502504008aadbe3f docs: add /insights to all help menus and documentation
+  remotes/origin/feat/keystore-wallet                                      b2bb11ab4a348e14536726702bdd225a891aa1fe fix(keystore): reorder unlock priority — interactive prompt before env var
+  remotes/origin/feat/mattermost-matrix-adapters                           1ae1e361b71bb919853d68e382d909fc9d2acd5d docs: add Mattermost and Matrix setup guides
+  remotes/origin/feat/mautrix-migration                                    ac31b7cc09620bc89bb33070ddbd52ec4a863e99 fix(matrix): remove redundant _track_thread + add sender/grace checks to encrypted handler
+  remotes/origin/feat/modal                                                cc5ca0fe427105a4d2d56b27b3bba3abfda0012c chore: add tests
+  remotes/origin/feat/model-pricing-display                                8320dfe9004b3386dcb576ee9e2f1881bde4085e show cache pricing as well (if supported)
+  remotes/origin/feat/model-provider-overhaul                              335d0e91659ed63b25b7c58bf69400fac8df237b chore: remove diagram file from repo
+  remotes/origin/feat/modular-setup-wizard                                 fea3a5bdcf9d531235c447a33f3dd889d7cd7789 feat: unify hermes tools and hermes setup tools into single flow
+  remotes/origin/feat/nous-free-tier-model-gating                          d7911754d2360f0a34142f98cef8756d86f7c585 feat(nous): free-tier model gating, pricing display, and vision fallback
+  remotes/origin/feat/optional-rl-training                                 47e49da77cfb6d44f1ae840e2c7b370bdbca8306 feat: make tinker-atropos RL training fully optional
+  remotes/origin/feat/parallelize-tests                                    0d96f1991c5c5756af6aa4bbeffec8a88750dc3c test: parallelize test suite with pytest-xdist
+  remotes/origin/feat/phone-call-tool                                      f99b508c83bce8bef7cef80601a40ef79e76d92e feat(skills): add phone-calls skill for outbound AI voice calls
+  remotes/origin/feat/rate-limiter                                         1ddb03b76fb129afd6430e7bdd238c33d42300e1 feat: per-model rate limit handler with stepped cooldown (inspired by OpenClaw)
+  remotes/origin/feat/remote-gateway-health-probe                          5ad28a2dbe27e5e820b08e0d2dbddb09cd52d889 merge: resolve conflict with main (i18n refactor)
+  remotes/origin/feat/secrets-phase1                                       c1ef64a0ac6cd8a8f5fb52e6b8721c438a1349e7 feat(secrets): add phase 1 secrets tool and redaction hardening
+  remotes/origin/feat/session-naming                                       2b8856865339d23c575d1a72c9308f9123c727a5 docs: add session naming documentation across all doc files
+  remotes/origin/feat/show-full-dangerous-command                          47a22cdb4117bc17b9c3958c715ddcc6a1e01ebb feat: add 'View full command' option to dangerous command approval
+  remotes/origin/feat/streaming                                            72decda5220fba959e4cac6feda3c5f76f272464 feat: unified streaming infrastructure (draft — awaiting streaming impl)
+  remotes/origin/feat/streaming-default                                    c4e787d47b7cb354a535ff5386ca2bccb5489335 feat: enable streaming by default in CLI
+  remotes/origin/feat/streaming-tui                                        d41115aa3195b2f5a906658d1caaf1a0c11e51fb Merge branch 'main' into feat/streaming-tui
+  remotes/origin/feat/suffix-path-apt-provision                            ff23d93c3146fcc75ad0f50b5d8976d4596c98e4 feat(container): consolidate first-boot provisioning + Python 3.11 venv
+  remotes/origin/feat/telegram-send-document                               1b5eb9df84d4f46293c894ec02e7b7808cf49a62 feat: Telegram send_document and send_video for native file attachments
+  remotes/origin/feat/unauthorized-dm-behavior                             fc1be62a9cd6137218c6dd3aa7ee794ee989d26d feat: support ignoring unauthorized gateway DMs
+  remotes/origin/feat/web-ui                                               13bbd564388a6894735ff17b80dc563f208b29d5 Merge branch 'main' into feat/web-ui
+  remotes/origin/feat/whatsapp-reply-prefix                                532b6f0dd64af4ed6b12dc292966100c538c1de5 feat: make WhatsApp reply prefix configurable via env var
+  remotes/origin/feat/worldsim-skill                                       c0271f73f6d7472f84059fda8f7f71337eaa6bfc feat: add WorldSim — OSINT-powered personality simulation skill
+  remotes/origin/feature/obliteratus-skill                                 58aa8c1846d541e4d6f43fe086dec4fa3366c7b9 fix: correct method count and analysis module count per creator review
+  remotes/origin/fix-leakage                                               fbd3a2fdb88e67d5ae3923f074d437bd5adeae73 prevent leakage of morph instances between tasks
+  remotes/origin/fix-terminal                                              a6ec79730cded38a942d2425d9251eccca9ecbee terminal tool
+  remotes/origin/fix-widescreen-prompt-box                                 0f2fcf6f82f78657b7b787e29297603854a6d103 fix: prompt box and response box span full terminal width on wide screens
+  remotes/origin/fix/1033-telegram-voice-fallback                          1f72ce71b7d03e9d7498c4d97d4d746bea46588c fix: restore local STT fallback for gateway voice notes
+  remotes/origin/fix/1056-dm-session-isolation                             232ba441d73a1f90104202a9100792c87c93c017 test: cover DM session key isolation
+  remotes/origin/fix/1071-dict-tool-args                                   5847c180c6eb276d3aa2ab85915e4b2bebc4d5d1 test: restore vllm integration coverage and add dict-args regression
+  remotes/origin/fix/1219-cron-thread-context                              20f381cfb67d02bb21ff1a4a088af720bb6c8807 fix: preserve thread context for cronjob deliver=origin
+  remotes/origin/fix/1244-env-override                                     f24c00a5bf8845fd07e059cce3ded7056af9fec2 fix(config): reload .env over stale shell overrides
+  remotes/origin/fix/1247-preserve-mcp-toolsets                            633488e0c08c9bcb1e4c28e744a274d072ac9540 fix(tools): preserve MCP toolsets when saving platform tool config
+  remotes/origin/fix/1264-env-secret-blocklist                             b177b4abad1dffd60bc2e1527af8917d1ed7442f fix(security): block gateway and tool env vars in subprocesses
+  remotes/origin/fix/1336-discord-voice-reliability                        2d57946ee9ee97d8878f075dbb0372f0532c9c37 test(voice): clarify install guidance and local skips
+  remotes/origin/fix/1409-photo-burst-interrupts                           fef710aca879e7ce0540299a39395faa9a7f509e test(gateway): cover photo burst interrupt regressions
+  remotes/origin/fix/1412-session-delete-prefix                            621fd80b1eb591dc06507e4432486e64a336d699 fix(cli): accept session ID prefixes for session actions
+  remotes/origin/fix/1414-gateway-shutdown-restart                         21c20aeaa52af687705595c63d40611933d0fd1f fix(gateway): cancel active runs during shutdown
+  remotes/origin/fix/1445-docker-cwd-optin                                 b72f522e30fbdc75e6bb50714e9063d00388672c test: fake minisweagent for docker cwd mount regressions
+  remotes/origin/fix/814-group-session-isolation                           38b4fd3737409c3cb9552e911876eb33f0b80807 fix(gateway): make group session isolation configurable
+  remotes/origin/fix/agent-created-skill-policy                            cab6fb5a0987869f765d484d814221b9a888f30a fix: allow agent-created skills with caution-level findings
+  remotes/origin/fix/anthropic-adapter-merge-content-loss                  8b411b234dee7da499ca1d441206033d79abf70b fix(anthropic): merge consecutive assistant messages with mixed content types
+  remotes/origin/fix/anthropic-compatible-api-mode                         205891c9c820fdb407bb702a43bdadd5b72f9964 fix: support Anthropic-compatible endpoints for third-party providers
+  remotes/origin/fix/anthropic-oauth-compat                                79e88c6bd9fe9fb64be65a221ce995f92fa2d183 fix: Anthropic OAuth compatibility — Claude Code identity fingerprinting
+  remotes/origin/fix/anthropic-tool-choice-none                            0de75505f3fec85838f814c603801b2bb2ca8617 fix(anthropic): tool_choice 'none' still allowed tool calls
+  remotes/origin/fix/anthropic-whatsapp                                    d0cc6a14d7fa6999b1da33276551233262c73ee9 fix: Anthropic 'sensitive' stop reason handling + WhatsApp echo loop prevention
+  remotes/origin/fix/api-server-toolset                                    3b89a50aad59462c2266d4c51e4f7d8cc35bba01 fix: add explicit hermes-api-server toolset for API server platform
+  remotes/origin/fix/approval-yaml-off                                     1946016255d6fd6899621115c89e63915e437851 fix(approval): honor bare YAML approvals.mode: off
+  remotes/origin/fix/auxiliary-is-nous-reset                               e5a244ad5d78013a54eaed754f4882b3a5dd4acc fix(aux): reset auxiliary_is_nous flag on each resolution attempt
+  remotes/origin/fix/browser-command-registry                              a71e3f4d98948b7e2159b1e3c7defc99dfeac3f5 fix: add /browser to COMMAND_REGISTRY so it shows in help and autocomplete
+  remotes/origin/fix/browser-session-race                                  8cd4a9668618e6631820a2f5ad1212d588b9b834 fix(browser): race condition in session creation can orphan cloud sessions
+  remotes/origin/fix/claw-migrate-improve-warnings                         a2445840c761c7b7734236f962bea66446c9317b fix(claw): warn about unresolvable SecretRefs, skills reload, and WhatsApp re-pairing
+  remotes/origin/fix/claw-migrate-json-env-keys                            c0ee372f5728378b268b770655fc686733b6144f fix(claw): read API keys from openclaw.json "env" sub-object
+  remotes/origin/fix/claw-migrate-nested-channel-tokens                    fb993454c60a05121c1d8cb6fb45c22d546eec53 fix(claw): extract channel tokens from both flat and accounts.default paths
+  remotes/origin/fix/claw-migrate-schema-drift                             818ddae02d2c4193d53239ba1c07e44de70f1e11 fix(claw): handle OpenClaw schema drift in provider types, thinking values, and Matrix token
+  remotes/origin/fix/claw-migrate-tts-microsoft                            b7e4760a8f417ef284d9f177ea50063a00cdc022 fix(claw): handle OpenClaw TTS provider rename from "edge" to "microsoft"
+  remotes/origin/fix/claw-migrate-warn-running-gateway                     23c7606251c51ced109a1122778c9b14d985800b fix(claw): warn if gateway is running before migrating bot tokens
+  remotes/origin/fix/claw-migrate-workspace-main-paths                     8df68d850163b8c51de08441f338ec4b2ea9a2c3 fix(claw): find source files in workspace-main/ when workspace/ is empty
+  remotes/origin/fix/compression-attempts-persist                          1264275cc3dca3ed2cbaa7a032d002c3c442192b fix(core): compression_attempts counter resets each loop iteration
+  remotes/origin/fix/compression-session-sync                              ccf471b9b43f05bfb996fad7c6ca950a9f54cccd fix: sync session_id after mid-run context compression
+  remotes/origin/fix/compressor-consecutive-role-violation                 344f3771cb4f9134de14ec76ded1254b9ca7c8b1 fix(compressor): summary role can create consecutive same-role messages
+  remotes/origin/fix/cron-double-load-jobs                                 1f0bb8742fd3502c9d7b39c2e75faf1d07406971 fix(cron): get_due_jobs read jobs.json twice creating race window
+  remotes/origin/fix/cron-naive-timestamps                                 22c242b74e66127d63612356226d1855e941d468 fix(cron): handle naive legacy timestamps in due-job checks
+  remotes/origin/fix/cron-oneshot-grace                                    bcc1edc3a60d21544796d5a3e7dfbd4cb2d37078 fix(cron): recover recent one-shot jobs
+  remotes/origin/fix/cron-same-target-send-suppression                     7b140b31e679cfd4e9cdf419814a4e344ed66c01 fix: suppress duplicate cron sends to auto-delivery targets
+  remotes/origin/fix/cron-timezone-naive-iso                               5301c01776e39fc9461578a30498bf2bf3034556 fix(cron): make naive ISO timestamps timezone-aware at parse time
+  remotes/origin/fix/custom-endpoint-context-length                        d7bc0e1d03f618d61f4f4b534bdce8bcc40e6b5d fix: revert accidental summary_target_tokens change + add docs for context_length config
+  remotes/origin/fix/custom-endpoint-verification                          832a27c17ecdd62adc3443bf30c28a0db5b2a6bf fix(custom-endpoint): verify /models and suggest working /v1 base URL
+  remotes/origin/fix/dashboard-routing                                     bc3844c90721f9667c5ff547869e7f4b77cf839e feat: react-router, sidebar layout, sticky header, dropdown component, remove emojis, rounded corners
+  remotes/origin/fix/daytona-bulk-upload-config-bridge-7362                c724aa853da0662d5930d995e03658e38921f5e3 fix: remove unused BulkUploadFn import from daytona.py
+  remotes/origin/fix/defensive-hardening                                   847ee20390bb6d70428ca443ff9a52a985502e88 fix: defensive hardening — logging, dedup, locks, dead code
+  remotes/origin/fix/dingtalk-requirements-check                           a9da944a5d249b8ede47e887ab4a8285984e09b1 fix(dingtalk): requirements check passes with only one credential set
+  remotes/origin/fix/discord-thread-persistence                            c8582fc4a2f14be2a466090698b9ca1b1d485968 fix(discord): persist thread participation across gateway restarts
+  remotes/origin/fix/docker-explicit-forward-env                           b54591dddadd437305c6022808b8fb483a4227c3 fix(docker): require explicit env allowlist for container creds
+  remotes/origin/fix/event-loop-closed-delegate                            ab6abc2c13e5dcccc84e7ee55e7307cec85c5328 fix: use per-thread persistent event loops in worker threads
+  remotes/origin/fix/feishu-identity-model                                 7e9ea9ba05c42df1021a067f823f95f58d31eb12 fix(feishu): correct identity model docs and prefer tenant-scoped user_id
+  remotes/origin/fix/file-tool-log-noise                                   b59da08730977cb9c584eed5e2d94bb4274d7ec8 fix: reduce file tool log noise
+  remotes/origin/fix/gateway-no-systemctl                                  c71b09be77591365a73ae1ebec641df8bfc3adad Move container detection to hermes_constants
+  remotes/origin/fix/gateway-platform-hardening                            6832d60bc06434cb14c27d5da1fd50b6271a1232 fix(gateway): SMS persistent HTTP session + Matrix MIME media types
+  remotes/origin/fix/gateway-skill-command-nameref                         718d4b013c98e9af60a0f988949b0ecb873cedba fix(gateway): use correct variable for skill slash command task_id
+  remotes/origin/fix/gateway-yaml-pii-redaction                            7c9beb5829ad97058ca504f25cdc9810877deaee fix(gateway): add missing yaml import for PII redaction config read
+  remotes/origin/fix/hermes-state-thread-locks                             efa778a0ef7a2537d2a34151482de5a2785179af fix(state): add missing thread locks to 4 SessionDB methods
+  remotes/origin/fix/honcho-cache-stability                                525cccb7fbcdf2762aa0048a348cfbb0f1063bbf fix: keep honcho recall out of cached system prefix
+  remotes/origin/fix/honcho-seed-identity                                  df5838ff27a6b0fb6743bbffc59bd13fdd2ac9e1 fix(honcho): correct seed_ai_identity to use session.add_messages()
+  remotes/origin/fix/hygiene-threshold                                     aed17de774cab7986026ac6da070f28975d38fa3 fix: raise session hygiene threshold from 50% to 85% of context
+  remotes/origin/fix/landing-page                                          037cfc29e60f5d466702cd0a3dd32d11cb6d9d82 fix: mobile
+  remotes/origin/fix/length-continue-retries-reset                         24282dceb1d35d5bfd42444ec0c16043b7849160 fix(core): reset length_continue_retries after successful continuation
+  remotes/origin/fix/matrix-e2ee-stale-keys                                2432df9d427274aef3e82f042d0086ccd7ee65bd fix(gateway): fix Matrix E2EE silent failures after mautrix migration
+  remotes/origin/fix/matrix-mattermost-mark-connected                      b111f2a7795805839845d9493ab74081a28657a5 fix(gateway): Matrix and Mattermost never report as connected
+  remotes/origin/fix/matrix-memorycryptostore-args                         de7253dcdf98cf1daba3feab340e0ee871af2308 fix: use consistent fallback for pickle_key derivation
+  remotes/origin/fix/mcp-auto-reload                                       9c2ec6a2d9adcd7cd0787d84edaccbc66dc54441 fix: auto-reload MCP tools when mcp_servers config changes without restart
+  remotes/origin/fix/media-paths-spaces                                    306beab018a6e36de326d645d4230dca00c04549 fix: media delivery fails for file paths containing spaces
+  remotes/origin/fix/media-spaces-2                                        306beab018a6e36de326d645d4230dca00c04549 fix: media delivery fails for file paths containing spaces
+  remotes/origin/fix/memory-tool-file-locking                              d81de2f3d87abe7dc2792bb4c78fad52854f0bac fix(memory): file-lock read-modify-write to prevent concurrent data loss
+  remotes/origin/fix/messaging-toolset-missing                             8b851e2eeb6b27a91d48b5bdd48d6fc4418688eb fix(toolsets): add missing 'messaging' toolset definition
+  remotes/origin/fix/minimax-aux-model-pricing                             2fe04533067ee11a7b3f91c37981946855ed9eab fix(agent): use standard MiniMax-M2.7 for auxiliary model instead of highspeed
+  remotes/origin/fix/modal-ssh-upload-bugs                                 b075d0806490c32daf075f5db87caaf3f3e555e1 fix(modal,ssh): check upload exit code, fix communicate() on closed fd
+  remotes/origin/fix/model-metadata-fuzzy-match                            9db75fcfc2254bb4801b6307bd0cc94c7c8bbe11 fix(metadata): fuzzy context length match prefers longest key
+  remotes/origin/fix/multimodal-compress-content                           1b8a1c7d5e30d5603a7e594c3426cadc65d66486 fix: handle multimodal content in context compression summarization
+  remotes/origin/fix/nix-add-to-system-packages-complete                   934de35b5c76ad5a3361ec506a8c790d29b1eda6 fix(nix): preserve group-readable permissions in managed mode
+  remotes/origin/fix/nix-shared-state-perms                                a239b664e679535246222692b7fd27e53850c188 refactor: simplify managed file handler and merge activation loops
+  remotes/origin/fix/none-content-pattern                                  33ab5cec825f6feaf5c75099b3002eff84c05962 fix: handle None message content across codebase (fixes #276)
+  remotes/origin/fix/nous-model-fetch-kwargs                               f95c6a221b8a8d7fed08529818abefb03d6434e8 fix(cli): use keyword args for fetch_nous_models (always TypeError)
+  remotes/origin/fix/nous-portal-env-override                              9c4d6b51c7da5e6004596cf60377725bd8c09b28 fix nous portal url env var override order
+  remotes/origin/fix/npm-ci-update                                         f8ba6a4a3e30301588f33ccba9a9fa2d3f7c1783 fix(setup): use npm ci instead of npm install in hermes update
+  remotes/origin/fix/oauth-issue1-nous-entry-needs-refresh                 eca2d355f6b7941dec43ff140b6ea983e95dea74 fix: skip stale Nous pool entry when agent_key is expired
+  remotes/origin/fix/oauth-issue2-nous-pool-refresh-sync-authstore         69f0df0402771dd4ee0082b063d56007ce155fa8 fix: sync refreshed OAuth tokens from pool back to auth.json providers
+  remotes/origin/fix/oauth-issue3-codex-proactive-sync-before-refresh      f90afa03cc75bf313939be1750369587a778650f fix: proactive Codex CLI sync before refresh + retry on failure
+  remotes/origin/fix/oauth-issue4-anthropic-proactive-sync-hermes-pkce     ddb0490af214f64f77106853b0b150af9fbb8db8 fix: add hermes_pkce sync/retry parity with claude_code for Anthropic OAuth
+  remotes/origin/fix/oauth-issue5-is-expiring-none-handling                1cd57fa3a6f7c6258b1455bd3b9c612595947b14 fix: _is_expiring() returns False for None/missing timestamps
+  remotes/origin/fix/openrouter-reasoning-gate                             1933478ecd652daa4f2d67dafd588292183c1f2d test(agent): cover reasoning extra_body gating
+  remotes/origin/fix/packaging-bugs                                        0a88b133c248005b705d682f3be14d316edb409e Merge branch 'main' into fix/packaging-bugs
+  remotes/origin/fix/portal-env-var-ignored-during-login                   bff47eee486858ec00744b08962c8854cc3dd030 fix: HERMES_PORTAL_BASE_URL env var ignored during Nous login
+  remotes/origin/fix/redacting-formatter-import                            c713d01e722d05de7a4e0ad8e9d8b7a420610e0b fix(core): move RedactingFormatter import before conditional block
+  remotes/origin/fix/research-paper-writing-gaps                           95a044a2e08d604f5613185381655808f1d27524 feat(research-paper-writing): fill coverage gaps and integrate patterns from AI-Scientist, GPT-Researcher
+  remotes/origin/fix/retry-history-replacement                             4f4e2671ac8c5ad2968f7bb411bb41a6b0647ed1 test: lock retry replacement semantics
+  remotes/origin/fix/run-agent-role-violations                             cd6dc4ef7e107f5e35fe4988c7250c366e40fa6f fix(core): message role violations in JSON recovery and error handler
+  remotes/origin/fix/setup-curses                                          8625d746b4d722069c8f0af3c187d95bd2c88994 fix(cli): prefer curses over simple_term_menu in setup.py
+  remotes/origin/fix/smart-model-routing                                   4b0056159030638288bbbe9c3bbe1b661913c49d feat: add optional smart model routing
+  remotes/origin/fix/smart-vision-setup                                    1e373745a91cf787e9722acc9dbfd3d5c00d10a4 fix: smart vision setup that respects the user's chosen provider
+  remotes/origin/fix/ssh-preflight-check                                   3dca48fece5ca280cbc32245e62a5c958c29b1b6 fix(terminal): add SSH preflight check
+  remotes/origin/fix/status-token-counts                                   b2aff451ede8009544102ca0402a43622cb4b212 fix(gateway): make /status report live state and tokens
+  remotes/origin/fix/stream-think-tag-false-positive                       12eb70800531813a95494b25995788d7aed716fa fix(streaming): prevent <think> in prose from suppressing response output
+  remotes/origin/fix/telegram-chunk-mdv2                                   b458591aad3336f347433c238d1770509fce9595 fix(telegram): escape chunk indicators in MarkdownV2
+  remotes/origin/fix/tirith-startup-noise                                  8fd60223b69752b603e896fbec0a4a2b65119725 fix(cli): silence tirith prefetch install warnings at startup
+  remotes/origin/fix/tool-handler-safety                                   ea954629986ca011c17aaefbeae0052f5f15a7bc fix(tools): browser handler safety + fuzzy_match docstring accuracy
+  remotes/origin/fix/toolset-deselection                                   b52672c3da035cb40de51cf64b8f568740d39acd fix: platform default toolsets silently override tool deselection in hermes tools
+  remotes/origin/fix/unify-permissions                                     db04391e9aaa72875a7a24e8d865a6a6fcf280e4 fix(nix): unify directory and file permissions across all three layers
+  remotes/origin/fix/uv-lock-exa-py                                        6ed5eda2ad80a20b6349d139c54814032ea39683 fix(nix): regenerate uv.lock to include exa-py and other missing deps
+  remotes/origin/fix/uv-lock-version                                       c0fd13c554baf84a9c80a4c5a5668d25fc63d522 fix: regenerate uv.lock to match v0.5.0 in pyproject.toml
+  remotes/origin/fix/various-qa                                            79aeaa97e6d3b5065e10231e1733d656ab40f7a7 fix: re-order providers,Quick Install, subscription polling
+  remotes/origin/fix/vision-test-flake                                     8ac288e932633b2634a12b951529636d9feba2db chore: uptick
+  remotes/origin/fix/web-cron-page-schedule-object                         b6f882a0ed0132685f2927cc9365cb563ac7a345 fix(web): CronPage crash when rendering schedule object
+  remotes/origin/fix/whatsapp-reply-prefix-bridging                        a15719042f07396a4bc1a376be955cf0279b9fc4 fix: whatsapp reply_prefix config.yaml bridging was dead code
+  remotes/origin/fix/worktree-terminal-requirements                        df7a86f04117f3c3bf704090438228746c7aa694 fix: restore terminal and file tools in worktrees
+  remotes/origin/fuck-it-ship-it                                           7791174cedd5805724b0f6ac5c19a22bcedb1fb5 feat: add --fuck-it-ship-it flag to bypass dangerous command approvals
+  remotes/origin/gateway-plugin-loading                                    bad9fe245276e50f50cce3a636deff9ce26ab4dc add generic gateway startup readiness checks
+  remotes/origin/gemini-cli-port/stale-browser-snapshot-superseding        9ebe435ca19eb724fb69acf6f4157d8d8770cdd9 feat: supersede stale browser snapshots to reclaim context tokens
+  remotes/origin/hermes-d0598e72                                           e8c0f262024df0419edb0a55743cfa23258d6e90 refactor: simplify credential pool code — extract helpers, collapse extras, dedup patterns
+  remotes/origin/hermes/bucket3                                            b49a9bff7a639bdc3465cb304dd26f5f203bcdac fix: enable Matrix Reactions in platform comparison table
+  remotes/origin/hermes/gws-hybrid                                         92971403fd1460f8293539ea965bfdc4ae86dad6 fix: smooth google workspace auth recovery and gws token handoff
+  remotes/origin/hermes/hermes-00399121                                    0c45ae64a5f8d9dd2901c59d138b16bbb9f103e2 fix: sanitize Telegram command names to strip invalid characters
+  remotes/origin/hermes/hermes-005912a8                                    fe2bf02b571fc564f7eaaba422409af10a50d736 fix(models): correct probed_url selection logic
+  remotes/origin/hermes/hermes-016048ea                                    840efe485d7406a0fd93d75f934c8ed18d5bfd0a fix: cleanup Qwen OAuth provider gaps
+  remotes/origin/hermes/hermes-0224a8b2                                    f2f9a641fa8fd79296ba01725006c0688b9b35bb fix(qwen): correct context lengths for qwen3-coder models and send max_tokens to portal
+  remotes/origin/hermes/hermes-037596df                                    9bcba026a6857a0f8fb60e9e721863e9a5f3333f fix(agent): catch PermissionError in subdirectory hint discovery
+  remotes/origin/hermes/hermes-03bdbe18                                    21e9f47f106992357a733d4aca8a002a5329cdf9 docs: add comprehensive Discord configuration reference
+  remotes/origin/hermes/hermes-03d7aa21                                    7c41d82511ff93fcd2012cf3bf140d87b257d183 fix(cli): defer response content until reasoning block completes
+  remotes/origin/hermes/hermes-03da22bc                                    082e3c11ae06722ae68175560f24c8fbb1f531df fix: add gpt-5.4 and gpt-5.4-mini to openai-codex curated model list
+  remotes/origin/hermes/hermes-03f7719f                                    27766a4a86126560c2c813ab53a736138c6239cb fix: auto-repair jobs.json with invalid control characters
+  remotes/origin/hermes/hermes-0429963a                                    cab334087407f0c909c8bb34362685df2b976b7b feat: structured API error classification for smart failover
+  remotes/origin/hermes/hermes-044b5de9                                    3273678ff9e4ae2745b36e84773556554bf09530 feat: OpenAI-compatible HTTP server platform adapter
+  remotes/origin/hermes/hermes-048e6599                                    5a2fcaab39a8f2765c724b4ae01d2c0afd0a6b1d fix(gateway): harden Telegram polling conflict handling
+  remotes/origin/hermes/hermes-05b0c02e                                    8b38ca861a5f1750f056c408c667174ea04d998f fix(gateway): remove DM thread session seeding to prevent cross-thread contamination
+  remotes/origin/hermes/hermes-063b6e1d                                    b59c6543f857ccfc22b863a049fc7e2021228ff3 fix: clean env vars in pairing regression test
+  remotes/origin/hermes/hermes-0687c6d6                                    526fbcf66eb17b367f16e08c7c96720b3b976329 fix(run_agent): recover primary client on openai transport errors
+  remotes/origin/hermes/hermes-070e5a43                                    eeb1815ec2687d78be18d40aa39af717e1936f95 fix(cli): add ChatConsole.status for /skills search
+  remotes/origin/hermes/hermes-07d947aa                                    329f83ff2defd6b8b80c6f8f447903c72d788c2e fix: stop local terminal warning without minisweagent
+  remotes/origin/hermes/hermes-09305421                                    2c670ea85852509abdfd6380a28fbc267137440c fix: handle hyphenated FTS5 queries and preserve quoted literals
+  remotes/origin/hermes/hermes-0971565e                                    ec86553ef3f0307e8f2886f56a2d5127b6f80eaa fix: use echo piping instead of stdin_data for base64 writes
+  remotes/origin/hermes/hermes-0b98b356                                    a03ce70aa5542fd37c4830a4e06b1aa2cdb179b5 fix: stop recursive AGENTS.md walk, load top-level only
+  remotes/origin/hermes/hermes-0bc806a5                                    225d7be1402467441c40f63b3b443674dfe62c69 Fix #5211: Preserve dots in OpenCode Go model names
+  remotes/origin/hermes/hermes-0cbb57e2                                    975fd86dc429d33fd338fe5da6516ce7c0fe7f6b fix: eliminate double LLM judge call and eval buffer pollution
+  remotes/origin/hermes/hermes-0d0bfa89                                    5628412d987c5dc10753289d21fef29c28914285 fix: update Kimi Coding User-Agent to KimiCLI/1.30.0
+  remotes/origin/hermes/hermes-0d5a11f5                                    f781de0e88227346a5be7cf13d4f5c97a7d8c1bb fix: preserve parent agent's tool list after subagent delegation
+  remotes/origin/hermes/hermes-0d76d7cd                                    05601e1f034bf1352b4f7977144260b226d949ae feat(plugins): add enable/disable commands + interactive toggle UI
+  remotes/origin/hermes/hermes-0d7c99a6                                    e8a3b9b5f246fffdbd586250aaad7924aca89095 feat: add GPT/Codex execution discipline guidance for tool persistence
+  remotes/origin/hermes/hermes-0ed29ee7                                    11c926cc9dbb9248ae6da09bdea330b8c8b4430b docs: add Hugging Face provider to all documentation pages
+  remotes/origin/hermes/hermes-0f4e765c                                    23e9af7337069183e8123a0795c7c9c722845a57 fix(test): add hermes_config_mod to known false-positives in skills guard test
+  remotes/origin/hermes/hermes-0f8490c2                                    7afdfa38917af3e3fce748131b86780358c3949b fix: profile paths broken in Docker — profiles go to /root/.hermes instead of mounted volume
+  remotes/origin/hermes/hermes-0fa141a3                                    7dff34ba4edf3678180c303af6891d59aa70667c fix: auxiliary client skips expired Codex JWT and propagates Anthropic OAuth flag (salvage #2378)
+  remotes/origin/hermes/hermes-0fadff1b                                    4524cddc72ccf248505d30888b594e1d19804cac fix: persist google oauth pkce for headless auth
+  remotes/origin/hermes/hermes-106e92b2                                    79b3d36ba854930ecf74595ebc6f024d31b54032 docs: add reply threading mode section to Telegram docs
+  remotes/origin/hermes/hermes-10baf9e9                                    44b44eec37c506b77f117f8997847e453954fdd1 fix(gateway): route /approve and /deny through running-agent guard
+  remotes/origin/hermes/hermes-115318ed                                    569f658871505ed1dd444ad36b57d98a9e7d1d9c fix(copilot): add missing Copilot-Integration-Id header
+  remotes/origin/hermes/hermes-11e9b74a                                    1060ee488d2942415d8d147c7a5461f15f7a311c fix(browser): hardening — dead code, caching, scroll perf, security, thread safety
+  remotes/origin/hermes/hermes-11fd857d                                    53ce061d5fee5509bad2009ade6cb306934bab30 fix(config): log warning instead of silently swallowing config.yaml errors
+  remotes/origin/hermes/hermes-135af169                                    b7b3c8797f682dcc5fba1409a9cb90a7709b6b48 fix(display): show reasoning during streaming even when tool calls suppress content
+  remotes/origin/hermes/hermes-135e8d93                                    7a9521188e28ffb5c3048ed85d4f583ac3dce618 fix(state): orphan children instead of cascade-deleting in prune/delete
+  remotes/origin/hermes/hermes-140430f8                                    35b22dab6094cb2be1418e74dc70d2f761db0bcd fix: add telegram.request mock and discovery fixture to remaining test files
+  remotes/origin/hermes/hermes-14b05543                                    672e9752a08b66cb6b71aec99b1452533f3d8c9e docs: align venv path to match installer (venv/ not .venv/)
+  remotes/origin/hermes/hermes-164a52cc                                    a1918e32b1fd65fb4da8a43260a385c02889e250 feat(gateway): add WeCom (Enterprise WeChat) platform support
+  remotes/origin/hermes/hermes-17ae0c29                                    6101be6db40e9e9d1aa77a92293934db5987ee66 fix: resolve three high-impact community bugs (#5819, #6893, #3388)
+  remotes/origin/hermes/hermes-17b93f0b                                    615f82fbc5002376f920ef7f04c42deb45727dda fix(gateway): derive channel directory platforms from enum instead of hardcoded list
+  remotes/origin/hermes/hermes-1817ce8d                                    22eb259ff4a773f1352ac129e4cd6f971be8b431 docs: document 9 previously undocumented features
+  remotes/origin/hermes/hermes-1845cad9                                    b6d2ba640eb398810e09ed5c6658a3f27e360417 fix(bluebubbles): add setup wizard integration and OPTIONAL_ENV_VARS
+  remotes/origin/hermes/hermes-1a683351                                    e80786cc946e58c8c3d128942c1dfcb794e0ff6d feat: add ACP (Agent Client Protocol) server for editor integration
+  remotes/origin/hermes/hermes-1a69af68                                    c5c7dba1369030552bbf759effe4d45516cd2254 feat: models.dev as primary database + --provider flag + full metadata
+  remotes/origin/hermes/hermes-1b2e5f73                                    14a5e56f6f0fff5dba9487cf25da61cbaa41a5d3 refactor: consolidate gateway session metadata into state.db
+  remotes/origin/hermes/hermes-1b5bb607                                    6a1c67bc5b6d8766ed1e31ae812cf7bfc8e348c8 fix: handle HTTP errors gracefully in gws_bridge token refresh
+  remotes/origin/hermes/hermes-1b7b3ffb                                    fa3a9d609d027737fd7b0ff6b2ed81f39ac3dd34 fix: prevent background review agents from creating ghost session files
+  remotes/origin/hermes/hermes-1ba70e80                                    a886fbf111a0dad85d801123954cac339ea44c34 feat: generic webhook inbound platform adapter
+  remotes/origin/hermes/hermes-1bb7ea55                                    95fee1f32fc1c9682470d4554215e7340314813a fix(gateway): scope /yolo to the active session
+  remotes/origin/hermes/hermes-1bd9e323                                    6df07359953f41f66b2fecc5ada776188a5facc2 fix(gateway): replace os.environ session state with contextvars for concurrency safety
+  remotes/origin/hermes/hermes-1c7df171                                    2783b5eff4261f18ee95a3c628af87a9c466ccd7 fix: add auth.json write-back for Codex retry and valid-token early-return paths
+  remotes/origin/hermes/hermes-1d8a5754                                    e8112e38243c7207ba94d08c4e0ca0df4486dc4c docs: add tool_progress_overrides to configuration reference
+  remotes/origin/hermes/hermes-1e1d81f5                                    e45e4107f611b572e7c7ce627be7de595df06f10 fix: recover from partial stream delivery instead of duplicating
+  remotes/origin/hermes/hermes-1e53b883                                    85638f9c09f651ab87ceb70099533e082fb33506 fix: strip ANSI at the source — clean terminal output before it reaches the model
+  remotes/origin/hermes/hermes-1e6ea4d6                                    f9596c6a6f6c21544843f329f9e22a3d047c82d9 docs: update honcho CLI reference + document plugin CLI registration
+  remotes/origin/hermes/hermes-1e826e60                                    bcc860fc560fe3ac92b50ed1740aa5ab1c3600e2 docs(skill): claude-code v2.2 — add cheat sheet commands, env vars, rules, advanced features
+  remotes/origin/hermes/hermes-1eba1f1d                                    d15694241977530cb1440cc21b0857f28d855ca2 fix(telegram): aggregate split text messages before dispatching (#1674)
+  remotes/origin/hermes/hermes-1f1c004b                                    c8fe2cdb2ef27d8d541c5b1dbae9ae17febdc68b docs: add PR review guides, rework quickstart, slim down installation
+  remotes/origin/hermes/hermes-1f7bfa9e                                    d1c7fa1907ae94e6a6cecd025b8ac7660f98729d feat: dynamic toolset generation for plugin platforms
+  remotes/origin/hermes/hermes-1fa6ad8f                                    338fe76e63a07a87e02c47fd990a774b20638772 fix(terminal): guard invalid command values
+  remotes/origin/hermes/hermes-1fc28d17                                    e1824ef8a6c22fe0e97d15c6c9fca631e44168ee fix(cli): fall back to main when current branch has no remote counterpart
+  remotes/origin/hermes/hermes-1fd9f435                                    7e197e998db4e7ad61646c0aba922c0250897a09 feat(cron): support Discord thread_id in deliver targets
+  remotes/origin/hermes/hermes-1ff40dac                                    79f8518292a7bf620f7627b54e186eec502c965a docs(bluebubbles): fix pairing instructions to use existing approve flow
+  remotes/origin/hermes/hermes-203498f3                                    f65ccc2bba5c9033ca84d3e134fa4f732253f695 fix: reset default SOUL.md to baseline identity text
+  remotes/origin/hermes/hermes-208cc6d6                                    585be639f0671152aae4e9ee7a40b6508a01cf29 test(redact): add regression tests for lowercase variable redaction (#4367)
+  remotes/origin/hermes/hermes-20ea56c0                                    41fa4fbaa5dcc15ca996528af7ff7c7dd01d44ea fix: add exc_info=True to image generation error logging
+  remotes/origin/hermes/hermes-21d8bacc                                    550402116dc391a79eb0b4f1ddf925f12e8671b6 docs: comprehensive documentation for API server, streaming, and Open WebUI
+  remotes/origin/hermes/hermes-2376d00b                                    582164010e3c5f7f6fdbfe8bb84471837d23bbe7 fix: parallelize skills browse/search to prevent hanging
+  remotes/origin/hermes/hermes-2447adad                                    d6430d07210ef824792d04199ad37624133f43cb fix: reduce credential exhaustion TTL from 24 hours to 1 hour
+  remotes/origin/hermes/hermes-24af4d63                                    b127946bc2f429b0337f2fcdbf7670adf70ed469 docs(skills): explain X credential requirements in xitter skill
+  remotes/origin/hermes/hermes-24c5a56c                                    484ea291d724ef541b95e5b5d8e0ac2c941e17e6 feat: add inline diff previews for write actions
+  remotes/origin/hermes/hermes-2556be1e                                    4540fb949ed18ba966ba4fe1bd143e1323b51d50 fix(cli): prevent stale image attachment on text paste and voice input
+  remotes/origin/hermes/hermes-25b83dfd                                    34c52f2460ba31c1796ce76a380c73c75120c2e9 fix: add SOCKS proxy support, DISCORD_PROXY env var, and send_message proxy coverage
+  remotes/origin/hermes/hermes-25bce159                                    232d028e79ef4f1a805d372e8c5dbf1dd851f8ab fix: improve timeout debug logging and user-facing diagnostics
+  remotes/origin/hermes/hermes-26f90bd3                                    f7d00294b373f31d3da9b205fb7ca0fae030ffdc fix: flush stdin after curses/terminal menus to prevent escape sequence leakage
+  remotes/origin/hermes/hermes-27761e13                                    8589ac0f64a6c81674163b92f44a30b6c31cfa94 docs: add Hermes Mod visual skin editor section to skins page
+  remotes/origin/hermes/hermes-27e1fc16                                    d38a03bf683dd5772a73f8faf929392d90b5ed21 fix: correct inaccuracies and add sidebar entry for cron troubleshooting guide
+  remotes/origin/hermes/hermes-281ff8aa                                    c1171fe666456ae9028910ca18e6b3d421fa9bd7 fix: eliminate 3x SQLite message duplication in gateway sessions (#860)
+  remotes/origin/hermes/hermes-28292000                                    9a22d5a85e01d8dcf3697fcb1e9230dbeebd3d0b feat(migration): preview-then-confirm UX + docs updates
+  remotes/origin/hermes/hermes-28b19313                                    1508f9e9cfd8f3ae2692bda5fd638b6f4871bccb fix(security): prevent shell injection in _expand_path via ~user path suffix
+  remotes/origin/hermes/hermes-294208e8                                    938edc6466ab889c1e2bab671043971486845780 fix(skills): use generic example in 1password op run snippet
+  remotes/origin/hermes/hermes-2a3d0461                                    addcffacc23829f6f8f3bc8d12a5908babe55e8e fix(telegram): use valid reaction emojis for processing completion
+  remotes/origin/hermes/hermes-2c786d88                                    6ef0e30aba94384b85ec84f24e2b38d02741e866 feat(browser): add persistent Camofox sessions and VNC URL discovery (salvage #4400)
+  remotes/origin/hermes/hermes-2cb83eed                                    a9c35f917538cb519671bdd494a3d9cc555021f8 docs: comprehensive rewrite of all messaging platform setup guides
+  remotes/origin/hermes/hermes-2cdc8d39                                    3fa65ebab0bb68a0d0d3109650657d9480f5fb27 chore: remove unused Hermes-native PKCE OAuth flow
+  remotes/origin/hermes/hermes-2d3cc746                                    dd6b5ffa748ace56f59dc47879d7b1a129bea4ba fix(gateway): preserve queued voice events for STT
+  remotes/origin/hermes/hermes-2d6faf42                                    c150a40770ef863f60746597fb2c323b8ea28a49 fix: detect and strip non-ASCII characters from API keys (#6843)
+  remotes/origin/hermes/hermes-2e0dc4f3                                    2318feca40b2b5baf386cfb6aec21e246487d3ff fix(gateway): don't suppress error messages when streaming already_sent
+  remotes/origin/hermes/hermes-2e42b3a2                                    a0de7ae649ec92d22a53b5507fd0f4064998d64f fix: mem0 API v2 compat, prefetch context fencing, secret redaction
+  remotes/origin/hermes/hermes-2f2a1403                                    f2840711a1f4e8f942944226833cf99df6669081 feat(tools): add "no_mcp" sentinel to exclude MCP servers per platform
+  remotes/origin/hermes/hermes-2f44469d                                    02848d1a7861aabe47653ba804dca082dffbc934 fix: model fallback — stale model on Nous login + connection error fallback
+  remotes/origin/hermes/hermes-30126ac0                                    ce72aa216dfca3cbe510e3080b1064d1f52eeed0 fix: use raw docstring to suppress invalid escape sequence warning
+  remotes/origin/hermes/hermes-3090d6ac                                    30c256f95a38fbae67807dface2f9b69bad66a02 fix: skip empty/whitespace text in Telegram send to prevent 400 errors
+  remotes/origin/hermes/hermes-30ac05a4                                    d12f8a157cb87b71fdbd1877747c5d1daf3bd37e fix(slack): add rate-limit retry and TTL cache to thread context fetching
+  remotes/origin/hermes/hermes-31074029                                    248455e185a39697b928674be559f38210503129 fix: respect per-platform disabled skills in Telegram menu and gateway dispatch
+  remotes/origin/hermes/hermes-31d07af4                                    acd6acef29fd0d6d6bebcf9e3b77f36e8e2256e1 feat(skills): add Linear project management skill
+  remotes/origin/hermes/hermes-31d7db3b                                    2bd8e5cb23da48722a13856660610e0ca69279fc fix(telegram): auto-reconnect polling after network interruption
+  remotes/origin/hermes/hermes-31dc9875                                    b5ed6ebae2bae54eae94b79abb90850073cc56d8 feat(compression): add summary_base_url + move compression to config-only
+  remotes/origin/hermes/hermes-3218df83                                    9de377850e6589205d5a74760e417eccd87ec621 refactor(tools): extract position calculation logic in fuzzy_match
+  remotes/origin/hermes/hermes-32facb3d                                    40406e48722053e3b4b189663d85ed25c0482b97 feat: add docs links to setup wizard sections
+  remotes/origin/hermes/hermes-3329bd98                                    44b2e885a63d57f8e2dba52209766eee0a0c36c7 fix(gateway): match Discord mention-stripping behavior in Matrix adapter
+  remotes/origin/hermes/hermes-3369cdb1                                    470d89c6dbff77caf83e1f47d3b509a3a74580e5 feat: replace inline nudges with background memory/skill review
+  remotes/origin/hermes/hermes-33e13b6f                                    e57057b9ef7b619db4bb5198401cb0808c8806da fix: improve bluebubbles webhook registration resilience
+  remotes/origin/hermes/hermes-3466ee98                                    5a1e4697f893b97e6de6fc4f4e839d6a8fd3629b docs: add hermes dump and hermes logs to CLI commands reference
+  remotes/origin/hermes/hermes-35337734                                    331d2e1e5f9eae4d481d97aa0f745601903b4244 fix: restore _config_version to 11 (reverted by stale-branch merge in #4419)
+  remotes/origin/hermes/hermes-35bfb4c2                                    a65ee52c0f3bbfec23b917bff5b733139ed00c5a fix: replace stale 'hermes login' refs with 'hermes auth' + fix credential removal re-seeding
+  remotes/origin/hermes/hermes-3667f42f                                    7b09ac3671d43d9712db7fc640da7dcda44c8969 fix: Ollama Cloud auth, /model switch persistence, and alias tab completion
+  remotes/origin/hermes/hermes-368f91f8                                    47a8171b231af6b72540a9d5576a3711a8004f12 fix(cli): surface recent sessions inside /history and /resume
+  remotes/origin/hermes/hermes-36a59267                                    9e21dff0da25cdb4575fbeeeda5e9e55d72a4ffa fix(discord): register /approve and /deny slash commands, wire up button-based approval UI
+  remotes/origin/hermes/hermes-3702edad                                    d4bb416514ae999e0f7d1491edce4d2e5dc4f1f4 docs(skills): clarify Hermes TTS telephony workflow
+  remotes/origin/hermes/hermes-374f99bc                                    bf754b461150aa365241f7f3b05e31dc304585d3 fix: clear conversation_history after mid-loop compression to prevent empty sessions
+  remotes/origin/hermes/hermes-376c741f                                    3d6b3e6c94bade11a2fd671ccb56e4d8b5eabaae fix: webhook platform support — skip home channel prompt, disable tool progress (salvage #4363)
+  remotes/origin/hermes/hermes-37947bdb                                    31f4fd342d4ab071cdfea81dd720ad21654d43c1 fix: discover plugins before reading plugin toolsets in tools_config
+  remotes/origin/hermes/hermes-37b5ec52                                    4a3f028239542b107bc7c01a45db84c1a32b038a feat(slack): thread engagement — auto-respond in bot-started and mentioned threads
+  remotes/origin/hermes/hermes-37fb78aa                                    364cb956c100f452530215add550392cb6c2174d chore: rebuild changelog with correct time window (Feb 25 12PM PST onwards)
+  remotes/origin/hermes/hermes-38060157                                    ad85285915310c2804c341fdb5ad965220ebd941 fix(streaming): adaptive backoff + cursor strip to prevent message truncation
+  remotes/origin/hermes/hermes-385d033c                                    74645123bbfcede0b87d33aedf3d5ca364169c0b feat(skills): add fuzzy matching to skill patch
+  remotes/origin/hermes/hermes-38cb19c4                                    f75e03db0685a2ca5769d52c9c72c16338bdd7ce fix: update tests for unified spawn-per-call execution model
+  remotes/origin/hermes/hermes-39158886                                    6f46f84b26037f3af2487c46272befa54f3383a0 feat: add system gateway service mode
+  remotes/origin/hermes/hermes-39158886-docs                               9eddefde0700f7d317580855b4fa97bc1e1192cd docs: clarify gateway service scopes
+  remotes/origin/hermes/hermes-39158886-scope-prompts                      629dd4b1321f716f11eade87d3c8f47de46e189e feat: add gateway install scope prompts
+  remotes/origin/hermes/hermes-398baa59                                    c75fa88d6010538306c91961ad672d85d39cfeec fix: add turn-exit diagnostic logging to agent loop
+  remotes/origin/hermes/hermes-39d533b8                                    358b25b9192ba37a9880e9e4637336c6c20c13ee fix(cron): add delivery guidance to cron prompt — stop send_message thrashing
+  remotes/origin/hermes/hermes-3a9bd319                                    df0745fb86ca3f3eec2edba08e3b98bb44d176f4 fix: improve Kimi model selection — auto-detect endpoint, add missing models
+  remotes/origin/hermes/hermes-3b5d0490                                    0546e935b457722fc875339db87c5069fb7c9b05 fix: prevent compression death spiral from API disconnects (#2153)
+  remotes/origin/hermes/hermes-3bd17b7b                                    0018ae40f9698a6bd053fbf44fe475039c1a9543 docs: deep quality pass — expand 10 thin pages, fix specific issues
+  remotes/origin/hermes/hermes-3c0e357d                                    9ed98debf8b37f80f5947d3256634a5fc9f8b7a1 docs: fix api-server response storage description — SQLite, not in-memory
+  remotes/origin/hermes/hermes-3c9f4a9e                                    f66b88f879faba22a3da63a26a69dc8901a357cd refactor: simplify _get_service_pids — dedupe systemd scopes, fix self-import, harden launchd parsing
+  remotes/origin/hermes/hermes-3cd7c62d                                    b3765c28d0ac311764d9163062f8ecdddd252e99 fix: restrict fallback providers to actual hermes providers
+  remotes/origin/hermes/hermes-3d0a599a                                    3820e6263a2d2f0e65519a319116391a74bf92f1 fix(gateway): wrap cron helpers with staticmethod to prevent self-binding
+  remotes/origin/hermes/hermes-3d744afd                                    d6ab35c1a3a431e0da8eeae5f25f97782dd52f4f fix(signal): align send() signature with base class (content, reply_to, metadata)
+  remotes/origin/hermes/hermes-3d7c23c9                                    1173adbe86caeac1cfb5811d0a5bbf5ea6b9d9d0 fix(acp): preserve leading whitespace in streaming chunks
+  remotes/origin/hermes/hermes-3d9ccfec                                    b3ebcba3f6aa10a991b15522666bc0d1772db008 fix: enforce priority order in Telegram menu — core > plugins > skills
+  remotes/origin/hermes/hermes-3ea433e3                                    2a1f92ef4a5befb839687e1f1fcb69f9e8e4c894 fix(doctor): treat configured honcho as available
+  remotes/origin/hermes/hermes-3eaaba2c                                    e0153ba7f5cf3a3ad5d09294bba8b63bd4574018 fix: use clean user message for all memory provider operations
+  remotes/origin/hermes/hermes-3ef4d555                                    8aaba131c0b06b3cbb0da4dd6006cd95973f6d52 fix: register /queue, /background, /btw as native Discord slash commands
+  remotes/origin/hermes/hermes-3f221b1b                                    e46cdf2171c90c30d1ddb3b34d6fa8844956449b fix(cli): prefer auth.py env vars over models.dev in provider detection
+  remotes/origin/hermes/hermes-3fc35e7b                                    33a9f69ce26c7c260ee924ba9a2d2ef4d70edc28 fix: add web_backend handling to _reconfigure_provider for Tavily
+  remotes/origin/hermes/hermes-3ff117b3                                    3a48bedf1db529c360bd13ec9eeb127b2ba3c89a docs: add Discord channel controls and Telegram reactions documentation
+  remotes/origin/hermes/hermes-3ffcbfb5                                    61c1fd08ccaa37e1205c3c357adcf742c782e96c fix(api-server): share one Docker container across all API conversations
+  remotes/origin/hermes/hermes-40531417                                    f0b325b9f91d7bab0f912308d5a8c3301b288503 fix: link subagent sessions to parent and hide from session list
+  remotes/origin/hermes/hermes-407c9c3b                                    4ee6498586b2891a9ef447c3e45fe848b77687ea test: add coverage for from_user=None DM fallback
+  remotes/origin/hermes/hermes-40b195db                                    bfe4baa6ed1161cac05daa9cd066d27113c71305 chore: remove unused imports, dead code, and stale comments
+  remotes/origin/hermes/hermes-41cd011b                                    c44ed125a41bcbb9ce7035fe7b985881b2025cee fix: prevent 400 format errors from triggering compression loop on Codex Responses API
+  remotes/origin/hermes/hermes-41d14a2c                                    6e8a6203cdfdafbcb6f2b914461283ce73db2b4f fix: OpenClaw migration now shows dry-run preview before executing
+  remotes/origin/hermes/hermes-41d468a2                                    258afa6cd1bdf611b40960f837fda47b43a856be fix: use RedactingFormatter on stderr handler, update types and test mock
+  remotes/origin/hermes/hermes-42bc21fb                                    ccfbf428449bb5d8fa06a2d1d1b7eacdecb4a136 feat: secure skill env setup on load (core #688)
+  remotes/origin/hermes/hermes-43ae98f3                                    7d91228c2a321a2e6d36ae1574dfdde08dbd8bdb fix(tests): update mocks for file sync changes
+  remotes/origin/hermes/hermes-447d1ebd                                    32e22d24afa63d53f535ee67b832504ddd07d345 fix: report cronjob tool as available in hermes doctor
+  remotes/origin/hermes/hermes-45b79a59                                    af4a63d794203ba8198983abd8a0b1308e7becaf fix: Preserve MCP tools when saving platform toolsets (#1247)
+  remotes/origin/hermes/hermes-45b79a59-clawhub-search                     8ccd14a0d4c1788af7f71b5987ec80c6c417e122 fix: improve clawhub skill search matching
+  remotes/origin/hermes/hermes-45b79a59-pr1087                             6f852835535084a189f0023c67aa0507bb03dfbc fix: use json.dumps instead of str() for Codex Responses API arguments
+  remotes/origin/hermes/hermes-465f3702                                    8121aef83c4d15b82315936544a77d4040fc1e96 fix: eliminate execute_code progress spam on gateway platforms
+  remotes/origin/hermes/hermes-466467d8                                    fb6766a59588ce96156d038249115d710e3c73b8 fix: block /update on non-messaging platforms (API, webhooks, ACP)
+  remotes/origin/hermes/hermes-46839e2f                                    18e06bb7187aaebfd77853b442fe26b3f0e2a8fd fix: extend env var expansion to CLI and gateway config loaders
+  remotes/origin/hermes/hermes-476720eb                                    46733bf5066bfa6f4842a3fce4f0018f6deedde6 fix: provider/model resolution — salvage 4 PRs + MiniMax aux URL fix
+  remotes/origin/hermes/hermes-479681ef                                    bd722859073a95185f7477c93f905c91fa366d23 feat: interactive model picker for Telegram and Discord
+  remotes/origin/hermes/hermes-47b24166                                    08b628649ecb8bc64e0398a4b489129369931dfb fix(openviking): add atexit safety net for session commit
+  remotes/origin/hermes/hermes-485d498c                                    a6c7951ce7cbbd7749a048ccff8983945bcf9b84 fix(terminal): persistent sandbox envs survive between turns
+  remotes/origin/hermes/hermes-48646def                                    bdded0f525241aabfe6dea9450ecbf606905f475 feat: show estimated tool token context in hermes tools checklist
+  remotes/origin/hermes/hermes-4923821d                                    84194db6417c6ac3af30049cf1b6ce9a11457e02 fix(doctor): only check the active memory provider, not all providers unconditionally
+  remotes/origin/hermes/hermes-4a5220fe                                    626651aab01640e50bdc8430220afd6d34403a59 fix: don't evict cached agent on failed runs — prevents MCP restart loop
+  remotes/origin/hermes/hermes-4a7e401e                                    a5beb6d8f0f76b0ae8669ab8ede12d31e829932a fix(whatsapp): image downloading, bridge reuse, LID allowlist, Baileys 7.x compat
+  remotes/origin/hermes/hermes-4b23f322                                    0632015a4a0c02d134a842704ec95286fe69ddde chore: release v0.6.0 (2026.3.30)
+  remotes/origin/hermes/hermes-4b558854                                    67e086dc4eace538adbd92033fdab78a146514a8 fix(run-agent): rotate credential pool on billing-classified 400s
+  remotes/origin/hermes/hermes-4b6801c7                                    96b4432d2b20fc7a91358d5e7ef4c48bf9f444fe fix(update): always reset on stash conflict — never leave conflict markers
+  remotes/origin/hermes/hermes-4b9773d6                                    a91a8fd767d298ec6b85761cc1a91893fea25e17 chore: lower default compression threshold from 85% to 50%
+  remotes/origin/hermes/hermes-4c573e36                                    603599e98294e1b7f741b825c3826ab62284b81c feat: isolated profiles — multiple Hermes instances with independent config, gateway, and data
+  remotes/origin/hermes/hermes-4cde5efa                                    9a7ed81b4bb53ea2556d77b532d6f7e262bdd5c4 fix(cron): use atomic write in save_job_output to prevent data loss on crash
+  remotes/origin/hermes/hermes-4ce879fa                                    11880205d7590a1f619f1a4e1f547de31d993cb5 fix: add actionable guidance to context-exceeded error messages
+  remotes/origin/hermes/hermes-4d7efb1e                                    9f0ee9245e5cac063e548c9856c064c48d478646 docs: add community FAQ entries — multi-model workflows, WhatsApp binding, verbose control, skills config, thread sessions, migration, install troubleshooting
+  remotes/origin/hermes/hermes-4e231d00                                    92eb1a70f76fd45976c5a878dcd03156329076d4 chore: regenerate uv.lock against current main
+  remotes/origin/hermes/hermes-4e5b94c3                                    5310308b3ac67ee796b10578b071ded09338006b fix: skills-sh install fails for deeply nested repo structures
+  remotes/origin/hermes/hermes-4f6a1f8e                                    014ae7a7c69b1378421ca3773283be1f2f2157bf fix: make tirith 'block' verdicts approvable instead of hard-blocking
+  remotes/origin/hermes/hermes-4fdb3d23                                    4eef50022ef0812e199f029841eafd15c118189c fix: add all_profiles param + narrow exception handling
+  remotes/origin/hermes/hermes-4ff7e90f                                    866afbca8208d0183ebc85c8c20354b2dce369b7 feat(matrix): Tier 1 enhancement — reactions, read receipts, rich formatting, room management
+  remotes/origin/hermes/hermes-50668d84                                    8858d0e121d6587a957aefb5c05a0a005ae1ed46 fix(tests): add module cleanup fixture to test_cli_provider_resolution
+  remotes/origin/hermes/hermes-50716de4                                    a1a90f3f10893c20ae94cbf89b7d534f378d520e feat: require runway before prune-only compaction
+  remotes/origin/hermes/hermes-511b79a5                                    f5f068cf448f85f4feae8116dd00963dedbd6497 fix: move pre_llm_call plugin context to user message, preserve prompt cache
+  remotes/origin/hermes/hermes-51c02bb3                                    1dbaefed064aa313664dc97f698b67f0515e68c7 merge: bring /plan branch onto current main
+  remotes/origin/hermes/hermes-51eb4292                                    7b901e836eec5dc49bd56a11786ec3d1933ac862 fix(gateway): replace bare text approval with /approve and /deny commands
+  remotes/origin/hermes/hermes-51f7b6b6                                    c2999c05a28a184ce080308dcb7cf352d02e9074 chore: release v0.5.0 (v2026.3.28)
+  remotes/origin/hermes/hermes-524779d7                                    95e662ff6f795d96ade888a257ec4d6ce9e0d2fd fix(gateway): propagate user identity through process watcher pipeline
+  remotes/origin/hermes/hermes-52a54135                                    3439c2958e3ff40bb8bf91789efa1fd6bc0a77ba fix(agent): include tool tokens in preflight estimate, guard context probe persistence
+  remotes/origin/hermes/hermes-533d3bd8                                    57c8e5143c932b8b67470b44332584b8c09fa282 fix(cli): add missing subprocess.run() timeouts in gateway CLI
+  remotes/origin/hermes/hermes-53abd2ba                                    85cf6e4066c7e94d1bd39f6266c2302f82cce3a0 fix(anthropic): smart thinking block signature management
+  remotes/origin/hermes/hermes-53b01c86                                    92987400680e1c4d635f8ea8d99b1c49efb1387f fix: sync bundled skills to default profile when updating from a named profile
+  remotes/origin/hermes/hermes-54c1fc70                                    bd774d5495fd8cdb30d269937871aa8df48d3a6c fix: /model command — bare provider names, custom endpoint display
+  remotes/origin/hermes/hermes-54fe23ca                                    e6aed7debf65d8dba109e62645edcb48c7be32e1 feat(discord): add DISCORD_REPLY_TO_MODE setting
+  remotes/origin/hermes/hermes-554a02fe                                    5a8265cb7835cc57cc0f9bdf2a467ce1b5643487 fix(hindsight): correct config key mismatch and add base URL support
+  remotes/origin/hermes/hermes-562a3784                                    97fa8cadc5be5a822232cf6ce833ed887a4fc645 docs: document SOUL.md as primary agent identity
+  remotes/origin/hermes/hermes-566f8c6d                                    8fd714a7922506fe8e2dfc3b3bf50f68a7f9123c fix(claw): warn if gateway is running before migrating bot tokens
+  remotes/origin/hermes/hermes-578d1b94                                    f2ec3e0538db8519858beeb4c4ced6fc98d0ebb4 fix(cli): anchor input prompt near bottom of terminal after responses
+  remotes/origin/hermes/hermes-57ea0a16                                    11d59ad3625bb8a8ef36dad425b46f2fc2f1a353 fix: add all platforms to webhook cross-platform delivery
+  remotes/origin/hermes/hermes-5a282295                                    e8bf301e6f2d1a42f29c73dd5780ed9b3471583e fix: update Gemini model catalog + wire models.dev as live model source
+  remotes/origin/hermes/hermes-5a68ad9d                                    d4b56d9227312bacd93652d1218e9599591ab43b feat: tool-use enforcement + strip budget warnings from history
+  remotes/origin/hermes/hermes-5a9e8a78                                    81111cdeb2e3583fa86659041de7ae711b49e1c7 fix(update): use .[all] extras with fallback in hermes update
+  remotes/origin/hermes/hermes-5ab2a29e                                    6ab3ebf1959e6a5bb86dc5f88078ab67a454d4c7 Add hermes-atropos-environments skill (bundled)
+  remotes/origin/hermes/hermes-5bbf4839                                    afc547c8d3e52122ea1af9856aa80c59ed81d69f fix(model_metadata): add xAI Grok context length fallbacks
+  remotes/origin/hermes/hermes-5bef3224                                    c92b93a118c4e5539e3f4f24a7c45473b4d209a6 fix(vision): auto-resize oversized images, increase default timeout, fix vision capability detection
+  remotes/origin/hermes/hermes-5c3ebbce                                    1c2ecff145c53bc3f10e26e55c5cd436b93cf4f7 feat: auto-detect models from server probe in custom endpoint setup
+  remotes/origin/hermes/hermes-5cbeeeb5                                    d2eb93de644e0a88bfe21742a69d049a39266b00 feat: add MiniMax TTS provider support (speech-2.8)
+  remotes/origin/hermes/hermes-5cfcdf33                                    d6f0d32418cfed28bd2345755db24121e630bf5e fix(acp): remove dead nested usage dict path
+  remotes/origin/hermes/hermes-5d6932ba                                    3e5ca0bc13cfaf6422fdae96ed85ada22e2e3dac fix(gateway): clear stale runtime error fields after platform recovery
+  remotes/origin/hermes/hermes-5da06378                                    c7fc39bde0cf57a3271181df5f3ca5f121a6418b feat: include session ID in system prompt via --pass-session-id flag
+  remotes/origin/hermes/hermes-5deaba3e                                    a456b50a3f4d095c635efa244ae62b099ce8e95d fix(cli): surface recent sessions inside /history and /resume
+  remotes/origin/hermes/hermes-5df3920d                                    529003b8d51a33b895dd4962a92c8e1a1444a0e6 fix(bluebubbles): add missing integration points and documentation
+  remotes/origin/hermes/hermes-5e6ebebb                                    cd2e180efbf000d9a454bbc59474dd906fbbf45c fix(gateway): preserve transcript on /compress and hygiene compression
+  remotes/origin/hermes/hermes-5e970516                                    dfc11d486d95eeb0eac10ad219ba01707245cc7a feat(cli): skin-aware compact banner + git state in startup banner
+  remotes/origin/hermes/hermes-5ef8201d                                    b2d9e4dd1fb3dca14039a1596649976f597a8e69 fix: guard config.get() against YAML null values to prevent AttributeError
+  remotes/origin/hermes/hermes-5f2c8429                                    df1671d36bdb1f55069619fb0e65121d362927b5 fix(gateway): implement platform-aware PID termination
+  remotes/origin/hermes/hermes-5f68598a                                    bb5f847093515bb27472adc7d6fd0f644ca15daa security: enforce 0600/0700 file permissions on sensitive files
+  remotes/origin/hermes/hermes-60456cd2                                    4ec2ad31823e03287a14b5348d96ecb38d1a7798 feat(discord): auto-thread on @mention + skip mention in bot threads
+  remotes/origin/hermes/hermes-605d722e                                    4d2f59dbba81aeb2a194d696b10e3324f1afab71 fix(gateway): bypass text batching when delay is 0
+  remotes/origin/hermes/hermes-617689ff                                    a844513608ff7555ea2ecaad6afb0e438dc2af3d fix: extract custom_provider_slug() helper, harden gateway test
+  remotes/origin/hermes/hermes-6193ae92                                    f91df18e0d5884de3f8d3561165df2b8dd1aa6b2 fix: send error details to user in gateway outer exception handler
+  remotes/origin/hermes/hermes-623833b1                                    0e9329aae47a2e45f04a8ec6bf1f5918d20b08bc feat(prompt): add Google model operational guidance for Gemini and Gemma
+  remotes/origin/hermes/hermes-626ac686                                    6418ac5a54aa68d54cd46065fc5e6b7e1502b4af show cache pricing as well (if supported)
+  remotes/origin/hermes/hermes-6299a8b2                                    962df5966051bf310b4cb78c847a40c8f67b35a9 fix: auxiliary client uses main model for custom/local endpoints instead of gpt-4o-mini
+  remotes/origin/hermes/hermes-629f8bde                                    672dc1666f6c90099c18e6a5ef51f74ec5efec85 test: cover extra provider env blocklist vars
+  remotes/origin/hermes/hermes-62b22a1e                                    f4796ac4374ae8c3eea00fd4a9852096c078db59 fix: complete Weixin platform parity audit — 16 missing integration points
+  remotes/origin/hermes/hermes-62b6865d                                    1802bd5e3860f5aa17ceb1c2145ff2594035323f test: disable text batching in existing adapter tests
+  remotes/origin/hermes/hermes-6360cdf9                                    c2769dffe0f1af585874cab12e350bfb54e9e150 merge: resolve conflicts with main (plugins + stop commands)
+  remotes/origin/hermes/hermes-645b95a6                                    78d852013f9c2709b531e0f415ad1c3cb558e58f fix: worktree-aware minisweagent path discovery + clean up requirements check
+  remotes/origin/hermes/hermes-64c3ceb2                                    66938f8217e7923b0c5ca87d76e4cefd4a1828ac feat(gateway): surface session config on /new, /reset, and auto-reset
+  remotes/origin/hermes/hermes-6584b1e4                                    cd99fa2428700b5641fdd7c894b33a064f716ff8 fix: align MiniMax provider with official API docs
+  remotes/origin/hermes/hermes-669f5444                                    d6e9b48b5e9baa449527779dad66794431718bf9 docs(acp): fix zed config
+  remotes/origin/hermes/hermes-672624fb                                    f751a0bd18ed7a4c5874cc7f807c48779a2c4bb1 fix(vision): preserve aspect ratio during auto-resize
+  remotes/origin/hermes/hermes-6757a563                                    b313751acf96fe13ebb7a42b66cb4e6f5b199e0c fix(display): show spinners and tool progress during streaming mode
+  remotes/origin/hermes/hermes-67b0d759                                    90cf07468486508ab69fb2e80d2cbd67679497cf fix: is_local_endpoint misses Docker/Podman DNS names
+  remotes/origin/hermes/hermes-6835494f                                    229be6209870d417972f177d43b9e327e71cb384 feat(cli): hermes memory setup/status with auto-discovery
+  remotes/origin/hermes/hermes-6891ac11                                    d44b6b7f1b094ef06302dda8069df2802466ca4e feat(browser): multi-provider cloud browser support + Browser Use integration
+  remotes/origin/hermes/hermes-694ff34e                                    1e36185b70f5f115aaf595dae9cfbd75f0d22045 fix(auth): kimi-coding pool base_url seeding + PKCE endpoint fallback
+  remotes/origin/hermes/hermes-6b365d9a                                    738069276d8152b4a9ccd3018a6eb698c20ae587 fix: normalize httpx.URL base_url + strip thinking signatures for third-party endpoints
+  remotes/origin/hermes/hermes-6b456629                                    6c4c76bca8d6153fc8d2607dd9075a72e0993577 chore: release v0.8.0 (2026.4.8)
+  remotes/origin/hermes/hermes-6bb9911e                                    b9ff134f734fb9cfe8120f030fc0c609a4dd9618 feat: add Tavily setup support (#1113)
+  remotes/origin/hermes/hermes-6c7a1441                                    fa98080b7d68c0bfe66186fcf794ea8eeb3431ff feat: curate HF model picker with OpenRouter analogues
+  remotes/origin/hermes/hermes-6dfb41ea                                    3cd61bf7bfa503fd9c734240ad8fa6213cdc648c docs: add Private Chat Topics section to Telegram docs
+  remotes/origin/hermes/hermes-6ec3b1a9                                    02028a6a9e53855bd0391523345a663f00e917ec feat: add Anthropic Context Editing API support
+  remotes/origin/hermes/hermes-701ad555                                    86941fec1d92aef0ba25a4671836e1f6527f1437 fix(skill_utils): add type check for metadata field in extract_skill_conditions
+  remotes/origin/hermes/hermes-701b2186                                    f7868b82df91af3f269b9d75731826b0bdf782ab fix(security): consolidated security hardening — SSRF, timing attack, tar traversal, credential leakage
+  remotes/origin/hermes/hermes-7052b79e                                    74d4944010c6923a947bd8cb0a960e0f1524c8dd fix: normalize checkpoint manager home-relative paths
+  remotes/origin/hermes/hermes-70885193                                    94d993e83fa073ee1ee9ceb0672d6a77cd099480 fix: route memory provider tools in sequential execution path
+  remotes/origin/hermes/hermes-71aaf6c8                                    8daa1c17025bd763723d8bdeb273fb69cb592875 docs: add Supermemory to memory providers docs, env vars, CLI reference
+  remotes/origin/hermes/hermes-71aea4c5                                    2dfb218063863c140e3d33c83decf87483ac0f08 fix: cleanup_all_camofox_sessions respects managed persistence
+  remotes/origin/hermes/hermes-720acdad                                    6f1889b0fa228dc74af0efe7b3c804f3c3c725d2 fix: preserve current approval semantics for tirith guard
+  remotes/origin/hermes/hermes-72401910                                    96289b582eae9f8af3c7d85381f872b098dbfc54 fix(tools): enforce ID uniqueness in TODO store during replace operations
+  remotes/origin/hermes/hermes-731d3033                                    a9d0666ec239210fa4607a979d0023b677a683b5 fix: normalize remaining reasoning effort orderings and add missing 'minimal'
+  remotes/origin/hermes/hermes-733cf6a3                                    4b3fc47de9fe6f56d90580a89788d13a84cd96a4 installer: clarify why sudo is needed at every prompt
+  remotes/origin/hermes/hermes-74edaf38                                    effb44e4bd97ef6e1a1809720cb43dc3760d3c19 fix(skills): distinguish local skills from builtin in 'skills list'
+  remotes/origin/hermes/hermes-75583d09                                    95a4bfc363a0ff1b2b3d899e51cd5f7a262cd7a6 docs: update Anthropic console URLs to platform.claude.com
+  remotes/origin/hermes/hermes-756f7e33                                    483a81cc48384306c92f3b96e5d4378c028408a5 feat: replace z-ai/glm-5 with z-ai/glm-5.1 in OpenRouter and Nous model lists
+  remotes/origin/hermes/hermes-764f7842                                    d999d838bb578db3493765f9a698ee91da01484b refactor: remove mini-swe-agent dependency — inline Docker/Modal backends
+  remotes/origin/hermes/hermes-766150bd                                    f7dc7bdb10664b5acd96f0b86abd2604d6940092 style: add debug log for write-back failure in retry path
+  remotes/origin/hermes/hermes-7697425c                                    565c14befec80cc561ef30b5910f36735f745dcf fix: remove mixture_of_agents from core toolsets — opt-in only via hermes tools
+  remotes/origin/hermes/hermes-76df6a95                                    0d32dae1650593071feda829757e0a88c7a4dec2 feat: add /profile slash command to show active profile
+  remotes/origin/hermes/hermes-76f7e5cd                                    31fd50d8082288e430caa6ce6fedeb59be44013d fix(gateway): persist memory flush state to prevent redundant re-flushes on restart
+  remotes/origin/hermes/hermes-771dc4f8                                    75382200e1ea9cc26cb9cf6282076fae3fda7a72 refactor: tighten MoA traceback logging scope
+  remotes/origin/hermes/hermes-781f9235                                    53d1043a50af4226e95d6e56f8cce854e6da2024 fix: restore config-saved custom endpoint resolution
+  remotes/origin/hermes/hermes-781f9235-docs                               282df107a5f0f3a86dc4c01a5efb0c5c401ab4f1 docs: clarify saved custom endpoint routing
+  remotes/origin/hermes/hermes-79b25268                                    558971f44db8f53a81aba674b230af3ccfb0604d fix: lazy-init SessionDB on adapter instance instead of per-request
+  remotes/origin/hermes/hermes-7a93e2c7                                    1b2272c2b8fd5176aeadc9eecf46ef14de5aa3f6 fix(security): sanitize workdir parameter in terminal tool backends
+  remotes/origin/hermes/hermes-7aad138d                                    eed4df622484925fcb49296716293f75afb7eb60 feat: add Anthropic Fast Mode support to /fast command
+  remotes/origin/hermes/hermes-7ab21fac                                    2cad88fb9d8f6cda46a337b7ab126f8c7d3d461e docs: add reply_in_thread config to Slack docs
+  remotes/origin/hermes/hermes-7ac629f4                                    e6b325cc24b8c7b7b01f5ae5ba1d054d6e70ea68 feat(cli): add /reasoning slash command to manage reasoning effort
+  remotes/origin/hermes/hermes-7ade10b5                                    9ae6fb23303a6f227c81666e0b47a5db814ade27 fix: Anthropic OAuth — beta header, token refresh, config contamination, reauthentication
+  remotes/origin/hermes/hermes-7bf50ef1                                    ed562a35945acd8c235ee2f0493eab5119205857 fix(process): correct detached crash recovery state
+  remotes/origin/hermes/hermes-7c22e5c1                                    206e56cc5e0d799ab3a824185b8dc0be65fe888f fix: finish HERMES_HOME path cleanup
+  remotes/origin/hermes/hermes-7c95bd3c                                    0496007ca5a558248b22821b6d29ed9eac413bf3 fix: allow env var overrides for Nous portal/inference URLs
+  remotes/origin/hermes/hermes-7cbc527e                                    c8c643967d51ffb2be5115da28539951e28af5b8 docs: consolidate reply_in_thread into Configuration Options section
+  remotes/origin/hermes/hermes-7d70fb12                                    f290da81c522b8e0a0420e12245a241f53d9309c feat: use mimo-v2-pro for non-vision auxiliary tasks on Nous free tier
+  remotes/origin/hermes/hermes-7d7ac769                                    7acf16a6f02544d343479fd94c52a24b891b0ed8 feat(agent): surface all retry/fallback/compression lifecycle events
+  remotes/origin/hermes/hermes-7d888e8c                                    b07eaa0bc201adaa940d10ca987970ab9f9e1354 fix: improve streaming fallback after edit failures
+  remotes/origin/hermes/hermes-7de32281                                    8e8c31eadfbdb02b1e796e987615c22e8dfd3a3a fix(insights): persist token usage for non-CLI sessions
+  remotes/origin/hermes/hermes-7e1dfbda                                    4e5cd76a29e177e8ede6c18cc88cfe2ac9aec0df fix(tui): status bar duplicates and degrades during long sessions
+  remotes/origin/hermes/hermes-7e4c9931                                    f8e72caf7b60048f262ab964b6f862aee9fabc11 docs: context engine plugin system + unified hermes plugins UI
+  remotes/origin/hermes/hermes-7ea545bf                                    2ef06a04bbd2398ec9667167d148f6ed846315d3 fix: streaming display — show tool feed lines and fix response box framing
+  remotes/origin/hermes/hermes-7ef33568                                    e9edb6a2f220f9bee517986a21783135fb141b21 fix: make safe_url_for_log public, add SSRF redirect guards to base.py cache helpers
+  remotes/origin/hermes/hermes-7ef7cb6a                                    259208bfe433710acf6077fa7f34e5bf238405ad docs: stabilize website diagrams
+  remotes/origin/hermes/hermes-7f8c199a                                    57ae6cc77125af49791df6663acf8f48551bdf32 fix: remove unused BulkUploadFn import from daytona.py
+  remotes/origin/hermes/hermes-7fbab92d                                    23c20bd6fbd3b28cc22ce34bba31b117fd336f9b fix: follow-up fixes for salvaged PRs
+  remotes/origin/hermes/hermes-80175760                                    96d6d72cab8528c3184379e5314897f6d712e509 feat: webhook adapter with response accumulator fix
+  remotes/origin/hermes/hermes-8058968e                                    e929b66c1a6415b23ba8c5fa5c493342606063a4 fix(security): PKCE verifier leak, OAuth refresh Content-Type, tool_choice prefix
+  remotes/origin/hermes/hermes-80a283e0                                    5f26d608601d9d4634db71c3838d76905c24ae2f fix(tools): prevent command argument injection and path traversal in checkpoint manager
+  remotes/origin/hermes/hermes-80f0ff01                                    f5953ea3cc83e183a38f413b60814baeb8bb3059 docs: comprehensive documentation audit — fix stale info, expand thin pages, add depth
+  remotes/origin/hermes/hermes-8112c8c8                                    053b4b8948d11e9c2025a9f060df039d606c8053 fix: skill_view blocks disabled skills
+  remotes/origin/hermes/hermes-81afb1bb                                    804b961c80b58b36621f4afb52fb7ff8ec8ff128 test: add tests for MCP OAuth path traversal, handler isolation, and port sharing
+  remotes/origin/hermes/hermes-81c07511                                    b95395c010c0f65d1f036457bf4b0b3ae1c6c33e feat: more aggressive skill creation and update prompting
+  remotes/origin/hermes/hermes-81d3384e                                    a4d2e905d3bb888fd0cb7efe5b4e89d158756fb2 docs: update terminal tool descriptions for notify_on_complete
+  remotes/origin/hermes/hermes-81f85bb4                                    589d14c11e8afe81c7b7dec07f52c53662a17ffb feat: thinking-only prefill continuation for structured reasoning responses
+  remotes/origin/hermes/hermes-822a0590                                    7224469bb1287c9b8b3a5d107d816f206159fdf6 test: add unit tests for media helper — video, document, multi-file, failure isolation
+  remotes/origin/hermes/hermes-835076ca                                    1ef82fc5b70d847022c72a8d225e73a9d36b73db feat: eager fallback to backup model on rate-limit errors
+  remotes/origin/hermes/hermes-838c5b76                                    669761a2198d414f65672fef68fef596b1895c73 docs: add WSL2 networking guide for local model servers
+  remotes/origin/hermes/hermes-83d3c1db                                    d0d57bcde15088715615e8280ebb42e9a0528f04 fix: robust context engine interface — config selection, plugin discovery, ABC completeness
+  remotes/origin/hermes/hermes-83dfcdfa                                    0f1a53382e68b1b0a33c0f9b43b99ab77afbdc1a fix(gateway): use source.thread_id instead of undefined event in queued response
+  remotes/origin/hermes/hermes-8452ab09                                    8ef3939e1263391f57358148516532a15bc668f7 fix(ci): build and push multi-arch Docker image (amd64 + arm64)
+  remotes/origin/hermes/hermes-84930008                                    70f935b81c6c3abb8525247e3e6416f5e13f6f27 feat: first-class plugin architecture with complete docs
+  remotes/origin/hermes/hermes-8494816d                                    3f054e92d80f980520e4f86af3f12209b7a30829 Refresh OpenRouter model catalog
+  remotes/origin/hermes/hermes-84dbce0e                                    73b5a3fe6cdb1d204ea198d720694271e85dd4d5 feat: warn users when loading non-agentic Hermes LLM models
+  remotes/origin/hermes/hermes-84ed614f                                    fab5eb6c158703ac2add1c5dac484a0d6e335937 fix(bluebubbles): remove invalid 'message' event from webhook registration
+  remotes/origin/hermes/hermes-84f0446e                                    5e4fa297eb9b4e828acafd895116073e43d36fea fix(whatsapp): download documents, audio, and video media from messages
+  remotes/origin/hermes/hermes-86122627                                    187250d89b256fb19471fa854f378920a7e7e15c fix(approval): load permanent command allowlist on startup
+  remotes/origin/hermes/hermes-865f6958                                    885c5dc5e623dbe0aa4fb3eea3fd8926aad542be feat: context window usage warnings at 80% and 95%
+  remotes/origin/hermes/hermes-86f614ec                                    20c2aeb757371f671641f2d2edbad076ff725e92 fix: increase API timeout default from 900s to 1800s for slow-thinking models
+  remotes/origin/hermes/hermes-87470f33                                    ee606e656b3974baee9d07e61677e7d5a2b9b2e4 feat(agent): add jittered retry backoff
+  remotes/origin/hermes/hermes-87a86b66                                    2f323ec4010998cd7726f77aa1cfeb186e6ae9b1 feat: add Discord server introspection and management tool
+  remotes/origin/hermes/hermes-87f37874                                    9f3097033b41516ed100fb57c26659cfc758f127 docs: add cron script timeout and provider recovery documentation
+  remotes/origin/hermes/hermes-88866ac7                                    478067989f8fab6e1e88fad6de8241c7a4d0d9b7 feat: add --max-turns CLI flag to hermes chat
+  remotes/origin/hermes/hermes-8a2494d5                                    b54c0a17abbca6ebd32298f07f516e32af61190b fix(insights): show cache tokens in overview so total adds up
+  remotes/origin/hermes/hermes-8a2f15b3                                    38eef6754973c966f446b855b47dea608b144e63 fix: enable fine-grained tool streaming for Claude/OpenRouter + retry SSE errors
+  remotes/origin/hermes/hermes-8b18afb8                                    14bc2d47a37980217edeb3a9cc5ebde108928ae0 cleanup: use _generate_session_key for parent key, fix trailing whitespace
+  remotes/origin/hermes/hermes-8bb0c65b                                    2f9bd64cc203fcef993df1817da784ec1b860ae6 feat: shared thread sessions by default — multi-user thread support
+  remotes/origin/hermes/hermes-8bb24bf8                                    f882dabf1946f22dd04de95167357bb6e4d6e904 fix(update): clarify manual autostash cleanup
+  remotes/origin/hermes/hermes-8c57ca22                                    5619a838b38129915fda06f2933c5564c330becf feat: add exit code context for common CLI tools in terminal results
+  remotes/origin/hermes/hermes-8c64f471                                    d2fc6ece59d14b11b62ed5ba4094d689dfdc44cb fix: test for suppress_status_output should capture stdout, not mock _vprint
+  remotes/origin/hermes/hermes-8cc55056                                    81d44670523b2b1469b6eccf5fe3544f920fc909 feat: add workspace foundation and RAG retrieval system
+  remotes/origin/hermes/hermes-8dbb2cec                                    742d28795c2c46173e17b024c051d87f17eccc32 fix(gateway): launchd_stop uses bootout so KeepAlive doesn't respawn
+  remotes/origin/hermes/hermes-8e46c8ba                                    2fb2978f448e39c7fcad8b65f682d379ba93dba3 fix(honcho): migration guard for observation mode default change
+  remotes/origin/hermes/hermes-8e764fde                                    ec1138c3293b0032d919395bc67ce2f1bf1abbbf feat(prompt): add Gemini-specific operational guidance for main agent
+  remotes/origin/hermes/hermes-8ea7cef0                                    c122a53744e392d3210c92a1fd01fd93fd5945e5 test: pin context compaction handoff prompt
+  remotes/origin/hermes/hermes-8eea7e1a                                    8e5f2ba7df8fab92eb0d894a0fce6dc965995aa6 fix: persist API server sessions to shared SessionDB (state.db)
+  remotes/origin/hermes/hermes-8f33e910                                    3ea53b8eed3936490447b93c2593dedc39611e8c feat: switch MiniMax to Anthropic Messages API for reliable tool calling
+  remotes/origin/hermes/hermes-8f5f6063                                    c121a3cfdb54b501279dc8298d9e27fc60ba925f fix: propagate child activity to parent during delegate_task
+  remotes/origin/hermes/hermes-905d6262                                    4982f0c3720094c2814f8e2737433049dd869b49 docs: add platform adapter developer guide + WeCom Callback docs
+  remotes/origin/hermes/hermes-9085f0bb                                    71968530892a31a9bde551bd4655b417c67ea174 docs: clarify that provider "main" is for auxiliary tasks only
+  remotes/origin/hermes/hermes-90ec9b1f                                    b1590020784dafa572e2df1e369b54b23e89de81 feat: multi-agent architecture — named agents with routing, tool policies, and isolated workspaces
+  remotes/origin/hermes/hermes-90f54154                                    2d71ac92feb9d0feb03cc20a7712d4f2e6ae0577 fix: fall back to default certs when CA bundle path doesn't exist
+  remotes/origin/hermes/hermes-91844716                                    11efa75bb9ea201da3e9be61ef99e7f231196f07 fix: repair OpenCode model routing and selection
+  remotes/origin/hermes/hermes-921b394b                                    168badc6b51d2645649cfcb002c5cdac53b90722 fix: preserve Anthropic thinking block signatures across tool-use turns
+  remotes/origin/hermes/hermes-923bc090                                    95690484bb0e78c6ab9a98ca88a93e72b35ab7bf merge: resolve conflicts with origin/main (DingTalk adapter added concurrently)
+  remotes/origin/hermes/hermes-925eff6a                                    8fb6bc69b109eae0b6f7710a3ca7cb0846fb4457 docs: expand tool-use enforcement documentation
+  remotes/origin/hermes/hermes-93060758                                    45e1a5037f9f8d6dfc55db4833dc6a99f10b190a fix(gateway): add request timeouts to HA, Email, Mattermost, SMS adapters
+  remotes/origin/hermes/hermes-931dc358                                    f86815b7f61ccc4c8c5260142ccf7b877ac2b5ca fix: --yolo and other flags silently dropped when placed before 'chat' subcommand
+  remotes/origin/hermes/hermes-93b81725                                    e323e2f876d0e27fdc97196c6ccc0a00ccd0fcf8 fix: show linger guidance when gateway restart fails during update and gateway restart
+  remotes/origin/hermes/hermes-940f3eca                                    2b22c575cfdaf288af6c894b38a49e36fee37c46 docs: update architecture + gateway-internals for memory provider system
+  remotes/origin/hermes/hermes-9420d6a3                                    4da939a7146e8a787a67ead26dbe4c7976ace713 fix(agent): detect thinking-budget exhaustion on truncation, skip useless retries
+  remotes/origin/hermes/hermes-947c24f7                                    adab577812036a4df4e5522bb7e4dcfed8f8d7e2 fix: CI test failures — metadata key, cli console, docker env, vision order
+  remotes/origin/hermes/hermes-95b15f6e                                    34a6997f1dfe5a3377d2a6ecf165e9f82d9aaaa5 fix(anthropic): omit tool-streaming beta on MiniMax endpoints
+  remotes/origin/hermes/hermes-95f1173a                                    edc9a4f41466b396bbdcf68a1de9f82fd2b01bcb style: use module-level re import instead of local import re as _re
+  remotes/origin/hermes/hermes-97c48e70                                    33b0512c3651917a7af21e012da5b28063ccc053 fix: remove redundant seen_uids add + trailing whitespace cleanup
+  remotes/origin/hermes/hermes-97fe1e3c                                    8e0a3c6083ae751b305aacb13fae48e029b2afcf fix: handle Mistral Magistral structured content blocks
+  remotes/origin/hermes/hermes-98aa7b3a                                    5debb231fe3dd115a80c1392b33e861e953439e5 fix: add size cap to assistant thread metadata cache
+  remotes/origin/hermes/hermes-98b7f9b9                                    20b0e62f7269f1eb5f089437419d7518c5537e01 refactor: enhance error handling with logging in various tools
+  remotes/origin/hermes/hermes-98ff0c21                                    911ad42d6e8af1c4b5ac8dd60b3961591edb3f5d fix: preserve credential_pool through smart routing and defer eager fallback on 429
+  remotes/origin/hermes/hermes-998d1c81                                    51fb5065c1594ddb4e33cb138e7d0728c0e1741d feat: add godmode jailbreaking skill + docs
+  remotes/origin/hermes/hermes-99d28812                                    e0a5ab2821731338e427d2cc2940f834ad6e462d feat(skills): add content size limits for agent-created skills
+  remotes/origin/hermes/hermes-9a00cfa2                                    045bcb324100224ccd611b15941422a0a9dab19e feat(skills): add baoyu-infographic skill — 21 layouts × 21 styles
+  remotes/origin/hermes/hermes-9a801eb5                                    8e3803f3ce29e78495def8e6d9787070d9b1f959 feat: Computer Use Tool — macOS desktop control via Anthropic native API
+  remotes/origin/hermes/hermes-9b1dadd7                                    0533d796472a055b4d7a3235b1760b6d5a8cb6da feat: add Fireworks context length detection support
+  remotes/origin/hermes/hermes-9c0ad5d9                                    a23379282fa22e88064b6453b86cc446d0b820b7 feat(gateway): surface natural mid-turn assistant messages in chat platforms
+  remotes/origin/hermes/hermes-9c2a5d00                                    337f902a7e8749c3a4583c84a1cc0fc91c8f7c6b refactor: use SessionDB instead of JSON files for ACP session persistence
+  remotes/origin/hermes/hermes-9c6b6d00                                    7127315bb629491e19f864b2ac6a3a24c151a64d chore: remove unit tests from maps skill
+  remotes/origin/hermes/hermes-9d5d8704                                    de56cb068908f8e0e5a3f1fb1a53b28661db8121 test(e2e): add Slack to parametrized e2e platform tests
+  remotes/origin/hermes/hermes-9dc2e46c                                    e8286cc859d1e9fe55b33a848ed2b31854a49caf docs: fix documentation inconsistencies across reference and user guides
+  remotes/origin/hermes/hermes-9e793b91                                    92dc9f67de1380c26798e3a9c0022a0de264bfc8 fix: harden inline keyboard callback + edge cases + tests
+  remotes/origin/hermes/hermes-9f3f51e2                                    ebfbfa5a67fee2081d2e677cd69b91b6de092950 fix(gateway): recover from hung agents — /stop force-unlocks session
+  remotes/origin/hermes/hermes-9f84a11f                                    6292959c1f43a8869d4fdccec3edbef8416c4a60 feat(prompting): self-optimized GPT/Codex tool-use guidance via automated behavioral benchmarking
+  remotes/origin/hermes/hermes-a098c323                                    f4d61c168b5fe8c0c7e07e1e81ba9a82787eaaeb merge: resolve conflicts with main (show_cost, turn routing, docker docs)
+  remotes/origin/hermes/hermes-a21aa249                                    249f5ba4c4f392b21509be95624451e37853d182 fix(streaming): update stale-stream timer during Anthropic native streaming
+  remotes/origin/hermes/hermes-a2b72b01                                    fd97740ca97c0179c74e636b8106247b33d519b2 fix(gateway): include user-local bin paths in systemd unit PATH
+  remotes/origin/hermes/hermes-a2fa4544                                    1946016255d6fd6899621115c89e63915e437851 fix(approval): honor bare YAML approvals.mode: off
+  remotes/origin/hermes/hermes-a403a780                                    8a82379e5439ebff6f6e7b0aa584ffe445d9a22d fix: patch nio mock in e2ee maintenance sync loop test
+  remotes/origin/hermes/hermes-a50b945e                                    5f90322e35b82e01aae9be0764b96c3af4ab0c66 test: update tests for shared helper migrations
+  remotes/origin/hermes/hermes-a7ac7c42                                    567cd2e6d990a7bfe2149f3c3e4c0d2de1d70087 fix: strip MEDIA: directives from streamed gateway messages
+  remotes/origin/hermes/hermes-a82207c8                                    f6abafb257a422e07bd97bbb4b0e6e53b4b1d7f2 fix(doctor): sync provider checks, add config migration, WAL and mem0 diagnostics
+  remotes/origin/hermes/hermes-a86162db                                    1c61ab6bd9ecf2b92c77fcc882bffa82a660a60c fix: unconditionally clear ANTHROPIC_TOKEN on v8→v9 migration
+  remotes/origin/hermes/hermes-a866ff99                                    e2c2fe047ea1523b0242bce776b362e58ab9eedb feat: add /btw command for ephemeral side questions
+  remotes/origin/hermes/hermes-a8a19433                                    439b2f3fffb4c6cc2d1bf64d6151e00cde8961f1 fix: comprehensive default profile export exclusions and import guard
+  remotes/origin/hermes/hermes-aa701810                                    1337c9efd824c317d9cce2e52b06cdbd1e4c322b test: resolve auxiliary client merge conflict
+  remotes/origin/hermes/hermes-ab0f07ce                                    27c37fdcd8e3ff2f69ad5148700eee1915bfb0f2 ci: add supply chain audit workflow for PR scanning
+  remotes/origin/hermes/hermes-ab59de22                                    4e8627104ea56e1144b432c31f2d320038ea8666 feat: built-in boot-md hook — run BOOT.md on gateway startup
+  remotes/origin/hermes/hermes-abbf790e                                    37c3dcf551a2d06b28f11eda196bd73bbacf3f41 fix: setup wizard overwrites platform_toolsets saved by tools_command
+  remotes/origin/hermes/hermes-abdd86e5                                    eae55c8fc84d4dd6a98a828d69119294b123c919 fix(file_tools): refresh staleness timestamp after writes
+  remotes/origin/hermes/hermes-ac005632                                    c1e223580d446c2b81d122d109316908f6802136 docs: add DingTalk setup guide and Alibaba Cloud provider to docs
+  remotes/origin/hermes/hermes-ac0ac8da                                    541e4c1fd30f34cdd8f471cbd7311ae8f76b88f2 fix: auxiliary client payment fallback — retry with next provider on 402
+  remotes/origin/hermes/hermes-ac2495d7                                    98801b503b6584819922a5d20c0e831021753644 fix(auth): use bearer auth for MiniMax Anthropic endpoints
+  remotes/origin/hermes/hermes-ac86d935                                    9a19cd6cf3a7c7cafe794d92c884bb46a1eedc39 feat: persist reasoning across gateway session turns (schema v6)
+  remotes/origin/hermes/hermes-ad6e6820                                    4b2b478d3f2b64f812d998c5f844db8a4fcfc98b fix: make gateway approval block agent thread like CLI does
+  remotes/origin/hermes/hermes-ad9511d6                                    869399e60de6253b64269f3474e963a41287a12e test: add load_transcript source preference tests for #3212
+  remotes/origin/hermes/hermes-adbf9508                                    02e0ee3cd0a415a86c8e3ce2fc3093a4582a6241 fix: make hermes update respect branch upstream
+  remotes/origin/hermes/hermes-ae6184d3                                    06a05a996edb35d38971d5c886bb062f5932276e refactor: remove /model slash command from CLI and gateway
+  remotes/origin/hermes/hermes-af1b4b23                                    f5b0271bfe5d82155dbdf8f80fb58309f99d5889 fix(docs): escape angle-bracket URLs in feishu.md breaking MDX build
+  remotes/origin/hermes/hermes-afb547e5                                    d8f8e7cc7f5d9b58bfe80c61fb814c58d85397a5 feat(gateway): configurable Telegram reply threading mode
+  remotes/origin/hermes/hermes-aff6c48a                                    e102222828fdafbcc3b3ca42f8f5c66ffa76341e fix: skip KawaiiSpinner when TUI handles tool progress
+  remotes/origin/hermes/hermes-b0162f8d                                    1518734e591ee3cee59705ac828b754b5a43046e fix: sort Nous Portal model list (opus first, sonnet lower)
+  remotes/origin/hermes/hermes-b092dccf                                    bf2b74cef02745e81da2a26cfe84501e0bc30c34 refactor: merge watch_queue into completion_queue
+  remotes/origin/hermes/hermes-b0a4b31e                                    2faa9c4c75c845bf232ffb01db2c076046930753 test: add coverage for token-budget tail protection
+  remotes/origin/hermes/hermes-b17bdb8e                                    9d118b2994e6109e971689ab417fc8d65fcd83f2 feat: web UI dashboard for managing Hermes Agent
+  remotes/origin/hermes/hermes-b19afd39                                    271172831503628a391bd869ec9850b720500744 fix: use get_hermes_home(), consolidate git_cmd, update tests
+  remotes/origin/hermes/hermes-b29f73b2                                    e99aca98abe082d5cdcbfaf0e8549a7b14b5858f feat: inject model and provider into system prompt
+  remotes/origin/hermes/hermes-b2abefdf                                    f21258ff303d5e1505e1530866fd2fd0c99b702d fix(tests): provide model name in Codex 401 refresh tests for CI
+  remotes/origin/hermes/hermes-b2c3565e                                    de8bf875f7fe9ba67ec8266a8b7e80d747b922a9 fix: force relogin on 401/403 Codex token refresh failures
+  remotes/origin/hermes/hermes-b313983a                                    67f6a33668f192e760cc485c3c618c0b9d5703cf docs: fill documentation gaps from recent PRs
+  remotes/origin/hermes/hermes-b34c1567                                    f0b8326064767633ae2c030fb0af99ed24565d60 test: regression tests for command bypass of active-session guard
+  remotes/origin/hermes/hermes-b351df6b                                    417eccc054d7e99834922493227377b79891edb1 feat(mattermost): configurable mention behavior — respond without @mention
+  remotes/origin/hermes/hermes-b5d8eff0                                    9f027de475ba145832393dacd57b41219f18e078 fix: resolve opencode.ai context window to 1M and clean up display formatting
+  remotes/origin/hermes/hermes-b5e135be                                    20d96215e71c8cb7d0fa0e0e22dbc6aedd338bf9 feat(gateway): add all missing platforms to interactive setup wizard
+  remotes/origin/hermes/hermes-b611b2fe                                    0a628c1aefd0517b70417f10254bcdb4309eb913 fix(cli): handle unquoted multi-word session names in -c/--continue and -r/--resume
+  remotes/origin/hermes/hermes-b692993b                                    3eadb3dd89cb601db56d43c0d9e25bd2f9ddf22a fix(signal): implement send_image_file, send_voice, and send_video for MEDIA: tag delivery
+  remotes/origin/hermes/hermes-b6eff376                                    d8ad6fcbc4136c495673eb7f41eaa52f555cca06 fix: _allow_private_urls name collision + stale OPENAI_BASE_URL test
+  remotes/origin/hermes/hermes-b6f1eb21                                    6d3840a86bf882df7e147c468dd199e5140663d6 fix: show correct shell config path for macOS/zsh in install script
+  remotes/origin/hermes/hermes-b7b6ec54                                    2496807e4c163fe14bf25d618f3c0321ecd8ff2f chore: add claude-sonnet-4.6 to OpenRouter and Nous model lists
+  remotes/origin/hermes/hermes-b809b68d                                    9c92347b9e2d8102ea4120c9d134bf4a7cc03770 docs(llm-wiki): add Obsidian Headless setup for servers
+  remotes/origin/hermes/hermes-b8464e26                                    e13b632435029a4dc07714e91d2d850a36ea17ed docs: update skills catalog — add red-teaming category and all 16 optional skills
+  remotes/origin/hermes/hermes-b86fddbe                                    3441911db09b54832913108e671766dac95eb8fc fix(acp): add hermes-acp toolset with curated coding-focused tools
+  remotes/origin/hermes/hermes-b8e0ec91                                    21c8c84b039caf0c3b4fd0a7312f26167b4b3e71 fix(cron): tighten [SILENT] instruction to prevent report-with-silent-prefix
+  remotes/origin/hermes/hermes-b93afb56                                    bb403a1f464acbc3489c096b8770a60cfc607a6d feat: update blogwatcher skill to JulienTant's fork
+  remotes/origin/hermes/hermes-b9588524                                    4080f6352b52e41439b5180f6d1801ec9c309ffa fix(whatsapp): add free_response_chats, mention stripping, and interactive message unwrapping
+  remotes/origin/hermes/hermes-ba3c8fa1                                    7e30e97a590abbc437da345c5feb43c2f515b028 chore: trim redundant trigger sentence from huggingface-hub description
+  remotes/origin/hermes/hermes-ba679ba8                                    dcf43355caa192b7d1454d93ff3ca3231e8fa750 feat: add xAI prompt caching via x-grok-conv-id header
+  remotes/origin/hermes/hermes-baa39faf                                    1e9ff53a740299bb61ea322a6f629302d3ee5eaf docs: clarify two-mode behavior in session_search schema description
+  remotes/origin/hermes/hermes-bae00f49                                    7a3b80b02565e489d388cb791aaf0310d6ac4364 feat: OSV malware check for MCP extension packages
+  remotes/origin/hermes/hermes-bbe6a8b7                                    9a2181d796fc53bcb8a2d15ed1cafd7842f6cc28 fix(gateway): apply /model session overrides so switch persists across messages
+  remotes/origin/hermes/hermes-bbf55c16                                    eb8fc0e07cb29921bac8be7f1e09614ce568e0ec fix(mcp): combine content and structuredContent when both present
+  remotes/origin/hermes/hermes-bc33645d                                    20c365c0d58c11a1f68410b6e36bf313f2304a83 fix: MiniMax/Alibaba incorrectly detected as Anthropic OAuth, causing mcp_ tool prefix
+  remotes/origin/hermes/hermes-bcf93c03                                    e44bec8e4cb7c6cc843eca264181512d3b50d4ba fix(docker): #6197 enable unbuffered stdout for live logs
+  remotes/origin/hermes/hermes-be07ee70                                    c229f18ea501b29cf04cda71de6d43c483f86c3f fix: bridge tool-calls in copilot-acp adapter
+  remotes/origin/hermes/hermes-bf2cd279                                    67bf763d2023e47106d7873a269196530c49182d feat(browser): add Camofox local anti-detection browser backend
+  remotes/origin/hermes/hermes-bf538de7                                    496d8a9a99e9d6057670ca1fc2668a08d19bd4e6 fix: save API key to model config for custom endpoints (#4182)
+  remotes/origin/hermes/hermes-c0119f86                                    b1898911ff3cb1b6f803788dd7f49ce2cdf71a02 fix: hermes auth remove now clears env-seeded credentials permanently
+  remotes/origin/hermes/hermes-c035e060                                    916aa64be2bd3c5670103b6bc7e8c57b716450af feat(skills): add popular-web-designs skill with 54 website design systems
+  remotes/origin/hermes/hermes-c0614333                                    2f9cac09127cb54b6e318d000d0746de2f8b6e26 merge: resolve conflict with origin/main (keep both logging + config warnings)
+  remotes/origin/hermes/hermes-c1ef09e3                                    7fd7ec0059e65ece78385fadac04a3ff7c34452e fix: stale OAuth credentials block OpenRouter users on auto-detect
+  remotes/origin/hermes/hermes-c382c827                                    b231a2d53d3ccfd0be49c8571294ddf121a50f2c feat: add --env and --preset support to hermes mcp add
+  remotes/origin/hermes/hermes-c3e4cd9f                                    6da42d5ab01ccfc51772863fb4d6cafc5819575a fix: move AI Gateway below established providers in selection order
+  remotes/origin/hermes/hermes-c4a8b829                                    ced6101448203882b8929d8dd8ab24203440e8a3 feat(discord): register skills as native slash commands via shared gateway logic
+  remotes/origin/hermes/hermes-c53b7cba                                    aedb773f0d024a2eddf5842b5ce691c424b21831 fix: stabilize system prompt across gateway turns for cache hits
+  remotes/origin/hermes/hermes-c546e7a1                                    5064075efc8c61a4f35d01d53ec4a95c8cd71916 docs: document streaming timeout auto-detection for local LLMs
+  remotes/origin/hermes/hermes-c6c58b20                                    2d22eb36027351b445891854b35e8d39eaa50fe0 fix(gateway): add all missing platform allowlist env vars to startup check
+  remotes/origin/hermes/hermes-c6eacd11                                    6ff9092e889103b0dea246e765154cb20c7fd142 fix(plugins): reject plugin names that resolve to the plugins root
+  remotes/origin/hermes/hermes-c711558a                                    74ef0a96744aa0e7372d6befb36f640cfe94d31f fix(gateway): /usage now shows rate limits, cost, and token details between turns
+  remotes/origin/hermes/hermes-c75e42c8                                    52a83ebf3a4814e40a406c2ce06602c7b8716e2a chore: regenerate uv.lock for CVE version bumps
+  remotes/origin/hermes/hermes-c7787b3d                                    116d79508cea36ae2670b7494d65e4fce7c3b280 fix: resolve overlay provider slug mismatch in /model picker
+  remotes/origin/hermes/hermes-c78b9811                                    71cf0643c44845757d88384b556c6d2a19633aca fix: mock aiohttp server in startup guard tests to avoid port binding
+  remotes/origin/hermes/hermes-c7eda492                                    e1a9d1212cb40be00925dc6044f5056301b7e037 fix(vision): simplify vision auto-detection to openrouter → nous → active provider
+  remotes/origin/hermes/hermes-c815228d                                    ba93a142b4ed7eb85b8df9a234271c94edd69de0 fix(gateway): remove user-facing compression warnings
+  remotes/origin/hermes/hermes-c81d4c5a                                    8c5c598a5805c81b41d75f920d320b5f7e313f7a fix(tests): update tool_progress_callback test calls to new 4-arg signature
+  remotes/origin/hermes/hermes-c877bdeb                                    638136e353541de7077ecfdb1368639fc9103cbf fix(anthropic): skip thinking params for Haiku models
+  remotes/origin/hermes/hermes-c91521bf                                    03ef8590a6c9ef16972c18e06c2eaef357f4ab34 feat: pre-call sanitization and post-call tool guardrails
+  remotes/origin/hermes/hermes-c954a38b                                    9234bc89443103b2fbfb9d74e1c9da35be01c1a2 feat(whatsapp): make reply prefix configurable via config.yaml
+  remotes/origin/hermes/hermes-c965583d                                    ce6fb1c2b55f7809a5186d196bb3aebeca29f5c3 fix: prevent agent from stopping mid-task — compression floor, budget overhaul, activity tracking
+  remotes/origin/hermes/hermes-cabfdb4f                                    7a266698264211efc7e0dae72c43524ab881c1ed fix(codex): align validation with normalization for empty stream output
+  remotes/origin/hermes/hermes-caea5692                                    499c7346c5c58f060064d8b06ac338bf79756389 fix: prevent reasoning box from rendering 3x during tool-calling loops
+  remotes/origin/hermes/hermes-cc060dd9                                    7e52e8eb54fa6846dc0d10fec2d2e78456c8ec9a fix(gateway): bridge quick commands into GatewayConfig runtime
+  remotes/origin/hermes/hermes-cc1cea2c                                    0137296564e784db43c24e89f7440c4f6b12d378 fix: remove stale test skips, fix regex backtracking, file search bug, and test flakiness
+  remotes/origin/hermes/hermes-cc622e18                                    f9a319c898515b03cba25d5747e6345884211436 fix: rewrite test mock secrets and add redaction fixture
+  remotes/origin/hermes/hermes-cd318db6                                    8baa045767d80af7a04b0f0ca0f16490c79a64ff fix(ci): pin acp <0.9 and update retry-exhaust test for current behavior
+  remotes/origin/hermes/hermes-cd5ac32c                                    534d83959345ab87ca5d5e6d1807087c7c6431c9 fix: stream consumer creates new message after tool boundaries
+  remotes/origin/hermes/hermes-cd7257f9                                    aa6631dbd53c2db81757b0599b8ba4e6dd2ed7d8 fix(cli): ensure on_session_end hook fires on interrupted exits
+  remotes/origin/hermes/hermes-cde3c240                                    266265baadb667537cd639b5c0a0b94331df31f9 fix: prevent duplicate completion notifications on process kill
+  remotes/origin/hermes/hermes-ce719117                                    ea96b52547f147dd59953a1c3d763818870b4e8a fix: extract MEDIA: tags from cron delivery before sending
+  remotes/origin/hermes/hermes-cf8340fc                                    b045e08ed23870e623ed04a30c7e379f36e93609 feat: add workspace roots management
+  remotes/origin/hermes/hermes-cf9f7d54                                    2192b17670cc36a06fcf8f8812232dd1031616f3 merge: resolve conflicts with origin/main
+  remotes/origin/hermes/hermes-cfe83dd1                                    ecac6321c420e34850d310c4e356ccf94f44ea16 feat: interactive session browser with search filtering (#718)
+  remotes/origin/hermes/hermes-d0607f0a                                    752b31b97c2bbb454952237835710ae9edb11054 feat: add Codex fast mode toggle (/fast command)
+  remotes/origin/hermes/hermes-d07e864e                                    3d658ed253cf75da9681f89dfb5ac4179c1896ba fix: preserve existing thresholds, remove pre-read byte guard
+  remotes/origin/hermes/hermes-d0aa7802                                    736c6175b9f15492c17f84c9b467fb277091ec8b fix: suppress false 'Unknown toolsets' warning for MCP server names
+  remotes/origin/hermes/hermes-d0d52697                                    8f676ea90cd30d6f1efe8295e7472a823bbd283e fix: update async fallback test mock to 5-tuple for api_mode
+  remotes/origin/hermes/hermes-d28bf447                                    ef3f3f9c08c8c3c26a7d251295dad2f139300fb1 fix: normalize dot-versioned model names for Anthropic API
+  remotes/origin/hermes/hermes-d2f5523a                                    2d44ed1c5b862ab0b674b576505b643a66fb225e test: add comprehensive tests for vision_tools (42 tests)
+  remotes/origin/hermes/hermes-d307e4ae                                    c29186ab59be750c89f774838694d9cb975acf92 feat: /model command for mid-chat model switching
+  remotes/origin/hermes/hermes-d4ece6c2                                    7d001a2da2a164942b25750df262d169d87d0b2b feat: expand /fast to all OpenAI Priority Processing models
+  remotes/origin/hermes/hermes-d58d97b5                                    fe8f32b66317b2cba841d88462e0d93c7b63509c fix: expand tilde (~) in vision_analyze local file paths
+  remotes/origin/hermes/hermes-d5c0fd3b                                    e63727ca4af2fe060d3e27bba0354cbea6ed5bdf fix: retry 3 times when model returns truly empty response
+  remotes/origin/hermes/hermes-d623dc00                                    1096a8fec26c044c433f72e29f26655a55d90ac3 refactor: deduplicate PowerShell script constants between Windows and WSL paths
+  remotes/origin/hermes/hermes-d6f63ade                                    70e962c84abc2411dd561d38d6289a8f1e29e872 chore: remove redundant local import of normalize_usage
+  remotes/origin/hermes/hermes-d877fbc1                                    66a636f48aa3d2a31f45e4f03ce619d7b85299c8 chore: fix 154 f-strings, simplify getattr/URL patterns, remove dead code
+  remotes/origin/hermes/hermes-d9d67691                                    73a4c7ad4aaa033b06bb91e06d7725eccc56e172 fix(gateway): validate Slack image downloads before caching
+  remotes/origin/hermes/hermes-da1d3af1                                    6f228fa0fdb50cdf3302f57f356878e60fe0c1dd fix(security): add .config/gh to read protection for @file references
+  remotes/origin/hermes/hermes-da2f08b5                                    765af0bd98cca6e45ce30cac5f63e79af2e90b32 feat: warn at session start when compression model context is too small
+  remotes/origin/hermes/hermes-daa73839                                    62abb453d36c41a371ded9329c3befb09829fca4 Merge origin/main into hermes/hermes-daa73839
+  remotes/origin/hermes/hermes-dadddde3                                    7e7c3f0c2518f7a1afbe0c3f415021f1ff8abff0 fix(client): handle is_closed as method in OpenAI SDK
+  remotes/origin/hermes/hermes-db023341                                    25b97f234c396fda2b3dcbf9919b95505681b4b9 fix(security): guard cron script against path traversal and redact output
+  remotes/origin/hermes/hermes-db0c54fb                                    9efc6042498ac5b39e7be7aaf62216d3d339cd35 fix: harden auxiliary codex adapter — dict-shaped items + tool call guard
+  remotes/origin/hermes/hermes-dc0f1ff6                                    9e236df3f8458053265cc4e62b7bac9d3a6df4b8 feat: per-turn primary runtime restoration and transport recovery
+  remotes/origin/hermes/hermes-dc116992                                    58f1fe5aee34964f0df32b573b0718581066dff3 fix(messaging): resolve explicit delivery labels consistently (#1945)
+  remotes/origin/hermes/hermes-dc4200fd                                    c4c3a57a3a4b59bb0e5b19cb1abf346cc400f1bf fix: restore agent.close() cleanup and correct /restart category
+  remotes/origin/hermes/hermes-dd753a5f                                    c91416f0161b10e8a2c45b4db32444ef3225886a fix(signal): track SSE keepalive comments as connection activity
+  remotes/origin/hermes/hermes-de843a22                                    6994ea32dd1f290ab73bb56b3d871c98233d4a90 feat: capture provider rate limit headers and show in /usage
+  remotes/origin/hermes/hermes-deb3d2ef                                    bd0c3eadd189a836bdf06aeb684358c882a8229f fix: prevent context pressure warning spam (agent loop + gateway rate-limit)
+  remotes/origin/hermes/hermes-dfd0d467                                    2f7e5db456f1b1feb41de613fab4c3e2eeb7ae82 fix(gateway): include per-platform ALLOW_ALL and SIGNAL_GROUP in startup allowlist check
+  remotes/origin/hermes/hermes-e08f4d67                                    a7881884c744b5b72bd853f71b2d0ca503b63db4 fix(cron): pass skip_context_files=True to AIAgent in run_job
+  remotes/origin/hermes/hermes-e0e71a89                                    c5b85531f9e092a2002b855553c44254d7a13b43 fix: handle YAML null values in session reset policy + configurable API timeout
+  remotes/origin/hermes/hermes-e10e6bf0                                    60e3d476ddf14af45ed9c2aa1daf30e520851429 fix(skills): move unified hermes-agent skill into autonomous-ai-agents category
+  remotes/origin/hermes/hermes-e201f931                                    9f4eea0774cd31203bad1c0f07db6bc59e607dca docs: multi-user setup with profiles for API server + Open WebUI
+  remotes/origin/hermes/hermes-e2084cc7                                    1bcc949c304d5fd9bfc8c78c6a8ea96b985fc9b3 docs: escape {id} in api-server.md headings to fix MDX build
+  remotes/origin/hermes/hermes-e26fa01d                                    9381272cfc5b95fdc9550277724705efd4b5db4e fix: add macOS Homebrew paths to browser and terminal PATH resolution
+  remotes/origin/hermes/hermes-e31afb4d                                    28563d6152e46f5fddc3feca637ecd775bd14a08 fix: Rich markup crash on [/HINT], [/NOTE], etc. in agent responses
+  remotes/origin/hermes/hermes-e3aca6ef                                    ba5906b2b2c9bb74046a703f938e455ecfab2df9 fix(minimax): correct context lengths, model catalog, thinking guard, aux model, and config base_url
+  remotes/origin/hermes/hermes-e483085e                                    6836a7ec9f3fde13cce778a46ff581e95d4a076b fix: clean up HTML error messages in CLI display
+  remotes/origin/hermes/hermes-e5557d16                                    16807b94c97a2f5fbd664108b880e1fe5e37e215 feat(webhook): add {__raw__} template token and thread_id passthrough for forum topics
+  remotes/origin/hermes/hermes-e56c0f70                                    fbed19967298fa8b0310f4bd2084e5530dd52445 docs: add sampling config examples to docstring and cli-config.yaml.example
+  remotes/origin/hermes/hermes-e6c9dba2                                    4788a45faed130cf06b3ef70ca177de5ae075079 docs: quote pip install extras to fix zsh glob errors
+  remotes/origin/hermes/hermes-e6f1d362                                    08f3bcaa6639102c2aa38940aac371a9aaf000ea Merge remote-tracking branch 'origin/main' into hermes/hermes-e6f1d362
+  remotes/origin/hermes/hermes-e77429d5                                    cd15c04016cd2e3aa4ba7230dd8b9173412fc2b5 fix(models): preserve OpenRouter variant tags (:free, :extended, :fast) during model switch
+  remotes/origin/hermes/hermes-e77cdbbf                                    227cc8a95ce70859f4feef7eaeff8aac58281212 fix(skills): archive OpenClaw cron store without config
+  remotes/origin/hermes/hermes-e83093f0                                    b1832faaae97d3b847c44afdca2d84b77bdbb55b feat: show reasoning/thinking blocks when show_reasoning is enabled
+  remotes/origin/hermes/hermes-e8325591                                    bc5a67dbf2bbcf66ce4b1a35a7528d114dc2842e fix(gateway): prevent stale memory overwrites by flush agent (#2670)
+  remotes/origin/hermes/hermes-e873511f                                    7c30e61d718d90647108126eb88ee715722380e6 fix: remove /prompt slash command — footgun via prefix expansion
+  remotes/origin/hermes/hermes-e87583c1                                    67cd15800dc2492f0d53460032d8f7bd4b30926d feat: add MiniMax M2.7 to hermes model picker and opencode-go
+  remotes/origin/hermes/hermes-ea354159                                    573f9bf13e6978a7148c4ec380d91d818eeb5b1a feat(skills): add SiYuan Note and Scrapling as optional skills
+  remotes/origin/hermes/hermes-ea68d311                                    b1c54fbf21f6f4aff72b875a4a6f0cd7b59751c5 fix: unify openai-codex model list — derive from codex_models.py
+  remotes/origin/hermes/hermes-eaa694be                                    7d60316c99fcf80d10ece3f9af63af850e20396b feat(discord): only create threads and reactions for authorized users
+  remotes/origin/hermes/hermes-eab76047                                    e7844e9c8dfa5c335a3189c4263921712575deb3 Merge origin/main, resolve conflicts (self._base_url_lower)
+  remotes/origin/hermes/hermes-ead3c84e                                    e8bf94925bee49c6a970fe7e3256bc4df6d28547 feat(cli): restore live per-tool elapsed timer in TUI spinner
+  remotes/origin/hermes/hermes-eafa085a                                    5c912ae929036e29c728626d2f21b0fdb52a9761 fix: STT provider-model mismatch — whisper-1 fed to faster-whisper
+  remotes/origin/hermes/hermes-eba4b946                                    2a344d4f58687ddd51d202635ed42a8bdcdad157 fix: use main provider model for auxiliary tasks on non-aggregator providers
+  remotes/origin/hermes/hermes-ebb65d1b                                    7767dc3c093653cd41f4068cbeeacfbae35bd61c feat(tools): add Voxtral TTS provider (Mistral AI)
+  remotes/origin/hermes/hermes-ec1096a3                                    ed0c7194ed64b716f8ad5aab6e860505591af4d6 fix: preserve current gateway update and startup behavior
+  remotes/origin/hermes/hermes-ec496c80                                    e245885f3efe164f8a0a3fe507178dfa3a45b29b refactor(auxiliary): config.yaml takes priority over env vars for aux task settings
+  remotes/origin/hermes/hermes-ec5223e1                                    8d1254787e321c1d626496c89e1a1bd1a853e805 fix(gateway): replace print() with logger calls in BasePlatformAdapter
+  remotes/origin/hermes/hermes-eca4a640                                    b117bbc12534e26db8aecb8d90e9c88394b0e1b5 test: cover atomic temp cleanup on interrupts
+  remotes/origin/hermes/hermes-ecb374ec                                    a82ce602946637929bab454b368c2dd522e9889b fix: add missing Responses API parameters for Codex provider
+  remotes/origin/hermes/hermes-ece5a45c                                    4d873f77c1a7316d2dc2c51c4afd26904a66573c feat(cli): add /reasoning command for effort level and display toggle
+  remotes/origin/hermes/hermes-ee292dec                                    9b31bd883e5b791009ab7bc4911b51557d8e8753 merge: resolve conflicts with origin/main (DingTalk docs overlap)
+  remotes/origin/hermes/hermes-ef18f2ae                                    adb5f186ff4261cf26ac1f96556b8c50b0139070 fix: unify reasoning_effort to config.yaml only, remove HERMES_REASONING_EFFORT env var
+  remotes/origin/hermes/hermes-ef25015a                                    7da4e1c4799b1ff0c12e75d99c492fc4d8cb69d1 feat(cron): track delivery failures in job status
+  remotes/origin/hermes/hermes-ef6f7818                                    ec6daae0e1554838de0168304d13c635527f6ca6 fix: follow-up improvements for salvaged PR #5456
+  remotes/origin/hermes/hermes-efa38736                                    85552aa25913e05932467f3f883571ef0917e2b0 fix: propagate model through credential pool path + add tests
+  remotes/origin/hermes/hermes-f0221ac3                                    f83cab44188c4ce167118d9158d130f2c4faef34 refactor: make config.yaml the single source of truth for endpoint URLs
+  remotes/origin/hermes/hermes-f091e3b8                                    8d04a82043f8da08fba29edb7d032e824d7483c9 Fix profile list model display
+  remotes/origin/hermes/hermes-f1104def                                    b41de7ed7e53882dbccbe29c5b28ab02594e8467 feat: show activated skills before CLI banner
+  remotes/origin/hermes/hermes-f1230adf                                    484f74caadcf21d5698447d7fdc59f07ec8ef77b fix(codex): ensure reasoning items have required following item in API input
+  remotes/origin/hermes/hermes-f177c8f0                                    aff68db9ebdebe33893de1cd9f4804a9924ac90c docs: add 3 new guides — cron automation, skills, delegation
+  remotes/origin/hermes/hermes-f1c0a201                                    d59c6f6b830661d6019aadbd3bdccefdd9e2e9f2 fix: per-profile subprocess HOME isolation (#4426)
+  remotes/origin/hermes/hermes-f1e32b74                                    856d5bd69f465a016ab239e0f4cb372aeb821cef fix: pause typing indicator during approval waits
+  remotes/origin/hermes/hermes-f2a81adb                                    aecc273b4645df1788d44cd698d5caf8c88feec3 fix: handle empty sudo password and false prompts
+  remotes/origin/hermes/hermes-f2f17778                                    ca4920730c1089e715fb70f53f9dcb2d74a9bb6d fix(telegram): prevent duplicate message delivery on send timeout
+  remotes/origin/hermes/hermes-f400edfe                                    95493e228ebaefb6901b80b5eaf6e1593eaf4455 fix(hindsight): add missing get_hermes_home import
+  remotes/origin/hermes/hermes-f409204f                                    29fd94beb86f44e6d7544dd8b6b70bea0d95f606 fix(cli): update TUI status bar model name on provider fallback
+  remotes/origin/hermes/hermes-f43decdf                                    7fe1dc4e1dab478ce4e721a42567047f662652ef docs: add warning about summary model context length requirement
+  remotes/origin/hermes/hermes-f454d397                                    8ba94f41c2a19b4355993d710d4daf1b5c9c850b fix: reject foreground timeout above cap instead of clamping
+  remotes/origin/hermes/hermes-f47156c2                                    8ae34bbb22dc53498bdc0c8b796288a053605c8c feat: config structure validation — detect malformed YAML at startup
+  remotes/origin/hermes/hermes-f4786c9c                                    a42794cfb03548d9c09071710e1ce668ef66d576 fix: also exclude .env from default profile exports
+  remotes/origin/hermes/hermes-f47f71c0                                    5d0d5b191cc55a76734bb4fbc4646df7a6de3cb6 feat: concurrent tool execution with ThreadPoolExecutor
+  remotes/origin/hermes/hermes-f48b210a                                    5c9a84219d605afbca682b9ff3dec86ab2428998 fix: complete send_message MEDIA delivery salvage
+  remotes/origin/hermes/hermes-f4f0292e                                    098b24184189cfb54ae679101afcaed3cfef1c68 feat(cli): show resume-by-title command in exit summary
+  remotes/origin/hermes/hermes-f55316e0                                    9c4df211ad12b6e29028311873f82298e1a241d9 feat: use 'developer' role for GPT-5 and Codex models
+  remotes/origin/hermes/hermes-f5a4cd91                                    11985485b789ec4451e9841cfa7127d36e604528 feat: make tool-use enforcement configurable via agent.tool_use_enforcement
+  remotes/origin/hermes/hermes-f685e964                                    aac59fd976c362e7f23a6ea7feec9795c636995a feat(skills): add inference.sh skill (terminal-based, no custom tools)
+  remotes/origin/hermes/hermes-f6cda1f0                                    58cea987740c2e460d25baca79470c9e33bf79ca fix: update thinking-exhaustion test for think-tag gating
+  remotes/origin/hermes/hermes-f75b7c8e                                    693edaee2ceb12b4d3bab5b8ecc13a50ca57a18c feat: add discord.reactions config option to disable message reactions
+  remotes/origin/hermes/hermes-f845dfbe                                    20edcbbf732294ed8ae6857f3cbcbb2e17df1e59 fix: add gateway coverage for session boundary hooks, move test to tests/cli/
+  remotes/origin/hermes/hermes-f8a6248b                                    f9475136182ce6308eabc4cd5e417879c8db0b8d fix(docker): use uv for dependency resolution to fix resolution-too-deep error
+  remotes/origin/hermes/hermes-f8d56335                                    a8bf414f4a867511e8bb8aa2bf295d4353a934b9 feat: browser console/errors tool, annotated screenshots, auto-recording, and dogfood QA skill
+  remotes/origin/hermes/hermes-f8dcb6dd                                    be53f82674effebba7df0a9c987be8bf6784f24b fix: guard api_kwargs in except handler to prevent UnboundLocalError
+  remotes/origin/hermes/hermes-f8f80cce                                    564081ca5e42870e90ee95f01fc128c2397a0cfd fix: SQLite WAL write-lock contention causing 15-20s TUI freeze
+  remotes/origin/hermes/hermes-f9506ecc                                    e4a2765153fcfed821c8c0c669d97989f3314e9d feat: auto-reconnect failed gateway platforms with exponential backoff
+  remotes/origin/hermes/hermes-f9d9e542                                    23d3f38a5e66f4635f5e3b2c3cf897e1f91f8744 feat(browser): add JS evaluation via browser_console expression parameter
+  remotes/origin/hermes/hermes-fb3680fc                                    c70b0bba6ec2f36542a01589562697bfa431bebb feat(feishu): add interactive card approval buttons
+  remotes/origin/hermes/hermes-fdcb4c4a                                    4d46eebbda41ae45403ca47e031f60f5fd8776c9 fix(uninstall): properly stop and destroy gateway on hermes uninstall
+  remotes/origin/hermes/hermes-fe654944                                    0a668f2cb842798c108b17e767761729d7c91495 fix(streaming): prevent <think> in prose from suppressing response output
+  remotes/origin/hermes/hermes-feb2ec9d                                    e0d6bc4c9c9185366cad06d419b7483642b41c87 fix(openviking): correct API endpoint paths and response parsing
+  remotes/origin/hermes/hermes-fef87f31                                    c52e59319695b7cdc0be82805d46d21daf67730f fix: thread gateway user_id to memory plugins for per-user scoping
+  remotes/origin/hermes/hermes-fefa061a                                    0c06668ee7fbc74cf62ace3007eadb1bd289199f fix: guard mautrix imports for gateway-safe fallback + fix test isolation
+  remotes/origin/hermes/hermes-ff50f5ae                                    af4efe741cc39d1da30aee019af0c9c3f1e27df5 feat(cron): add script field for pre-run data collection
+  remotes/origin/hermes/hermes-ff5ba265                                    1a4674e9e8f5b5d7c2a1cc287f420e556de2d0c6 fix: /browser connect auto-launch uses dedicated profile dir
+  remotes/origin/hermes/hermes-ff89d9af                                    4ef70c25bf7db6c1f950e31a37707720bd9080ad fix: remove dead LLM_MODEL env var — add migration to clear stale .env entries
+  remotes/origin/hermes/hermes-ffc6cfa8                                    2555cb76b4c4ec22b403109d8d9256c516377988 fix: scope tool interrupt signal per-thread to prevent cross-session leaks
+  remotes/origin/hermes/hermes-gateway-context                             8ee4f3281990dd78667cd1ae6d68fbd310742884 fix(gateway): use TERMINAL_CWD for context file discovery, not process cwd
+  remotes/origin/hermes/plan-workspace-storage                             459b00254c9e44b0a5061fd0aadf380019746b95 fix: save /plan output in workspace
+  remotes/origin/hermes/salvage-7558                                       b075d0806490c32daf075f5db87caaf3f3e555e1 fix(modal,ssh): check upload exit code, fix communicate() on closed fd
+  remotes/origin/hermes/slack-thread-docs                                  214827a5944c0075d5063eff5052b05f65761d56 docs: move Discord behavior guidance to top
+  remotes/origin/ironclaw-port/telegram-utf16-splitting                    45735e71a273cfb335adfe4350750789ad4458dc fix(telegram): use UTF-16 code units for message length splitting
+  remotes/origin/macbook-tests                                             265562f2408fb1635c4a239829348a6ae40b9a5e Enhance AIAgent tool messaging and add Obsidian skill documentation
+  remotes/origin/main                                                      4610551d742e3adb8c01bf48ca15e2188b396061 fix: update stale comment referencing removed _sync_mcp_toolsets
+  remotes/origin/max_paperclips/gateway-plugin-loading                     bad9fe245276e50f50cce3a636deff9ce26ab4dc add generic gateway startup readiness checks
+  remotes/origin/modal-integration                                         0bc914b00c5b968b2be5d76be5f5c0516d28bd0d readme edit
+  remotes/origin/nanoclaw-port/session-artifact-cleanup                    62919b1ef714bd1206cae419ab87a0f133601895 feat: add session artifact disk cleanup
+  remotes/origin/nemo-gym-changes                                          d988343570f84589683d3792d16ffae87ec887fa fixup some compression stuff
+  remotes/origin/nomad-backend-fanout-pr3                                  354e668eeecdbb078915425d4385e54d86a34d29 Nomad backend: draft raw_exec/Apptainer driver support + docs
+  remotes/origin/nous-account-balance                                      e9091be83985c999b0a3a65368d85bbfcce60d05 Add a skill to get Nous Subscription balance
+  remotes/origin/onboarding                                                76b1a667af22a5e8b46b2a7ce0f6b6531683cba3 feat: add fast-path setup for nous account
+  remotes/origin/openclaw-port/matrix-mentions-user-ids                    65214ceeac2003710506e4e0b93ec952e8f49121 fix(matrix): trust m.mentions.user_ids as authoritative mention signal
+  remotes/origin/openclaw-port/reject-weak-gateway-creds                   f98e2146821059592318fe1751fdabdf752f7516 fix(gateway): reject known-weak placeholder credentials at startup
+  remotes/origin/opencode-port/alibaba-rate-limit-retry                    c58c49a1667d49b07bc237af731b9ce729bc168f fix: add Alibaba/DashScope rate-limit pattern to error classifier
+  remotes/origin/opencode-port/language-aware-compression                  e52ddb63187b6dd79a53ea9dec108c36d2a1591f feat: language-aware context compression summaries
+  remotes/origin/optional-builtin                                          a477118337c35f4bd69f2dd44502671dd34c8714 Merge PR #425: feat(#417): add pokemon-player skill
+  remotes/origin/pass-session-id                                           e80320069b33439d190fc3b568aa468c170f3e9e feat: --pass-session-id flag to include session ID in system prompt
+  remotes/origin/profiling                                                 e06a15b3ab22a3e290d34f35a1393ed22dd16961 add profiling
+  remotes/origin/revert-659-feat/skill-prerequisites                       b8120df860bbb267556d0536276309545230c58e Revert "feat: skill prerequisites — hide skills with unmet runtime dependencies"
+  remotes/origin/rewbs/feat-vercel-log-analysis-loop-skill                 dd808a7c436eea872caa826db20aafa37b9bb1a8 First pass at a vercel log analysis skill
+  remotes/origin/rewbs/fix-nous-refresh-token-rotation-on-key-mint-failure 5e5e0efc60884649f3d4e53fc73c9687176db36f Fix nous refresh token rotation failure in case where api key mint/retrieval fails
+  remotes/origin/rewbs/nous-key-remint-attempt-on-401                      bc091eb7ef1f00be7d58f9ec4732ca7954ff1387 fix: implement Nous credential refresh on 401 error for retry logic
+  remotes/origin/rewbs/nous-portal-integration                             2d0b9edbf6776b6358f8502a1c91109702100d46 - Integration with Nous Portal via subscription, using device auth flow, standard refresh/access token flow,  and short-lived API key rotation - Optional request dumping for debugging
+  remotes/origin/rewbs/tool-use-charge-to-subscription                     a0f5fc25702105624f60bdb8b8d1edd420e06626 fix(tools): add debug logging for token refresh and tighten domain check
+  remotes/origin/rl-capabilities                                           533c064269417d4c213aa8393e3a6098a78fb5d1 Add file manipulation tools and enhance setup scripts
+  remotes/origin/rm/add-portal-link                                        857496b343ee935dc345fc87b9e5d58a3a07bf25 chore(ux): add billing link when Nous credits exhausted
+  remotes/origin/rm/browser-use-tool-gateway                               78825373581a4ca2d53c0dfd222d721e9577ba5d feat(browser): migrate managed browser integration to Browser-Use
+  remotes/origin/salvage/5752-nous-free-tier-gating                        47ddc2bde56a84d1e0edefaa5912ccf9b9b5466e fix(nous): add 3-minute TTL cache to free-tier detection
+  remotes/origin/salvage/bucket-i                                          29e11d8ea36a0e7cd860a42d35de465cc59bf243 fix(gateway): reject file paths in get_command() + add file-drop tests
+  remotes/origin/salvage/bucket-k                                          61540c1ab5cc6ae6de23e55205c2a3eae99ceee4 fix: four small CLI/config fixes — UTF-8 encoding, pairing hint, credential_pool key, header normalization
+  remotes/origin/salvage/bucket-l                                          7484893c4ee24fe41ac568d46db02de1182e1e6c fix: add _session_model_overrides to test runner fixture
+  remotes/origin/salvage/bucket-m                                          1a6fd37f1b2bd6444dcd7f00a357c2fc5a841b73 feat(providers): add native xAI provider
+  remotes/origin/salvage/bucket-n                                          6c078c7e4dc935b0a96f67691686147172e74a42 feat(matrix): add MATRIX_DM_MENTION_THREADS env var
+  remotes/origin/salvage/bucket-o                                          4ec45370d552cc5bed149200046e20197f239397 fix(api): send tool progress as custom SSE event to prevent model corruption (#6972)
+  remotes/origin/salvage/bucket-p                                          98305119c1bd3328bd36ea1e64ac9294b35600d7 fix(gateway): make manual compression feedback truthful
+  remotes/origin/salvage/bucket-st                                         e1fc0ad5361093854867e8c1d3c01be962dbc44b fix: remove stale test (missing pop_pending), add headers to FakeResponse
+  remotes/origin/salvage/hindsight-5044                                    505e3c0b78bf12460bc7f941edfa038247ca1a67 feat(skills): add llm-wiki skill for persistent markdown knowledge bases
+  remotes/origin/salvage/pr-977-mcp-stdio                                  dcbf958198b18540780a484496ecacb70e336f7c fix(mcp): resolve npx stdio connection failures
+  remotes/origin/security/bucket-j                                         5bcdf549626a640db1b0f645208c20aa45fb06a4 security(approval): close 4 pattern gaps found by source-grounded audit
+  remotes/origin/shloms/ascii-video-v3                                     63635744bf2a5d98b7f84c443bdb4ec78a62a18b Refactor ascii-video skill: creative-first SKILL.md, consolidate reference files
+  remotes/origin/sid/dead-code-remove                                      a4e414c83214a19282e3477632a35ff3e2161fcd fix: clean up stale test references to removed attributes
+  remotes/origin/sid/nix-fixes-nits                                        9e2ec177d980d27e5cf79665663fc8f04acc65dd fix secret regen w/ sops
+  remotes/origin/sid/nix-flake                                             22a60ab47435c893728b5dca841a4cfffa59d837 fix(nix): preserve container writable layer across nixos-rebuild
+  remotes/origin/sid/persistent-backend                                    4511322f5633a35200865eeb09b4e3e18d9bdeb6 Merge origin/main into sid/persistent-backend
+  remotes/origin/sid/pwn-bench                                             b4d4fee6fe44f766a01415a1378e9f5d215ff909 pwncollege: slot pool for process mode + include_challenges filter
+  remotes/origin/sid/pwn-bench-dojo-id-fix                                 076a299f55b58e51169870c10ac9dd417ec254f3 fix: dojo_id filter uses startswith for hash-suffixed IDs + update smoke config
+  remotes/origin/sid/remove-drift-check                                    c899f8a71bdcd041998a4c3d8fc6dbff7a7e519d remove config drift check for nix
+  remotes/origin/sid/restructure-tests                                     fcf64d5283018c4078defd09c85ff03fb1056750 fix(tests): accept unavailable_models kwarg in _prompt_model_selection mock
+  remotes/origin/sid/tb2-evals                                             f7d57c010805b63a4be279cd63653a76a96312a6 fix: pass terminal_lifetime through to Modal sandbox timeout
+  remotes/origin/sid/tool-result-fixes                                     c905e45f63e3a405ee098ef39da06f396430e43c fix(tools): address PR review — remove _extract_raw_output, BudgetConfig everywhere, read_file hardening
+  remotes/origin/sid/unified-execution                                     add160fd1b6a0d05ff12f14c87bce31f9631fd52 chore: remove dead _save_oversized_tool_result after merge
+  remotes/origin/sid/unified-file-sync                                     31dad6ee3a91553c9a9f58af4c842d97e5880281 fix(tests): update mocks for file sync changes
+  remotes/origin/sid/unified-terminal-envs                                 cd74bd7e8ad3c7cb7e559217201e8343937c2875 strip unrelated file_tools.py changes from PR
+  remotes/origin/sid/xitter-skill                                          02c9e7fee2c4e5b9642648467625525c2869ef8c update skill.md to callout for remote machines
+  remotes/origin/simplify-terminal                                         ab7293bed6529b4f28f3b4109cfe96e5e62fc3e0 don't log exit code !=0 as terminal failure
+  remotes/origin/skill/github-code-review-mcp-tools                        0d814cd1152e70ac2675efe2215ab1a8b5a11cfc refactor: update github-code-review skill to use MCP tools
+  remotes/origin/streaming-plus-reasoning                                  2670baa184d2dc5763a4198627e1556549b5898d refactor(cli, banner): update gold ANSI color to true-color format
+  remotes/origin/switch-managed-browser-to-browser-use                     f16808fac11e02cc8b5d3b1be5078196cb892cfb Merge remote-tracking branch 'origin/main' into switch-managed-browser-to-browser-use
+  remotes/origin/t3code/hermes-agent-dev                                   fa5623d79b213c290e07380aeea118106041773a Add Hermes development docs and agent skill guides
+  remotes/origin/taubench_eval                                             545809d09b27a5d3cb67cfa707275a19d094462d Tau2 bench changes
+  remotes/origin/tc-logging                                                0c618482c408e0dbfcf35651b5da58ca934a0ac8 add logging of prefix of tool call and tool response
+  remotes/origin/terminal                                                  10b4cfeace2487980cf682808e0613dd099f2167 fix history leakage
+  remotes/origin/terminal-backend-fanout-pr2                               62d5cc738e678607a768ed7e5bc8117d93f21595 README: document optional Modal pooling (TERMINAL_MODAL_MODE=pool)
+  remotes/origin/terminate-zombie-processes                                6b70739a792f5637b4d17359f3f87ddcc738ce63 fix(gateway): look up expired agents in _agent_cache, add global kill_all
+  remotes/origin/test                                                      4135cf46824e63e71dac4feb9e949919f87f964f Merge branch 'main' into test
+  remotes/origin/thought-sig                                               a219e178a16fb28c27e559cc249a13ca252eba61 support gemini models
+  remotes/origin/twilio-auth-fix                                           5825f2c7e09a5afbaf3cba5fe05cd7161fd38dfc add new test covering edge case where both insecure_no_sig and _webhook_url are set
+  remotes/origin/update-issue-templates-debug-share                        8369bc9db2ceedea8040d692be31a09cc562799b Add hermes debug share instructions to all issue templates
+  remotes/origin/update-snapshot-id                                        0fbc0475f3c9bc0cf0ed1841afbe7c668e065fcb update snapshot id for ipython
+  remotes/origin/voice/default-soul                                        57e4171021f2195e1655ee32a3f83ce056e06a36 Add default SOUL.md
+  remotes/origin/workdir-quote-escape                                      88f6988c092864cfdc3e77b9b2f9ef0e07f96078 implement _validate_workdir as a second layer of defense before wworkdir parameter is used

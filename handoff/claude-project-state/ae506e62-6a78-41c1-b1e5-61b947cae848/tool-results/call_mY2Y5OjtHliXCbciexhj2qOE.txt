@@ -1,0 +1,302 @@
+/Users/mac/dev/hermes/environments/hermes_base_env.py:12:    setup()           -- Load dataset, initialize state
+/Users/mac/dev/hermes/environments/hermes_base_env.py:236:        setup()           -- Load dataset, initialize state
+/Users/mac/dev/hermes/environments/hermes_base_env.py:653:        Load dataset, initialize state.
+/Users/mac/dev/hermes/agent/anthropic_adapter.py:166:    """Check if the key is an Anthropic OAuth/setup token.
+/Users/mac/dev/hermes/agent/anthropic_adapter.py:269:        # Anthropic OAuth/setup tokens.
+/Users/mac/dev/hermes/agent/anthropic_adapter.py:305:    subscription flow is OAuth/setup-token based with refreshable credentials,
+/Users/mac/dev/hermes/agent/anthropic_adapter.py:529:      1. ANTHROPIC_TOKEN env var (OAuth/setup token saved by Hermes)
+/Users/mac/dev/hermes/agent/anthropic_adapter.py:539:    # 1. Hermes-managed OAuth/setup token env var
+/Users/mac/dev/hermes/cli.py:1773:        # Agent will be initialized on first use
+/Users/mac/dev/hermes/cli.py:1787:            logger.warning("Failed to initialize SessionDB — session will NOT be indexed for search: %s", e)
+/Users/mac/dev/hermes/cli.py:1837:        # Voice mode state (also reinitialized inside run() for interactive TUI).
+/Users/mac/dev/hermes/cli.py:2938:            ChatConsole().print(f"[bold red]Failed to initialize agent: {e}[/]")
+/Users/mac/dev/hermes/cli.py:5652:            ChatConsole().print("[bold red]Plan mode unavailable: input queue not initialized[/]")
+/Users/mac/dev/hermes/cli.py:5938:                    "--no-first-run",
+/Users/mac/dev/hermes/cli.py:6026:                            " --no-first-run --no-default-browser-check"
+/Users/mac/dev/hermes/cli.py:6032:                            f" --no-first-run --no-default-browser-check"
+/Users/mac/dev/hermes/cli.py:6038:                            f" --no-first-run --no-default-browser-check"
+/Users/mac/dev/hermes/plugins/memory/supermemory/__init__.py:110:    # in initialize(), and _sanitize_tag runs AFTER resolution.
+/Users/mac/dev/hermes/plugins/memory/supermemory/__init__.py:480:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/agent/memory_provider.py:17:  initialize()          — connect, create resources, warm up
+/Users/mac/dev/hermes/agent/memory_provider.py:61:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/mini_swe_runner.py:220:        print("🤖 Mini-SWE Runner initialized")
+/Users/mac/dev/hermes/plugins/memory/mem0/__init__.py:203:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/scripts/sample_and_compress.py:175:        initializer=_init_tokenizer_worker,
+/Users/mac/dev/hermes/plugins/memory/byterover/__init__.py:199:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/acp_adapter/server.py:217:    async def initialize(
+/Users/mac/dev/hermes/environments/benchmarks/yc_bench/yc_bench_env.py:456:            f"A new YC-Bench simulation has been initialized "
+/Users/mac/dev/hermes/environments/benchmarks/yc_bench/yc_bench_env.py:531:            tqdm.write(f"    Simulation initialized (horizon={horizon}yr)")
+/Users/mac/dev/hermes/hermes_logging.py:38:_logging_initialized = False
+/Users/mac/dev/hermes/hermes_logging.py:197:    global _logging_initialized
+/Users/mac/dev/hermes/hermes_logging.py:198:    if _logging_initialized and not force:
+/Users/mac/dev/hermes/hermes_logging.py:259:    _logging_initialized = True
+/Users/mac/dev/hermes/plugins/memory/honcho/__init__.py:131:        # B1: recall_mode — set during initialize from config
+/Users/mac/dev/hermes/plugins/memory/honcho/__init__.py:148:        self._session_initialized = False
+/Users/mac/dev/hermes/plugins/memory/honcho/__init__.py:195:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/plugins/memory/honcho/__init__.py:299:        self._session_initialized = True
+/Users/mac/dev/hermes/plugins/memory/honcho/__init__.py:321:        """Lazily initialize the Honcho session (for tools-only mode).
+/Users/mac/dev/hermes/plugins/memory/honcho/__init__.py:325:        if self._manager and self._session_initialized:
+/Users/mac/dev/hermes/plugins/memory/honcho/__init__.py:652:        # Port #1957: ensure session is initialized for tools-only mode
+/Users/mac/dev/hermes/plugins/memory/honcho/__init__.py:653:        if not self._session_initialized:
+/Users/mac/dev/hermes/plugins/memory/honcho/__init__.py:655:                return tool_error("Honcho session could not be initialized.")
+/Users/mac/dev/hermes/gateway/platforms/wecom.py:293:            raise RuntimeError("WebSocket not initialized")
+/Users/mac/dev/hermes/plugins/memory/honcho/client.py:193:    # during initialize() instead of deferring to the first tool call.
+/Users/mac/dev/hermes/agent/copilot_acp_client.py:439:                "initialize",
+/Users/mac/dev/hermes/plugins/memory/holographic/__init__.py:157:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/tools/rl_training_tool.py:303:def _initialize_environments():
+/Users/mac/dev/hermes/tools/rl_training_tool.py:369:        # Wait for trainer to initialize (it starts FastAPI inference server on 8001)
+/Users/mac/dev/hermes/tools/rl_training_tool.py:370:        logger.info("[%s] Waiting 30 seconds for trainer to initialize...", run_id)
+/Users/mac/dev/hermes/tools/rl_training_tool.py:531:    _initialize_environments()
+/Users/mac/dev/hermes/tools/rl_training_tool.py:572:    _initialize_environments()
+/Users/mac/dev/hermes/agent/context_compressor.py:153:                "Context compressor initialized: model=%s context_length=%d "
+/Users/mac/dev/hermes/plugins/memory/openviking/__init__.py:291:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/tools/browser_camofox.py:15:    npm install && npm start   # downloads Camoufox (~300MB) on first run
+/Users/mac/dev/hermes/plugins/memory/retaindb/__init__.py:489:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/plugins/memory/retaindb/__init__.py:653:            return tool_error("RetainDB not initialized")
+/Users/mac/dev/hermes/plugins/memory/hindsight/__init__.py:469:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/plugins/memory/hindsight/__init__.py:547:        logger.info("Hindsight initialized: mode=%s, api_url=%s, bank=%s, budget=%s, memory_mode=%s, prefetch_method=%s, client=%s",
+/Users/mac/dev/hermes/gateway/platforms/signal.py:175:        logger.info("Signal adapter initialized: url=%s account=%s groups=%s",
+/Users/mac/dev/hermes/gateway/platforms/dingtalk.py:275:            return SendResult(success=False, error="HTTP client not initialized")
+/Users/mac/dev/hermes/tools/todo_tool.py:173:        return tool_error("TodoStore not initialized")
+/Users/mac/dev/hermes/tools/mcp_tool.py:931:                await session.initialize()
+/Users/mac/dev/hermes/tools/mcp_tool.py:994:                        await session.initialize()
+/Users/mac/dev/hermes/tools/mcp_tool.py:1011:                    await session.initialize()
+/Users/mac/dev/hermes/gateway/platforms/email.py:250:        logger.info("[Email] Adapter initialized for %s", self._address)
+/Users/mac/dev/hermes/run_agent.py:893:                print(f"🤖 AI Agent initialized with model: {self.model} (Anthropic native)")
+/Users/mac/dev/hermes/run_agent.py:981:                    print(f"🤖 AI Agent initialized with model: {self.model}")
+/Users/mac/dev/hermes/run_agent.py:991:                raise RuntimeError(f"Failed to initialize OpenAI client: {e}")
+/Users/mac/dev/hermes/run_agent.py:1217:                        self._memory_manager.initialize_all(**_init_kwargs)
+/Users/mac/dev/hermes/run_agent.py:1468:        # in _compression_warning and replayed in the first run_conversation().
+/Users/mac/dev/hermes/run_agent.py:7859:        # They are initialized in __init__ and must persist across run_conversation
+/Users/mac/dev/hermes/run_agent.py:9068:                        auth_method = "Bearer (OAuth/setup-token)" if _is_oauth_token(key) else "x-api-key (API key)"
+/Users/mac/dev/hermes/run_agent.py:9075:                        print(f"{self.log_prefix}     • Check ANTHROPIC_TOKEN in {_dhh}/.env for Hermes-managed OAuth/setup tokens")
+/Users/mac/dev/hermes/run_agent.py:10834:        print(f"❌ Failed to initialize agent: {e}")
+/Users/mac/dev/hermes/gateway/platforms/qqbot.py:1463:            raise RuntimeError("HTTP client not initialized — not connected?")
+/Users/mac/dev/hermes/hermes_cli/banner.py:342:    # Tools whose toolset has a check_fn are lazy-initialized (e.g. honcho,
+/Users/mac/dev/hermes/agent/memory_manager.py:344:    def initialize_all(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/agent/memory_manager.py:356:                provider.initialize(session_id=session_id, **kwargs)
+/Users/mac/dev/hermes/agent/memory_manager.py:359:                    "Memory provider '%s' initialize failed: %s",
+/Users/mac/dev/hermes/gateway/platforms/telegram.py:604:            # Start polling — retry initialize() for transient TLS resets
+/Users/mac/dev/hermes/gateway/platforms/telegram.py:612:                    await self._app.initialize()
+/Users/mac/dev/hermes/hermes_cli/doctor.py:859:        check_warn("Skills Hub directory not initialized", "(run: hermes skills list)")
+/Users/mac/dev/hermes/tools/openrouter_client.py:3:Provides a single lazy-initialized AsyncOpenAI client that all tool modules
+/Users/mac/dev/hermes/tools/browser_tool.py:598:    On first run, also reaps orphaned sessions from previous process lifetimes.
+/Users/mac/dev/hermes/hermes_cli/web_server_enterprise.py:10:    ensure_default_admin,
+/Users/mac/dev/hermes/hermes_cli/web_server_enterprise.py:41:            ensure_default_admin(db)
+/Users/mac/dev/hermes/hermes_cli/web_server_enterprise.py:44:                "initialized": db.admin_user_count() > 0,
+/Users/mac/dev/hermes/hermes_cli/web_server_enterprise.py:71:            ensure_default_admin(db)
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:136:def ensure_default_admin(db: SessionDB) -> None:
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:180:                ensure_default_admin(db)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/anthropic_adapter.py:166:    """Check if the key is an Anthropic OAuth/setup token.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/anthropic_adapter.py:269:        # Anthropic OAuth/setup tokens.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/anthropic_adapter.py:305:    subscription flow is OAuth/setup-token based with refreshable credentials,
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/anthropic_adapter.py:529:      1. ANTHROPIC_TOKEN env var (OAuth/setup token saved by Hermes)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/anthropic_adapter.py:539:    # 1. Hermes-managed OAuth/setup token env var
+/Users/mac/dev/hermes/tools/environments/modal.py:173:        self._sync_manager: FileSyncManager | None = None  # initialized after sandbox creation
+/Users/mac/dev/hermes/hermes_cli/config.py:2877:    """Persist an Anthropic OAuth/setup token and clear the API-key slot."""
+/Users/mac/dev/hermes/hermes_cli/config.py:2891:    """Persist an Anthropic API key and clear the OAuth/setup-token slot."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/memory_provider.py:17:  initialize()          — connect, create resources, warm up
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/memory_provider.py:61:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/hermes_cli/default_soul.py:1:"""Default SOUL.md template seeded into HERMES_HOME on first run."""
+/Users/mac/dev/hermes/hermes_cli/main.py:720:                "No interactive TTY detected for the first-run setup prompt."
+/Users/mac/dev/hermes/hermes_cli/web_server.py:42:    ensure_default_admin,
+/Users/mac/dev/hermes/hermes_cli/web_server.py:114:        ensure_default_admin(db)
+/Users/mac/dev/hermes/hermes_cli/tips.py:272:    "SOUL.md is auto-seeded with a default personality on first run. Edit ~/.hermes/SOUL.md to customize.",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/environments/hermes_base_env.py:12:    setup()           -- Load dataset, initialize state
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/environments/hermes_base_env.py:236:        setup()           -- Load dataset, initialize state
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/environments/hermes_base_env.py:653:        Load dataset, initialize state.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/supermemory/__init__.py:110:    # in initialize(), and _sanitize_tag runs AFTER resolution.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/supermemory/__init__.py:480:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/mem0/__init__.py:203:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/copilot_acp_client.py:439:                "initialize",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/byterover/__init__.py:199:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/wecom.py:293:            raise RuntimeError("WebSocket not initialized")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/banner.py:342:    # Tools whose toolset has a check_fn are lazy-initialized (e.g. honcho,
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/environments/benchmarks/yc_bench/yc_bench_env.py:456:            f"A new YC-Bench simulation has been initialized "
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/environments/benchmarks/yc_bench/yc_bench_env.py:531:            tqdm.write(f"    Simulation initialized (horizon={horizon}yr)")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/honcho/__init__.py:131:        # B1: recall_mode — set during initialize from config
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/honcho/__init__.py:148:        self._session_initialized = False
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/honcho/__init__.py:195:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/honcho/__init__.py:299:        self._session_initialized = True
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/honcho/__init__.py:321:        """Lazily initialize the Honcho session (for tools-only mode).
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/honcho/__init__.py:325:        if self._manager and self._session_initialized:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/honcho/__init__.py:652:        # Port #1957: ensure session is initialized for tools-only mode
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/honcho/__init__.py:653:        if not self._session_initialized:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/honcho/__init__.py:655:                return tool_error("Honcho session could not be initialized.")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/context_compressor.py:153:                "Context compressor initialized: model=%s context_length=%d "
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/honcho/client.py:193:    # during initialize() instead of deferring to the first tool call.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/doctor.py:859:        check_warn("Skills Hub directory not initialized", "(run: hermes skills list)")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/rl_training_tool.py:303:def _initialize_environments():
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/rl_training_tool.py:369:        # Wait for trainer to initialize (it starts FastAPI inference server on 8001)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/rl_training_tool.py:370:        logger.info("[%s] Waiting 30 seconds for trainer to initialize...", run_id)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/rl_training_tool.py:531:    _initialize_environments()
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/rl_training_tool.py:572:    _initialize_environments()
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/holographic/__init__.py:157:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/browser_camofox.py:15:    npm install && npm start   # downloads Camoufox (~300MB) on first run
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/main.py:720:                "No interactive TTY detected for the first-run setup prompt."
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/openviking/__init__.py:291:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/memory_manager.py:344:    def initialize_all(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/memory_manager.py:356:                provider.initialize(session_id=session_id, **kwargs)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/agent/memory_manager.py:359:                    "Memory provider '%s' initialize failed: %s",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/email.py:250:        logger.info("[Email] Adapter initialized for %s", self._address)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/retaindb/__init__.py:489:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/retaindb/__init__.py:653:            return tool_error("RetainDB not initialized")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/wecom.py:293:            raise RuntimeError("WebSocket not initialized")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/wecom.py:293:            raise RuntimeError("WebSocket not initialized")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/todo_tool.py:173:        return tool_error("TodoStore not initialized")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/hindsight/__init__.py:469:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/plugins/memory/hindsight/__init__.py:547:        logger.info("Hindsight initialized: mode=%s, api_url=%s, bank=%s, budget=%s, memory_mode=%s, prefetch_method=%s, client=%s",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/wecom.py:293:            raise RuntimeError("WebSocket not initialized")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/run_agent.py:893:                print(f"🤖 AI Agent initialized with model: {self.model} (Anthropic native)")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/run_agent.py:981:                    print(f"🤖 AI Agent initialized with model: {self.model}")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/run_agent.py:991:                raise RuntimeError(f"Failed to initialize OpenAI client: {e}")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/run_agent.py:1217:                        self._memory_manager.initialize_all(**_init_kwargs)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/run_agent.py:1468:        # in _compression_warning and replayed in the first run_conversation().
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/run_agent.py:7859:        # They are initialized in __init__ and must persist across run_conversation
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/run_agent.py:9068:                        auth_method = "Bearer (OAuth/setup-token)" if _is_oauth_token(key) else "x-api-key (API key)"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/run_agent.py:9075:                        print(f"{self.log_prefix}     • Check ANTHROPIC_TOKEN in {_dhh}/.env for Hermes-managed OAuth/setup tokens")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/run_agent.py:10834:        print(f"❌ Failed to initialize agent: {e}")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/mcp_tool.py:931:                await session.initialize()
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/mcp_tool.py:994:                        await session.initialize()
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/mcp_tool.py:1011:                    await session.initialize()
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/telegram.py:604:            # Start polling — retry initialize() for transient TLS resets
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/telegram.py:612:                    await self._app.initialize()
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_provider.py:22:        self.initialized = False
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_provider.py:41:    def initialize(self, session_id, **kwargs):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_provider.py:42:        self.initialized = True
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_provider.py:335:    def test_initialize_all(self):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_provider.py:342:        mgr.initialize_all(session_id="test-123", platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_provider.py:343:        assert p1.initialized
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_provider.py:344:        assert p2.initialized
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/signal.py:175:        logger.info("Signal adapter initialized: url=%s account=%s groups=%s",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/dingtalk.py:275:            return SendResult(success=False, error="HTTP client not initialized")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/email.py:250:        logger.info("[Email] Adapter initialized for %s", self._address)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/email.py:250:        logger.info("[Email] Adapter initialized for %s", self._address)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/browser_tool.py:598:    On first run, also reaps orphaned sessions from previous process lifetimes.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/tips.py:272:    "SOUL.md is auto-seeded with a default personality on first run. Edit ~/.hermes/SOUL.md to customize.",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/email.py:250:        logger.info("[Email] Adapter initialized for %s", self._address)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/qqbot.py:1463:            raise RuntimeError("HTTP client not initialized — not connected?")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/web_server.py:42:    ensure_default_admin,
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/web_server.py:114:        ensure_default_admin(db)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/hermes_cli/test_skills_hub.py:106:def test_do_list_initializes_hub_dir(monkeypatch, hub_env):
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/telegram.py:604:            # Start polling — retry initialize() for transient TLS resets
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/telegram.py:612:                    await self._app.initialize()
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/telegram.py:604:            # Start polling — retry initialize() for transient TLS resets
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/telegram.py:612:                    await self._app.initialize()
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/default_soul.py:1:"""Default SOUL.md template seeded into HERMES_HOME on first run."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/integration/test_checkpoint_resumption.py:236:    print(f"\n▶️  Starting first run (will process 5 prompts, then simulate interruption)...")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/integration/test_checkpoint_resumption.py:259:        # Check checkpoint after first run
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/integration/test_checkpoint_resumption.py:261:            print("❌ ERROR: Checkpoint file not created after first run")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/signal.py:175:        logger.info("Signal adapter initialized: url=%s account=%s groups=%s",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/telegram.py:604:            # Start polling — retry initialize() for transient TLS resets
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/telegram.py:612:                    await self._app.initialize()
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/dingtalk.py:275:            return SendResult(success=False, error="HTTP client not initialized")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/signal.py:175:        logger.info("Signal adapter initialized: url=%s account=%s groups=%s",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:22:    """Minimal provider that records what initialize() receives."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:36:    def initialize(self, session_id: str, **kwargs) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:65:    """Verify user_id reaches providers via initialize_all."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:72:        mgr.initialize_all(
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:88:        mgr.initialize_all(
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:104:        mgr.initialize_all(
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:119:        mgr.initialize_all(
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:151:            provider.initialize(session_id="test-sess", user_id="tg_user_99")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:166:            provider.initialize(session_id="test-sess")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:180:            provider.initialize(session_id="test-sess")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:185:        """Two providers initialized with different user_ids should be scoped differently."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:197:            p1.initialize(session_id="sess-1", user_id="alice_123")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:198:            p2.initialize(session_id="sess-2", user_id="bob_456")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:231:            provider.initialize(
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/agent/test_memory_user_id.py:257:            provider.initialize(
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:369:    def test_initialize_creates_client_and_queue(self, tmp_path, monkeypatch):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:371:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:377:    def test_initialize_default_project(self, tmp_path, monkeypatch):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:379:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:383:    def test_initialize_explicit_project(self, tmp_path, monkeypatch):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:386:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:390:    def test_initialize_profile_project(self, tmp_path, monkeypatch):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:393:        p.initialize("test-session", hermes_home=profile_home)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:397:    def test_initialize_seeds_soul_md(self, tmp_path, monkeypatch):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:402:            p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:410:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:432:    def test_handle_tool_call_not_initialized(self):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:436:        assert "not initialized" in result["error"]
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:440:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:447:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:455:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:462:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:470:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:480:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:488:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:495:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:503:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:510:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:520:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:528:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:534:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:541:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:548:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:555:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:562:        p.initialize("test-session", hermes_home=str(tmp_path / ".hermes"))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:576:    def _make_initialized_provider(self, tmp_path, monkeypatch):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:582:        p.initialize("test-session", hermes_home=str(hermes_home))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:590:        p = self._make_initialized_provider(tmp_path, monkeypatch)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:596:        p = self._make_initialized_provider(tmp_path, monkeypatch)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:607:        p = self._make_initialized_provider(tmp_path, monkeypatch)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:616:        p = self._make_initialized_provider(tmp_path, monkeypatch)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:632:        p = self._make_initialized_provider(tmp_path, monkeypatch)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:641:        p = self._make_initialized_provider(tmp_path, monkeypatch)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:682:        p.initialize("test-session", hermes_home=str(hermes_home))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:701:        p.initialize("test-session", hermes_home=str(hermes_home))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:721:        p.initialize("test-session", hermes_home=str(hermes_home))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:734:        p.initialize("test-session", hermes_home=str(hermes_home))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:746:        p.initialize("test-session", hermes_home=str(hermes_home))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/test_retaindb_plugin.py:758:        p.initialize("test-session", hermes_home=str(hermes_home))
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/dingtalk.py:275:            return SendResult(success=False, error="HTTP client not initialized")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/environments/modal.py:173:        self._sync_manager: FileSyncManager | None = None  # initialized after sandbox creation
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_mem0_v2.py:44:        provider.initialize("test-session")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_mem0_v2.py:132:        provider.initialize("test-session")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_mem0_v2.py:191:        provider.initialize("test-session")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_mem0_v2.py:215:        provider.initialize("test")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_mem0_v2.py:225:        provider.initialize("test")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/web_server_enterprise.py:10:    ensure_default_admin,
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/web_server_enterprise.py:41:            ensure_default_admin(db)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/web_server_enterprise.py:44:                "initialized": db.admin_user_count() > 0,
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/web_server_enterprise.py:71:            ensure_default_admin(db)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/enterprise_auth.py:136:def ensure_default_admin(db: SessionDB) -> None:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/enterprise_auth.py:180:                ensure_default_admin(db)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_hindsight_provider.py:61:    """Create an initialized HindsightMemoryProvider with a mock client."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_hindsight_provider.py:79:    p.initialize(session_id="test-session", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_hindsight_provider.py:106:        p.initialize(session_id="test-session", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ad6dd627/gateway/platforms/qqbot.py:1463:            raise RuntimeError("HTTP client not initialized — not connected?")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/signal.py:175:        logger.info("Signal adapter initialized: url=%s account=%s groups=%s",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:60:    p.initialize("session-1", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:89:    # container_tag is kept raw — sanitization happens in initialize() after template resolution
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:275:    p.initialize("s1", hermes_home=str(tmp_path), platform="cli", agent_identity="coder")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:285:    p.initialize("s1", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:295:    p.initialize("s1", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:308:    p.initialize("s1", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:319:    p.initialize("s1", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:343:    p.initialize("s1", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:360:    p.initialize("s1", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:379:    p.initialize("s1", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/plugins/memory/test_supermemory_provider.py:398:    p.initialize("s1", hermes_home=str(tmp_path), platform="cli")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/qqbot.py:1463:            raise RuntimeError("HTTP client not initialized — not connected?")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/hermes_cli/test_codex_models.py:42:    # This mirrors the exact import used in hermes_cli/setup.py line 873.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/dingtalk.py:275:            return SendResult(success=False, error="HTTP client not initialized")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/config.py:2877:    """Persist an Anthropic OAuth/setup token and clear the API-key slot."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/hermes_cli/config.py:2891:    """Persist an Anthropic API key and clear the OAuth/setup-token slot."""
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/skills/test_google_oauth_setup.py:18:    / "skills/productivity/google-workspace/scripts/setup.py"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a6366e40/gateway/platforms/qqbot.py:1463:            raise RuntimeError("HTTP client not initialized — not connected?")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/test_hermes_logging.py:26:    hermes_logging._logging_initialized = False
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/test_hermes_logging.py:46:    hermes_logging._logging_initialized = False
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/test_hermes_logging.py:105:    def test_force_reinitializes(self, hermes_home):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/gateway/test_voice_command.py:1646:    def test_counter_initialized_in_init(self):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/openrouter_client.py:3:Provides a single lazy-initialized AsyncOpenAI client that all tool modules
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/run_agent/test_run_agent.py:2888:    def test_grace_call_flags_initialized(self, agent):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/run_agent/test_run_agent.py:3965:    def test_counters_initialized_in_init(self):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/acp/test_server.py:47:# initialize
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/acp/test_server.py:53:    async def test_initialize_returns_correct_protocol_version(self, agent):
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/acp/test_server.py:54:        resp = await agent.initialize(protocol_version=1)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/acp/test_server.py:59:    async def test_initialize_returns_agent_info(self, agent):
+
+[Showing results with pagination = limit: 300]

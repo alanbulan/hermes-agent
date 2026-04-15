@@ -1,0 +1,402 @@
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:25:} from "antd";
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:26:import { useCallback, useEffect, useMemo, useState } from "react";
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:53:    const [scope = "general"] = permission.split(":");
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:67:function getRoleSource(role: RoleDefinition): "system" | "custom" {
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:68:  return role.is_system || role.source === "system" ? "system" : "custom";
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:133:      system: roles.filter((role) => getRoleSource(role) === "system").length,
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:134:      custom: roles.filter((role) => getRoleSource(role) === "custom").length,
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:160:  const columns: TableProps<RoleDefinition>["columns"] = [
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:163:      dataIndex: "name",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:164:      key: "name",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:168:          <div className="min-w-[220px]">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:169:            <div className="mb-1 flex flex-wrap items-center gap-2">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:171:              <Tag color={source === "system" ? "blue" : "default"}>
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:172:                {source === "system" ? t.roles.systemManaged : t.roles.customManaged}
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:182:      dataIndex: "description",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:183:      key: "description",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:192:      key: "permissions",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:195:        <div className="flex min-w-[220px] flex-wrap gap-2">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:207:      dataIndex: "user_count",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:208:      key: "user_count",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:214:      dataIndex: "team_count",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:215:      key: "team_count",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:221:      key: "actions",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:223:      align: "right",
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:226:          type="link"
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:239:    <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:241:        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:246:            <Typography.Text type="secondary">{t.roles.description}</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:254:              type="primary"
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:263:        <Row gutter={[16, 16]} className="mt-4">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:265:            <Card size="small">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:270:            <Card size="small">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:275:            <Card size="small">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:280:            <Card size="small">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:289:          type="error"
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:293:            <Button size="small" onClick={() => void loadRoles()}>
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:302:          rowKey="key"
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:318:            style: { cursor: "pointer" },
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:331:          <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:332:            <Descriptions bordered column={2} size="small">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:335:                <Tag color={getRoleSource(selectedRole) === "system" ? "blue" : "default"}>
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:336:                  {getRoleSource(selectedRole) === "system"
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:361:                size="small"
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:364:                <div className="flex flex-wrap gap-2">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:385:        <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:386:          <Alert type="info" showIcon message={t.roles.createDescription} />
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:390:            layout="vertical"
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:399:                  name="key"
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:411:                  name="name"
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:420:            <Form.Item name="description" label={t.common.description}>
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:425:              name="permissions"
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:427:              rules={[{ required: true, type: "array", min: 1, message: t.roles.permissionsRequired }]}
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:429:              <Checkbox.Group className="w-full">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:430:                <Space direction="vertical" size={20} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:432:                    <Card key={group.scope} size="small" title={formatScope(group.scope)}>
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:433:                      <div className="grid gap-2 md:grid-cols-2">
+/Users/mac/dev/hermes/web/src/pages/RolesPage.tsx:446:            <Button type="primary" htmlType="submit" icon={<PlusOutlined />} loading={creating}>
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:2:import { Alert, Button, Card, Form, Input, Space, Typography } from "antd";
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:3:import { useMemo, useState } from "react";
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:18:  const recommendedUsername = useMemo(() => bootstrap?.default_username || "admin", [bootstrap?.default_username]);
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:21:    <div className="enterprise-login-bg min-h-screen px-6 py-10">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:22:      <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:23:        <div className="grid w-full gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:24:          <Card bordered={false} className="shadow-xl">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:25:            <Space direction="vertical" size={20} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:27:                <Typography.Text type="secondary">Initial security setup</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:31:                <Typography.Paragraph type="secondary" className="!mb-0">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:36:              {error ? <Alert type="error" showIcon message={error} /> : null}
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:39:                layout="vertical"
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:51:                    setError(nextError instanceof Error ? nextError.message : "Failed to create the initial administrator.");
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:58:                  label="Admin username"
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:59:                  name="username"
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:61:                    { required: true, message: "Enter an admin username" },
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:62:                    { min: 3, message: "Use at least 3 characters" },
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:65:                  <Input prefix={<UserOutlined />} autoComplete="username" placeholder={recommendedUsername} />
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:68:                <Form.Item label="Display name" name="display_name">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:69:                  <Input prefix={<SafetyCertificateOutlined />} autoComplete="name" placeholder="Platform Administrator" />
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:73:                  label="Password"
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:74:                  name="password"
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:76:                    { required: true, message: "Enter a password" },
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:77:                    { min: 12, message: "Use at least 12 characters" },
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:79:                  extra="Use a strong password for the first platform administrator."
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:81:                  <Input.Password prefix={<LockOutlined />} autoComplete="new-password" placeholder="At least 12 characters" />
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:85:                  label="Confirm password"
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:86:                  name="confirmPassword"
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:87:                  dependencies={["password"]}
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:89:                    { required: true, message: "Confirm the password" },
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:92:                        if (!value || getFieldValue("password") === value) {
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:95:                        return Promise.reject(new Error("Passwords do not match"));
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:100:                  <Input.Password prefix={<LockOutlined />} autoComplete="new-password" placeholder="Re-enter the password" />
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:103:                <Button block type="primary" htmlType="submit" loading={submitting}>
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:110:          <div className="flex flex-col gap-6">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:111:            <Card bordered={false} className="shadow-lg">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:112:              <Space align="start" size={12}>
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:113:                <div className="enterprise-feature-icon bg-blue-50 text-blue-600">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:120:                  <Typography.Paragraph type="secondary" className="!mb-0">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:127:            <Card bordered={false} className="shadow-lg">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:129:              <ul className="enterprise-setup-list">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:136:            <Card bordered={false} className="shadow-lg">
+/Users/mac/dev/hermes/web/src/pages/SetupPage.tsx:138:              <Typography.Paragraph type="secondary" className="!mb-0">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:26:} from "antd";
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:27:import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type ComponentType } from "react";
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:28:import type { TabsProps } from "antd";
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:46:} from "lucide-react";
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:74:  return <Icon className={className ?? "h-4 w-4"} />;
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:82:    const section = key.includes(".") ? key.split(".")[0] : activeCategory || "general";
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:102:  const [mode, setMode] = useState<"form" | "yaml">("form");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:147:    if (mode !== "yaml") return;
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:153:      .catch(() => showToast(t.config.failedToLoadRaw, "error"))
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:159:    const allCategories = [...new Set(Object.values(schema).map((item) => String(item.category ?? "general")))];
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:175:      const category = String(item.category ?? "general");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:206:    return Object.entries(schema).filter(([, item]) => String(item.category ?? "general") === activeCategory);
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:219:      showToast(t.config.configSaved, "success");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:221:      showToast(`${t.config.failedToSave}: ${err}`, "error");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:231:      showToast(t.config.yamlConfigSaved, "success");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:234:      showToast(`${t.config.failedToSaveYaml}: ${err}`, "error");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:243:    showToast(t.config.resetDefaults, "success");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:248:    const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:250:    const anchor = document.createElement("a");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:252:    anchor.download = "hermes-config.json";
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:266:        showToast(t.config.configImported, "success");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:268:        showToast(t.config.invalidJson, "error");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:275:    const category = String(item.category ?? "general");
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:281:        size="small"
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:283:          <div className="flex flex-wrap items-center gap-2">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:288:            {section && <Tag color="blue">{section}</Tag>}
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:303:    <Row gutter={[16, 16]} align="stretch">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:305:        <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:309:              size="large"
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:315:            <div className="mt-4 grid grid-cols-2 gap-3">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:316:              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:317:                <Typography.Text type="secondary">{t.config.searchResults}</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:318:                <div className="mt-1 text-2xl font-semibold">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:322:              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:323:                <Typography.Text type="secondary">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:324:                  {t.config.fields.replace("{s}", totalFields === 1 ? "" : "s")}
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:326:                <div className="mt-1 text-2xl font-semibold">{totalFields}</div>
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:331:          <Card title="Categories">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:338:                    className={`cursor-pointer rounded-lg px-3 transition-colors ${isActive ? "bg-blue-50" : "hover:bg-slate-50"}`}
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:344:                    <div className="flex w-full items-center justify-between gap-3">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:345:                      <span className="flex min-w-0 items-center gap-2">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:346:                        <CategoryIcon category={category} className="h-4 w-4" />
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:347:                        <span className="truncate">{prettyCategoryName(category)}</span>
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:370:                {searchMatchedFields.length} {t.config.fields.replace("{s}", searchMatchedFields.length === 1 ? "" : "s")}
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:380:              <div className="grid gap-4">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:386:          <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:388:              <div className="flex flex-wrap items-center justify-between gap-3">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:390:                  <CategoryIcon category={activeCategory} className="h-5 w-5" />
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:395:                    <Typography.Text type="secondary">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:396:                      {activeFields.length} {t.config.fields.replace("{s}", activeFields.length === 1 ? "" : "s")}
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:400:                <Tag color="blue">{activeCategory || t.common.general}</Tag>
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:415:                  <div className="grid gap-4">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:437:        <div className="flex items-center justify-center py-20">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:438:          <Spin size="large" />
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:446:          className="font-mono"
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:452:  const tabItems: TabsProps["items"] = [
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:454:      key: "form",
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:464:      key: "yaml",
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:476:    <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:480:        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:485:            <Typography.Text type="secondary">{t.config.configPath}</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:499:              type="primary"
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:501:              loading={mode === "yaml" ? yamlSaving : saving}
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:502:              disabled={loading || (mode === "yaml" && yamlLoading)}
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:504:                if (mode === "yaml") {
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:515:        <input ref={fileInputRef} type="file" accept=".json" className="hidden" onChange={handleImport} />
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:520:          type="error"
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:524:            <Button size="small" onClick={() => void loadData()}>
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:532:        <div className="flex items-center justify-center py-24">
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:533:          <Spin size="large" />
+/Users/mac/dev/hermes/web/src/pages/ConfigPage.tsx:538:          onChange={(nextMode) => setMode(nextMode as "form" | "yaml")}
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:1:import { Button, Card, Form, Input, Modal, Select, Space, Table, Tag, Typography, message } from "antd";
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:2:import { useEffect, useState } from "react";
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:6:  { label: "Platform Admin", value: "platform_admin" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:7:  { label: "Org Admin", value: "org_admin" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:8:  { label: "Operator", value: "operator" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:9:  { label: "Analyst", value: "analyst" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:10:  { label: "Viewer", value: "viewer" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:34:    <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:36:        <Space className="w-full justify-between">
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:39:            <Typography.Text type="secondary">管理本地管理员账号和控制台访问角色。</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:41:          <Button type="primary" onClick={() => setOpen(true)}>新增管理员</Button>
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:47:          rowKey="id"
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:52:            { title: "用户名", dataIndex: "username" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:53:            { title: "显示名", dataIndex: "display_name" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:54:            { title: "角色", dataIndex: "role", render: (value: string) => <Tag color="blue">{value}</Tag> },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:55:            { title: "状态", dataIndex: "is_active", render: (v: number) => (v ? <Tag color="green">启用</Tag> : <Tag>禁用</Tag>) },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:56:            { title: "最近登录", dataIndex: "last_login_at", render: (v: number | null) => (v ? new Date(v * 1000).toLocaleString() : "-" ) },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:57:            { title: "创建时间", dataIndex: "created_at", render: (v: number) => new Date(v * 1000).toLocaleString() },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:71:          layout="vertical"
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:80:          <Form.Item name="username" label="用户名" rules={[{ required: true }]}>
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:83:          <Form.Item name="display_name" label="显示名">
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:86:          <Form.Item name="password" label="初始密码" rules={[{ required: true, min: 8 }]}>
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:89:          <Form.Item name="role" label="角色" initialValue="viewer" rules={[{ required: true }]}>
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:24:} from "antd";
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:25:import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type ComponentType } from "react";
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:26:import type { TableProps } from "antd";
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:38:} from "lucide-react";
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:43:  mlops: "MLOps",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:44:  "mlops/cloud": "MLOps / Cloud",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:45:  "mlops/evaluation": "MLOps / Evaluation",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:46:  "mlops/inference": "MLOps / Inference",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:47:  "mlops/models": "MLOps / Models",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:48:  "mlops/training": "MLOps / Training",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:49:  "mlops/vector-databases": "MLOps / Vector DBs",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:50:  mcp: "MCP",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:51:  "red-teaming": "Red Teaming",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:52:  ocr: "OCR",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:53:  p5js: "p5.js",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:54:  ai: "AI",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:55:  ux: "UX",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:56:  ui: "UI",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:100:  const [view, setView] = useState<"skills" | "toolsets">("skills");
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:217:  const skillColumns: TableProps<SkillInfo>["columns"] = [
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:220:      dataIndex: "name",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:221:      key: "name",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:223:        <div className="min-w-[220px]">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:224:          <div className="mb-1 flex flex-wrap items-center gap-2">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:226:            <Tag color={skill.enabled ? "green" : "default"}>
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:230:          <Typography.Text type="secondary" className="text-xs">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:238:      key: "category",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:244:      dataIndex: "description",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:245:      key: "description",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:254:      key: "actions",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:256:      align: "right",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:269:      <div className="flex items-center justify-center py-24">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:270:        <Spin size="large" />
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:276:    <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:278:        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:283:            <Typography.Text type="secondary">{t.skills.description}</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:289:              size="large"
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:294:              className="w-full xl:w-[320px]"
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:299:                const nextView = value as "skills" | "toolsets";
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:302:                if (nextView === "skills") {
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:309:                  value: "skills",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:313:                  value: "toolsets",
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:323:        <Row gutter={[16, 16]} className="mt-4">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:325:            <Card size="small">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:330:            <Card size="small">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:335:            <Card size="small">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:340:            <Card size="small">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:349:          type="error"
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:353:            <Button size="small" onClick={() => void loadData()}>
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:360:      {view === "skills" ? (
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:361:        <Row gutter={[16, 16]} align="stretch">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:364:              <Space direction="vertical" size={8} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:366:                  type={!activeCategory && !isSearching ? "primary" : "default"}
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:373:                  <div className="flex items-center justify-between gap-3">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:382:                    type={!isSearching && activeCategory === category.key ? "primary" : "default"}
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:389:                    <div className="flex items-center justify-between gap-3">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:390:                      <span className="truncate">{category.name}</span>
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:414:                rowKey="name"
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:448:                    <Card size="small" className="h-full">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:449:                      <Space direction="vertical" size={12} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:450:                        <div className="flex items-start justify-between gap-3">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:451:                          <Space align="start" size={12}>
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:452:                            <div className="rounded-lg bg-slate-100 p-2 text-slate-600">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:453:                              <Icon className="h-5 w-5" />
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:457:                              <div className="mt-1 flex flex-wrap gap-2">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:458:                                <Tag color={toolset.enabled ? "green" : "default"}>
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:461:                                {toolset.enabled && !toolset.configured && <Tag color="gold">{t.skills.setupNeeded}</Tag>}
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:467:                        <Typography.Paragraph className="!mb-0 text-sm" type="secondary" ellipsis={{ rows: 3 }}>
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:472:                          <Typography.Text type="secondary" className="text-xs">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:475:                          <div className="mt-2 flex flex-wrap gap-2">
+/Users/mac/dev/hermes/web/src/pages/SkillsPage.tsx:481:                              <Typography.Text type="secondary" className="text-xs">
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:1:import { Card, Descriptions, Drawer, Space, Table, Tag, Typography } from "antd";
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:2:import { useEffect, useState } from "react";
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:23:    <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:26:        <Typography.Text type="secondary">记录管理员登录、配置修改、密钥查看、Cron 和技能变更等敏感操作。</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:31:          rowKey="id"
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:36:            { title: "时间", dataIndex: "created_at", render: (v: number) => new Date(v * 1000).toLocaleString() },
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:37:            { title: "操作者", render: (_, row) => row.actor_display_name || row.actor_username || "system" },
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:38:            { title: "动作", dataIndex: "action", render: (v: string) => <Tag color="purple">{v}</Tag> },
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:39:            { title: "资源类型", dataIndex: "resource_type" },
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:40:            { title: "资源ID", dataIndex: "resource_id", ellipsis: true },
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:41:            { title: "IP", dataIndex: "ip_address", render: (v?: string | null) => v || "-" },
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:49:          <Descriptions bordered column={1} size="small">
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:54:            <Descriptions.Item label="操作者">{selected.actor_display_name || selected.actor_username || "system"}</Descriptions.Item>
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:55:            <Descriptions.Item label="IP">{selected.ip_address || "-"}</Descriptions.Item>
+/Users/mac/dev/hermes/web/src/pages/AuditPage.tsx:58:              <pre className="enterprise-pre">{JSON.stringify(selected.detail ?? {}, null, 2)}</pre>
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:13:import { Alert, Button, Card, Col, Descriptions, Drawer, Empty, Input, Row, Segmented, Space, Spin, Table, Tag, Tooltip, Typography } from "antd";
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:14:import { useEffect, useMemo, useState } from "react";
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:15:import { MessageSquare, Zap } from "lucide-react";
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:24:  { prefix: "NOUS_", name: "Nous Portal", priority: 0 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:25:  { prefix: "ANTHROPIC_", name: "Anthropic", priority: 1 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:26:  { prefix: "DASHSCOPE_", name: "DashScope (Qwen)", priority: 2 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:27:  { prefix: "HERMES_QWEN_", name: "DashScope (Qwen)", priority: 2 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:28:  { prefix: "DEEPSEEK_", name: "DeepSeek", priority: 3 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:29:  { prefix: "GOOGLE_", name: "Gemini", priority: 4 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:30:  { prefix: "GEMINI_", name: "Gemini", priority: 4 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:31:  { prefix: "GLM_", name: "GLM / Z.AI", priority: 5 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:32:  { prefix: "ZAI_", name: "GLM / Z.AI", priority: 5 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:33:  { prefix: "Z_AI_", name: "GLM / Z.AI", priority: 5 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:34:  { prefix: "HF_", name: "Hugging Face", priority: 6 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:35:  { prefix: "KIMI_", name: "Kimi / Moonshot", priority: 7 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:36:  { prefix: "MINIMAX_", name: "MiniMax", priority: 8 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:37:  { prefix: "MINIMAX_CN_", name: "MiniMax (China)", priority: 9 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:38:  { prefix: "OPENCODE_GO_", name: "OpenCode Go", priority: 10 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:39:  { prefix: "OPENCODE_ZEN_", name: "OpenCode Zen", priority: 11 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:40:  { prefix: "OPENROUTER_", name: "OpenRouter", priority: 12 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:41:  { prefix: "XIAOMI_", name: "Xiaomi MiMo", priority: 13 },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:55:  return "Other";
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:112:      showToast(`${key} ${t.common.save.toLowerCase()}d`, "success");
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:114:      showToast(`${t.config.failedToSave} ${key}: ${err}`, "error");
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:142:      showToast(`${key} ${t.common.removed}`, "success");
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:145:      showToast(`${t.common.failedToRemove} ${key}: ${err}`, "error");
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:165:      showToast(`${t.common.failedToReveal} ${key}`, "error");
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:181:      ([, info]) => info.category === "provider" && (showAdvanced || !info.advanced),
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:212:    return ["tool", "messaging", "setting"]
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:243:        provider: info.category === "provider" ? getProviderGroup(key) : info.category,
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:257:      icon: <Zap className="h-5 w-5 text-blue-500" />,
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:263:      icon: <KeyOutlined className="text-emerald-600" />,
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:268:      icon: <ToolOutlined className="text-violet-600" />,
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:274:      <div className="flex items-center justify-center py-24">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:275:        <Spin size="large" />
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:281:    <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:285:        <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:290:            <Typography.Text type="secondary">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:293:            <div className="mt-2">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:294:              <Typography.Text type="secondary">{t.env.changesNote}</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:299:            value={showAdvanced ? "all" : "standard"}
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:300:            onChange={(value) => setShowAdvanced(value === "all")}
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:302:              { label: t.env.showAdvanced, value: "all" },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:303:              { label: t.env.hideAdvanced, value: "standard" },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:308:        <Row gutter={[16, 16]} className="mt-4">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:311:              <Card size="small">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:312:                <div className="flex items-center justify-between gap-3">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:314:                    <Typography.Text type="secondary">{stat.title}</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:315:                    <div className="mt-1 text-2xl font-semibold">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:317:                      {stat.suffix ? <span className="ml-1 text-sm font-normal text-slate-500">{stat.suffix}</span> : null}
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:329:        onError={(message) => showToast(message, "error")}
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:330:        onSuccess={(message) => showToast(message, "success")}
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:333:      <Row gutter={[16, 16]} align="stretch">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:340:              rowKey="name"
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:349:                  <div className="grid gap-3">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:351:                      <Card key={key} size="small">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:352:                        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:353:                          <div className="min-w-0 flex-1">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:354:                            <div className="mb-1 flex flex-wrap items-center gap-2">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:356:                              <Tag color={info.is_set ? "green" : "default"}>{info.is_set ? t.common.set : t.env.notSet}</Tag>
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:358:                            <Typography.Text type="secondary" className="block text-sm">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:362:                              <div className="mt-2 flex flex-wrap gap-2">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:372:                                <a href={info.url} target="_blank" rel="noreferrer">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:398:                  dataIndex: "name",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:399:                  render: (value: string) => <Typography.Text strong>{value === "Other" ? t.common.other : value}</Typography.Text>,
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:403:                  key: "configured",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:408:                  dataIndex: "status",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:410:                  render: (value: boolean) => <Tag color={value ? "green" : "default"}>{value ? t.common.active : t.common.inactive}</Tag>,
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:420:              rowKey="key"
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:426:                style: { cursor: "pointer" },
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:430:                  title: "Key",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:431:                  dataIndex: "key",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:436:                  key: "meta",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:439:                      <div className="mb-1 flex flex-wrap items-center gap-2">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:440:                        <Tag icon={record.category === "provider" ? <KeyOutlined /> : record.category === "tool" ? <ToolOutlined /> : record.category === "messaging" ? <MessageSquare className="inline h-3 w-3" /> : <SettingOutlined /> }>
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:441:                          {record.provider === "Other" ? t.common.other : record.provider}
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:443:                        {record.info.advanced && <Tag color="gold">Advanced</Tag>}
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:445:                      <Typography.Text type="secondary" className="text-sm">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:453:                  dataIndex: ["info", "is_set"],
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:455:                  render: (value: boolean) => <Tag color={value ? "green" : "default"}>{value ? t.common.set : t.env.notSet}</Tag>,
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:459:                  key: "preview",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:462:                    <Typography.Text type="secondary" className="text-xs">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:469:                  key: "actions",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:473:                      <Button size="small" icon={<EditOutlined />} onClick={() => {
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:480:                        <Button size="small" icon={revealed[record.key] ? <EyeInvisibleOutlined /> : <EyeOutlined />} onClick={() => void handleReveal(record.key)} />
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:499:          <Space direction="vertical" size={16} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:502:              size="small"
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:506:                  key: "status",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:508:                  children: <Tag color={selectedVar.is_set ? "green" : "default"}>{selectedVar.is_set ? t.common.set : t.env.notSet}</Tag>,
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:511:                  key: "category",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:513:                  children: selectedVar.category === "provider" ? getProviderGroup(selectedKey) : selectedVar.category,
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:516:                  key: "description",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:521:                  key: "tools",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:526:                  key: "value",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:527:                  label: "Value",
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:535:                type="info"
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:538:                  <a href={selectedVar.url} target="_blank" rel="noreferrer">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:545:            <Card title="Update value">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:546:              <Space direction="vertical" size={12} className="w-full">
+/Users/mac/dev/hermes/web/src/pages/EnvPage.tsx:554:                    type="primary"
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:25:} from "antd";
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:26:import { useCallback, useEffect, useMemo, useState } from "react";
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:43:function displayUser(user: Pick<AdminUser, "display_name" | "username">): string {
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:138:  const columns: TableProps<TeamSummary>["columns"] = [
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:141:      dataIndex: "name",
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:142:      key: "name",
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:144:        <div className="min-w-[220px]">
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:146:          <div className="mt-1">
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:154:      dataIndex: "description",
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:155:      key: "description",
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:164:      key: "roles",
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:167:        <div className="flex min-w-[220px] flex-wrap gap-2">
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:171:            <Typography.Text type="secondary">-</Typography.Text>
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:178:      key: "members",
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:183:          <Typography.Text type="secondary" className="text-xs">
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:191:      dataIndex: "updated_at",
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:192:      key: "updated_at",
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:198:      key: "actions",
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:200:      align: "right",
+/Users/mac/dev/hermes/web/src/pages/TeamsPage.tsx:203:          type="link"
+
+[Showing results with pagination = limit: 400]

@@ -1,0 +1,252 @@
+MacVdesktop/src/components/ServerRack.tsx:1:import React from 'react'
+MacVdesktop/src/components/ServerRack.tsx:2:import type { DashboardModule } from '../types'
+MacVdesktop/src/components/ServerRack.tsx:3:import { telemetryChamberLayout } from '../domain/telemetry/layout'
+MacVdesktop/src/components/ServerRack.tsx:4:import { CircleAlert, Cpu, HardDrive } from 'lucide-react'
+MacVdesktop/src/components/ServerRack.tsx:6:interface Props {
+MacVdesktop/src/components/ServerRack.tsx:7:  module: DashboardModule
+MacVdesktop/src/components/ServerRack.tsx:8:  onClick: (module: DashboardModule) => void
+MacVdesktop/src/components/ServerRack.tsx:9:  isSelected: boolean
+MacVdesktop/src/components/ServerRack.tsx:12:function getStatusStyles(status: DashboardModule['status']) {
+MacVdesktop/src/components/ServerRack.tsx:13:  if (status === 'critical') {
+MacVdesktop/src/components/ServerRack.tsx:14:    return {
+MacVdesktop/src/components/ServerRack.tsx:15:      border: 'border-pink-500/50 shadow-[0_0_20px_rgba(236,72,153,0.35)]',
+MacVdesktop/src/components/ServerRack.tsx:16:      icon: 'text-pink-400',
+MacVdesktop/src/components/ServerRack.tsx:17:      header: 'bg-pink-950/50',
+MacVdesktop/src/components/ServerRack.tsx:18:      indicator: 'bg-pink-500',
+MacVdesktop/src/components/ServerRack.tsx:19:      pulse: 'animate-pulse',
+MacVdesktop/src/components/ServerRack.tsx:23:  if (status === 'warning') {
+MacVdesktop/src/components/ServerRack.tsx:24:    return {
+MacVdesktop/src/components/ServerRack.tsx:25:      border: 'border-amber-500/50 shadow-[0_0_20px_rgba(245,158,11,0.35)]',
+MacVdesktop/src/components/ServerRack.tsx:26:      icon: 'text-amber-300',
+MacVdesktop/src/components/ServerRack.tsx:27:      header: 'bg-amber-950/40',
+MacVdesktop/src/components/ServerRack.tsx:28:      indicator: 'bg-amber-400',
+MacVdesktop/src/components/ServerRack.tsx:29:      pulse: 'animate-pulse',
+MacVdesktop/src/components/ServerRack.tsx:33:  if (status === 'unavailable') {
+MacVdesktop/src/components/ServerRack.tsx:34:    return {
+MacVdesktop/src/components/ServerRack.tsx:35:      border: 'border-gray-700/60',
+MacVdesktop/src/components/ServerRack.tsx:36:      icon: 'text-gray-500',
+MacVdesktop/src/components/ServerRack.tsx:37:      header: 'bg-gray-900/60',
+MacVdesktop/src/components/ServerRack.tsx:38:      indicator: 'bg-gray-600',
+MacVdesktop/src/components/ServerRack.tsx:39:      pulse: '',
+MacVdesktop/src/components/ServerRack.tsx:43:  return {
+MacVdesktop/src/components/ServerRack.tsx:44:    border: 'border-cyan-500/50 shadow-[0_0_15px_rgba(6,182,212,0.2)]',
+MacVdesktop/src/components/ServerRack.tsx:45:    icon: 'text-cyan-400',
+MacVdesktop/src/components/ServerRack.tsx:46:    header: 'bg-cyan-950/50',
+MacVdesktop/src/components/ServerRack.tsx:47:    indicator: 'bg-cyan-400',
+MacVdesktop/src/components/ServerRack.tsx:48:    pulse: 'animate-pulse',
+MacVdesktop/src/components/ServerRack.tsx:52:function getModuleIcon(module: DashboardModule) {
+MacVdesktop/src/components/ServerRack.tsx:53:  if (module.id.toLowerCase().includes('thermal')) {
+MacVdesktop/src/components/ServerRack.tsx:54:    return CircleAlert
+MacVdesktop/src/components/ServerRack.tsx:57:  if (module.id.toLowerCase().includes('memory') || module.name.toLowerCase().includes('memory')) {
+MacVdesktop/src/components/ServerRack.tsx:58:    return HardDrive
+MacVdesktop/src/components/ServerRack.tsx:61:  return Cpu
+MacVdesktop/src/components/ServerRack.tsx:64:function getTelemetryAccent(module: DashboardModule) {
+MacVdesktop/src/components/ServerRack.tsx:65:  if (module.primaryMetric.state === 'live') {
+MacVdesktop/src/components/ServerRack.tsx:66:    return {
+MacVdesktop/src/components/ServerRack.tsx:67:      label: module.primaryMetric.value,
+MacVdesktop/src/components/ServerRack.tsx:68:      glowClass: module.status === 'critical' ? 'shadow-[0_0_20px_rgba(236,72,153,0.45)]' : module.status === 'warning' ? 'shadow-[0_0_20px_rgba(245,158,11,0.35)]' : 'shadow-[0_0_20px_rgba(34,211,238,0.3)]',
+MacVdesktop/src/components/ServerRack.tsx:69:      borderClass: module.status === 'critical' ? 'border-pink-500/40' : module.status === 'warning' ? 'border-amber-400/40' : 'border-cyan-400/40',
+MacVdesktop/src/components/ServerRack.tsx:73:  if (module.primaryMetric.state === 'loading') {
+MacVdesktop/src/components/ServerRack.tsx:74:    return {
+MacVdesktop/src/components/ServerRack.tsx:75:      label: 'Loading',
+MacVdesktop/src/components/ServerRack.tsx:76:      glowClass: 'shadow-[0_0_18px_rgba(245,158,11,0.22)]',
+MacVdesktop/src/components/ServerRack.tsx:77:      borderClass: 'border-amber-400/40',
+MacVdesktop/src/components/ServerRack.tsx:81:  return {
+MacVdesktop/src/components/ServerRack.tsx:82:    label: 'Unavailable',
+MacVdesktop/src/components/ServerRack.tsx:83:    glowClass: 'shadow-none',
+MacVdesktop/src/components/ServerRack.tsx:84:    borderClass: 'border-gray-700/60',
+MacVdesktop/src/components/ServerRack.tsx:88:export const ServerRack: React.FC<Props> = ({ module, onClick, isSelected }) => {
+MacVdesktop/src/components/ServerRack.tsx:89:  const styles = getStatusStyles(module.status)
+MacVdesktop/src/components/ServerRack.tsx:90:  const Icon = getModuleIcon(module)
+MacVdesktop/src/components/ServerRack.tsx:91:  const telemetryAccent = getTelemetryAccent(module)
+MacVdesktop/src/components/ServerRack.tsx:93:  return (
+MacVdesktop/src/components/ServerRack.tsx:94:    <button
+MacVdesktop/src/components/ServerRack.tsx:95:      type="button"
+MacVdesktop/src/components/ServerRack.tsx:96:      className="absolute cursor-pointer transition-all duration-300 hover:scale-105 hover:-translate-y-2 text-left"
+MacVdesktop/src/components/ServerRack.tsx:97:      style={{
+MacVdesktop/src/components/ServerRack.tsx:98:        left: `${(telemetryChamberLayout.anchorX + module.x * telemetryChamberLayout.spacing) * telemetryChamberLayout.pixelUnit}px`,
+MacVdesktop/src/components/ServerRack.tsx:99:        top: `${(telemetryChamberLayout.anchorY + module.y * telemetryChamberLayout.spacing) * telemetryChamberLayout.pixelUnit}px`,
+MacVdesktop/src/components/ServerRack.tsx:100:        width: '124px',
+MacVdesktop/src/components/ServerRack.tsx:101:        height: '176px',
+MacVdesktop/src/components/ServerRack.tsx:102:        marginLeft: '-62px',
+MacVdesktop/src/components/ServerRack.tsx:103:        marginTop: '-88px',
+MacVdesktop/src/components/ServerRack.tsx:104:        zIndex: isSelected
+MacVdesktop/src/components/ServerRack.tsx:106:          : Math.floor((telemetryChamberLayout.anchorY + module.y * telemetryChamberLayout.spacing) * telemetryChamberLayout.pixelUnit + 68),
+MacVdesktop/src/components/ServerRack.tsx:108:      onClick={() => onClick(module)}
+MacVdesktop/src/components/ServerRack.tsx:109:      aria-label={`Select telemetry module ${module.name}`}
+MacVdesktop/src/components/ServerRack.tsx:111:      <div className={`w-full h-full glass-panel rounded-lg flex flex-col overflow-hidden border ${styles.border} ${isSelected ? 'ring-2 ring-white ring-offset-2 ring-offset-transparent' : ''}`}>
+MacVdesktop/src/components/ServerRack.tsx:112:        <div className={`w-full ${styles.header} text-center py-1 border-b border-white/10`}>
+MacVdesktop/src/components/ServerRack.tsx:113:          <span className="text-[9px] font-tech text-white/90 tracking-wider block truncate px-1">{module.name}</span>
+MacVdesktop/src/components/ServerRack.tsx:116:        <div className="flex-1 flex flex-col items-center justify-center relative px-2">
+MacVdesktop/src/components/ServerRack.tsx:117:          <div className={`absolute top-1 right-1 h-1.5 w-1.5 rounded-full ${styles.indicator} ${styles.pulse}`}></div>
+MacVdesktop/src/components/ServerRack.tsx:119:          <div className={`${styles.icon} ${module.status === 'healthy' ? 'drop-shadow-[0_0_5px_currentColor]' : ''}`}>
+MacVdesktop/src/components/ServerRack.tsx:120:            <Icon size={28} strokeWidth={1.5} />
+MacVdesktop/src/components/ServerRack.tsx:123:          <div className="mt-2 text-[8px] font-tech tracking-[0.2em] text-center text-white/70 uppercase">
+MacVdesktop/src/components/ServerRack.tsx:124:            {module.primaryMetric.state === 'loading'
+MacVdesktop/src/components/ServerRack.tsx:126:              : module.status === 'unavailable'
+MacVdesktop/src/components/ServerRack.tsx:132:        <div className="h-6 w-full bg-black/40 px-2 py-1 border-t border-white/5">
+MacVdesktop/src/components/ServerRack.tsx:133:          <div className={`h-full rounded-md border ${telemetryAccent.borderClass} bg-black/60 flex items-center justify-center ${telemetryAccent.glowClass}`}>
+MacVdesktop/src/components/ServerRack.tsx:134:            <span className="text-[8px] font-mono tracking-[0.2em] text-white/75 uppercase">{telemetryAccent.label}</span>
+MacVdesktop/src/components/ServerRack.tsx:138:    </button>
+MacVdesktop/src/components/MetricsPanel.tsx:1:import React from 'react'
+MacVdesktop/src/components/MetricsPanel.tsx:2:import { TelemetrySparkline } from './TelemetrySparkline'
+MacVdesktop/src/components/MetricsPanel.tsx:3:import type { TelemetryMetric } from '../domain/telemetry/types'
+MacVdesktop/src/components/MetricsPanel.tsx:4:import type { DashboardModule, TelemetryHistorySample } from '../types'
+MacVdesktop/src/components/MetricsPanel.tsx:5:import { Activity, CircleAlert, Cpu, HardDrive, Info, Terminal } from 'lucide-react'
+MacVdesktop/src/components/MetricsPanel.tsx:7:interface Props {
+MacVdesktop/src/components/MetricsPanel.tsx:8:  module: DashboardModule | null
+MacVdesktop/src/components/MetricsPanel.tsx:9:  history: TelemetryHistorySample[]
+MacVdesktop/src/components/MetricsPanel.tsx:10:  helperMessage?: string | null
+MacVdesktop/src/components/MetricsPanel.tsx:11:  onStartHelper?: () => Promise<void>
+MacVdesktop/src/components/MetricsPanel.tsx:14:interface MetricDisplay {
+MacVdesktop/src/components/MetricsPanel.tsx:15:  label: string
+MacVdesktop/src/components/MetricsPanel.tsx:16:  value: string
+MacVdesktop/src/components/MetricsPanel.tsx:17:  description: string
+MacVdesktop/src/components/MetricsPanel.tsx:18:  colorClass: string
+MacVdesktop/src/components/MetricsPanel.tsx:19:  icon: React.ComponentType<{ size?: number; className?: string }>
+MacVdesktop/src/components/MetricsPanel.tsx:22:function formatPrimaryMetric(metric: TelemetryMetric): MetricDisplay {
+MacVdesktop/src/components/MetricsPanel.tsx:23:  if (metric.state === 'live') {
+MacVdesktop/src/components/MetricsPanel.tsx:24:    const value = metric.value
+MacVdesktop/src/components/MetricsPanel.tsx:25:    const description = metric.freshness === 'fresh' ? '真实宿主遥测读数' : '真实宿主遥测读数（缓存，可能已过期）'
+MacVdesktop/src/components/MetricsPanel.tsx:27:    return {
+MacVdesktop/src/components/MetricsPanel.tsx:28:      label: '主指标',
+MacVdesktop/src/components/MetricsPanel.tsx:29:      value,
+MacVdesktop/src/components/MetricsPanel.tsx:30:      description,
+MacVdesktop/src/components/MetricsPanel.tsx:31:      colorClass: 'text-cyan-300',
+MacVdesktop/src/components/MetricsPanel.tsx:32:      icon: Activity,
+MacVdesktop/src/components/MetricsPanel.tsx:36:  if (metric.state === 'loading') {
+MacVdesktop/src/components/MetricsPanel.tsx:37:    return {
+MacVdesktop/src/components/MetricsPanel.tsx:38:      label: '主指标',
+MacVdesktop/src/components/MetricsPanel.tsx:39:      value: '加载中',
+MacVdesktop/src/components/MetricsPanel.tsx:40:      description: metric.reason ?? '遥测加载中',
+MacVdesktop/src/components/MetricsPanel.tsx:41:      colorClass: 'text-amber-300',
+MacVdesktop/src/components/MetricsPanel.tsx:42:      icon: Activity,
+MacVdesktop/src/components/MetricsPanel.tsx:46:  if (metric.state === 'error') {
+MacVdesktop/src/components/MetricsPanel.tsx:47:    return {
+MacVdesktop/src/components/MetricsPanel.tsx:48:      label: '主指标',
+MacVdesktop/src/components/MetricsPanel.tsx:49:      value: '错误',
+MacVdesktop/src/components/MetricsPanel.tsx:50:      description: metric.reason,
+MacVdesktop/src/components/MetricsPanel.tsx:51:      colorClass: 'text-pink-400',
+MacVdesktop/src/components/MetricsPanel.tsx:52:      icon: CircleAlert,
+MacVdesktop/src/components/MetricsPanel.tsx:56:  return {
+MacVdesktop/src/components/MetricsPanel.tsx:57:    label: '主指标',
+MacVdesktop/src/components/MetricsPanel.tsx:58:    value: '不可用',
+MacVdesktop/src/components/MetricsPanel.tsx:59:    description: metric.reason,
+MacVdesktop/src/components/MetricsPanel.tsx:60:    colorClass: 'text-gray-300',
+MacVdesktop/src/components/MetricsPanel.tsx:61:    icon: CircleAlert,
+MacVdesktop/src/components/MetricsPanel.tsx:65:function formatSecondaryMetric(metric: TelemetryMetric, label: string): MetricDisplay {
+MacVdesktop/src/components/MetricsPanel.tsx:66:  if (metric.state === 'live') {
+MacVdesktop/src/components/MetricsPanel.tsx:67:    const freshnessDescription = metric.freshness === 'stale' ? '来源：tauri-host（缓存样本）' : `来源：${metric.source}`
+MacVdesktop/src/components/MetricsPanel.tsx:69:    return {
+MacVdesktop/src/components/MetricsPanel.tsx:70:      label,
+MacVdesktop/src/components/MetricsPanel.tsx:71:      value: metric.value,
+MacVdesktop/src/components/MetricsPanel.tsx:72:      description: freshnessDescription,
+MacVdesktop/src/components/MetricsPanel.tsx:73:      colorClass: 'text-cyan-300',
+MacVdesktop/src/components/MetricsPanel.tsx:74:      icon: Activity,
+MacVdesktop/src/components/MetricsPanel.tsx:78:  return {
+MacVdesktop/src/components/MetricsPanel.tsx:79:    label,
+MacVdesktop/src/components/MetricsPanel.tsx:80:    value: metric.state === 'error' ? '错误' : metric.state === 'loading' ? '加载中' : '不可用',
+MacVdesktop/src/components/MetricsPanel.tsx:81:    description: 'reason' in metric && metric.reason ? metric.reason : `来源：${metric.source}`,
+MacVdesktop/src/components/MetricsPanel.tsx:82:    colorClass: metric.state === 'error' ? 'text-pink-400' : metric.state === 'loading' ? 'text-amber-300' : 'text-gray-300',
+MacVdesktop/src/components/MetricsPanel.tsx:83:    icon: metric.state === 'error' ? CircleAlert : metric.state === 'loading' ? Activity : Info,
+MacVdesktop/src/components/MetricsPanel.tsx:87:export const MetricsPanel: React.FC<Props> = ({ module, history, helperMessage, onStartHelper }) => {
+MacVdesktop/src/components/MetricsPanel.tsx:88:  if (!module) {
+MacVdesktop/src/components/MetricsPanel.tsx:89:    return (
+MacVdesktop/src/components/MetricsPanel.tsx:90:      <div className="w-80 h-full glass-panel rounded-2xl p-6 flex flex-col items-center justify-center text-gray-400 relative">
+MacVdesktop/src/components/MetricsPanel.tsx:91:        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-50"></div>
+MacVdesktop/src/components/MetricsPanel.tsx:92:        <div className="w-24 h-24 rounded-full border border-dashed border-cyan-500/30 flex items-center justify-center mb-6 animate-[spin_10s_linear_infinite]">
+MacVdesktop/src/components/MetricsPanel.tsx:93:          <div className="w-16 h-16 rounded-full border border-cyan-400/50 flex items-center justify-center animate-[spin_5s_linear_infinite_reverse]">
+MacVdesktop/src/components/MetricsPanel.tsx:94:            <Cpu size={32} className="text-cyan-500/50 animate-pulse" />
+MacVdesktop/src/components/MetricsPanel.tsx:97:        <p className="text-center tracking-widest text-sm font-tech">
+MacVdesktop/src/components/MetricsPanel.tsx:99:          <br />
+MacVdesktop/src/components/MetricsPanel.tsx:101:          <br />
+MacVdesktop/src/components/MetricsPanel.tsx:108:  const primaryMetric = formatPrimaryMetric(module.primaryMetric)
+MacVdesktop/src/components/MetricsPanel.tsx:109:  const secondaryMetrics = module.secondaryMetrics.map((metric) =>
+MacVdesktop/src/components/MetricsPanel.tsx:110:    formatSecondaryMetric(metric.metric, metric.label),
+MacVdesktop/src/components/MetricsPanel.tsx:113:  return (
+MacVdesktop/src/components/MetricsPanel.tsx:114:    <div className="w-80 h-full glass-panel-active rounded-2xl p-6 flex flex-col text-white overflow-y-auto relative">
+MacVdesktop/src/components/MetricsPanel.tsx:115:      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"></div>
+MacVdesktop/src/components/MetricsPanel.tsx:117:      <h2 className="text-2xl mb-2 text-cyan-300 font-tech tracking-widest">{module.name}</h2>
+MacVdesktop/src/components/MetricsPanel.tsx:119:      <div className="flex items-center space-x-2 mb-8 text-sm font-tech tracking-wider">
+MacVdesktop/src/components/MetricsPanel.tsx:120:        <span className="text-gray-400">当前状态：</span>
+MacVdesktop/src/components/MetricsPanel.tsx:121:        <span className={module.status === 'healthy' ? 'text-cyan-400 text-glow' : module.status === 'warning' ? 'text-amber-300' : module.status === 'critical' ? 'text-pink-400' : 'text-gray-300'}>
+MacVdesktop/src/components/MetricsPanel.tsx:122:          ● {module.status === 'healthy' ? '健康' : module.status === 'warning' ? '警告' : module.status === 'critical' ? '严重' : '不可用'}
+MacVdesktop/src/components/MetricsPanel.tsx:123:        </span>
+MacVdesktop/src/components/MetricsPanel.tsx:126:      <div className="space-y-8">
+MacVdesktop/src/components/MetricsPanel.tsx:128:          <h3 className="text-xs text-cyan-500/80 mb-4 font-tech tracking-widest uppercase">主遥测</h3>
+MacVdesktop/src/components/MetricsPanel.tsx:129:          <div className="bg-black/40 p-4 rounded-xl border border-cyan-900/50">
+MacVdesktop/src/components/MetricsPanel.tsx:130:            <div className="flex items-center justify-between mb-3">
+MacVdesktop/src/components/MetricsPanel.tsx:131:              <div className="flex items-center space-x-2 text-xs tracking-widest text-gray-300 uppercase font-tech">
+MacVdesktop/src/components/MetricsPanel.tsx:132:                <primaryMetric.icon size={14} className="opacity-70" />
+MacVdesktop/src/components/MetricsPanel.tsx:133:                <span>{primaryMetric.label}</span>
+MacVdesktop/src/components/MetricsPanel.tsx:135:              <span className={`text-2xl font-mono ${primaryMetric.colorClass}`}>{primaryMetric.value}</span>
+MacVdesktop/src/components/MetricsPanel.tsx:137:            <p className="text-sm text-gray-300 leading-relaxed">{primaryMetric.description}</p>
+MacVdesktop/src/components/MetricsPanel.tsx:138:            <TelemetrySparkline samples={history} label="主指标真实历史曲线" />
+MacVdesktop/src/components/MetricsPanel.tsx:139:            {history.length >= 2 ? null : <div className="mt-3 text-xs text-gray-400">尚无足够真实数值样本。</div>}
+MacVdesktop/src/components/MetricsPanel.tsx:144:          <h3 className="text-xs text-cyan-500/80 mb-4 font-tech tracking-widest uppercase">遥测摘要</h3>
+MacVdesktop/src/components/MetricsPanel.tsx:145:          <div className="bg-black/40 p-4 rounded-xl border border-cyan-900/50 space-y-3 text-sm text-gray-300">
+MacVdesktop/src/components/MetricsPanel.tsx:146:            <p>{module.summary}</p>
+MacVdesktop/src/components/MetricsPanel.tsx:147:            {secondaryMetrics.length > 0 ? (
+MacVdesktop/src/components/MetricsPanel.tsx:148:              secondaryMetrics.map((metric) => (
+MacVdesktop/src/components/MetricsPanel.tsx:149:                <div key={`${module.id}-${metric.label}`} className="flex items-start justify-between gap-3 border-t border-white/5 pt-3 first:border-t-0 first:pt-0">
+MacVdesktop/src/components/MetricsPanel.tsx:151:                    <div className="text-xs uppercase tracking-[0.2em] text-cyan-500/80 font-tech">{metric.label}</div>
+MacVdesktop/src/components/MetricsPanel.tsx:152:                    <p className="mt-1 text-xs text-gray-400">{metric.description}</p>
+MacVdesktop/src/components/MetricsPanel.tsx:154:                  <div className={`font-mono ${metric.colorClass}`}>{metric.value}</div>
+MacVdesktop/src/components/MetricsPanel.tsx:158:              <div className="text-sm text-gray-400">该模块暂无可用的次级遥测指标。</div>
+MacVdesktop/src/components/MetricsPanel.tsx:160:            {helperMessage && module.status === 'unavailable' ? (
+MacVdesktop/src/components/MetricsPanel.tsx:161:              <div className="border-t border-white/5 pt-3 space-y-2">
+MacVdesktop/src/components/MetricsPanel.tsx:162:                <div className="text-xs uppercase tracking-[0.2em] text-cyan-500/80 font-tech">高权限宿主遥测</div>
+MacVdesktop/src/components/MetricsPanel.tsx:163:                <div className="rounded-md border border-cyan-500/30 px-3 py-2 text-xs text-cyan-200">{helperMessage}</div>
+MacVdesktop/src/components/MetricsPanel.tsx:164:                {onStartHelper ? (
+MacVdesktop/src/components/MetricsPanel.tsx:165:                  <button
+MacVdesktop/src/components/MetricsPanel.tsx:166:                    type="button"
+MacVdesktop/src/components/MetricsPanel.tsx:167:                    onClick={() => void onStartHelper()}
+MacVdesktop/src/components/MetricsPanel.tsx:168:                    className="rounded-md border border-cyan-400/40 bg-cyan-400/10 px-3 py-2 text-xs text-cyan-100 hover:bg-cyan-400/20"
+MacVdesktop/src/components/MetricsPanel.tsx:171:                  </button>
+MacVdesktop/src/components/MetricsPanel.tsx:172:                ) : null}
+MacVdesktop/src/components/MetricsPanel.tsx:174:            ) : null}
+MacVdesktop/src/components/MetricsPanel.tsx:175:            {module.alerts.length > 0 ? (
+MacVdesktop/src/components/MetricsPanel.tsx:176:              <div className="border-t border-white/5 pt-3 space-y-2">
+MacVdesktop/src/components/MetricsPanel.tsx:177:                <div className="text-xs uppercase tracking-[0.2em] text-cyan-500/80 font-tech">宿主告警</div>
+MacVdesktop/src/components/MetricsPanel.tsx:178:                {module.alerts.map((alert) => (
+MacVdesktop/src/components/MetricsPanel.tsx:180:                    key={alert.id}
+MacVdesktop/src/components/MetricsPanel.tsx:181:                    className={`rounded-md border px-3 py-2 text-xs ${alert.severity === 'critical' ? 'border-pink-500/40 text-pink-300' : alert.severity === 'warning' ? 'border-amber-400/40 text-amber-200' : 'border-cyan-500/30 text-cyan-200'}`}
+MacVdesktop/src/components/MetricsPanel.tsx:183:                    {alert.message}
+MacVdesktop/src/components/MetricsPanel.tsx:187:            ) : null}
+MacVdesktop/src/components/MetricsPanel.tsx:191:        <div className="mt-auto pt-4 border-t border-cyan-900/30">
+MacVdesktop/src/components/MetricsPanel.tsx:192:          <h3 className="text-xs text-cyan-500/80 mb-3 font-tech tracking-widest uppercase flex items-center space-x-2">
+MacVdesktop/src/components/MetricsPanel.tsx:193:            <Terminal size={14} />
+MacVdesktop/src/components/MetricsPanel.tsx:194:            <span>遥测备注</span>
+MacVdesktop/src/components/MetricsPanel.tsx:196:          <div className="bg-black/50 p-3 rounded-lg border border-cyan-900/50 text-[11px] text-cyan-400/70 font-mono h-32 overflow-hidden flex flex-col justify-end space-y-1">
+MacVdesktop/src/components/MetricsPanel.tsx:197:            <div className="opacity-50">&gt; 已选择模块：{module.name}</div>
+MacVdesktop/src/components/MetricsPanel.tsx:198:            <div className="opacity-70">&gt; 上报状态：{module.status === 'healthy' ? '健康' : module.status === 'warning' ? '警告' : module.status === 'critical' ? '严重' : '不可用'}</div>
+MacVdesktop/src/components/MetricsPanel.tsx:199:            <div className="opacity-80">&gt; 主指标：{primaryMetric.value}</div>
+MacVdesktop/src/components/MetricsPanel.tsx:200:            <div className="opacity-90 text-cyan-300">&gt; {primaryMetric.description}</div>
+MacVdesktop/src/components/MetricsPanel.tsx:201:            <div className="animate-pulse text-cyan-200">&gt; _</div>
+MacVdesktop/src/components/Agent.test.tsx:1:import { render, screen } from '@testing-library/react'
+MacVdesktop/src/components/Agent.test.tsx:2:import { describe, expect, it } from 'vitest'
+MacVdesktop/src/components/Agent.test.tsx:3:import { telemetryChamberLayout } from '../domain/telemetry/layout'
+MacVdesktop/src/components/Agent.test.tsx:4:import { Agent, getAgentPixelPosition } from './Agent'
+MacVdesktop/src/components/Agent.test.tsx:6:describe('Agent positioning', () => {
+MacVdesktop/src/components/Agent.test.tsx:7:  it('uses shared chamber layout pixel scaling for restored inspection agents', () => {
+MacVdesktop/src/components/Agent.test.tsx:8:    const position = getAgentPixelPosition({ x: 10, y: 10 })
+MacVdesktop/src/components/Agent.test.tsx:10:    expect(position).toEqual({ x: 10 * telemetryChamberLayout.pixelUnit, y: 10 * telemetryChamberLayout.pixelUnit })
+MacVdesktop/src/components/Agent.test.tsx:13:  it('shows richer working-state action copy for live telemetry modules', () => {
+MacVdesktop/src/components/Agent.test.tsx:14:    render(
+MacVdesktop/src/components/Agent.test.tsx:15:      <Agent
+MacVdesktop/src/components/Agent.test.tsx:16:        agent={{
+MacVdesktop/src/components/Agent.test.tsx:17:          id: 'inspection-agent-cpu',
+MacVdesktop/src/components/Agent.test.tsx:18:          name: 'CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:19:          task: '巡检 CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:20:          role: 'engineer',
+MacVdesktop/src/components/Agent.test.tsx:23:          status: 'working',
+MacVdesktop/src/components/Agent.test.tsx:24:          detail: '主指标 42% · fresh · 无宿主告警',
+MacVdesktop/src/components/Agent.test.tsx:29:    expect(screen.getByText('巡检 CPU Cluster')).toBeTruthy()
+MacVdesktop/src/components/Agent.test.tsx:30:    expect(screen.getByText('主指标 42% · fresh · 无宿主告警')).toBeTruthy()
+MacVdesktop/src/components/Agent.test.tsx:33:  it('keeps richer role staging without extra attached add-on props', () => {
+MacVdesktop/src/components/Agent.test.tsx:34:    render(
+MacVdesktop/src/components/Agent.test.tsx:36:        <Agent
+MacVdesktop/src/components/Agent.test.tsx:37:          agent={{
+MacVdesktop/src/components/Agent.test.tsx:38:            id: 'inspection-agent-security',
+
+[Showing results with pagination = limit: 250]

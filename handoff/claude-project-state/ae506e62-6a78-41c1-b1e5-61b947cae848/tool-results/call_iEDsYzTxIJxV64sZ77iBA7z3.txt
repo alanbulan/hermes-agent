@@ -1,0 +1,202 @@
+/Users/mac/dev/hermes/hermes_cli/cli_output.py:4:functions previously duplicated across setup.py, tools_config.py,
+/Users/mac/dev/hermes/hermes_cli/cli_output.py:5:mcp_config.py, and memory_setup.py.
+/Users/mac/dev/hermes/hermes_cli/cli_output.py:52:    in setup.py, tools_config.py, mcp_config.py, and memory_setup.py.
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:1:"""hermes memory setup|status — configure memory provider plugins.
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:106:        print(f"  Then re-run: hermes memory setup")
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:167:            setup_hint = "API key / local"
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:169:            setup_hint = "requires API key"
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:171:            setup_hint = "no setup needed"
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:173:            setup_hint = "local"
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:175:        results.append((name, setup_hint, provider))
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:183:def cmd_setup_provider(provider_name: str) -> None:
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:184:    """Run memory setup for a specific provider, skipping the picker."""
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:196:        print("  Run 'hermes memory setup' to see available providers.\n")
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:207:    if hasattr(provider, "post_setup"):
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:209:        provider.post_setup(hermes_home, config)
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:212:    # Fallback: generic schema-based setup (same as cmd_setup)
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:219:def cmd_setup(args) -> None:
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:220:    """Interactive memory provider setup wizard."""
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:237:    selected = _curses_select("Memory provider setup", items, default=builtin_idx)
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:256:    # If the provider has a post_setup hook, delegate entirely to it.
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:258:    if hasattr(provider, "post_setup"):
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:260:        provider.post_setup(hermes_home, config)
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:450:    if sub == "setup":
+/Users/mac/dev/hermes/hermes_cli/memory_setup.py:451:        cmd_setup(args)
+/Users/mac/dev/hermes/hermes_cli/status.py:475:    print(color("  Run 'hermes setup' to configure", Colors.DIM))
+/Users/mac/dev/hermes/hermes_cli/claw.py:21:from hermes_cli.setup import (
+/Users/mac/dev/hermes/hermes_cli/profiles.py:109:    "chat", "model", "gateway", "setup", "whatsapp", "login", "logout",
+/Users/mac/dev/hermes/hermes_cli/profiles.py:1035:        local commands="chat model gateway setup status cron doctor dump config skills tools mcp sessions profile update version"
+/Users/mac/dev/hermes/hermes_cli/profiles.py:1060:        '1:command:(chat model gateway setup status cron doctor dump config skills tools mcp sessions profile update version)' \\
+/Users/mac/dev/hermes/hermes_cli/doctor.py:4:Diagnoses issues with Hermes Agent setup.
+/Users/mac/dev/hermes/hermes_cli/doctor.py:74:def _termux_browser_setup_steps(node_installed: bool) -> list[str]:
+/Users/mac/dev/hermes/hermes_cli/doctor.py:257:            issues.append("Run 'hermes setup' to configure API keys")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:269:                check_info("Run 'hermes setup' to configure API keys")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:272:                check_info("Run 'hermes setup' to create one")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:273:                issues.append("Run 'hermes setup' to create .env")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:314:                        issues.append("Run 'hermes setup' to migrate config")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:316:                    issues.append("Run 'hermes doctor --fix' or 'hermes setup' to migrate config")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:611:                check_info("Termux browser setup:")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:612:                for step in _termux_browser_setup_steps(node_installed=True):
+/Users/mac/dev/hermes/hermes_cli/doctor.py:620:            check_info("Termux browser setup:")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:621:            for step in _termux_browser_setup_steps(node_installed=False):
+/Users/mac/dev/hermes/hermes_cli/doctor.py:832:            issues.append("Run 'hermes setup' to configure missing API keys for full tool access")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:894:                check_warn("Honcho config not found", "run: hermes memory setup")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:898:                check_fail("Honcho API key or base URL not set", "run: hermes memory setup")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:899:                issues.append("No Honcho API key — run 'hermes memory setup'")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:926:                check_fail("Mem0 API key not set", "(set MEM0_API_KEY in .env or run hermes memory setup)")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:943:                check_warn(f"{_active_memory_provider} plugin not found", "run: hermes memory setup")
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:449:        "Change these later with: hermes setup tools, hermes setup terminal, or hermes status.",
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:454:    """Apply provider-level Nous defaults shared by `hermes setup` and `hermes model`."""
+/Users/mac/dev/hermes/hermes_cli/dump.py:4:Outputs a compact, plain-text summary of the user's Hermes setup
+/Users/mac/dev/hermes/hermes_cli/dump.py:214:    """Output a compact, copy-pasteable setup summary."""
+/Users/mac/dev/hermes/hermes_cli/__init__.py:9:- hermes setup         - Interactive setup wizard
+/Users/mac/dev/hermes/hermes_cli/config.py:12:- hermes config wizard   - Re-run setup wizard
+/Users/mac/dev/hermes/hermes_cli/config.py:31:# (managed by setup/provider flows directly).
+/Users/mac/dev/hermes/hermes_cli/config.py:725:# LLM provider is required but handled in the setup wizard's provider
+/Users/mac/dev/hermes/hermes_cli/config.py:1425:        "description": "Model name advertised on /v1/models. Defaults to the profile name (or 'hermes-agent' for the default profile). Useful for multi-user setups with OpenWebUI.",
+/Users/mac/dev/hermes/hermes_cli/config.py:1823:            return [ConfigIssue("error", "Could not load config.yaml", "Run 'hermes setup' to create a valid config")]
+/Users/mac/dev/hermes/hermes_cli/config.py:2095:    # These env vars were written by the old setup wizard but nothing reads
+/Users/mac/dev/hermes/hermes_cli/config.py:2679:    2. Stale ``KEY=***`` placeholder entries left by incomplete setup runs.
+/Users/mac/dev/hermes/hermes_cli/config.py:2877:    """Persist an Anthropic OAuth/setup token and clear the API-key slot."""
+/Users/mac/dev/hermes/hermes_cli/config.py:2891:    """Persist an Anthropic API key and clear the OAuth/setup-token slot."""
+/Users/mac/dev/hermes/hermes_cli/config.py:3111:    print(color("  hermes setup           # Run setup wizard", Colors.DIM))
+/Users/mac/dev/hermes/hermes_cli/mcp_config.py:289:                _warning("OAuth setup failed — MCP SDK auth module not available")
+/Users/mac/dev/hermes/hermes_cli/main.py:14:    hermes setup               # Interactive setup wizard
+/Users/mac/dev/hermes/hermes_cli/main.py:21:    hermes honcho setup                    # Configure Honcho AI memory integration
+/Users/mac/dev/hermes/hermes_cli/main.py:56:    Interactive TUI commands (hermes tools, hermes setup, hermes model) use
+/Users/mac/dev/hermes/hermes_cli/main.py:147:# (chat, setup, gateway, config, etc.) write to agent.log + errors.log.
+/Users/mac/dev/hermes/hermes_cli/main.py:149:    from hermes_logging import setup_logging as _setup_logging
+/Users/mac/dev/hermes/hermes_cli/main.py:150:    _setup_logging(mode="cli")
+/Users/mac/dev/hermes/hermes_cli/main.py:152:    pass  # best-effort — don't crash the CLI if logging setup fails
+/Users/mac/dev/hermes/hermes_cli/main.py:202:    # the setup wizard on a fresh install.
+/Users/mac/dev/hermes/hermes_cli/main.py:270:    # the user has gone through setup (fresh installs have model as a plain
+/Users/mac/dev/hermes/hermes_cli/main.py:713:        print("  Run:  hermes setup")
+/Users/mac/dev/hermes/hermes_cli/main.py:716:        from hermes_cli.setup import is_interactive_stdin, print_noninteractive_setup_guidance
+/Users/mac/dev/hermes/hermes_cli/main.py:719:            print_noninteractive_setup_guidance(
+/Users/mac/dev/hermes/hermes_cli/main.py:720:                "No interactive TTY detected for the first-run setup prompt."
+/Users/mac/dev/hermes/hermes_cli/main.py:725:            reply = input("Run setup now? [Y/n] ").strip().lower()
+/Users/mac/dev/hermes/hermes_cli/main.py:729:            cmd_setup(args)
+/Users/mac/dev/hermes/hermes_cli/main.py:732:        print("You can run 'hermes setup' at any time to configure.")
+/Users/mac/dev/hermes/hermes_cli/main.py:979:def cmd_setup(args):
+/Users/mac/dev/hermes/hermes_cli/main.py:980:    """Interactive setup wizard."""
+/Users/mac/dev/hermes/hermes_cli/main.py:981:    from hermes_cli.setup import run_setup_wizard
+/Users/mac/dev/hermes/hermes_cli/main.py:982:    run_setup_wizard(args)
+/Users/mac/dev/hermes/hermes_cli/main.py:994:    Shared by ``cmd_model`` (``hermes model``) and the setup wizard
+/Users/mac/dev/hermes/hermes_cli/main.py:995:    (``setup_model_provider`` in setup.py).  Handles the full flow:
+/Users/mac/dev/hermes/hermes_cli/main.py:1112:    # Step 2: Provider-specific setup + model selection
+/Users/mac/dev/hermes/hermes_cli/main.py:1190:        from hermes_cli.setup import _curses_prompt_choice
+/Users/mac/dev/hermes/hermes_cli/main.py:1656:        # Sync the caller's config dict so the setup wizard's final
+/Users/mac/dev/hermes/hermes_cli/main.py:1667:        # caller's config dict so the setup wizard doesn't lose it.
+/Users/mac/dev/hermes/hermes_cli/main.py:1689:    user for a display name during custom endpoint setup.
+/Users/mac/dev/hermes/hermes_cli/main.py:2558:    """Run the Claude OAuth setup-token flow. Returns True if credentials were saved."""
+/Users/mac/dev/hermes/hermes_cli/main.py:2560:        run_oauth_setup_token,
+/Users/mac/dev/hermes/hermes_cli/main.py:2581:            print(f"    Hermes will use Claude's credential store directly instead of copying a setup-token into {_dhh_fn()}/.env.")
+/Users/mac/dev/hermes/hermes_cli/main.py:2587:        print("  Running 'claude setup-token' — follow the prompts below.")
+/Users/mac/dev/hermes/hermes_cli/main.py:2590:        token = run_oauth_setup_token()
+/Users/mac/dev/hermes/hermes_cli/main.py:2600:        print("  If the setup-token was displayed above, paste it here:")
+/Users/mac/dev/hermes/hermes_cli/main.py:2604:            manual_token = getpass.getpass("  Paste setup-token (or Enter to cancel): ").strip()
+/Users/mac/dev/hermes/hermes_cli/main.py:2617:        # Claude CLI not installed — guide user through manual setup
+/Users/mac/dev/hermes/hermes_cli/main.py:2624:        print("    2. Run:                  claude setup-token")
+/Users/mac/dev/hermes/hermes_cli/main.py:2628:        print("  Or paste an existing setup-token now (sk-ant-oat-...):")
+/Users/mac/dev/hermes/hermes_cli/main.py:2808:    """Dump setup summary for support/debugging."""
+/Users/mac/dev/hermes/hermes_cli/main.py:4156:        "chat", "model", "gateway", "setup", "whatsapp", "login", "logout", "auth",
+/Users/mac/dev/hermes/hermes_cli/main.py:4319:            print(f"  {name} setup              Configure API keys and model")
+/Users/mac/dev/hermes/hermes_cli/main.py:4326:                print(f"\n  ⚠ This profile has no API keys yet. Run '{name} setup' first,")
+/Users/mac/dev/hermes/hermes_cli/main.py:4507:    hermes setup                  Run setup wizard
+/Users/mac/dev/hermes/hermes_cli/main.py:4777:    # gateway setup
+/Users/mac/dev/hermes/hermes_cli/main.py:4778:    gateway_subparsers.add_parser("setup", help="Configure messaging platforms")
+/Users/mac/dev/hermes/hermes_cli/main.py:4783:    # setup command
+/Users/mac/dev/hermes/hermes_cli/main.py:4785:    setup_parser = subparsers.add_parser(
+/Users/mac/dev/hermes/hermes_cli/main.py:4786:        "setup",
+/Users/mac/dev/hermes/hermes_cli/main.py:4787:        help="Interactive setup wizard",
+/Users/mac/dev/hermes/hermes_cli/main.py:4789:                    "Run a specific section: hermes setup model|tts|terminal|gateway|tools|agent"
+/Users/mac/dev/hermes/hermes_cli/main.py:4791:    setup_parser.add_argument(
+/Users/mac/dev/hermes/hermes_cli/main.py:4796:        help="Run a specific setup section instead of the full wizard"
+/Users/mac/dev/hermes/hermes_cli/main.py:4798:    setup_parser.add_argument(
+/Users/mac/dev/hermes/hermes_cli/main.py:4803:    setup_parser.add_argument(
+/Users/mac/dev/hermes/hermes_cli/main.py:4808:    setup_parser.set_defaults(func=cmd_setup)
+/Users/mac/dev/hermes/hermes_cli/main.py:5033:        description="Diagnose issues with Hermes Agent setup"
+/Users/mac/dev/hermes/hermes_cli/main.py:5047:        help="Dump setup summary for support/debugging",
+/Users/mac/dev/hermes/hermes_cli/main.py:5048:        description="Output a compact, plain-text summary of your Hermes setup "
+/Users/mac/dev/hermes/hermes_cli/main.py:5350:            cmd_info["setup_fn"](plugin_parser)
+/Users/mac/dev/hermes/hermes_cli/main.py:5370:    memory_sub.add_parser("setup", help="Interactive provider selection and configuration")
+/Users/mac/dev/hermes/hermes_cli/main.py:5386:            from hermes_cli.memory_setup import memory_command
+/Users/mac/dev/hermes/hermes_cli/webhook.py:80:def _setup_hint() -> str:
+/Users/mac/dev/hermes/hermes_cli/webhook.py:85:  1. Run the gateway setup wizard:
+/Users/mac/dev/hermes/hermes_cli/webhook.py:86:     hermes gateway setup
+/Users/mac/dev/hermes/hermes_cli/webhook.py:107:    """Check webhook is enabled. Print setup guide and return False if not."""
+/Users/mac/dev/hermes/hermes_cli/webhook.py:110:    print(_setup_hint())
+/Users/mac/dev/hermes/hermes_cli/plugins.py:195:        setup_fn: Callable,
+/Users/mac/dev/hermes/hermes_cli/plugins.py:201:        The *setup_fn* receives an argparse subparser and should add any
+/Users/mac/dev/hermes/hermes_cli/plugins.py:208:            "setup_fn": setup_fn,
+/Users/mac/dev/hermes/hermes_cli/web_server_config_env.py:425:        "cli_command": "claude setup-token",
+/Users/mac/dev/hermes/hermes_cli/callbacks.py:90:                "message": "Secret setup was skipped.",
+/Users/mac/dev/hermes/hermes_cli/callbacks.py:143:                    "message": "Secret setup was skipped.",
+/Users/mac/dev/hermes/hermes_cli/callbacks.py:182:        "message": "Secret setup timed out and was skipped.",
+/Users/mac/dev/hermes/hermes_cli/models.py:4:Add, remove, or reorder entries here — both `hermes setup` and
+/Users/mac/dev/hermes/hermes_cli/setup.py:2:Interactive setup wizard for Hermes Agent.
+/Users/mac/dev/hermes/hermes_cli/setup.py:59:def _supports_same_provider_pool_setup(provider: str) -> bool:
+/Users/mac/dev/hermes/hermes_cli/setup.py:176:def print_noninteractive_setup_guidance(reason: str | None = None) -> None:
+/Users/mac/dev/hermes/hermes_cli/setup.py:177:    """Print guidance for headless/non-interactive setup flows."""
+/Users/mac/dev/hermes/hermes_cli/setup.py:191:    print_info("Run 'hermes setup' in an interactive terminal to use the full wizard.")
+/Users/mac/dev/hermes/hermes_cli/setup.py:344:        print_warning("  Skipped (configure later with 'hermes setup')")
+/Users/mac/dev/hermes/hermes_cli/setup.py:347:def _print_setup_summary(config: dict, hermes_home):
+/Users/mac/dev/hermes/hermes_cli/setup.py:348:    """Print the setup completion summary."""
+/Users/mac/dev/hermes/hermes_cli/setup.py:367:        tool_status.append(("Vision (image analysis)", False, "run 'hermes setup' to configure"))
+/Users/mac/dev/hermes/hermes_cli/setup.py:445:            tool_status.append(("Text-to-Speech (NeuTTS — not installed)", False, "run 'hermes setup tts'"))
+/Users/mac/dev/hermes/hermes_cli/setup.py:455:            tool_status.append(("Modal Execution", False, "run 'hermes setup terminal'"))
+/Users/mac/dev/hermes/hermes_cli/setup.py:506:            "Some tools are disabled. Run 'hermes setup tools' to configure them,"
+/Users/mac/dev/hermes/hermes_cli/setup.py:546:    print(f"   {color('hermes setup', Colors.GREEN)}          Re-run the full wizard")
+/Users/mac/dev/hermes/hermes_cli/setup.py:547:    print(f"   {color('hermes setup model', Colors.GREEN)}    Change model/provider")
+/Users/mac/dev/hermes/hermes_cli/setup.py:548:    print(f"   {color('hermes setup terminal', Colors.GREEN)} Change terminal backend")
+/Users/mac/dev/hermes/hermes_cli/setup.py:549:    print(f"   {color('hermes setup gateway', Colors.GREEN)}  Configure messaging")
+/Users/mac/dev/hermes/hermes_cli/setup.py:550:    print(f"   {color('hermes setup tools', Colors.GREEN)}    Configure tool providers")
+/Users/mac/dev/hermes/hermes_cli/setup.py:617:# between `hermes tools` and `hermes setup tools`).
+/Users/mac/dev/hermes/hermes_cli/setup.py:626:def setup_model_provider(config: dict, *, quick: bool = False):
+/Users/mac/dev/hermes/hermes_cli/setup.py:631:    This ensures a single code path for all provider setup — any new
+/Users/mac/dev/hermes/hermes_cli/setup.py:635:    configuration — used by the streamlined first-time quick setup.
+/Users/mac/dev/hermes/hermes_cli/setup.py:651:        print_info("Provider setup skipped.")
+/Users/mac/dev/hermes/hermes_cli/setup.py:653:        logger.debug("select_provider_and_model error during setup: %s", exc)
+/Users/mac/dev/hermes/hermes_cli/setup.py:654:        print_warning(f"Provider setup encountered an error: {exc}")
+/Users/mac/dev/hermes/hermes_cli/setup.py:668:    # Derive the selected provider for downstream steps (vision setup).
+/Users/mac/dev/hermes/hermes_cli/setup.py:676:    # ── Same-provider fallback & rotation setup (full setup only) ──
+/Users/mac/dev/hermes/hermes_cli/setup.py:677:    if not quick and _supports_same_provider_pool_setup(selected_provider):
+/Users/mac/dev/hermes/hermes_cli/setup.py:751:            logger.debug("Could not configure same-provider fallback in setup: %s", exc)
+/Users/mac/dev/hermes/hermes_cli/setup.py:753:    # ── Vision & Image Analysis Setup (full setup only) ──
+/Users/mac/dev/hermes/hermes_cli/setup.py:755:        _vision_needs_setup = False
+/Users/mac/dev/hermes/hermes_cli/setup.py:763:        _vision_needs_setup = not bool(_vision_backends)
+/Users/mac/dev/hermes/hermes_cli/setup.py:766:            _vision_needs_setup = False
+/Users/mac/dev/hermes/hermes_cli/setup.py:768:    if _vision_needs_setup:
+/Users/mac/dev/hermes/hermes_cli/setup.py:835:            print_info("Skipped — add later with 'hermes setup' or configure AUXILIARY_VISION_* settings")
+/Users/mac/dev/hermes/hermes_cli/setup.py:849:        _setup_tts_provider(config)
+/Users/mac/dev/hermes/hermes_cli/setup.py:890:                print_info("Please install it manually and re-run setup.")
+/Users/mac/dev/hermes/hermes_cli/setup.py:913:def _setup_tts_provider(config: dict):
+/Users/mac/dev/hermes/hermes_cli/setup.py:941:            "Edge TTS (free, cloud-based, no setup needed)",
+/Users/mac/dev/hermes/hermes_cli/setup.py:1047:def setup_tts(config: dict):
+/Users/mac/dev/hermes/hermes_cli/setup.py:1048:    """Standalone TTS setup (for 'hermes setup tts')."""
+/Users/mac/dev/hermes/hermes_cli/setup.py:1049:    _setup_tts_provider(config)
+/Users/mac/dev/hermes/hermes_cli/setup.py:1057:def setup_terminal_backend(config: dict):
+/Users/mac/dev/hermes/hermes_cli/setup.py:1422:    print_info("  Run `hermes setup agent` later to customize.")
+/Users/mac/dev/hermes/hermes_cli/setup.py:1425:def setup_agent_settings(config: dict):
+/Users/mac/dev/hermes/hermes_cli/setup.py:1595:def _setup_telegram():
+/Users/mac/dev/hermes/hermes_cli/setup.py:1656:def _setup_discord():
+/Users/mac/dev/hermes/hermes_cli/setup.py:1724:def _setup_slack():
+/Users/mac/dev/hermes/hermes_cli/setup.py:1777:def _setup_matrix():
+/Users/mac/dev/hermes/hermes_cli/setup.py:1863:def _setup_mattermost():
+/Users/mac/dev/hermes/hermes_cli/setup.py:1906:def _setup_whatsapp():
+/Users/mac/dev/hermes/hermes_cli/setup.py:1915:    print_info("Requires Node.js. Run 'hermes whatsapp' for guided setup.")
+/Users/mac/dev/hermes/hermes_cli/setup.py:1924:def _setup_weixin():
+/Users/mac/dev/hermes/hermes_cli/setup.py:1926:    from hermes_cli.gateway import _setup_weixin as _gateway_setup_weixin
+/Users/mac/dev/hermes/hermes_cli/setup.py:1927:    _gateway_setup_weixin()
+/Users/mac/dev/hermes/hermes_cli/setup.py:1930:def _setup_signal():
+/Users/mac/dev/hermes/hermes_cli/setup.py:1931:    """Configure Signal via gateway setup."""
+/Users/mac/dev/hermes/hermes_cli/setup.py:1932:    from hermes_cli.gateway import _setup_signal as _gateway_setup_signal
+/Users/mac/dev/hermes/hermes_cli/setup.py:1933:    _gateway_setup_signal()
+/Users/mac/dev/hermes/hermes_cli/setup.py:1936:def _setup_email():
+/Users/mac/dev/hermes/hermes_cli/setup.py:1937:    """Configure Email via gateway setup."""
+/Users/mac/dev/hermes/hermes_cli/setup.py:1938:    from hermes_cli.gateway import _setup_email as _gateway_setup_email
+/Users/mac/dev/hermes/hermes_cli/setup.py:1939:    _gateway_setup_email()
+/Users/mac/dev/hermes/hermes_cli/setup.py:1942:def _setup_sms():
+/Users/mac/dev/hermes/hermes_cli/setup.py:1943:    """Configure SMS (Twilio) via gateway setup."""
+
+[Showing results with pagination = limit: 200]

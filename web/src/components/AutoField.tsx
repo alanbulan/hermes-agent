@@ -1,7 +1,7 @@
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectOption } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
+import { Card, Input, InputNumber, Select, Switch, Typography } from "antd";
+import type { ChangeEvent } from "react";
+
+const { TextArea } = Input;
 
 function FieldHint({ schema, schemaKey }: { schema: Record<string, unknown>; schemaKey: string }) {
   const keyPath = schemaKey.includes(".") ? schemaKey : "";
@@ -11,69 +11,65 @@ function FieldHint({ schema, schemaKey }: { schema: Record<string, unknown>; sch
 
   return (
     <div className="flex flex-col gap-0.5">
-      {keyPath && <span className="text-[10px] font-mono text-muted-foreground/50">{keyPath}</span>}
-      {description && <span className="text-xs text-muted-foreground/70">{description}</span>}
+      {keyPath && (
+        <Typography.Text type="secondary" code className="text-[11px]">
+          {schemaKey}
+        </Typography.Text>
+      )}
+      {description && (
+        <Typography.Text type="secondary" className="text-xs">
+          {description}
+        </Typography.Text>
+      )}
     </div>
   );
 }
 
-export function AutoField({
-  schemaKey,
-  schema,
-  value,
-  onChange,
-}: AutoFieldProps) {
+export function AutoField({ schemaKey, schema, value, onChange }: AutoFieldProps) {
   const rawLabel = schemaKey.split(".").pop() ?? schemaKey;
-  const label = rawLabel.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const label = rawLabel.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 
   if (schema.type === "boolean") {
     return (
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex flex-col gap-0.5">
-          <Label className="text-sm">{label}</Label>
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <Typography.Text strong>{label}</Typography.Text>
           <FieldHint schema={schema} schemaKey={schemaKey} />
         </div>
-        <Switch checked={!!value} onCheckedChange={onChange} />
+        <Switch checked={!!value} onChange={onChange} />
       </div>
     );
   }
 
   if (schema.type === "select") {
-    const options = (schema.options as string[]) ?? [];
+    const options = ((schema.options as string[]) ?? []).map((option) => ({
+      label: option || "(none)",
+      value: option,
+    }));
+
     return (
-      <div className="grid gap-1.5">
-        <Label className="text-sm">{label}</Label>
+      <div className="grid gap-2">
+        <Typography.Text strong>{label}</Typography.Text>
         <FieldHint schema={schema} schemaKey={schemaKey} />
-        <Select value={String(value ?? "")} onValueChange={(v) => onChange(v)}>
-          {options.map((opt) => (
-            <SelectOption key={opt} value={opt}>
-              {opt || "(none)"}
-            </SelectOption>
-          ))}
-        </Select>
+        <Select
+          value={value === undefined || value === null ? undefined : String(value)}
+          options={options}
+          allowClear
+          onChange={(nextValue: string | undefined) => onChange(nextValue ?? "")}
+        />
       </div>
     );
   }
 
   if (schema.type === "number") {
     return (
-      <div className="grid gap-1.5">
-        <Label className="text-sm">{label}</Label>
+      <div className="grid gap-2">
+        <Typography.Text strong>{label}</Typography.Text>
         <FieldHint schema={schema} schemaKey={schemaKey} />
-        <Input
-          type="number"
-          value={value === undefined || value === null ? "" : String(value)}
-          onChange={(e) => {
-            const raw = e.target.value;
-            if (raw === "") {
-              onChange(0);
-              return;
-            }
-            const n = Number(raw);
-            if (!Number.isNaN(n)) {
-              onChange(n);
-            }
-          }}
+        <InputNumber
+          className="w-full"
+          value={value === undefined || value === null || value === "" ? null : Number(value)}
+          onChange={(nextValue: number | null) => onChange(nextValue ?? 0)}
         />
       </div>
     );
@@ -81,13 +77,13 @@ export function AutoField({
 
   if (schema.type === "text") {
     return (
-      <div className="grid gap-1.5">
-        <Label className="text-sm">{label}</Label>
+      <div className="grid gap-2">
+        <Typography.Text strong>{label}</Typography.Text>
         <FieldHint schema={schema} schemaKey={schemaKey} />
-        <textarea
-          className="flex min-h-[80px] w-full border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        <TextArea
+          autoSize={{ minRows: 4, maxRows: 10 }}
           value={String(value ?? "")}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(event.target.value)}
         />
       </div>
     );
@@ -95,16 +91,16 @@ export function AutoField({
 
   if (schema.type === "list") {
     return (
-      <div className="grid gap-1.5">
-        <Label className="text-sm">{label}</Label>
+      <div className="grid gap-2">
+        <Typography.Text strong>{label}</Typography.Text>
         <FieldHint schema={schema} schemaKey={schemaKey} />
         <Input
           value={Array.isArray(value) ? value.join(", ") : String(value ?? "")}
-          onChange={(e) =>
+          onChange={(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
             onChange(
-              e.target.value
+              event.target.value
                 .split(",")
-                .map((s) => s.trim())
+                .map((item: string) => item.trim())
                 .filter(Boolean),
             )
           }
@@ -115,30 +111,36 @@ export function AutoField({
   }
 
   if (typeof value === "object" && value !== null && !Array.isArray(value)) {
-    const obj = value as Record<string, unknown>;
+    const objectValue = value as Record<string, unknown>;
+
     return (
-      <div className="grid gap-3 border border-border p-3">
-        <Label className="text-xs font-medium">{label}</Label>
+      <div className="grid gap-2">
+        <Typography.Text strong>{label}</Typography.Text>
         <FieldHint schema={schema} schemaKey={schemaKey} />
-        {Object.entries(obj).map(([subKey, subVal]) => (
-          <div key={subKey} className="grid gap-1">
-            <Label className="text-xs text-muted-foreground">{subKey}</Label>
-            <Input
-              value={String(subVal ?? "")}
-              onChange={(e) => onChange({ ...obj, [subKey]: e.target.value })}
-              className="text-xs"
-            />
+        <Card size="small">
+          <div className="grid gap-3">
+            {Object.entries(objectValue).map(([subKey, subValue]) => (
+              <div key={subKey} className="grid gap-1">
+                <Typography.Text type="secondary" className="text-xs">
+                  {subKey}
+                </Typography.Text>
+                <Input
+                  value={String(subValue ?? "")}
+                  onChange={(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange({ ...objectValue, [subKey]: event.target.value })}
+                />
+              </div>
+            ))}
           </div>
-        ))}
+        </Card>
       </div>
     );
   }
 
   return (
-    <div className="grid gap-1.5">
-      <Label className="text-sm">{label}</Label>
+    <div className="grid gap-2">
+      <Typography.Text strong>{label}</Typography.Text>
       <FieldHint schema={schema} schemaKey={schemaKey} />
-      <Input value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} />
+      <Input value={String(value ?? "")} onChange={(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(event.target.value)} />
     </div>
   );
 }
@@ -147,5 +149,5 @@ interface AutoFieldProps {
   schemaKey: string;
   schema: Record<string, unknown>;
   value: unknown;
-  onChange: (v: unknown) => void;
+  onChange: (value: unknown) => void;
 }

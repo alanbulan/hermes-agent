@@ -1,49 +1,57 @@
-import { useEffect, useRef, useState, useMemo } from "react";
 import {
-  Code,
-  Download,
-  FormInput,
-  RotateCcw,
-  Save,
-  Search,
-  Upload,
-  X,
-  ChevronRight,
-  Settings2,
-  FileText,
-  Settings,
+  CodeOutlined,
+  DownloadOutlined,
+  FileTextOutlined,
+  FormOutlined,
+  ImportOutlined,
+  ReloadOutlined,
+  SaveOutlined,
+  SearchOutlined,
+} from "@ant-design/icons";
+import {
+  Alert,
+  Button,
+  Card,
+  Col,
+  Empty,
+  Input,
+  List,
+  Row,
+  Space,
+  Spin,
+  Tabs,
+  Tag,
+  Tooltip,
+  Typography,
+} from "antd";
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type ComponentType } from "react";
+import type { TabsProps } from "antd";
+import {
   Bot,
-  Monitor,
-  Palette,
-  Users,
   Brain,
-  Package,
-  Lock,
-  Globe,
-  Mic,
-  Volume2,
-  Ear,
   ClipboardList,
-  MessageCircle,
-  Wrench,
+  Ear,
   FileQuestion,
+  Globe,
+  Lock,
+  MessageCircle,
+  Mic,
+  Monitor,
+  Package,
+  Palette,
+  Settings,
+  Volume2,
+  Wrench,
+  Users,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { getNestedValue, setNestedValue } from "@/lib/nested";
 import { useToast } from "@/hooks/useToast";
 import { Toast } from "@/components/Toast";
 import { AutoField } from "@/components/AutoField";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { useI18n } from "@/i18n";
 
-/* ------------------------------------------------------------------ */
-/*  Helpers                                                            */
-/* ------------------------------------------------------------------ */
-
-const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+const CATEGORY_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   general: Settings,
   agent: Bot,
   terminal: Monitor,
@@ -66,118 +74,151 @@ function CategoryIcon({ category, className }: { category: string; className?: s
   return <Icon className={className ?? "h-4 w-4"} />;
 }
 
-/* ------------------------------------------------------------------ */
-/*  Component                                                          */
-/* ------------------------------------------------------------------ */
+function groupFieldsBySection(fields: [string, Record<string, unknown>][], activeCategory: string) {
+  const sectionMap = new Map<string, [string, Record<string, unknown>][]>();
+
+  for (const field of fields) {
+    const [key] = field;
+    const section = key.includes(".") ? key.split(".")[0] : activeCategory || "general";
+    if (!sectionMap.has(section)) {
+      sectionMap.set(section, []);
+    }
+    sectionMap.get(section)?.push(field);
+  }
+
+  return Array.from(sectionMap.entries()).map(([section, sectionFields]) => ({
+    section,
+    fields: sectionFields,
+  }));
+}
 
 export default function ConfigPage() {
   const [config, setConfig] = useState<Record<string, unknown> | null>(null);
   const [schema, setSchema] = useState<Record<string, Record<string, unknown>> | null>(null);
-  const [categoryOrder, setCategoryOrder] = useState<string[]>([]);
   const [defaults, setDefaults] = useState<Record<string, unknown> | null>(null);
-  const [saving, setSaving] = useState(false);
+  const [categoryOrder, setCategoryOrder] = useState<string[]>([]);
+  const [activeCategory, setActiveCategory] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [yamlMode, setYamlMode] = useState(false);
+  const [mode, setMode] = useState<"form" | "yaml">("form");
   const [yamlText, setYamlText] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const [yamlLoading, setYamlLoading] = useState(false);
   const [yamlSaving, setYamlSaving] = useState(false);
-  const [activeCategory, setActiveCategory] = useState<string>("");
-  const { toast, showToast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { toast, showToast } = useToast();
   const { t } = useI18n();
 
-  function prettyCategoryName(cat: string): string {
-    const key = cat as keyof typeof t.config.categories;
-    if (t.config.categories[key]) return t.config.categories[key];
-    return cat.charAt(0).toUpperCase() + cat.slice(1);
-  }
+  const prettyCategoryName = useCallback(
+    (category: string) => {
+      const key = category as keyof typeof t.config.categories;
+      if (t.config.categories[key]) return t.config.categories[key];
+      return category.charAt(0).toUpperCase() + category.slice(1);
+    },
+    [t.config.categories],
+  );
 
-  useEffect(() => {
-    api.getConfig().then(setConfig).catch(() => {});
-    api
-      .getSchema()
-      .then((resp) => {
-        setSchema(resp.fields as Record<string, Record<string, unknown>>);
-        setCategoryOrder(resp.category_order ?? []);
-      })
-      .catch(() => {});
-    api.getDefaults().then(setDefaults).catch(() => {});
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [nextConfig, schemaResp, nextDefaults] = await Promise.all([
+        api.getConfig(),
+        api.getSchema(),
+        api.getDefaults(),
+      ]);
+      setConfig(nextConfig);
+      setSchema(schemaResp.fields as Record<string, Record<string, unknown>>);
+      setCategoryOrder(schemaResp.category_order ?? []);
+      setDefaults(nextDefaults);
+    } catch (err) {
+      setError(String(err));
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  // Set active category when categories load
   useEffect(() => {
-    if (categoryOrder.length > 0 && !activeCategory) {
-      setActiveCategory(categoryOrder[0]);
-    }
-  }, [categoryOrder, activeCategory]);
+    void loadData();
+  }, [loadData]);
 
-  // Load YAML when switching to YAML mode
   useEffect(() => {
-    if (yamlMode) {
-      setYamlLoading(true);
-      api
-        .getConfigRaw()
-        .then((resp) => setYamlText(resp.yaml))
-        .catch(() => showToast(t.config.failedToLoadRaw, "error"))
-        .finally(() => setYamlLoading(false));
-    }
-  }, [yamlMode]);
+    if (mode !== "yaml") return;
 
-  /* ---- Categories ---- */
+    setYamlLoading(true);
+    api
+      .getConfigRaw()
+      .then((resp) => setYamlText(resp.yaml))
+      .catch(() => showToast(t.config.failedToLoadRaw, "error"))
+      .finally(() => setYamlLoading(false));
+  }, [mode, showToast, t.config.failedToLoadRaw]);
+
   const categories = useMemo(() => {
     if (!schema) return [];
-    const allCats = [...new Set(Object.values(schema).map((s) => String(s.category ?? "general")))];
-    const ordered = categoryOrder.filter((c) => allCats.includes(c));
-    const extra = allCats.filter((c) => !categoryOrder.includes(c)).sort();
+    const allCategories = [...new Set(Object.values(schema).map((item) => String(item.category ?? "general")))];
+    const ordered = categoryOrder.filter((item) => allCategories.includes(item));
+    const extra = allCategories.filter((item) => !categoryOrder.includes(item)).sort();
     return [...ordered, ...extra];
   }, [schema, categoryOrder]);
 
-  /* ---- Category field counts ---- */
+  useEffect(() => {
+    if (!activeCategory && categories.length > 0) {
+      setActiveCategory(categories[0]);
+    }
+  }, [activeCategory, categories]);
+
   const categoryCounts = useMemo(() => {
-    if (!schema) return {};
+    if (!schema) return {} as Record<string, number>;
     const counts: Record<string, number> = {};
-    for (const s of Object.values(schema)) {
-      const cat = String(s.category ?? "general");
-      counts[cat] = (counts[cat] || 0) + 1;
+    for (const item of Object.values(schema)) {
+      const category = String(item.category ?? "general");
+      counts[category] = (counts[category] || 0) + 1;
     }
     return counts;
   }, [schema]);
 
-  /* ---- Search ---- */
+  const totalFields = useMemo(
+    () => Object.values(categoryCounts).reduce((sum, count) => sum + count, 0),
+    [categoryCounts],
+  );
+
   const isSearching = searchQuery.trim().length > 0;
-  const lowerSearch = searchQuery.toLowerCase();
+  const loweredSearch = searchQuery.toLowerCase();
 
   const searchMatchedFields = useMemo(() => {
-    if (!isSearching || !schema) return [];
-    return Object.entries(schema).filter(([key, s]) => {
+    if (!schema || !isSearching) return [] as [string, Record<string, unknown>][];
+
+    return Object.entries(schema).filter(([key, item]) => {
       const label = key.split(".").pop() ?? key;
-      const humanLabel = label.replace(/_/g, " ");
+      const normalizedLabel = label.replace(/_/g, " ");
       return (
-        key.toLowerCase().includes(lowerSearch) ||
-        humanLabel.toLowerCase().includes(lowerSearch) ||
-        String(s.category ?? "").toLowerCase().includes(lowerSearch) ||
-        String(s.description ?? "").toLowerCase().includes(lowerSearch)
+        key.toLowerCase().includes(loweredSearch) ||
+        normalizedLabel.toLowerCase().includes(loweredSearch) ||
+        String(item.category ?? "").toLowerCase().includes(loweredSearch) ||
+        String(item.description ?? "").toLowerCase().includes(loweredSearch)
       );
     });
-  }, [isSearching, lowerSearch, schema]);
+  }, [schema, isSearching, loweredSearch]);
 
-  /* ---- Active tab fields ---- */
   const activeFields = useMemo(() => {
-    if (!schema || isSearching) return [];
-    return Object.entries(schema).filter(
-      ([, s]) => String(s.category ?? "general") === activeCategory
-    );
+    if (!schema || !activeCategory || isSearching) return [] as [string, Record<string, unknown>][];
+    return Object.entries(schema).filter(([, item]) => String(item.category ?? "general") === activeCategory);
   }, [schema, activeCategory, isSearching]);
 
-  /* ---- Handlers ---- */
+  const activeSections = useMemo(
+    () => groupFieldsBySection(activeFields, activeCategory),
+    [activeFields, activeCategory],
+  );
+
   const handleSave = async () => {
     if (!config) return;
     setSaving(true);
     try {
       await api.saveConfig(config);
       showToast(t.config.configSaved, "success");
-    } catch (e) {
-      showToast(`${t.config.failedToSave}: ${e}`, "error");
+    } catch (err) {
+      showToast(`${t.config.failedToSave}: ${err}`, "error");
     } finally {
       setSaving(false);
     }
@@ -189,31 +230,34 @@ export default function ConfigPage() {
       await api.saveConfigRaw(yamlText);
       showToast(t.config.yamlConfigSaved, "success");
       api.getConfig().then(setConfig).catch(() => {});
-    } catch (e) {
-      showToast(`${t.config.failedToSaveYaml}: ${e}`, "error");
+    } catch (err) {
+      showToast(`${t.config.failedToSaveYaml}: ${err}`, "error");
     } finally {
       setYamlSaving(false);
     }
   };
 
   const handleReset = () => {
-    if (defaults) setConfig(structuredClone(defaults));
+    if (!defaults) return;
+    setConfig(structuredClone(defaults));
+    showToast(t.config.resetDefaults, "success");
   };
 
   const handleExport = () => {
     if (!config) return;
     const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "hermes-config.json";
-    a.click();
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "hermes-config.json";
+    anchor.click();
     URL.revokeObjectURL(url);
   };
 
-  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleImport = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
     if (!file) return;
+
     const reader = new FileReader();
     reader.onload = () => {
       try {
@@ -227,250 +271,274 @@ export default function ConfigPage() {
     reader.readAsText(file);
   };
 
-  /* ---- Loading ---- */
-  if (!config || !schema) {
+  const renderFieldCard = ([key, item]: [string, Record<string, unknown>], showCategory = false) => {
+    const category = String(item.category ?? "general");
+    const section = key.includes(".") ? key.split(".")[0] : null;
+
     return (
-      <div className="flex items-center justify-center py-24">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-      </div>
-    );
-  }
-
-  /* ---- Render field list (shared between search & normal) ---- */
-  const renderFields = (fields: [string, Record<string, unknown>][], showCategory = false) => {
-    let lastSection = "";
-    let lastCat = "";
-    return fields.map(([key, s]) => {
-      const parts = key.split(".");
-      const section = parts.length > 1 ? parts[0] : "";
-      const cat = String(s.category ?? "general");
-      const showCatBadge = showCategory && cat !== lastCat;
-      const showSection = !showCategory && section && section !== lastSection && section !== activeCategory;
-      lastSection = section;
-      lastCat = cat;
-
-      return (
-        <div key={key}>
-          {showCatBadge && (
-            <div className="flex items-center gap-2 pt-4 pb-2 first:pt-0">
-              <CategoryIcon category={cat} className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                {prettyCategoryName(cat)}
-              </span>
-              <div className="flex-1 border-t border-border" />
-            </div>
-          )}
-          {showSection && (
-            <div className="flex items-center gap-2 pt-4 pb-2 first:pt-0">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                {section.replace(/_/g, " ")}
-              </span>
-              <div className="flex-1 border-t border-border" />
-            </div>
-          )}
-          <div className="py-1">
-            <AutoField
-              schemaKey={key}
-              schema={s}
-              value={getNestedValue(config, key)}
-              onChange={(v) => setConfig(setNestedValue(config, key, v))}
-            />
+      <Card
+        key={key}
+        size="small"
+        title={
+          <div className="flex flex-wrap items-center gap-2">
+            <Typography.Text strong>
+              {(key.split(".").pop() ?? key).replace(/_/g, " ")}
+            </Typography.Text>
+            {showCategory && <Tag>{prettyCategoryName(category)}</Tag>}
+            {section && <Tag color="blue">{section}</Tag>}
           </div>
-        </div>
-      );
-    });
+        }
+      >
+        <AutoField
+          schemaKey={key}
+          schema={item}
+          value={config ? getNestedValue(config, key) : undefined}
+          onChange={(value) => setConfig((prev) => (prev ? setNestedValue(prev, key, value) : prev))}
+        />
+      </Card>
+    );
   };
 
-  return (
-    <div className="flex flex-col gap-4">
-      <Toast toast={toast} />
-
-      {/* ═══════════════ Header Bar ═══════════════ */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <Settings2 className="h-4 w-4 text-muted-foreground" />
-          <code className="text-xs text-muted-foreground bg-muted/50 px-2 py-0.5">
-            {t.config.configPath}
-          </code>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Button variant="ghost" size="sm" onClick={handleExport} title={t.config.exportConfig} aria-label={t.config.exportConfig}>
-            <Download className="h-3.5 w-3.5" />
-          </Button>
-          <Button variant="ghost" size="sm" onClick={() => fileInputRef.current?.click()} title={t.config.importConfig} aria-label={t.config.importConfig}>
-            <Upload className="h-3.5 w-3.5" />
-          </Button>
-          <input ref={fileInputRef} type="file" accept=".json" className="hidden" onChange={handleImport} />
-          <Button variant="ghost" size="sm" onClick={handleReset} title={t.config.resetDefaults} aria-label={t.config.resetDefaults}>
-            <RotateCcw className="h-3.5 w-3.5" />
-          </Button>
-
-          <div className="w-px h-5 bg-border mx-1" />
-
-          <Button
-            variant={yamlMode ? "default" : "outline"}
-            size="sm"
-            onClick={() => setYamlMode(!yamlMode)}
-            className="gap-1.5"
-          >
-            {yamlMode ? (
-              <>
-                <FormInput className="h-3.5 w-3.5" />
-                {t.common.form}
-              </>
-            ) : (
-              <>
-                <Code className="h-3.5 w-3.5" />
-                YAML
-              </>
-            )}
-          </Button>
-
-          {yamlMode ? (
-            <Button size="sm" onClick={handleYamlSave} disabled={yamlSaving} className="gap-1.5">
-              <Save className="h-3.5 w-3.5" />
-              {yamlSaving ? t.common.saving : t.common.save}
-            </Button>
-          ) : (
-            <Button size="sm" onClick={handleSave} disabled={saving} className="gap-1.5">
-              <Save className="h-3.5 w-3.5" />
-              {saving ? t.common.saving : t.common.save}
-            </Button>
-          )}
-        </div>
-      </div>
-
-      {/* ═══════════════ YAML Mode ═══════════════ */}
-      {yamlMode ? (
-        <Card>
-          <CardHeader className="py-3 px-4">
-            <CardTitle className="text-sm flex items-center gap-2">
-              <FileText className="h-4 w-4" />
-              {t.config.rawYaml}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            {yamlLoading ? (
-              <div className="flex items-center justify-center py-12">
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+  const formContent = (
+    <Row gutter={[16, 16]} align="stretch">
+      <Col xs={24} xl={7}>
+        <Space direction="vertical" size={16} className="w-full">
+          <Card>
+            <Input
+              allowClear
+              size="large"
+              value={searchQuery}
+              prefix={<SearchOutlined />}
+              placeholder={t.common.search}
+              onChange={(event) => setSearchQuery(event.target.value)}
+            />
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <Typography.Text type="secondary">{t.config.searchResults}</Typography.Text>
+                <div className="mt-1 text-2xl font-semibold">
+                  {isSearching ? searchMatchedFields.length : categories.length}
+                </div>
               </div>
-            ) : (
-              <textarea
-                className="flex min-h-[600px] w-full bg-transparent px-4 py-3 text-sm font-mono leading-relaxed placeholder:text-muted-foreground focus-visible:outline-none border-t border-border"
-                value={yamlText}
-                onChange={(e) => setYamlText(e.target.value)}
-                spellCheck={false}
-              />
-            )}
-          </CardContent>
-        </Card>
-      ) : (
-        /* ═══════════════ Form Mode ═══════════════ */
-        <div className="flex flex-col sm:flex-row gap-4" style={{ minHeight: "calc(100vh - 180px)" }}>
-          {/* ---- Sidebar — horizontal scroll on mobile, fixed column on sm+ ---- */}
-          <div className="sm:w-52 sm:shrink-0">
-            <div className="sm:sticky sm:top-[72px] flex flex-col gap-1">
-              {/* Search */}
-              <div className="relative mb-2 hidden sm:block">
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-                <Input
-                  className="pl-8 h-8 text-xs"
-                  placeholder={t.common.search}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                    onClick={() => setSearchQuery("")}
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                )}
-              </div>
-
-              {/* Category nav — horizontal scroll on mobile */}
-              <div className="flex sm:flex-col gap-1 overflow-x-auto sm:overflow-x-visible scrollbar-none pb-1 sm:pb-0">
-                {categories.map((cat) => {
-                const isActive = !isSearching && activeCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => {
-                      setSearchQuery("");
-                      setActiveCategory(cat);
-                    }}
-                    className={`group flex items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-primary/10 text-primary font-medium"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                    }`}
-                  >
-                    <CategoryIcon category={cat} className="h-3.5 w-3.5 shrink-0" />
-                    <span className="flex-1 truncate">{prettyCategoryName(cat)}</span>
-                    <span className={`text-[10px] tabular-nums ${isActive ? "text-primary/60" : "text-muted-foreground/50"}`}>
-                      {categoryCounts[cat] || 0}
-                    </span>
-                    {isActive && (
-                      <ChevronRight className="h-3 w-3 text-primary/50 shrink-0" />
-                    )}
-                  </button>
-                );
-              })}
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <Typography.Text type="secondary">
+                  {t.config.fields.replace("{s}", totalFields === 1 ? "" : "s")}
+                </Typography.Text>
+                <div className="mt-1 text-2xl font-semibold">{totalFields}</div>
               </div>
             </div>
-          </div>
+          </Card>
 
-          {/* ---- Content ---- */}
-          <div className="flex-1 min-w-0">
-            {isSearching ? (
-              /* Search results */
-              <Card>
-                <CardHeader className="py-3 px-4">
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm flex items-center gap-2">
-                      <Search className="h-4 w-4" />
-                      {t.config.searchResults}
-                    </CardTitle>
-                    <Badge variant="secondary" className="text-[10px]">
-                      {searchMatchedFields.length} {t.config.fields.replace("{s}", searchMatchedFields.length !== 1 ? "s" : "")}
-                    </Badge>
+          <Card title="Categories">
+            <List
+              dataSource={categories}
+              renderItem={(category: string) => {
+                const isActive = !isSearching && activeCategory === category;
+                return (
+                  <List.Item
+                    className={`cursor-pointer rounded-lg px-3 transition-colors ${isActive ? "bg-blue-50" : "hover:bg-slate-50"}`}
+                    onClick={() => {
+                      setSearchQuery("");
+                      setActiveCategory(category);
+                    }}
+                  >
+                    <div className="flex w-full items-center justify-between gap-3">
+                      <span className="flex min-w-0 items-center gap-2">
+                        <CategoryIcon category={category} className="h-4 w-4" />
+                        <span className="truncate">{prettyCategoryName(category)}</span>
+                      </span>
+                      <Tag>{categoryCounts[category] || 0}</Tag>
+                    </div>
+                  </List.Item>
+                );
+              }}
+            />
+          </Card>
+        </Space>
+      </Col>
+
+      <Col xs={24} xl={17}>
+        {isSearching ? (
+          <Card
+            title={
+              <Space>
+                <SearchOutlined />
+                {t.config.searchResults}
+              </Space>
+            }
+            extra={
+              <Tag>
+                {searchMatchedFields.length} {t.config.fields.replace("{s}", searchMatchedFields.length === 1 ? "" : "s")}
+              </Tag>
+            }
+          >
+            {searchMatchedFields.length === 0 ? (
+              <Empty
+                image={Empty.PRESENTED_IMAGE_SIMPLE}
+                description={t.config.noFieldsMatch.replace("{query}", searchQuery)}
+              />
+            ) : (
+              <div className="grid gap-4">
+                {searchMatchedFields.map((field) => renderFieldCard(field, true))}
+              </div>
+            )}
+          </Card>
+        ) : (
+          <Space direction="vertical" size={16} className="w-full">
+            <Card>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <Space size={12}>
+                  <CategoryIcon category={activeCategory} className="h-5 w-5" />
+                  <div>
+                    <Typography.Title level={5} className="!mb-0">
+                      {prettyCategoryName(activeCategory)}
+                    </Typography.Title>
+                    <Typography.Text type="secondary">
+                      {activeFields.length} {t.config.fields.replace("{s}", activeFields.length === 1 ? "" : "s")}
+                    </Typography.Text>
                   </div>
-                </CardHeader>
-                <CardContent className="grid gap-2 px-4 pb-4">
-                  {searchMatchedFields.length === 0 ? (
-                    <p className="text-sm text-muted-foreground text-center py-8">
-                      {t.config.noFieldsMatch.replace("{query}", searchQuery)}
-                    </p>
-                  ) : (
-                    renderFields(searchMatchedFields, true)
-                  )}
-                </CardContent>
+                </Space>
+                <Tag color="blue">{activeCategory || t.common.general}</Tag>
+              </div>
+            </Card>
+
+            {activeSections.length === 0 ? (
+              <Card>
+                <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t.common.noResults} />
               </Card>
             ) : (
-              /* Active category */
-              <Card>
-                <CardHeader className="py-3 px-4">
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm flex items-center gap-2">
-                      <CategoryIcon category={activeCategory} className="h-4 w-4" />
-                      {prettyCategoryName(activeCategory)}
-                    </CardTitle>
-                    <Badge variant="secondary" className="text-[10px]">
-                      {activeFields.length} {t.config.fields.replace("{s}", activeFields.length !== 1 ? "s" : "")}
-                    </Badge>
+              activeSections.map(({ section, fields }) => (
+                <Card
+                  key={section}
+                  title={section.replace(/_/g, " ")}
+                  extra={<Tag>{fields.length}</Tag>}
+                >
+                  <div className="grid gap-4">
+                    {fields.map((field) => renderFieldCard(field))}
                   </div>
-                </CardHeader>
-                <CardContent className="grid gap-2 px-4 pb-4">
-                  {renderFields(activeFields)}
-                </CardContent>
-              </Card>
+                </Card>
+              ))
             )}
-          </div>
+          </Space>
+        )}
+      </Col>
+    </Row>
+  );
+
+  const yamlContent = (
+    <Card
+      title={
+        <Space>
+          <FileTextOutlined />
+          {t.config.rawYaml}
+        </Space>
+      }
+    >
+      {yamlLoading ? (
+        <div className="flex items-center justify-center py-20">
+          <Spin size="large" />
         </div>
+      ) : (
+        <Input.TextArea
+          value={yamlText}
+          onChange={(event: ChangeEvent<HTMLTextAreaElement>) => setYamlText(event.target.value)}
+          autoSize={{ minRows: 24 }}
+          spellCheck={false}
+          className="font-mono"
+        />
       )}
-    </div>
+    </Card>
+  );
+
+  const tabItems: TabsProps["items"] = [
+    {
+      key: "form",
+      label: (
+        <Space size={8}>
+          <FormOutlined />
+          {t.common.form}
+        </Space>
+      ),
+      children: formContent,
+    },
+    {
+      key: "yaml",
+      label: (
+        <Space size={8}>
+          <CodeOutlined />
+          YAML
+        </Space>
+      ),
+      children: yamlContent,
+    },
+  ];
+
+  return (
+    <Space direction="vertical" size={16} className="w-full">
+      <Toast toast={toast} />
+
+      <Card>
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <div>
+            <Typography.Title level={4} className="!mb-1">
+              {t.app.nav.config}
+            </Typography.Title>
+            <Typography.Text type="secondary">{t.config.configPath}</Typography.Text>
+          </div>
+
+          <Space wrap>
+            <Tooltip title={t.config.exportConfig}>
+              <Button icon={<DownloadOutlined />} onClick={handleExport} disabled={loading || !config} />
+            </Tooltip>
+            <Tooltip title={t.config.importConfig}>
+              <Button icon={<ImportOutlined />} onClick={() => fileInputRef.current?.click()} disabled={loading} />
+            </Tooltip>
+            <Tooltip title={t.config.resetDefaults}>
+              <Button icon={<ReloadOutlined />} onClick={handleReset} disabled={loading || !defaults} />
+            </Tooltip>
+            <Button
+              type="primary"
+              icon={<SaveOutlined />}
+              loading={mode === "yaml" ? yamlSaving : saving}
+              disabled={loading || (mode === "yaml" && yamlLoading)}
+              onClick={() => {
+                if (mode === "yaml") {
+                  void handleYamlSave();
+                } else {
+                  void handleSave();
+                }
+              }}
+            >
+              {t.common.save}
+            </Button>
+          </Space>
+        </div>
+        <input ref={fileInputRef} type="file" accept=".json" className="hidden" onChange={handleImport} />
+      </Card>
+
+      {error && (
+        <Alert
+          type="error"
+          showIcon
+          message={error}
+          action={
+            <Button size="small" onClick={() => void loadData()}>
+              {t.common.retry}
+            </Button>
+          }
+        />
+      )}
+
+      {loading && !config && !schema ? (
+        <div className="flex items-center justify-center py-24">
+          <Spin size="large" />
+        </div>
+      ) : config && schema ? (
+        <Tabs
+          activeKey={mode}
+          onChange={(nextMode) => setMode(nextMode as "form" | "yaml")}
+          items={tabItems}
+        />
+      ) : null}
+    </Space>
   );
 }

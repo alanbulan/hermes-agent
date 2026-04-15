@@ -1,33 +1,43 @@
-import { useEffect, useState, useMemo } from "react";
 import {
-  Package,
-  Search,
-  Wrench,
-  ChevronRight,
-  X,
-  Cpu,
-  Globe,
-  Shield,
-  Eye,
-  Paintbrush,
-  Brain,
+  AppstoreOutlined,
+  ReloadOutlined,
+  SearchOutlined,
+  ToolOutlined,
+} from "@ant-design/icons";
+import {
+  Alert,
+  Button,
+  Card,
+  Col,
+  Empty,
+  Input,
+  Row,
+  Segmented,
+  Space,
+  Spin,
+  Statistic,
+  Switch,
+  Table,
+  Tag,
+  Typography,
+  message,
+} from "antd";
+import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type ComponentType } from "react";
+import type { TableProps } from "antd";
+import {
   Blocks,
+  Brain,
   Code,
+  Cpu,
+  Eye,
+  Globe,
+  Paintbrush,
+  Shield,
+  Wrench,
   Zap,
 } from "lucide-react";
-import { api } from "@/lib/api";
-import type { SkillInfo, ToolsetInfo } from "@/lib/api";
-import { useToast } from "@/hooks/useToast";
-import { Toast } from "@/components/Toast";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
+import { api, type SkillInfo, type ToolsetInfo } from "@/lib/api";
 import { useI18n } from "@/i18n";
-
-/* ------------------------------------------------------------------ */
-/*  Types & helpers                                                    */
-/* ------------------------------------------------------------------ */
 
 const CATEGORY_LABELS: Record<string, string> = {
   mlops: "MLOps",
@@ -46,16 +56,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   ui: "UI",
 };
 
-function prettyCategory(raw: string | null | undefined, generalLabel: string): string {
-  if (!raw) return generalLabel;
-  if (CATEGORY_LABELS[raw]) return CATEGORY_LABELS[raw];
-  return raw
-    .split(/[-_/]/)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-}
-
-const TOOLSET_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+const TOOLSET_ICONS: Record<string, ComponentType<{ className?: string }>> = {
   computer: Cpu,
   web: Globe,
   security: Shield,
@@ -67,7 +68,16 @@ const TOOLSET_ICONS: Record<string, React.ComponentType<{ className?: string }>>
   automation: Zap,
 };
 
-function toolsetIcon(name: string): React.ComponentType<{ className?: string }> {
+function prettyCategory(raw: string | null | undefined, generalLabel: string): string {
+  if (!raw) return generalLabel;
+  if (CATEGORY_LABELS[raw]) return CATEGORY_LABELS[raw];
+  return raw
+    .split(/[-_/]/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+function toolsetIcon(name: string): ComponentType<{ className?: string }> {
   const lower = name.toLowerCase();
   for (const [key, icon] of Object.entries(TOOLSET_ICONS)) {
     if (lower.includes(key)) return icon;
@@ -75,47 +85,66 @@ function toolsetIcon(name: string): React.ComponentType<{ className?: string }> 
   return Wrench;
 }
 
-/* ------------------------------------------------------------------ */
-/*  Component                                                          */
-/* ------------------------------------------------------------------ */
+function normalizedToolsetLabel(toolset: ToolsetInfo): string {
+  return toolset.label.replace(/^[\p{Emoji}\s]+/u, "").trim() || toolset.name;
+}
 
 export default function SkillsPage() {
+  const { t } = useI18n();
   const [skills, setSkills] = useState<SkillInfo[]>([]);
   const [toolsets, setToolsets] = useState<ToolsetInfo[]>([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [view, setView] = useState<"skills" | "toolsets">("skills");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [togglingSkills, setTogglingSkills] = useState<Set<string>>(new Set());
-  const { toast, showToast } = useToast();
-  const { t } = useI18n();
+
+  const loadData = useCallback(
+    async (background = false) => {
+      if (background) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
+      }
+
+      setError(null);
+
+      try {
+        const [nextSkills, nextToolsets] = await Promise.all([api.getSkills(), api.getToolsets()]);
+        setSkills(nextSkills);
+        setToolsets(nextToolsets);
+      } catch (err) {
+        const nextError = String(err);
+        setError(nextError);
+        if (background) {
+          message.error(nextError);
+        }
+      } finally {
+        setLoading(false);
+        setRefreshing(false);
+      }
+    },
+    [message],
+  );
 
   useEffect(() => {
-    Promise.all([api.getSkills(), api.getToolsets()])
-      .then(([s, tsets]) => {
-        setSkills(s);
-        setToolsets(tsets);
-      })
-      .catch(() => showToast(t.common.loading, "error"))
-      .finally(() => setLoading(false));
-  }, []);
+    void loadData();
+  }, [loadData]);
 
-  /* ---- Toggle skill ---- */
   const handleToggleSkill = async (skill: SkillInfo) => {
     setTogglingSkills((prev) => new Set(prev).add(skill.name));
     try {
       await api.toggleSkill(skill.name, !skill.enabled);
       setSkills((prev) =>
-        prev.map((s) =>
-          s.name === skill.name ? { ...s, enabled: !s.enabled } : s
-        )
+        prev.map((item) =>
+          item.name === skill.name ? { ...item, enabled: !item.enabled } : item,
+        ),
       );
-      showToast(
-        `${skill.name} ${skill.enabled ? t.common.disabled : t.common.enabled}`,
-        "success"
-      );
+      message.success(`${skill.name} ${skill.enabled ? t.common.disabled : t.common.enabled}`);
     } catch {
-      showToast(`${t.common.failedToToggle} ${skill.name}`, "error");
+      message.error(`${t.common.failedToToggle} ${skill.name}`);
     } finally {
       setTogglingSkills((prev) => {
         const next = new Set(prev);
@@ -125,341 +154,345 @@ export default function SkillsPage() {
     }
   };
 
-  /* ---- Derived data ---- */
-  const lowerSearch = search.toLowerCase();
-  const isSearching = search.trim().length > 0;
-
-  const searchMatchedSkills = useMemo(() => {
-    if (!isSearching) return [];
-    return skills.filter(
-      (s) =>
-        s.name.toLowerCase().includes(lowerSearch) ||
-        s.description.toLowerCase().includes(lowerSearch) ||
-        (s.category ?? "").toLowerCase().includes(lowerSearch)
-    );
-  }, [skills, isSearching, lowerSearch]);
-
-  const activeSkills = useMemo(() => {
-    if (isSearching) return [];
-    if (!activeCategory) return [...skills].sort((a, b) => a.name.localeCompare(b.name));
-    return skills
-      .filter((s) =>
-        activeCategory === "__none__" ? !s.category : s.category === activeCategory
-      )
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [skills, activeCategory, isSearching]);
+  const lowerSearch = search.trim().toLowerCase();
+  const isSearching = lowerSearch.length > 0;
+  const enabledCount = skills.filter((skill) => skill.enabled).length;
+  const enabledToolsets = toolsets.filter((toolset) => toolset.enabled).length;
+  const configuredToolsets = toolsets.filter((toolset) => toolset.enabled && toolset.configured).length;
 
   const allCategories = useMemo(() => {
-    const cats = new Map<string, number>();
-    for (const s of skills) {
-      const key = s.category || "__none__";
-      cats.set(key, (cats.get(key) || 0) + 1);
+    const counts = new Map<string, number>();
+    for (const skill of skills) {
+      const key = skill.category || "__none__";
+      counts.set(key, (counts.get(key) || 0) + 1);
     }
-    return [...cats.entries()]
+
+    return [...counts.entries()]
       .sort((a, b) => {
         if (a[0] === "__none__") return -1;
         if (b[0] === "__none__") return 1;
         return a[0].localeCompare(b[0]);
       })
-      .map(([key, count]) => ({ key, name: prettyCategory(key === "__none__" ? null : key, t.common.general), count }));
-  }, [skills, t]);
+      .map(([key, count]) => ({
+        key,
+        count,
+        name: prettyCategory(key === "__none__" ? null : key, t.common.general),
+      }));
+  }, [skills, t.common.general]);
 
-  const enabledCount = skills.filter((s) => s.enabled).length;
-
-  const filteredToolsets = useMemo(() => {
-    return toolsets.filter(
-      (ts) =>
-        !search ||
-        ts.name.toLowerCase().includes(lowerSearch) ||
-        ts.label.toLowerCase().includes(lowerSearch) ||
-        ts.description.toLowerCase().includes(lowerSearch)
+  const displayedSkills = useMemo(() => {
+    const byName = [...skills].sort((a, b) => a.name.localeCompare(b.name));
+    if (isSearching) {
+      return byName.filter(
+        (skill) =>
+          skill.name.toLowerCase().includes(lowerSearch) ||
+          skill.description.toLowerCase().includes(lowerSearch) ||
+          (skill.category ?? "").toLowerCase().includes(lowerSearch),
+      );
+    }
+    if (!activeCategory) {
+      return byName;
+    }
+    return byName.filter((skill) =>
+      activeCategory === "__none__" ? !skill.category : skill.category === activeCategory,
     );
-  }, [toolsets, search, lowerSearch]);
+  }, [skills, isSearching, lowerSearch, activeCategory]);
 
-  /* ---- Loading ---- */
+  const displayedToolsets = useMemo(
+    () =>
+      toolsets.filter(
+        (toolset) =>
+          !isSearching ||
+          toolset.name.toLowerCase().includes(lowerSearch) ||
+          toolset.label.toLowerCase().includes(lowerSearch) ||
+          toolset.description.toLowerCase().includes(lowerSearch),
+      ),
+    [toolsets, isSearching, lowerSearch],
+  );
+
+  const selectedCategoryLabel = activeCategory
+    ? prettyCategory(activeCategory === "__none__" ? null : activeCategory, t.common.general)
+    : t.skills.all;
+
+  const skillColumns: TableProps<SkillInfo>["columns"] = [
+    {
+      title: t.skills.title,
+      dataIndex: "name",
+      key: "name",
+      render: (value: string, skill: SkillInfo) => (
+        <div className="min-w-[220px]">
+          <div className="mb-1 flex flex-wrap items-center gap-2">
+            <Typography.Text code>{value}</Typography.Text>
+            <Tag color={skill.enabled ? "green" : "default"}>
+              {skill.enabled ? t.common.enabled : t.common.disabled}
+            </Tag>
+          </div>
+          <Typography.Text type="secondary" className="text-xs">
+            {prettyCategory(skill.category, t.common.general)}
+          </Typography.Text>
+        </div>
+      ),
+    },
+    {
+      title: t.skills.categories,
+      key: "category",
+      width: 220,
+      render: (_: unknown, skill: SkillInfo) => <Tag>{prettyCategory(skill.category, t.common.general)}</Tag>,
+    },
+    {
+      title: t.sessions.details,
+      dataIndex: "description",
+      key: "description",
+      render: (value: string) => (
+        <Typography.Paragraph className="!mb-0 text-sm" ellipsis={{ rows: 2 }}>
+          {value || t.skills.noDescription}
+        </Typography.Paragraph>
+      ),
+    },
+    {
+      title: t.common.actions,
+      key: "actions",
+      width: 140,
+      align: "right",
+      render: (_: unknown, skill: SkillInfo) => (
+        <Switch
+          checked={skill.enabled}
+          loading={togglingSkills.has(skill.name)}
+          onChange={() => void handleToggleSkill(skill)}
+        />
+      ),
+    },
+  ];
+
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        <Spin size="large" />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <Toast toast={toast} />
+    <Space direction="vertical" size={16} className="w-full">
+      <Card>
+        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+          <div>
+            <Typography.Title level={4} className="!mb-1">
+              {t.app.nav.skills}
+            </Typography.Title>
+            <Typography.Text type="secondary">{t.skills.description}</Typography.Text>
+          </div>
 
-      {/* ═══════════════ Header ═══════════════ */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Package className="h-5 w-5 text-muted-foreground" />
-          <h1 className="text-base font-semibold">{t.skills.title}</h1>
-          <span className="text-xs text-muted-foreground">
-            {t.skills.enabledOf.replace("{enabled}", String(enabledCount)).replace("{total}", String(skills.length))}
-          </span>
+          <Space wrap>
+            <Input
+              allowClear
+              size="large"
+              value={search}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value)}
+              prefix={<SearchOutlined />}
+              placeholder={t.skills.searchPlaceholder}
+              className="w-full xl:w-[320px]"
+            />
+            <Segmented
+              value={view}
+              onChange={(value: string | number) => {
+                const nextView = value as "skills" | "toolsets";
+                setView(nextView);
+                setSearch("");
+                if (nextView === "skills") {
+                  setActiveCategory(null);
+                }
+              }}
+              options={[
+                {
+                  label: `${t.skills.title} (${skills.length})`,
+                  value: "skills",
+                },
+                {
+                  label: `${t.skills.toolsets} (${toolsets.length})`,
+                  value: "toolsets",
+                },
+              ]}
+            />
+            <Button icon={<ReloadOutlined />} loading={refreshing} onClick={() => void loadData(true)}>
+              {t.common.refresh}
+            </Button>
+          </Space>
         </div>
-      </div>
 
-      {/* ═══════════════ Sidebar + Content ═══════════════ */}
-      <div className="flex flex-col sm:flex-row gap-4" style={{ minHeight: "calc(100vh - 180px)" }}>
-        {/* ---- Sidebar ---- */}
-        <div className="sm:w-52 sm:shrink-0">
-          <div className="sm:sticky sm:top-[72px] flex flex-col gap-1">
-            {/* Search */}
-            <div className="relative mb-2 hidden sm:block">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-              <Input
-                className="pl-8 h-8 text-xs"
-                placeholder={t.common.search}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              {search && (
-                <button
-                  type="button"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  onClick={() => setSearch("")}
+        <Row gutter={[16, 16]} className="mt-4">
+          <Col xs={24} md={12} xl={6}>
+            <Card size="small">
+              <Statistic title={t.skills.title} value={skills.length} prefix={<AppstoreOutlined />} />
+            </Card>
+          </Col>
+          <Col xs={24} md={12} xl={6}>
+            <Card size="small">
+              <Statistic title={t.common.enabled} value={enabledCount} />
+            </Card>
+          </Col>
+          <Col xs={24} md={12} xl={6}>
+            <Card size="small">
+              <Statistic title={t.skills.categories} value={allCategories.length} />
+            </Card>
+          </Col>
+          <Col xs={24} md={12} xl={6}>
+            <Card size="small">
+              <Statistic title={t.skills.toolsets} value={enabledToolsets} suffix={`/ ${toolsets.length}`} prefix={<ToolOutlined />} />
+            </Card>
+          </Col>
+        </Row>
+      </Card>
+
+      {error && (
+        <Alert
+          type="error"
+          showIcon
+          message={error}
+          action={
+            <Button size="small" onClick={() => void loadData()}>
+              {t.common.retry}
+            </Button>
+          }
+        />
+      )}
+
+      {view === "skills" ? (
+        <Row gutter={[16, 16]} align="stretch">
+          <Col xs={24} xl={7}>
+            <Card title={t.skills.categories} extra={<Tag>{allCategories.length}</Tag>}>
+              <Space direction="vertical" size={8} className="w-full">
+                <Button
+                  type={!activeCategory && !isSearching ? "primary" : "default"}
+                  block
+                  onClick={() => {
+                    setSearch("");
+                    setActiveCategory(null);
+                  }}
                 >
-                  <X className="h-3 w-3" />
-                </button>
-              )}
-            </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span>{t.skills.all}</span>
+                    <span>{skills.length}</span>
+                  </div>
+                </Button>
 
-            {/* Top-level nav */}
-            <div className="flex sm:flex-col gap-1 overflow-x-auto sm:overflow-x-visible scrollbar-none pb-1 sm:pb-0">
-              <button
-                type="button"
-                onClick={() => { setView("skills"); setActiveCategory(null); setSearch(""); }}
-                className={`group flex items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
-                  view === "skills" && !isSearching
-                    ? "bg-primary/10 text-primary font-medium"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                }`}
-              >
-                <Package className="h-3.5 w-3.5 shrink-0" />
-                <span className="flex-1 truncate">{t.skills.all} ({skills.length})</span>
-                {view === "skills" && !isSearching && <ChevronRight className="h-3 w-3 text-primary/50 shrink-0" />}
-              </button>
-
-              {/* Skill categories (nested under All Skills) */}
-              {view === "skills" && !isSearching && allCategories.map(({ key, name, count }) => {
-                const isActive = activeCategory === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setActiveCategory(activeCategory === key ? null : key)}
-                    className={`group flex items-center gap-2 px-2.5 py-1 pl-7 text-left text-[11px] transition-colors cursor-pointer ${
-                      isActive
-                        ? "text-primary font-medium"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                    }`}
+                {allCategories.map((category) => (
+                  <Button
+                    key={category.key}
+                    type={!isSearching && activeCategory === category.key ? "primary" : "default"}
+                    block
+                    onClick={() => {
+                      setSearch("");
+                      setActiveCategory(category.key);
+                    }}
                   >
-                    <span className="flex-1 truncate">{name}</span>
-                    <span className={`text-[10px] tabular-nums ${isActive ? "text-primary/60" : "text-muted-foreground/50"}`}>
-                      {count}
-                    </span>
-                  </button>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="truncate">{category.name}</span>
+                      <span>{category.count}</span>
+                    </div>
+                  </Button>
+                ))}
+              </Space>
+            </Card>
+          </Col>
+
+          <Col xs={24} xl={17}>
+            <Card
+              title={isSearching ? t.config.searchResults : selectedCategoryLabel}
+              extra={
+                <Space size={8}>
+                  <Tag>
+                    {t.skills.enabledOf
+                      .replace("{enabled}", String(enabledCount))
+                      .replace("{total}", String(skills.length))}
+                  </Tag>
+                  <Tag>{displayedSkills.length}</Tag>
+                </Space>
+              }
+            >
+              <Table
+                rowKey="name"
+                dataSource={displayedSkills}
+                columns={skillColumns}
+                scroll={{ x: 960 }}
+                pagination={{ pageSize: 12, showSizeChanger: false }}
+                locale={{
+                  emptyText: (
+                    <Empty
+                      image={Empty.PRESENTED_IMAGE_SIMPLE}
+                      description={skills.length === 0 ? t.skills.noSkills : t.skills.noSkillsMatch}
+                    />
+                  ),
+                }}
+              />
+            </Card>
+          </Col>
+        </Row>
+      ) : (
+        <Card
+          title={t.skills.toolsets}
+          extra={
+            <Tag>
+              {configuredToolsets} / {toolsets.length} {t.common.configured}
+            </Tag>
+          }
+        >
+          {displayedToolsets.length === 0 ? (
+            <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t.skills.noToolsetsMatch} />
+          ) : (
+            <Row gutter={[16, 16]}>
+              {displayedToolsets.map((toolset) => {
+                const Icon = toolsetIcon(toolset.name);
+                return (
+                  <Col xs={24} md={12} xl={8} key={toolset.name}>
+                    <Card size="small" className="h-full">
+                      <Space direction="vertical" size={12} className="w-full">
+                        <div className="flex items-start justify-between gap-3">
+                          <Space align="start" size={12}>
+                            <div className="rounded-lg bg-slate-100 p-2 text-slate-600">
+                              <Icon className="h-5 w-5" />
+                            </div>
+                            <div>
+                              <Typography.Text strong>{normalizedToolsetLabel(toolset)}</Typography.Text>
+                              <div className="mt-1 flex flex-wrap gap-2">
+                                <Tag color={toolset.enabled ? "green" : "default"}>
+                                  {toolset.enabled ? t.common.active : t.common.inactive}
+                                </Tag>
+                                {toolset.enabled && !toolset.configured && <Tag color="gold">{t.skills.setupNeeded}</Tag>}
+                              </div>
+                            </div>
+                          </Space>
+                        </div>
+
+                        <Typography.Paragraph className="!mb-0 text-sm" type="secondary" ellipsis={{ rows: 3 }}>
+                          {toolset.description}
+                        </Typography.Paragraph>
+
+                        <div>
+                          <Typography.Text type="secondary" className="text-xs">
+                            {toolset.tools.length} {t.common.tools}
+                          </Typography.Text>
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            {toolset.tools.length > 0 ? (
+                              toolset.tools.map((tool) => (
+                                <Tag key={tool}>{tool}</Tag>
+                              ))
+                            ) : (
+                              <Typography.Text type="secondary" className="text-xs">
+                                {toolset.enabled ? t.skills.toolsetLabel.replace("{name}", toolset.name) : t.skills.disabledForCli}
+                              </Typography.Text>
+                            )}
+                          </div>
+                        </div>
+                      </Space>
+                    </Card>
+                  </Col>
                 );
               })}
-
-              <button
-                type="button"
-                onClick={() => { setView("toolsets"); setSearch(""); }}
-                className={`group flex items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
-                  view === "toolsets"
-                    ? "bg-primary/10 text-primary font-medium"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                }`}
-              >
-                <Wrench className="h-3.5 w-3.5 shrink-0" />
-                <span className="flex-1 truncate">{t.skills.toolsets} ({toolsets.length})</span>
-                {view === "toolsets" && <ChevronRight className="h-3 w-3 text-primary/50 shrink-0" />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* ---- Content ---- */}
-        <div className="flex-1 min-w-0">
-          {isSearching ? (
-            /* Search results */
-            <Card>
-              <CardHeader className="py-3 px-4">
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-sm flex items-center gap-2">
-                    <Search className="h-4 w-4" />
-                    {t.skills.title}
-                  </CardTitle>
-                  <Badge variant="secondary" className="text-[10px]">
-                    {t.skills.resultCount.replace("{count}", String(searchMatchedSkills.length)).replace("{s}", searchMatchedSkills.length !== 1 ? "s" : "")}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="px-4 pb-4">
-                {searchMatchedSkills.length === 0 ? (
-                  <p className="text-sm text-muted-foreground text-center py-8">
-                    {t.skills.noSkillsMatch}
-                  </p>
-                ) : (
-                  <div className="grid gap-1">
-                    {searchMatchedSkills.map((skill) => (
-                      <SkillRow
-                        key={skill.name}
-                        skill={skill}
-                        toggling={togglingSkills.has(skill.name)}
-                        onToggle={() => handleToggleSkill(skill)}
-                        noDescriptionLabel={t.skills.noDescription}
-                      />
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          ) : view === "skills" ? (
-            /* Skills list */
-            <Card>
-              <CardHeader className="py-3 px-4">
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-sm flex items-center gap-2">
-                    <Package className="h-4 w-4" />
-                    {activeCategory
-                      ? prettyCategory(activeCategory === "__none__" ? null : activeCategory, t.common.general)
-                      : t.skills.all}
-                  </CardTitle>
-                  <Badge variant="secondary" className="text-[10px]">
-                    {activeSkills.length} {t.skills.skillCount.replace("{count}", String(activeSkills.length)).replace("{s}", activeSkills.length !== 1 ? "s" : "")}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="px-4 pb-4">
-                {activeSkills.length === 0 ? (
-                  <p className="text-sm text-muted-foreground text-center py-8">
-                    {skills.length === 0 ? t.skills.noSkills : t.skills.noSkillsMatch}
-                  </p>
-                ) : (
-                  <div className="grid gap-1">
-                    {activeSkills.map((skill) => (
-                      <SkillRow
-                        key={skill.name}
-                        skill={skill}
-                        toggling={togglingSkills.has(skill.name)}
-                        onToggle={() => handleToggleSkill(skill)}
-                        noDescriptionLabel={t.skills.noDescription}
-                      />
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          ) : (
-            /* Toolsets grid */
-            <>
-              {filteredToolsets.length === 0 ? (
-                <Card>
-                  <CardContent className="py-8 text-center text-sm text-muted-foreground">
-                    {t.skills.noToolsetsMatch}
-                  </CardContent>
-                </Card>
-              ) : (
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredToolsets.map((ts) => {
-                    const TsIcon = toolsetIcon(ts.name);
-                    const labelText = ts.label.replace(/^[\p{Emoji}\s]+/u, "").trim() || ts.name;
-
-                    return (
-                      <Card key={ts.name} className="relative">
-                        <CardContent className="py-4">
-                          <div className="flex items-start gap-3">
-                            <TsIcon className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 mb-1">
-                                <span className="font-medium text-sm">{labelText}</span>
-                                <Badge
-                                  variant={ts.enabled ? "success" : "outline"}
-                                  className="text-[10px]"
-                                >
-                                  {ts.enabled ? t.common.active : t.common.inactive}
-                                </Badge>
-                              </div>
-                              <p className="text-xs text-muted-foreground mb-2">
-                                {ts.description}
-                              </p>
-                              {ts.enabled && !ts.configured && (
-                                <p className="text-[10px] text-amber-300/80 mb-2">
-                                  {t.skills.setupNeeded}
-                                </p>
-                              )}
-                              {ts.tools.length > 0 && (
-                                <div className="flex flex-wrap gap-1">
-                                  {ts.tools.map((tool) => (
-                                    <Badge
-                                      key={tool}
-                                      variant="secondary"
-                                      className="text-[10px] font-mono"
-                                    >
-                                      {tool}
-                                    </Badge>
-                                  ))}
-                                </div>
-                              )}
-                              {ts.tools.length === 0 && (
-                                <span className="text-[10px] text-muted-foreground/60">
-                                  {ts.enabled ? t.skills.toolsetLabel.replace("{name}", ts.name) : t.skills.disabledForCli}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    );
-                  })}
-                </div>
-              )}
-            </>
+            </Row>
           )}
-        </div>
-      </div>
-    </div>
+        </Card>
+      )}
+    </Space>
   );
-}
-
-function SkillRow({
-  skill,
-  toggling,
-  onToggle,
-  noDescriptionLabel,
-}: SkillRowProps) {
-  return (
-    <div className="group flex items-start gap-3 px-3 py-2.5 transition-colors hover:bg-muted/40">
-      <div className="pt-0.5 shrink-0">
-        <Switch
-          checked={skill.enabled}
-          onCheckedChange={onToggle}
-          disabled={toggling}
-        />
-      </div>
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-0.5">
-          <span
-            className={`font-mono-ui text-sm ${
-              skill.enabled ? "text-foreground" : "text-muted-foreground"
-            }`}
-          >
-            {skill.name}
-          </span>
-        </div>
-        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
-          {skill.description || noDescriptionLabel}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-interface SkillRowProps {
-  skill: SkillInfo;
-  toggling: boolean;
-  onToggle: () => void;
-  noDescriptionLabel: string;
 }

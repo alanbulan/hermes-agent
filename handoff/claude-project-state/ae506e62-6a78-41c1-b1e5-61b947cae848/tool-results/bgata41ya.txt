@@ -1,0 +1,4430 @@
+diff --git a/hermes_cli/web_server.py b/hermes_cli/web_server.py
+index 22265faa..0e0deff1 100644
+--- a/hermes_cli/web_server.py
++++ b/hermes_cli/web_server.py
+@@ -9,49 +9,60 @@ Usage:
+     python -m hermes_cli.main web --port 8080
+ """
+ 
+-import asyncio
+-import hmac
++from __future__ import annotations
++
++from contextlib import asynccontextmanager
++
+ import json
+ import logging
+ import os
+ import secrets
+ import sys
+-import threading
+ import time
+-import urllib.parse
+ import urllib.request
+ from pathlib import Path
+-from typing import Any, Dict, List, Optional
+-
+-import yaml
+ 
+ PROJECT_ROOT = Path(__file__).parent.parent.resolve()
+ if str(PROJECT_ROOT) not in sys.path:
+     sys.path.insert(0, str(PROJECT_ROOT))
+ 
+-from hermes_cli import __version__, __release_date__
++from hermes_cli import __release_date__, __version__
+ from hermes_cli.config import (
+-    DEFAULT_CONFIG,
+-    OPTIONAL_ENV_VARS,
++    check_config_version,
+     get_config_path,
+     get_env_path,
+     get_hermes_home,
+     load_config,
+     load_env,
++    redact_key,
++    remove_env_value,
+     save_config,
+     save_env_value,
+-    remove_env_value,
+-    check_config_version,
+-    redact_key,
++)
++from hermes_cli.enterprise_auth import (
++    PUBLIC_API_PATHS,
++    ensure_default_admin,
++    get_db,
++    resolve_identity_from_request,
++)
++from hermes_cli.web_server_cron_skills import create_cron_skills_router
++from hermes_cli.web_server_enterprise import create_enterprise_router
++from hermes_cli.web_server_sessions_logs import create_sessions_logs_router
++import hermes_cli.web_server_config_env as _config_env
++from hermes_cli.web_server_config_env import (
++    CONFIG_SCHEMA,
++    _CATEGORY_ORDER,
++    _build_schema_from_config,
++    _normalize_config_for_web,
++    create_config_env_router,
+ )
+ from gateway.status import get_running_pid, read_runtime_status
+ 
+ try:
+-    from fastapi import FastAPI, HTTPException, Request
++    from fastapi import FastAPI, Request
+     from fastapi.middleware.cors import CORSMiddleware
+     from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+     from fastapi.staticfiles import StaticFiles
+-    from pydantic import BaseModel
+ except ImportError:
+     raise SystemExit(
+         "Web UI requires fastapi and uvicorn.\n"
+@@ -61,23 +72,46 @@ except ImportError:
+ WEB_DIST = Path(__file__).parent / "web_dist"
+ _log = logging.getLogger(__name__)
+ 
+-app = FastAPI(title="Hermes Agent", version=__version__)
++
++@asynccontextmanager
++async def _app_lifespan(_: FastAPI):
++    db = get_db()
++    try:
++        ensure_default_admin(db)
++        db.purge_expired_auth_sessions()
++        yield
++    finally:
++        db.close()
++
++
++app = FastAPI(title="Hermes Agent", version=__version__, lifespan=_app_lifespan)
+ 
+ # ---------------------------------------------------------------------------
+-# Session token for protecting sensitive endpoints (reveal).
+-# Generated fresh on every server start — dies when the process exits.
+-# Injected into the SPA HTML so only the legitimate web UI can use it.
++# Legacy session token kept only for transitional compatibility in tests and
++# local bootstrap flows. Enterprise auth uses cookie-backed admin sessions.
+ # ---------------------------------------------------------------------------
+ _SESSION_TOKEN = secrets.token_urlsafe(32)
+ 
+-# Simple rate limiter for the reveal endpoint
+-_reveal_timestamps: List[float] = []
+-_REVEAL_MAX_PER_WINDOW = 5
+-_REVEAL_WINDOW_SECONDS = 30
++_GATEWAY_HEALTH_URL = os.getenv("GATEWAY_HEALTH_URL")
++_GATEWAY_HEALTH_TIMEOUT = float(os.getenv("GATEWAY_HEALTH_TIMEOUT", "3"))
++
++
++# Wrapper kept in this module so tests can monkeypatch hermes_cli.web_server
++# directly while the actual implementation lives in the extracted module.
++def _denormalize_config_from_web(config: dict) -> dict:
++    return _config_env._denormalize_config_from_web(config, load_config_fn=load_config)
++
++
++# Wrapper kept in this module so tests can monkeypatch hermes_cli.web_server
++# directly while the actual implementation lives in the extracted module.
++def _probe_gateway_health() -> tuple[bool, dict | None]:
++    return _config_env._probe_gateway_health(
++        health_url=_GATEWAY_HEALTH_URL,
++        health_timeout=_GATEWAY_HEALTH_TIMEOUT,
++        urllib_request=urllib.request,
++        json_module=json,
++    )
+ 
+-# CORS: restrict to localhost origins only.  The web UI is intended to run
+-# locally; binding to 0.0.0.0 with allow_origins=["*"] would let any website
+-# read/modify config and secrets.
+ 
+ app.add_middleware(
+     CORSMiddleware,
+@@ -86,1949 +120,29 @@ app.add_middleware(
+     allow_headers=["*"],
+ )
+ 
+-# ---------------------------------------------------------------------------
+-# Endpoints that do NOT require the session token.  Everything else under
+-# /api/ is gated by the auth middleware below.  Keep this list minimal —
+-# only truly non-sensitive, read-only endpoints belong here.
+-# ---------------------------------------------------------------------------
+-_PUBLIC_API_PATHS: frozenset = frozenset({
+-    "/api/status",
+-    "/api/config/defaults",
+-    "/api/config/schema",
+-    "/api/model/info",
+-})
+-
+-
+-def _require_token(request: Request) -> None:
+-    """Validate the ephemeral session token.  Raises 401 on mismatch.
+-
+-    Uses ``hmac.compare_digest`` to prevent timing side-channels.
+-    """
+-    auth = request.headers.get("authorization", "")
+-    expected = f"Bearer {_SESSION_TOKEN}"
+-    if not hmac.compare_digest(auth.encode(), expected.encode()):
+-        raise HTTPException(status_code=401, detail="Unauthorized")
+-
+ 
+ @app.middleware("http")
+ async def auth_middleware(request: Request, call_next):
+-    """Require the session token on all /api/ routes except the public list."""
+     path = request.url.path
+-    if path.startswith("/api/") and path not in _PUBLIC_API_PATHS:
+-        auth = request.headers.get("authorization", "")
+-        expected = f"Bearer {_SESSION_TOKEN}"
+-        if not hmac.compare_digest(auth.encode(), expected.encode()):
++    if path.startswith("/api/") and path not in PUBLIC_API_PATHS:
++        identity = await resolve_identity_from_request(request, _SESSION_TOKEN)
++        if identity is None:
+             return JSONResponse(
+                 status_code=401,
+                 content={"detail": "Unauthorized"},
+             )
++        request.state.admin_identity = identity
+     return await call_next(request)
+ 
+ 
+-# ---------------------------------------------------------------------------
+-# Config schema — auto-generated from DEFAULT_CONFIG
+-# ---------------------------------------------------------------------------
+-
+-# Manual overrides for fields that need select options or custom types
+-_SCHEMA_OVERRIDES: Dict[str, Dict[str, Any]] = {
+-    "model": {
+-        "type": "string",
+-        "description": "Default model (e.g. anthropic/claude-sonnet-4.6)",
+-        "category": "general",
+-    },
+-    "model_context_length": {
+-        "type": "number",
+-        "description": "Context window override (0 = auto-detect from model metadata)",
+-        "category": "general",
+-    },
+-    "terminal.backend": {
+-        "type": "select",
+-        "description": "Terminal execution backend",
+-        "options": ["local", "docker", "ssh", "modal", "daytona", "singularity"],
+-    },
+-    "terminal.modal_mode": {
+-        "type": "select",
+-        "description": "Modal sandbox mode",
+-        "options": ["sandbox", "function"],
+-    },
+-    "tts.provider": {
+-        "type": "select",
+-        "description": "Text-to-speech provider",
+-        "options": ["edge", "elevenlabs", "openai", "neutts"],
+-    },
+-    "stt.provider": {
+-        "type": "select",
+-        "description": "Speech-to-text provider",
+-        "options": ["local", "openai", "mistral"],
+-    },
+-    "display.skin": {
+-        "type": "select",
+-        "description": "CLI visual theme",
+-        "options": ["default", "ares", "mono", "slate"],
+-    },
+-    "display.resume_display": {
+-        "type": "select",
+-        "description": "How resumed sessions display history",
+-        "options": ["minimal", "full", "off"],
+-    },
+-    "display.busy_input_mode": {
+-        "type": "select",
+-        "description": "Input behavior while agent is running",
+-        "options": ["queue", "interrupt", "block"],
+-    },
+-    "memory.provider": {
+-        "type": "select",
+-        "description": "Memory provider plugin",
+-        "options": ["builtin", "honcho"],
+-    },
+-    "approvals.mode": {
+-        "type": "select",
+-        "description": "Dangerous command approval mode",
+-        "options": ["ask", "yolo", "deny"],
+-    },
+-    "context.engine": {
+-        "type": "select",
+-        "description": "Context management engine",
+-        "options": ["default", "custom"],
+-    },
+-    "human_delay.mode": {
+-        "type": "select",
+-        "description": "Simulated typing delay mode",
+-        "options": ["off", "typing", "fixed"],
+-    },
+-    "logging.level": {
+-        "type": "select",
+-        "description": "Log level for agent.log",
+-        "options": ["DEBUG", "INFO", "WARNING", "ERROR"],
+-    },
+-    "agent.service_tier": {
+-        "type": "select",
+-        "description": "API service tier (OpenAI/Anthropic)",
+-        "options": ["", "auto", "default", "flex"],
+-    },
+-    "delegation.reasoning_effort": {
+-        "type": "select",
+-        "description": "Reasoning effort for delegated subagents",
+-        "options": ["", "low", "medium", "high"],
+-    },
+-}
+-
+-# Categories with fewer fields get merged into "general" to avoid tab sprawl.
+-_CATEGORY_MERGE: Dict[str, str] = {
+-    "privacy": "security",
+-    "context": "agent",
+-    "skills": "agent",
+-    "cron": "agent",
+-    "network": "agent",
+-    "checkpoints": "agent",
+-    "approvals": "security",
+-    "human_delay": "display",
+-    "smart_model_routing": "agent",
+-}
+-
+-# Display order for tabs — unlisted categories sort alphabetically after these.
+-_CATEGORY_ORDER = [
+-    "general", "agent", "terminal", "display", "delegation",
+-    "memory", "compression", "security", "browser", "voice",
+-    "tts", "stt", "logging", "discord", "auxiliary",
+-]
+-
+-
+-def _infer_type(value: Any) -> str:
+-    """Infer a UI field type from a Python value."""
+-    if isinstance(value, bool):
+-        return "boolean"
+-    if isinstance(value, int):
+-        return "number"
+-    if isinstance(value, float):
+-        return "number"
+-    if isinstance(value, list):
+-        return "list"
+-    if isinstance(value, dict):
+-        return "object"
+-    return "string"
+-
+-
+-def _build_schema_from_config(
+-    config: Dict[str, Any],
+-    prefix: str = "",
+-) -> Dict[str, Dict[str, Any]]:
+-    """Walk DEFAULT_CONFIG and produce a flat dot-path → field schema dict."""
+-    schema: Dict[str, Dict[str, Any]] = {}
+-    for key, value in config.items():
+-        full_key = f"{prefix}.{key}" if prefix else key
+-
+-        # Skip internal / version keys
+-        if full_key in ("_config_version",):
+-            continue
+-
+-        # Category is the first path component for nested keys, or "general"
+-        # for top-level scalar fields (model, toolsets, timezone, etc.).
+-        if prefix:
+-            category = prefix.split(".")[0]
+-        elif isinstance(value, dict):
+-            category = key
+-        else:
+-            category = "general"
+-
+-        if isinstance(value, dict):
+-            # Recurse into nested dicts
+-            schema.update(_build_schema_from_config(value, full_key))
+-        else:
+-            entry: Dict[str, Any] = {
+-                "type": _infer_type(value),
+-                "description": full_key.replace(".", " → ").replace("_", " ").title(),
+-                "category": category,
+-            }
+-            # Apply manual overrides
+-            if full_key in _SCHEMA_OVERRIDES:
+-                entry.update(_SCHEMA_OVERRIDES[full_key])
+-            # Merge small categories
+-            entry["category"] = _CATEGORY_MERGE.get(entry["category"], entry["category"])
+-            schema[full_key] = entry
+-    return schema
+-
+-
+-CONFIG_SCHEMA = _build_schema_from_config(DEFAULT_CONFIG)
+-
+-# Inject virtual fields that don't live in DEFAULT_CONFIG but are surfaced
+-# by the normalize/denormalize cycle.  Insert model_context_length right after
+-# the "model" key so it renders adjacent in the frontend.
+-_mcl_entry = _SCHEMA_OVERRIDES["model_context_length"]
+-_ordered_schema: Dict[str, Dict[str, Any]] = {}
+-for _k, _v in CONFIG_SCHEMA.items():
+-    _ordered_schema[_k] = _v
+-    if _k == "model":
+-        _ordered_schema["model_context_length"] = _mcl_entry
+-CONFIG_SCHEMA = _ordered_schema
+-
+-
+-class ConfigUpdate(BaseModel):
+-    config: dict
+-
+-
+-class EnvVarUpdate(BaseModel):
+-    key: str
+-    value: str
+-
+-
+-class EnvVarDelete(BaseModel):
+-    key: str
+-
+-
+-class EnvVarReveal(BaseModel):
+-    key: str
+-
+-
+-_GATEWAY_HEALTH_URL = os.getenv("GATEWAY_HEALTH_URL")
+-_GATEWAY_HEALTH_TIMEOUT = float(os.getenv("GATEWAY_HEALTH_TIMEOUT", "3"))
+-
+-
+-def _probe_gateway_health() -> tuple[bool, dict | None]:
+-    """Probe the gateway via its HTTP health endpoint (cross-container).
+-
+-    Uses ``/health/detailed`` first (returns full state), falling back to
+-    the simpler ``/health`` endpoint.  Returns ``(is_alive, body_dict)``.
+-
+-    Accepts any of these as ``GATEWAY_HEALTH_URL``:
+-    - ``http://gateway:8642``                (base URL — recommended)
+-    - ``http://gateway:8642/health``         (explicit health path)
+-    - ``http://gateway:8642/health/detailed`` (explicit detailed path)
+-
+-    This is a **blocking** call — run via ``run_in_executor`` from async code.
+-    """
+-    if not _GATEWAY_HEALTH_URL:
+-        return False, None
+-
+-    # Normalise to base URL so we always probe the right paths regardless of
+-    # whether the user included /health or /health/detailed in the env var.
+-    base = _GATEWAY_HEALTH_URL.rstrip("/")
+-    if base.endswith("/health/detailed"):
+-        base = base[: -len("/health/detailed")]
+-    elif base.endswith("/health"):
+-        base = base[: -len("/health")]
+-
+-    for path in (f"{base}/health/detailed", f"{base}/health"):
+-        try:
+-            req = urllib.request.Request(path, method="GET")
+-            with urllib.request.urlopen(req, timeout=_GATEWAY_HEALTH_TIMEOUT) as resp:
+-                if resp.status == 200:
+-                    body = json.loads(resp.read())
+-                    return True, body
+-        except Exception:
+-            continue
+-    return False, None
+-
+-
+-@app.get("/api/status")
+-async def get_status():
+-    current_ver, latest_ver = check_config_version()
+-
+-    # --- Gateway liveness detection ---
+-    # Try local PID check first (same-host).  If that fails and a remote
+-    # GATEWAY_HEALTH_URL is configured, probe the gateway over HTTP so the
+-    # dashboard works when the gateway runs in a separate container.
+-    gateway_pid = get_running_pid()
+-    gateway_running = gateway_pid is not None
+-    remote_health_body: dict | None = None
+-
+-    if not gateway_running and _GATEWAY_HEALTH_URL:
+-        loop = asyncio.get_event_loop()
+-        alive, remote_health_body = await loop.run_in_executor(
+-            None, _probe_gateway_health
+-        )
+-        if alive:
+-            gateway_running = True
+-            # PID from the remote container (display only — not locally valid)
+-            if remote_health_body:
+-                gateway_pid = remote_health_body.get("pid")
+-
+-    gateway_state = None
+-    gateway_platforms: dict = {}
+-    gateway_exit_reason = None
+-    gateway_updated_at = None
+-    configured_gateway_platforms: set[str] | None = None
+-    try:
+-        from gateway.config import load_gateway_config
+-
+-        gateway_config = load_gateway_config()
+-        configured_gateway_platforms = {
+-            platform.value for platform in gateway_config.get_connected_platforms()
+-        }
+-    except Exception:
+-        configured_gateway_platforms = None
+-
+-    # Prefer the detailed health endpoint response (has full state) when the
+-    # local runtime status file is absent or stale (cross-container).
+-    runtime = read_runtime_status()
+-    if runtime is None and remote_health_body and remote_health_body.get("gateway_state"):
+-        runtime = remote_health_body
+-
+-    if runtime:
+-        gateway_state = runtime.get("gateway_state")
+-        gateway_platforms = runtime.get("platforms") or {}
+-        if configured_gateway_platforms is not None:
+-            gateway_platforms = {
+-                key: value
+-                for key, value in gateway_platforms.items()
+-                if key in configured_gateway_platforms
+-            }
+-        gateway_exit_reason = runtime.get("exit_reason")
+-        gateway_updated_at = runtime.get("updated_at")
+-        if not gateway_running:
+-            gateway_state = gateway_state if gateway_state in ("stopped", "startup_failed") else "stopped"
+-            gateway_platforms = {}
+-        elif gateway_running and remote_health_body is not None:
+-            # The health probe confirmed the gateway is alive, but the local
+-            # runtime status file may be stale (cross-container).  Override
+-            # stopped/None state so the dashboard shows the correct badge.
+-            if gateway_state in (None, "stopped"):
+-                gateway_state = "running"
+-
+-    # If there was no runtime info at all but the health probe confirmed alive,
+-    # ensure we still report the gateway as running (no shared volume scenario).
+-    if gateway_running and gateway_state is None and remote_health_body is not None:
+-        gateway_state = "running"
+-
+-    active_sessions = 0
+-    try:
+-        from hermes_state import SessionDB
+-        db = SessionDB()
+-        try:
+-            sessions = db.list_sessions_rich(limit=50)
+-            now = time.time()
+-            active_sessions = sum(
+-                1 for s in sessions
+-                if s.get("ended_at") is None
+-                and (now - s.get("last_active", s.get("started_at", 0))) < 300
+-            )
+-        finally:
+-            db.close()
+-    except Exception:
+-        pass
+-
+-    return {
+-        "version": __version__,
+-        "release_date": __release_date__,
+-        "hermes_home": str(get_hermes_home()),
+-        "config_path": str(get_config_path()),
+-        "env_path": str(get_env_path()),
+-        "config_version": current_ver,
+-        "latest_config_version": latest_ver,
+-        "gateway_running": gateway_running,
+-        "gateway_pid": gateway_pid,
+-        "gateway_state": gateway_state,
+-        "gateway_platforms": gateway_platforms,
+-        "gateway_exit_reason": gateway_exit_reason,
+-        "gateway_updated_at": gateway_updated_at,
+-        "active_sessions": active_sessions,
+-    }
+-
+-
+-@app.get("/api/sessions")
+-async def get_sessions(limit: int = 20, offset: int = 0):
+-    try:
+-        from hermes_state import SessionDB
+-        db = SessionDB()
+-        try:
+-            sessions = db.list_sessions_rich(limit=limit, offset=offset)
+-            total = db.session_count()
+-            now = time.time()
+-            for s in sessions:
+-                s["is_active"] = (
+-                    s.get("ended_at") is None
+-                    and (now - s.get("last_active", s.get("started_at", 0))) < 300
+-                )
+-            return {"sessions": sessions, "total": total, "limit": limit, "offset": offset}
+-        finally:
+-            db.close()
+-    except Exception as e:
+-        _log.exception("GET /api/sessions failed")
+-        raise HTTPException(status_code=500, detail="Internal server error")
+-
+-
+-@app.get("/api/sessions/search")
+-async def search_sessions(q: str = "", limit: int = 20):
+-    """Full-text search across session message content using FTS5."""
+-    if not q or not q.strip():
+-        return {"results": []}
+-    try:
+-        from hermes_state import SessionDB
+-        db = SessionDB()
+-        try:
+-            # Auto-add prefix wildcards so partial words match
+-            # e.g. "nimb" → "nimb*" matches "nimby"
+-            # Preserve quoted phrases and existing wildcards as-is
+-            import re
+-            terms = []
+-            for token in re.findall(r'"[^"]*"|\S+', q.strip()):
+-                if token.startswith('"') or token.endswith("*"):
+-                    terms.append(token)
+-                else:
+-                    terms.append(token + "*")
+-            prefix_query = " ".join(terms)
+-            matches = db.search_messages(query=prefix_query, limit=limit)
+-            # Group by session_id — return unique sessions with their best snippet
+-            seen: dict = {}
+-            for m in matches:
+-                sid = m["session_id"]
+-                if sid not in seen:
+-                    seen[sid] = {
+-                        "session_id": sid,
+-                        "snippet": m.get("snippet", ""),
+-                        "role": m.get("role"),
+-                        "source": m.get("source"),
+-                        "model": m.get("model"),
+-                        "session_started": m.get("session_started"),
+-                    }
+-            return {"results": list(seen.values())}
+-        finally:
+-            db.close()
+-    except Exception:
+-        _log.exception("GET /api/sessions/search failed")
+-        raise HTTPException(status_code=500, detail="Search failed")
+-
+-
+-def _normalize_config_for_web(config: Dict[str, Any]) -> Dict[str, Any]:
+-    """Normalize config for the web UI.
+-
+-    Hermes supports ``model`` as either a bare string (``"anthropic/claude-sonnet-4"``)
+-    or a dict (``{default: ..., provider: ..., base_url: ...}``).  The schema is built
+-    from DEFAULT_CONFIG where ``model`` is a string, but user configs often have the
+-    dict form.  Normalize to the string form so the frontend schema matches.
+-
+-    Also surfaces ``model_context_length`` as a top-level field so the web UI can
+-    display and edit it.  A value of 0 means "auto-detect".
+-    """
+-    config = dict(config)  # shallow copy
+-    model_val = config.get("model")
+-    if isinstance(model_val, dict):
+-        # Extract context_length before flattening the dict
+-        ctx_len = model_val.get("context_length", 0)
+-        config["model"] = model_val.get("default", model_val.get("name", ""))
+-        config["model_context_length"] = ctx_len if isinstance(ctx_len, int) else 0
+-    else:
+-        config["model_context_length"] = 0
+-    return config
+-
+-
+-@app.get("/api/config")
+-async def get_config():
+-    config = _normalize_config_for_web(load_config())
+-    # Strip internal keys that the frontend shouldn't see or send back
+-    return {k: v for k, v in config.items() if not k.startswith("_")}
+-
+-
+-@app.get("/api/config/defaults")
+-async def get_defaults():
+-    return DEFAULT_CONFIG
+-
+-
+-@app.get("/api/config/schema")
+-async def get_schema():
+-    return {"fields": CONFIG_SCHEMA, "category_order": _CATEGORY_ORDER}
+-
+-
+-_EMPTY_MODEL_INFO: dict = {
+-    "model": "",
+-    "provider": "",
+-    "auto_context_length": 0,
+-    "config_context_length": 0,
+-    "effective_context_length": 0,
+-    "capabilities": {},
+-}
+-
+-
+-@app.get("/api/model/info")
+-def get_model_info():
+-    """Return resolved model metadata for the currently configured model.
+-
+-    Calls the same context-length resolution chain the agent uses, so the
+-    frontend can display "Auto-detected: 200K" alongside the override field.
+-    Also returns model capabilities (vision, reasoning, tools) when available.
+-    """
+-    try:
+-        cfg = load_config()
+-        model_cfg = cfg.get("model", "")
+-
+-        # Extract model name and provider from the config
+-        if isinstance(model_cfg, dict):
+-            model_name = model_cfg.get("default", model_cfg.get("name", ""))
+-            provider = model_cfg.get("provider", "")
+-            base_url = model_cfg.get("base_url", "")
+-            config_ctx = model_cfg.get("context_length")
+-        else:
+-            model_name = str(model_cfg) if model_cfg else ""
+-            provider = ""
+-            base_url = ""
+-            config_ctx = None
+-
+-        if not model_name:
+-            return dict(_EMPTY_MODEL_INFO, provider=provider)
+-
+-        # Resolve auto-detected context length (pass config_ctx=None to get
+-        # purely auto-detected value, then separately report the override)
+-        try:
+-            from agent.model_metadata import get_model_context_length
+-            auto_ctx = get_model_context_length(
+-                model=model_name,
+-                base_url=base_url,
+-                provider=provider,
+-                config_context_length=None,  # ignore override — we want auto value
+-            )
+-        except Exception:
+-            auto_ctx = 0
+-
+-        config_ctx_int = 0
+-        if isinstance(config_ctx, int) and config_ctx > 0:
+-            config_ctx_int = config_ctx
+-
+-        # Effective is what the agent actually uses
+-        effective_ctx = config_ctx_int if config_ctx_int > 0 else auto_ctx
+-
+-        # Try to get model capabilities from models.dev
+-        caps = {}
+-        try:
+-            from agent.models_dev import get_model_capabilities
+-            mc = get_model_capabilities(provider=provider, model=model_name)
+-            if mc is not None:
+-                caps = {
+-                    "supports_tools": mc.supports_tools,
+-                    "supports_vision": mc.supports_vision,
+-                    "supports_reasoning": mc.supports_reasoning,
+-                    "context_window": mc.context_window,
+-                    "max_output_tokens": mc.max_output_tokens,
+-                    "model_family": mc.model_family,
+-                }
+-        except Exception:
+-            pass
+-
+-        return {
+-            "model": model_name,
+-            "provider": provider,
+-            "auto_context_length": auto_ctx,
+-            "config_context_length": config_ctx_int,
+-            "effective_context_length": effective_ctx,
+-            "capabilities": caps,
+-        }
+-    except Exception:
+-        _log.exception("GET /api/model/info failed")
+-        return dict(_EMPTY_MODEL_INFO)
+-
+-
+-def _denormalize_config_from_web(config: Dict[str, Any]) -> Dict[str, Any]:
+-    """Reverse _normalize_config_for_web before saving.
+-
+-    Reconstructs ``model`` as a dict by reading the current on-disk config
+-    to recover model subkeys (provider, base_url, api_mode, etc.) that were
+-    stripped from the GET response.  The frontend only sees model as a flat
+-    string; the rest is preserved transparently.
+-
+-    Also handles ``model_context_length`` — writes it back into the model dict
+-    as ``context_length``.  A value of 0 or absent means "auto-detect" (omitted
+-    from the dict so get_model_context_length() uses its normal resolution).
+-    """
+-    config = dict(config)
+-    # Remove any _model_meta that might have leaked in (shouldn't happen
+-    # with the stripped GET response, but be defensive)
+-    config.pop("_model_meta", None)
+-
+-    # Extract and remove model_context_length before processing model
+-    ctx_override = config.pop("model_context_length", 0)
+-    if not isinstance(ctx_override, int):
+-        try:
+-            ctx_override = int(ctx_override)
+-        except (TypeError, ValueError):
+-            ctx_override = 0
+-
+-    model_val = config.get("model")
+-    if isinstance(model_val, str) and model_val:
+-        # Read the current disk config to recover model subkeys
+-        try:
+-            disk_config = load_config()
+-            disk_model = disk_config.get("model")
+-            if isinstance(disk_model, dict):
+-                # Preserve all subkeys, update default with the new value
+-                disk_model["default"] = model_val
+-                # Write context_length into the model dict (0 = remove/auto)
+-                if ctx_override > 0:
+-                    disk_model["context_length"] = ctx_override
+-                else:
+-                    disk_model.pop("context_length", None)
+-                config["model"] = disk_model
+-            else:
+-                # Model was previously a bare string — upgrade to dict if
+-                # user is setting a context_length override
+-                if ctx_override > 0:
+-                    config["model"] = {
+-                        "default": model_val,
+-                        "context_length": ctx_override,
+-                    }
+-        except Exception:
+-            pass  # can't read disk config — just use the string form
+-    return config
+-
+-
+-@app.put("/api/config")
+-async def update_config(body: ConfigUpdate):
+-    try:
+-        save_config(_denormalize_config_from_web(body.config))
+-        return {"ok": True}
+-    except Exception as e:
+-        _log.exception("PUT /api/config failed")
+-        raise HTTPException(status_code=500, detail="Internal server error")
+-
+-
+-@app.get("/api/env")
+-async def get_env_vars():
+-    env_on_disk = load_env()
+-    result = {}
+-    for var_name, info in OPTIONAL_ENV_VARS.items():
+-        value = env_on_disk.get(var_name)
+-        result[var_name] = {
+-            "is_set": bool(value),
+-            "redacted_value": redact_key(value) if value else None,
+-            "description": info.get("description", ""),
+-            "url": info.get("url"),
+-            "category": info.get("category", ""),
+-            "is_password": info.get("password", False),
+-            "tools": info.get("tools", []),
+-            "advanced": info.get("advanced", False),
+-        }
+-    return result
+-
+-
+-@app.put("/api/env")
+-async def set_env_var(body: EnvVarUpdate):
+-    try:
+-        save_env_value(body.key, body.value)
+-        return {"ok": True, "key": body.key}
+-    except Exception as e:
+-        _log.exception("PUT /api/env failed")
+-        raise HTTPException(status_code=500, detail="Internal server error")
+-
+-
+-@app.delete("/api/env")
+-async def remove_env_var(body: EnvVarDelete):
+-    try:
+-        removed = remove_env_value(body.key)
+-        if not removed:
+-            raise HTTPException(status_code=404, detail=f"{body.key} not found in .env")
+-        return {"ok": True, "key": body.key}
+-    except HTTPException:
+-        raise
+-    except Exception as e:
+-        _log.exception("DELETE /api/env failed")
+-        raise HTTPException(status_code=500, detail="Internal server error")
+-
+-
+-@app.post("/api/env/reveal")
+-async def reveal_env_var(body: EnvVarReveal, request: Request):
+-    """Return the real (unredacted) value of a single env var.
+-
+-    Protected by:
+-    - Ephemeral session token (generated per server start, injected into SPA)
+-    - Rate limiting (max 5 reveals per 30s window)
+-    - Audit logging
+-    """
+-    # --- Token check ---
+-    _require_token(request)
+-
+-    # --- Rate limit ---
+-    now = time.time()
+-    cutoff = now - _REVEAL_WINDOW_SECONDS
+-    _reveal_timestamps[:] = [t for t in _reveal_timestamps if t > cutoff]
+-    if len(_reveal_timestamps) >= _REVEAL_MAX_PER_WINDOW:
+-        raise HTTPException(status_code=429, detail="Too many reveal requests. Try again shortly.")
+-    _reveal_timestamps.append(now)
+-
+-    # --- Reveal ---
+-    env_on_disk = load_env()
+-    value = env_on_disk.get(body.key)
+-    if value is None:
+-        raise HTTPException(status_code=404, detail=f"{body.key} not found in .env")
+-
+-    _log.info("env/reveal: %s", body.key)
+-    return {"key": body.key, "value": value}
+-
+-
+-# ---------------------------------------------------------------------------
+-# OAuth provider endpoints — status + disconnect (Phase 1)
+-# ---------------------------------------------------------------------------
+-#
+-# Phase 1 surfaces *which OAuth providers exist* and whether each is
+-# connected, plus a disconnect button. The actual login flow (PKCE for
+-# Anthropic, device-code for Nous/Codex) still runs in the CLI for now;
+-# Phase 2 will add in-browser flows. For unconnected providers we return
+-# the canonical ``hermes auth add <provider>`` command so the dashboard
+-# can surface a one-click copy.
+-
+-
+-def _truncate_token(value: Optional[str], visible: int = 6) -> str:
+-    """Return ``...XXXXXX`` (last N chars) for safe display in the UI.
+-
+-    We never expose more than the trailing ``visible`` characters of an
+-    OAuth access token. JWT prefixes (the part before the first dot) are
+-    stripped first when present so the visible suffix is always part of
+-    the signing region rather than a meaningless header chunk.
+-    """
+-    if not value:
+-        return ""
+-    s = str(value)
+-    if "." in s and s.count(".") >= 2:
+-        # Looks like a JWT — show the trailing piece of the signature only.
+-        s = s.rsplit(".", 1)[-1]
+-    if len(s) <= visible:
+-        return s
+-    return f"…{s[-visible:]}"
+-
+-
+-def _anthropic_oauth_status() -> Dict[str, Any]:
+-    """Combined status across the three Anthropic credential sources we read.
+-
+-    Hermes resolves Anthropic creds in this order at runtime:
+-    1. ``~/.hermes/.anthropic_oauth.json`` — Hermes-managed PKCE flow
+-    2. ``~/.claude/.credentials.json`` — Claude Code CLI credentials (auto)
+-    3. ``ANTHROPIC_TOKEN`` / ``ANTHROPIC_API_KEY`` env vars
+-    The dashboard reports the highest-priority source that's actually present.
+-    """
+-    try:
+-        from agent.anthropic_adapter import (
+-            read_hermes_oauth_credentials,
+-            read_claude_code_credentials,
+-            _HERMES_OAUTH_FILE,
+-        )
+-    except ImportError:
+-        read_claude_code_credentials = None  # type: ignore
+-        read_hermes_oauth_credentials = None  # type: ignore
+-        _HERMES_OAUTH_FILE = None  # type: ignore
+-
+-    hermes_creds = None
+-    if read_hermes_oauth_credentials:
+-        try:
+-            hermes_creds = read_hermes_oauth_credentials()
+-        except Exception:
+-            hermes_creds = None
+-    if hermes_creds and hermes_creds.get("accessToken"):
+-        return {
+-            "logged_in": True,
+-            "source": "hermes_pkce",
+-            "source_label": f"Hermes PKCE ({_HERMES_OAUTH_FILE})",
+-            "token_preview": _truncate_token(hermes_creds.get("accessToken")),
+-            "expires_at": hermes_creds.get("expiresAt"),
+-            "has_refresh_token": bool(hermes_creds.get("refreshToken")),
+-        }
+-
+-    cc_creds = None
+-    if read_claude_code_credentials:
+-        try:
+-            cc_creds = read_claude_code_credentials()
+-        except Exception:
+-            cc_creds = None
+-    if cc_creds and cc_creds.get("accessToken"):
+-        return {
+-            "logged_in": True,
+-            "source": "claude_code",
+-            "source_label": "Claude Code (~/.claude/.credentials.json)",
+-            "token_preview": _truncate_token(cc_creds.get("accessToken")),
+-            "expires_at": cc_creds.get("expiresAt"),
+-            "has_refresh_token": bool(cc_creds.get("refreshToken")),
+-        }
+-
+-    env_token = os.getenv("ANTHROPIC_TOKEN") or os.getenv("CLAUDE_CODE_OAUTH_TOKEN")
+-    if env_token:
+-        return {
+-            "logged_in": True,
+-            "source": "env_var",
+-            "source_label": "ANTHROPIC_TOKEN environment variable",
+-            "token_preview": _truncate_token(env_token),
+-            "expires_at": None,
+-            "has_refresh_token": False,
+-        }
+-    return {"logged_in": False, "source": None}
+-
+-
+-def _claude_code_only_status() -> Dict[str, Any]:
+-    """Surface Claude Code CLI credentials as their own provider entry.
+-
+-    Independent of the Anthropic entry above so users can see whether their
+-    Claude Code subscription tokens are actively flowing into Hermes even
+-    when they also have a separate Hermes-managed PKCE login.
+-    """
+-    try:
+-        from agent.anthropic_adapter import read_claude_code_credentials
+-        creds = read_claude_code_credentials()
+-    except Exception:
+-        creds = None
+-    if creds and creds.get("accessToken"):
+-        return {
+-            "logged_in": True,
+-            "source": "claude_code_cli",
+-            "source_label": "~/.claude/.credentials.json",
+-            "token_preview": _truncate_token(creds.get("accessToken")),
+-            "expires_at": creds.get("expiresAt"),
+-            "has_refresh_token": bool(creds.get("refreshToken")),
+-        }
+-    return {"logged_in": False, "source": None}
+-
+-
+-# Provider catalog. The order matters — it's how we render the UI list.
+-# ``cli_command`` is what the dashboard surfaces as the copy-to-clipboard
+-# fallback while Phase 2 (in-browser flows) isn't built yet.
+-# ``flow`` describes the OAuth shape so the future modal can pick the
+-# right UI: ``pkce`` = open URL + paste callback code, ``device_code`` =
+-# show code + verification URL + poll, ``external`` = read-only (delegated
+-# to a third-party CLI like Claude Code or Qwen).
+-_OAUTH_PROVIDER_CATALOG: tuple[Dict[str, Any], ...] = (
+-    {
+-        "id": "anthropic",
+-        "name": "Anthropic (Claude API)",
+-        "flow": "pkce",
+-        "cli_command": "hermes auth add anthropic",
+-        "docs_url": "https://docs.claude.com/en/api/getting-started",
+-        "status_fn": _anthropic_oauth_status,
+-    },
+-    {
+-        "id": "claude-code",
+-        "name": "Claude Code (subscription)",
+-        "flow": "external",
+-        "cli_command": "claude setup-token",
+-        "docs_url": "https://docs.claude.com/en/docs/claude-code",
+-        "status_fn": _claude_code_only_status,
+-    },
+-    {
+-        "id": "nous",
+-        "name": "Nous Portal",
+-        "flow": "device_code",
+-        "cli_command": "hermes auth add nous",
+-        "docs_url": "https://portal.nousresearch.com",
+-        "status_fn": None,  # dispatched via auth.get_nous_auth_status
+-    },
+-    {
+-        "id": "openai-codex",
+-        "name": "OpenAI Codex (ChatGPT)",
+-        "flow": "device_code",
+-        "cli_command": "hermes auth add openai-codex",
+-        "docs_url": "https://platform.openai.com/docs",
+-        "status_fn": None,  # dispatched via auth.get_codex_auth_status
+-    },
+-    {
+-        "id": "qwen-oauth",
+-        "name": "Qwen (via Qwen CLI)",
+-        "flow": "external",
+-        "cli_command": "hermes auth add qwen-oauth",
+-        "docs_url": "https://github.com/QwenLM/qwen-code",
+-        "status_fn": None,  # dispatched via auth.get_qwen_auth_status
+-    },
+-)
+-
+-
+-def _resolve_provider_status(provider_id: str, status_fn) -> Dict[str, Any]:
+-    """Dispatch to the right status helper for an OAuth provider entry."""
+-    if status_fn is not None:
+-        try:
+-            return status_fn()
+-        except Exception as e:
+-            return {"logged_in": False, "error": str(e)}
+-    try:
+-        from hermes_cli import auth as hauth
+-        if provider_id == "nous":
+-            raw = hauth.get_nous_auth_status()
+-            return {
+-                "logged_in": bool(raw.get("logged_in")),
+-                "source": "nous_portal",
+-                "source_label": raw.get("portal_base_url") or "Nous Portal",
+-                "token_preview": _truncate_token(raw.get("access_token")),
+-                "expires_at": raw.get("access_expires_at"),
+-                "has_refresh_token": bool(raw.get("has_refresh_token")),
+-            }
+-        if provider_id == "openai-codex":
+-            raw = hauth.get_codex_auth_status()
+-            return {
+-                "logged_in": bool(raw.get("logged_in")),
+-                "source": raw.get("source") or "openai_codex",
+-                "source_label": raw.get("auth_mode") or "OpenAI Codex",
+-                "token_preview": _truncate_token(raw.get("api_key")),
+-                "expires_at": None,
+-                "has_refresh_token": False,
+-                "last_refresh": raw.get("last_refresh"),
+-            }
+-        if provider_id == "qwen-oauth":
+-            raw = hauth.get_qwen_auth_status()
+-            return {
+-                "logged_in": bool(raw.get("logged_in")),
+-                "source": "qwen_cli",
+-                "source_label": raw.get("auth_store_path") or "Qwen CLI",
+-                "token_preview": _truncate_token(raw.get("access_token")),
+-                "expires_at": raw.get("expires_at"),
+-                "has_refresh_token": bool(raw.get("has_refresh_token")),
+-            }
+-    except Exception as e:
+-        return {"logged_in": False, "error": str(e)}
+-    return {"logged_in": False}
+-
+-
+-@app.get("/api/providers/oauth")
+-async def list_oauth_providers():
+-    """Enumerate every OAuth-capable LLM provider with current status.
+-
+-    Response shape (per provider):
+-        id              stable identifier (used in DELETE path)
+-        name            human label
+-        flow            "pkce" | "device_code" | "external"
+-        cli_command     fallback CLI command for users to run manually
+-        docs_url        external docs/portal link for the "Learn more" link
+-        status:
+-          logged_in        bool — currently has usable creds
+-          source           short slug ("hermes_pkce", "claude_code", ...)
+-          source_label     human-readable origin (file path, env var name)
+-          token_preview    last N chars of the token, never the full token
+-          expires_at       ISO timestamp string or null
+-          has_refresh_token bool
+-    """
+-    providers = []
+-    for p in _OAUTH_PROVIDER_CATALOG:
+-        status = _resolve_provider_status(p["id"], p.get("status_fn"))
+-        providers.append({
+-            "id": p["id"],
+-            "name": p["name"],
+-            "flow": p["flow"],
+-            "cli_command": p["cli_command"],
+-            "docs_url": p["docs_url"],
+-            "status": status,
+-        })
+-    return {"providers": providers}
+-
+-
+-@app.delete("/api/providers/oauth/{provider_id}")
+-async def disconnect_oauth_provider(provider_id: str, request: Request):
+-    """Disconnect an OAuth provider. Token-protected (matches /env/reveal)."""
+-    _require_token(request)
+-
+-    valid_ids = {p["id"] for p in _OAUTH_PROVIDER_CATALOG}
+-    if provider_id not in valid_ids:
+-        raise HTTPException(
+-            status_code=400,
+-            detail=f"Unknown provider: {provider_id}. "
+-                   f"Available: {', '.join(sorted(valid_ids))}",
+-        )
+-
+-    # Anthropic and claude-code clear the same Hermes-managed PKCE file
+-    # AND forget the Claude Code import. We don't touch ~/.claude/* directly
+-    # — that's owned by the Claude Code CLI; users can re-auth there if they
+-    # want to undo a disconnect.
+-    if provider_id in ("anthropic", "claude-code"):
+-        try:
+-            from agent.anthropic_adapter import _HERMES_OAUTH_FILE
+-            if _HERMES_OAUTH_FILE.exists():
+-                _HERMES_OAUTH_FILE.unlink()
+-        except Exception:
+-            pass
+-        # Also clear the credential pool entry if present.
+-        try:
+-            from hermes_cli.auth import clear_provider_auth
+-            clear_provider_auth("anthropic")
+-        except Exception:
+-            pass
+-        _log.info("oauth/disconnect: %s", provider_id)
+-        return {"ok": True, "provider": provider_id}
+-
+-    try:
+-        from hermes_cli.auth import clear_provider_auth
+-        cleared = clear_provider_auth(provider_id)
+-        _log.info("oauth/disconnect: %s (cleared=%s)", provider_id, cleared)
+-        return {"ok": bool(cleared), "provider": provider_id}
+-    except Exception as e:
+-        _log.exception("disconnect %s failed", provider_id)
+-        raise HTTPException(status_code=500, detail=str(e))
+-
+-
+-# ---------------------------------------------------------------------------
+-# OAuth Phase 2 — in-browser PKCE & device-code flows
+-# ---------------------------------------------------------------------------
+-#
+-# Two flow shapes are supported:
+-#
+-#   PKCE (Anthropic):
+-#     1. POST /api/providers/oauth/anthropic/start
+-#          → server generates code_verifier + challenge, builds claude.ai
+-#            authorize URL, stashes verifier in _oauth_sessions[session_id]
+-#          → returns { session_id, flow: "pkce", auth_url }
+-#     2. UI opens auth_url in a new tab. User authorizes, copies code.
+-#     3. POST /api/providers/oauth/anthropic/submit { session_id, code }
+-#          → server exchanges (code + verifier) → tokens at console.anthropic.com
+-#          → persists to ~/.hermes/.anthropic_oauth.json AND credential pool
+-#          → returns { ok: true, status: "approved" }
+-#
+-#   Device code (Nous, OpenAI Codex):
+-#     1. POST /api/providers/oauth/{nous|openai-codex}/start
+-#          → server hits provider's device-auth endpoint
+-#          → gets { user_code, verification_url, device_code, interval, expires_in }
+-#          → spawns background poller thread that polls the token endpoint
+-#            every `interval` seconds until approved/expired
+-#          → stores poll status in _oauth_sessions[session_id]
+-#          → returns { session_id, flow: "device_code", user_code,
+-#                      verification_url, expires_in, poll_interval }
+-#     2. UI opens verification_url in a new tab and shows user_code.
+-#     3. UI polls GET /api/providers/oauth/{provider}/poll/{session_id}
+-#          every 2s until status != "pending".
+-#     4. On "approved" the background thread has already saved creds; UI
+-#        refreshes the providers list.
+-#
+-# Sessions are kept in-memory only (single-process FastAPI) and time out
+-# after 15 minutes. A periodic cleanup runs on each /start call to GC
+-# expired sessions so the dict doesn't grow without bound.
+-
+-_OAUTH_SESSION_TTL_SECONDS = 15 * 60
+-_oauth_sessions: Dict[str, Dict[str, Any]] = {}
+-_oauth_sessions_lock = threading.Lock()
+-
+-# Import OAuth constants from canonical source instead of duplicating.
+-# Guarded so hermes web still starts if anthropic_adapter is unavailable;
+-# Phase 2 endpoints will return 501 in that case.
+-try:
+-    from agent.anthropic_adapter import (
+-        _OAUTH_CLIENT_ID as _ANTHROPIC_OAUTH_CLIENT_ID,
+-        _OAUTH_TOKEN_URL as _ANTHROPIC_OAUTH_TOKEN_URL,
+-        _OAUTH_REDIRECT_URI as _ANTHROPIC_OAUTH_REDIRECT_URI,
+-        _OAUTH_SCOPES as _ANTHROPIC_OAUTH_SCOPES,
+-        _generate_pkce as _generate_pkce_pair,
+-    )
+-    _ANTHROPIC_OAUTH_AVAILABLE = True
+-except ImportError:
+-    _ANTHROPIC_OAUTH_AVAILABLE = False
+-_ANTHROPIC_OAUTH_AUTHORIZE_URL = "https://claude.ai/oauth/authorize"
+-
+-
+-def _gc_oauth_sessions() -> None:
+-    """Drop expired sessions. Called opportunistically on /start."""
+-    cutoff = time.time() - _OAUTH_SESSION_TTL_SECONDS
+-    with _oauth_sessions_lock:
+-        stale = [sid for sid, sess in _oauth_sessions.items() if sess["created_at"] < cutoff]
+-        for sid in stale:
+-            _oauth_sessions.pop(sid, None)
+-
+-
+-def _new_oauth_session(provider_id: str, flow: str) -> tuple[str, Dict[str, Any]]:
+-    """Create + register a new OAuth session, return (session_id, session_dict)."""
+-    sid = secrets.token_urlsafe(16)
+-    sess = {
+-        "session_id": sid,
+-        "provider": provider_id,
+-        "flow": flow,
+-        "created_at": time.time(),
+-        "status": "pending",  # pending | approved | denied | expired | error
+-        "error_message": None,
+-    }
+-    with _oauth_sessions_lock:
+-        _oauth_sessions[sid] = sess
+-    return sid, sess
+-
+-
+-def _save_anthropic_oauth_creds(access_token: str, refresh_token: str, expires_at_ms: int) -> None:
+-    """Persist Anthropic PKCE creds to both Hermes file AND credential pool.
+-
+-    Mirrors what auth_commands.add_command does so the dashboard flow leaves
+-    the system in the same state as ``hermes auth add anthropic``.
+-    """
+-    from agent.anthropic_adapter import _HERMES_OAUTH_FILE
+-    payload = {
+-        "accessToken": access_token,
+-        "refreshToken": refresh_token,
+-        "expiresAt": expires_at_ms,
+-    }
+-    _HERMES_OAUTH_FILE.parent.mkdir(parents=True, exist_ok=True)
+-    _HERMES_OAUTH_FILE.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+-    # Best-effort credential-pool insert. Failure here doesn't invalidate
+-    # the file write — pool registration only matters for the rotation
+-    # strategy, not for runtime credential resolution.
+-    try:
+-        from agent.credential_pool import (
+-            PooledCredential,
+-            load_pool,
+-            AUTH_TYPE_OAUTH,
+-            SOURCE_MANUAL,
+-        )
+-        import uuid
+-        pool = load_pool("anthropic")
+-        # Avoid duplicate entries: delete any prior dashboard-issued OAuth entry
+-        existing = [e for e in pool.entries() if getattr(e, "source", "").startswith(f"{SOURCE_MANUAL}:dashboard_pkce")]
+-        for e in existing:
+-            try:
+-                pool.remove_entry(getattr(e, "id", ""))
+-            except Exception:
+-                pass
+-        entry = PooledCredential(
+-            provider="anthropic",
+-            id=uuid.uuid4().hex[:6],
+-            label="dashboard PKCE",
+-            auth_type=AUTH_TYPE_OAUTH,
+-            priority=0,
+-            source=f"{SOURCE_MANUAL}:dashboard_pkce",
+-            access_token=access_token,
+-            refresh_token=refresh_token,
+-            expires_at_ms=expires_at_ms,
+-        )
+-        pool.add_entry(entry)
+-    except Exception as e:
+-        _log.warning("anthropic pool add (dashboard) failed: %s", e)
+-
+-
+-def _start_anthropic_pkce() -> Dict[str, Any]:
+-    """Begin PKCE flow. Returns the auth URL the UI should open."""
+-    if not _ANTHROPIC_OAUTH_AVAILABLE:
+-        raise HTTPException(status_code=501, detail="Anthropic OAuth not available (missing adapter)")
+-    verifier, challenge = _generate_pkce_pair()
+-    sid, sess = _new_oauth_session("anthropic", "pkce")
+-    sess["verifier"] = verifier
+-    sess["state"] = verifier  # Anthropic round-trips verifier as state
+-    params = {
+-        "code": "true",
+-        "client_id": _ANTHROPIC_OAUTH_CLIENT_ID,
+-        "response_type": "code",
+-        "redirect_uri": _ANTHROPIC_OAUTH_REDIRECT_URI,
+-        "scope": _ANTHROPIC_OAUTH_SCOPES,
+-        "code_challenge": challenge,
+-        "code_challenge_method": "S256",
+-        "state": verifier,
+-    }
+-    auth_url = f"{_ANTHROPIC_OAUTH_AUTHORIZE_URL}?{urllib.parse.urlencode(params)}"
+-    return {
+-        "session_id": sid,
+-        "flow": "pkce",
+-        "auth_url": auth_url,
+-        "expires_in": _OAUTH_SESSION_TTL_SECONDS,
+-    }
+-
+-
+-def _submit_anthropic_pkce(session_id: str, code_input: str) -> Dict[str, Any]:
+-    """Exchange authorization code for tokens. Persists on success."""
+-    with _oauth_sessions_lock:
+-        sess = _oauth_sessions.get(session_id)
+-    if not sess or sess["provider"] != "anthropic" or sess["flow"] != "pkce":
+-        raise HTTPException(status_code=404, detail="Unknown or expired session")
+-    if sess["status"] != "pending":
+-        return {"ok": False, "status": sess["status"], "message": sess.get("error_message")}
+-
+-    # Anthropic's redirect callback page formats the code as `<code>#<state>`.
+-    # Strip the state suffix if present (we already have the verifier server-side).
+-    parts = code_input.strip().split("#", 1)
+-    code = parts[0].strip()
+-    if not code:
+-        return {"ok": False, "status": "error", "message": "No code provided"}
+-    state_from_callback = parts[1] if len(parts) > 1 else ""
+-
+-    exchange_data = json.dumps({
+-        "grant_type": "authorization_code",
+-        "client_id": _ANTHROPIC_OAUTH_CLIENT_ID,
+-        "code": code,
+-        "state": state_from_callback or sess["state"],
+-        "redirect_uri": _ANTHROPIC_OAUTH_REDIRECT_URI,
+-        "code_verifier": sess["verifier"],
+-    }).encode()
+-    req = urllib.request.Request(
+-        _ANTHROPIC_OAUTH_TOKEN_URL,
+-        data=exchange_data,
+-        headers={
+-            "Content-Type": "application/json",
+-            "User-Agent": "hermes-dashboard/1.0",
+-        },
+-        method="POST",
+-    )
+-    try:
+-        with urllib.request.urlopen(req, timeout=20) as resp:
+-            result = json.loads(resp.read().decode())
+-    except Exception as e:
+-        sess["status"] = "error"
+-        sess["error_message"] = f"Token exchange failed: {e}"
+-        return {"ok": False, "status": "error", "message": sess["error_message"]}
+-
+-    access_token = result.get("access_token", "")
+-    refresh_token = result.get("refresh_token", "")
+-    expires_in = int(result.get("expires_in") or 3600)
+-    if not access_token:
+-        sess["status"] = "error"
+-        sess["error_message"] = "No access token returned"
+-        return {"ok": False, "status": "error", "message": sess["error_message"]}
+-
+-    expires_at_ms = int(time.time() * 1000) + (expires_in * 1000)
+-    try:
+-        _save_anthropic_oauth_creds(access_token, refresh_token, expires_at_ms)
+-    except Exception as e:
+-        sess["status"] = "error"
+-        sess["error_message"] = f"Save failed: {e}"
+-        return {"ok": False, "status": "error", "message": sess["error_message"]}
+-    sess["status"] = "approved"
+-    _log.info("oauth/pkce: anthropic login completed (session=%s)", session_id)
+-    return {"ok": True, "status": "approved"}
+-
+-
+-async def _start_device_code_flow(provider_id: str) -> Dict[str, Any]:
+-    """Initiate a device-code flow (Nous or OpenAI Codex).
+-
+-    Calls the provider's device-auth endpoint via the existing CLI helpers,
+-    then spawns a background poller. Returns the user-facing display fields
+-    so the UI can render the verification page link + user code.
+-    """
+-    from hermes_cli import auth as hauth
+-    if provider_id == "nous":
+-        from hermes_cli.auth import _request_device_code, PROVIDER_REGISTRY
+-        import httpx
+-        pconfig = PROVIDER_REGISTRY["nous"]
+-        portal_base_url = (
+-            os.getenv("HERMES_PORTAL_BASE_URL")
+-            or os.getenv("NOUS_PORTAL_BASE_URL")
+-            or pconfig.portal_base_url
+-        ).rstrip("/")
+-        client_id = pconfig.client_id
+-        scope = pconfig.scope
+-        def _do_nous_device_request():
+-            with httpx.Client(timeout=httpx.Timeout(15.0), headers={"Accept": "application/json"}) as client:
+-                return _request_device_code(
+-                    client=client,
+-                    portal_base_url=portal_base_url,
+-                    client_id=client_id,
+-                    scope=scope,
+-                )
+-        device_data = await asyncio.get_event_loop().run_in_executor(None, _do_nous_device_request)
+-        sid, sess = _new_oauth_session("nous", "device_code")
+-        sess["device_code"] = str(device_data["device_code"])
+-        sess["interval"] = int(device_data["interval"])
+-        sess["expires_at"] = time.time() + int(device_data["expires_in"])
+-        sess["portal_base_url"] = portal_base_url
+-        sess["client_id"] = client_id
+-        threading.Thread(
+-            target=_nous_poller, args=(sid,), daemon=True, name=f"oauth-poll-{sid[:6]}"
+-        ).start()
+-        return {
+-            "session_id": sid,
+-            "flow": "device_code",
+-            "user_code": str(device_data["user_code"]),
+-            "verification_url": str(device_data["verification_uri_complete"]),
+-            "expires_in": int(device_data["expires_in"]),
+-            "poll_interval": int(device_data["interval"]),
+-        }
+-
+-    if provider_id == "openai-codex":
+-        # Codex uses fixed OpenAI device-auth endpoints; reuse the helper.
+-        sid, _ = _new_oauth_session("openai-codex", "device_code")
+-        # Use the helper but in a thread because it polls inline.
+-        # We can't extract just the start step without refactoring auth.py,
+-        # so we run the full helper in a worker and proxy the user_code +
+-        # verification_url back via the session dict. The helper prints
+-        # to stdout — we capture nothing here, just status.
+-        threading.Thread(
+-            target=_codex_full_login_worker, args=(sid,), daemon=True,
+-            name=f"oauth-codex-{sid[:6]}",
+-        ).start()
+-        # Block briefly until the worker has populated the user_code, OR error.
+-        deadline = time.time() + 10
+-        while time.time() < deadline:
+-            with _oauth_sessions_lock:
+-                s = _oauth_sessions.get(sid)
+-            if s and (s.get("user_code") or s["status"] != "pending"):
+-                break
+-            await asyncio.sleep(0.1)
+-        with _oauth_sessions_lock:
+-            s = _oauth_sessions.get(sid, {})
+-        if s.get("status") == "error":
+-            raise HTTPException(status_code=500, detail=s.get("error_message") or "device-auth failed")
+-        if not s.get("user_code"):
+-            raise HTTPException(status_code=504, detail="device-auth timed out before returning a user code")
+-        return {
+-            "session_id": sid,
+-            "flow": "device_code",
+-            "user_code": s["user_code"],
+-            "verification_url": s["verification_url"],
+-            "expires_in": int(s.get("expires_in") or 900),
+-            "poll_interval": int(s.get("interval") or 5),
+-        }
+-
+-    raise HTTPException(status_code=400, detail=f"Provider {provider_id} does not support device-code flow")
+-
+-
+-def _nous_poller(session_id: str) -> None:
+-    """Background poller that drives a Nous device-code flow to completion."""
+-    from hermes_cli.auth import _poll_for_token, refresh_nous_oauth_from_state
+-    from datetime import datetime, timezone
+-    import httpx
+-    with _oauth_sessions_lock:
+-        sess = _oauth_sessions.get(session_id)
+-    if not sess:
+-        return
+-    portal_base_url = sess["portal_base_url"]
+-    client_id = sess["client_id"]
+-    device_code = sess["device_code"]
+-    interval = sess["interval"]
+-    expires_in = max(60, int(sess["expires_at"] - time.time()))
+-    try:
+-        with httpx.Client(timeout=httpx.Timeout(15.0), headers={"Accept": "application/json"}) as client:
+-            token_data = _poll_for_token(
+-                client=client,
+-                portal_base_url=portal_base_url,
+-                client_id=client_id,
+-                device_code=device_code,
+-                expires_in=expires_in,
+-                poll_interval=interval,
+-            )
+-        # Same post-processing as _nous_device_code_login (mint agent key)
+-        now = datetime.now(timezone.utc)
+-        token_ttl = int(token_data.get("expires_in") or 0)
+-        auth_state = {
+-            "portal_base_url": portal_base_url,
+-            "inference_base_url": token_data.get("inference_base_url"),
+-            "client_id": client_id,
+-            "scope": token_data.get("scope"),
+-            "token_type": token_data.get("token_type", "Bearer"),
+-            "access_token": token_data["access_token"],
+-            "refresh_token": token_data.get("refresh_token"),
+-            "obtained_at": now.isoformat(),
+-            "expires_at": (
+-                datetime.fromtimestamp(now.timestamp() + token_ttl, tz=timezone.utc).isoformat()
+-                if token_ttl else None
+-            ),
+-            "expires_in": token_ttl,
+-        }
+-        full_state = refresh_nous_oauth_from_state(
+-            auth_state, min_key_ttl_seconds=300, timeout_seconds=15.0,
+-            force_refresh=False, force_mint=True,
+-        )
+-        # Save into credential pool same as auth_commands.py does
+-        from agent.credential_pool import (
+-            PooledCredential,
+-            load_pool,
+-            AUTH_TYPE_OAUTH,
+-            SOURCE_MANUAL,
+-        )
+-        pool = load_pool("nous")
+-        entry = PooledCredential.from_dict("nous", {
+-            **full_state,
+-            "label": "dashboard device_code",
+-            "auth_type": AUTH_TYPE_OAUTH,
+-            "source": f"{SOURCE_MANUAL}:dashboard_device_code",
+-            "base_url": full_state.get("inference_base_url"),
+-        })
+-        pool.add_entry(entry)
+-        # Also persist to auth store so get_nous_auth_status() sees it
+-        # (matches what _login_nous in auth.py does for the CLI flow).
+-        try:
+-            from hermes_cli.auth import (
+-                _load_auth_store, _save_provider_state, _save_auth_store,
+-                _auth_store_lock,
+-            )
+-            with _auth_store_lock():
+-                auth_store = _load_auth_store()
+-                _save_provider_state(auth_store, "nous", full_state)
+-                _save_auth_store(auth_store)
+-        except Exception as store_exc:
+-            _log.warning(
+-                "oauth/device: credential pool saved but auth store write failed "
+-                "(session=%s): %s", session_id, store_exc,
+-            )
+-        with _oauth_sessions_lock:
+-            sess["status"] = "approved"
+-        _log.info("oauth/device: nous login completed (session=%s)", session_id)
+-    except Exception as e:
+-        _log.warning("nous device-code poll failed (session=%s): %s", session_id, e)
+-        with _oauth_sessions_lock:
+-            sess["status"] = "error"
+-            sess["error_message"] = str(e)
+-
+-
+-def _codex_full_login_worker(session_id: str) -> None:
+-    """Run the complete OpenAI Codex device-code flow.
+-
+-    Codex doesn't use the standard OAuth device-code endpoints; it has its
+-    own ``/api/accounts/deviceauth/usercode`` (JSON body, returns
+-    ``device_auth_id``) and ``/api/accounts/deviceauth/token`` (JSON body
+-    polled until 200). On success the response carries an
+-    ``authorization_code`` + ``code_verifier`` that get exchanged at
+-    CODEX_OAUTH_TOKEN_URL with grant_type=authorization_code.
+-
+-    The flow is replicated inline (rather than calling
+-    _codex_device_code_login) because that helper prints/blocks/polls in a
+-    single function — we need to surface the user_code to the dashboard the
+-    moment we receive it, well before polling completes.
+-    """
+-    try:
+-        import httpx
+-        from hermes_cli.auth import (
+-            CODEX_OAUTH_CLIENT_ID,
+-            CODEX_OAUTH_TOKEN_URL,
+-            DEFAULT_CODEX_BASE_URL,
+-        )
+-        issuer = "https://auth.openai.com"
+-
+-        # Step 1: request device code
+-        with httpx.Client(timeout=httpx.Timeout(15.0)) as client:
+-            resp = client.post(
+-                f"{issuer}/api/accounts/deviceauth/usercode",
+-                json={"client_id": CODEX_OAUTH_CLIENT_ID},
+-                headers={"Content-Type": "application/json"},
+-            )
+-        if resp.status_code != 200:
+-            raise RuntimeError(f"deviceauth/usercode returned {resp.status_code}")
+-        device_data = resp.json()
+-        user_code = device_data.get("user_code", "")
+-        device_auth_id = device_data.get("device_auth_id", "")
+-        poll_interval = max(3, int(device_data.get("interval", "5")))
+-        if not user_code or not device_auth_id:
+-            raise RuntimeError("device-code response missing user_code or device_auth_id")
+-        verification_url = f"{issuer}/codex/device"
+-        with _oauth_sessions_lock:
+-            sess = _oauth_sessions.get(session_id)
+-            if not sess:
+-                return
+-            sess["user_code"] = user_code
+-            sess["verification_url"] = verification_url
+-            sess["device_auth_id"] = device_auth_id
+-            sess["interval"] = poll_interval
+-            sess["expires_in"] = 15 * 60  # OpenAI's effective limit
+-            sess["expires_at"] = time.time() + sess["expires_in"]
+-
+-        # Step 2: poll until authorized
+-        deadline = time.time() + sess["expires_in"]
+-        code_resp = None
+-        with httpx.Client(timeout=httpx.Timeout(15.0)) as client:
+-            while time.time() < deadline:
+-                time.sleep(poll_interval)
+-                poll = client.post(
+-                    f"{issuer}/api/accounts/deviceauth/token",
+-                    json={"device_auth_id": device_auth_id, "user_code": user_code},
+-                    headers={"Content-Type": "application/json"},
+-                )
+-                if poll.status_code == 200:
+-                    code_resp = poll.json()
+-                    break
+-                if poll.status_code in (403, 404):
+-                    continue  # user hasn't authorized yet
+-                raise RuntimeError(f"deviceauth/token poll returned {poll.status_code}")
+-
+-        if code_resp is None:
+-            with _oauth_sessions_lock:
+-                sess["status"] = "expired"
+-                sess["error_message"] = "Device code expired before approval"
+-            return
+-
+-        # Step 3: exchange authorization_code for tokens
+-        authorization_code = code_resp.get("authorization_code", "")
+-        code_verifier = code_resp.get("code_verifier", "")
+-        if not authorization_code or not code_verifier:
+-            raise RuntimeError("device-auth response missing authorization_code/code_verifier")
+-        with httpx.Client(timeout=httpx.Timeout(15.0)) as client:
+-            token_resp = client.post(
+-                CODEX_OAUTH_TOKEN_URL,
+-                data={
+-                    "grant_type": "authorization_code",
+-                    "code": authorization_code,
+-                    "redirect_uri": f"{issuer}/deviceauth/callback",
+-                    "client_id": CODEX_OAUTH_CLIENT_ID,
+-                    "code_verifier": code_verifier,
+-                },
+-                headers={"Content-Type": "application/x-www-form-urlencoded"},
+-            )
+-        if token_resp.status_code != 200:
+-            raise RuntimeError(f"token exchange returned {token_resp.status_code}")
+-        tokens = token_resp.json()
+-        access_token = tokens.get("access_token", "")
+-        refresh_token = tokens.get("refresh_token", "")
+-        if not access_token:
+-            raise RuntimeError("token exchange did not return access_token")
+-
+-        # Persist via credential pool — same shape as auth_commands.add_command
+-        from agent.credential_pool import (
+-            PooledCredential,
+-            load_pool,
+-            AUTH_TYPE_OAUTH,
+-            SOURCE_MANUAL,
+-        )
+-        import uuid as _uuid
+-        pool = load_pool("openai-codex")
+-        base_url = (
+-            os.getenv("HERMES_CODEX_BASE_URL", "").strip().rstrip("/")
+-            or DEFAULT_CODEX_BASE_URL
+-        )
+-        entry = PooledCredential(
+-            provider="openai-codex",
+-            id=_uuid.uuid4().hex[:6],
+-            label="dashboard device_code",
+-            auth_type=AUTH_TYPE_OAUTH,
+-            priority=0,
+-            source=f"{SOURCE_MANUAL}:dashboard_device_code",
+-            access_token=access_token,
+-            refresh_token=refresh_token,
+-            base_url=base_url,
+-        )
+-        pool.add_entry(entry)
+-        with _oauth_sessions_lock:
+-            sess["status"] = "approved"
+-        _log.info("oauth/device: openai-codex login completed (session=%s)", session_id)
+-    except Exception as e:
+-        _log.warning("codex device-code worker failed (session=%s): %s", session_id, e)
+-        with _oauth_sessions_lock:
+-            s = _oauth_sessions.get(session_id)
+-            if s:
+-                s["status"] = "error"
+-                s["error_message"] = str(e)
+-
+-
+-@app.post("/api/providers/oauth/{provider_id}/start")
+-async def start_oauth_login(provider_id: str, request: Request):
+-    """Initiate an OAuth login flow. Token-protected."""
+-    _require_token(request)
+-    _gc_oauth_sessions()
+-    valid = {p["id"] for p in _OAUTH_PROVIDER_CATALOG}
+-    if provider_id not in valid:
+-        raise HTTPException(status_code=400, detail=f"Unknown provider {provider_id}")
+-    catalog_entry = next(p for p in _OAUTH_PROVIDER_CATALOG if p["id"] == provider_id)
+-    if catalog_entry["flow"] == "external":
+-        raise HTTPException(
+-            status_code=400,
+-            detail=f"{provider_id} uses an external CLI; run `{catalog_entry['cli_command']}` manually",
+-        )
+-    try:
+-        if catalog_entry["flow"] == "pkce":
+-            return _start_anthropic_pkce()
+-        if catalog_entry["flow"] == "device_code":
+-            return await _start_device_code_flow(provider_id)
+-    except HTTPException:
+-        raise
+-    except Exception as e:
+-        _log.exception("oauth/start %s failed", provider_id)
+-        raise HTTPException(status_code=500, detail=str(e))
+-    raise HTTPException(status_code=400, detail="Unsupported flow")
+-
+-
+-class OAuthSubmitBody(BaseModel):
+-    session_id: str
+-    code: str
+-
+-
+-@app.post("/api/providers/oauth/{provider_id}/submit")
+-async def submit_oauth_code(provider_id: str, body: OAuthSubmitBody, request: Request):
+-    """Submit the auth code for PKCE flows. Token-protected."""
+-    _require_token(request)
+-    if provider_id == "anthropic":
+-        return await asyncio.get_event_loop().run_in_executor(
+-            None, _submit_anthropic_pkce, body.session_id, body.code,
+-        )
+-    raise HTTPException(status_code=400, detail=f"submit not supported for {provider_id}")
+-
+-
+-@app.get("/api/providers/oauth/{provider_id}/poll/{session_id}")
+-async def poll_oauth_session(provider_id: str, session_id: str):
+-    """Poll a device-code session's status (no auth — read-only state)."""
+-    with _oauth_sessions_lock:
+-        sess = _oauth_sessions.get(session_id)
+-    if not sess:
+-        raise HTTPException(status_code=404, detail="Session not found or expired")
+-    if sess["provider"] != provider_id:
+-        raise HTTPException(status_code=400, detail="Provider mismatch for session")
+-    return {
+-        "session_id": session_id,
+-        "status": sess["status"],
+-        "error_message": sess.get("error_message"),
+-        "expires_at": sess.get("expires_at"),
+-    }
+-
+-
+-@app.delete("/api/providers/oauth/sessions/{session_id}")
+-async def cancel_oauth_session(session_id: str, request: Request):
+-    """Cancel a pending OAuth session. Token-protected."""
+-    _require_token(request)
+-    with _oauth_sessions_lock:
+-        sess = _oauth_sessions.pop(session_id, None)
+-    if sess is None:
+-        return {"ok": False, "message": "session not found"}
+-    return {"ok": True, "session_id": session_id}
+-
+-
+-# ---------------------------------------------------------------------------
+-# Session detail endpoints
+-# ---------------------------------------------------------------------------
+-
+-
+-@app.get("/api/sessions/{session_id}")
+-async def get_session_detail(session_id: str):
+-    from hermes_state import SessionDB
+-    db = SessionDB()
+-    try:
+-        sid = db.resolve_session_id(session_id)
+-        session = db.get_session(sid) if sid else None
+-        if not session:
+-            raise HTTPException(status_code=404, detail="Session not found")
+-        return session
+-    finally:
+-        db.close()
+-
+-
+-@app.get("/api/sessions/{session_id}/messages")
+-async def get_session_messages(session_id: str):
+-    from hermes_state import SessionDB
+-    db = SessionDB()
+-    try:
+-        sid = db.resolve_session_id(session_id)
+-        if not sid:
+-            raise HTTPException(status_code=404, detail="Session not found")
+-        messages = db.get_messages(sid)
+-        return {"session_id": sid, "messages": messages}
+-    finally:
+-        db.close()
+-
+-
+-@app.delete("/api/sessions/{session_id}")
+-async def delete_session_endpoint(session_id: str):
+-    from hermes_state import SessionDB
+-    db = SessionDB()
+-    try:
+-        if not db.delete_session(session_id):
+-            raise HTTPException(status_code=404, detail="Session not found")
+-        return {"ok": True}
+-    finally:
+-        db.close()
+-
+-
+-# ---------------------------------------------------------------------------
+-# Log viewer endpoint
+-# ---------------------------------------------------------------------------
+-
+-
+-@app.get("/api/logs")
+-async def get_logs(
+-    file: str = "agent",
+-    lines: int = 100,
+-    level: Optional[str] = None,
+-    component: Optional[str] = None,
+-    search: Optional[str] = None,
+-):
+-    from hermes_cli.logs import _read_tail, LOG_FILES
+-
+-    log_name = LOG_FILES.get(file)
+-    if not log_name:
+-        raise HTTPException(status_code=400, detail=f"Unknown log file: {file}")
+-    log_path = get_hermes_home() / "logs" / log_name
+-    if not log_path.exists():
+-        return {"file": file, "lines": []}
+-
+-    try:
+-        from hermes_logging import COMPONENT_PREFIXES
+-    except ImportError:
+-        COMPONENT_PREFIXES = {}
+-
+-    # Normalize "ALL" / "all" / empty → no filter. _matches_filters treats an
+-    # empty tuple as "must match a prefix" (startswith(()) is always False),
+-    # so passing () instead of None silently drops every line.
+-    min_level = level if level and level.upper() != "ALL" else None
+-    if component and component.lower() != "all":
+-        comp_prefixes = COMPONENT_PREFIXES.get(component)
+-        if comp_prefixes is None:
+-            raise HTTPException(
+-                status_code=400,
+-                detail=f"Unknown component: {component}. "
+-                       f"Available: {', '.join(sorted(COMPONENT_PREFIXES))}",
+-            )
+-    else:
+-        comp_prefixes = None
+-
+-    has_filters = bool(min_level or comp_prefixes or search)
+-    result = _read_tail(
+-        log_path, min(lines, 500) if not search else 2000,
+-        has_filters=has_filters,
+-        min_level=min_level,
+-        component_prefixes=comp_prefixes,
+-    )
+-    # Post-filter by search term (case-insensitive substring match).
+-    # _read_tail doesn't support free-text search, so we filter here and
+-    # trim to the requested line count afterward.
+-    if search:
+-        needle = search.lower()
+-        result = [l for l in result if needle in l.lower()][-min(lines, 500):]
+-    return {"file": file, "lines": result}
+-
+-
+-# ---------------------------------------------------------------------------
+-# Cron job management endpoints
+-# ---------------------------------------------------------------------------
+-
+-
+-class CronJobCreate(BaseModel):
+-    prompt: str
+-    schedule: str
+-    name: str = ""
+-    deliver: str = "local"
+-
+-
+-class CronJobUpdate(BaseModel):
+-    updates: dict
+-
+-
+-@app.get("/api/cron/jobs")
+-async def list_cron_jobs():
+-    from cron.jobs import list_jobs
+-    return list_jobs(include_disabled=True)
+-
+-
+-@app.get("/api/cron/jobs/{job_id}")
+-async def get_cron_job(job_id: str):
+-    from cron.jobs import get_job
+-    job = get_job(job_id)
+-    if not job:
+-        raise HTTPException(status_code=404, detail="Job not found")
+-    return job
+-
+-
+-@app.post("/api/cron/jobs")
+-async def create_cron_job(body: CronJobCreate):
+-    from cron.jobs import create_job
+-    try:
+-        job = create_job(prompt=body.prompt, schedule=body.schedule,
+-                         name=body.name, deliver=body.deliver)
+-        return job
+-    except Exception as e:
+-        _log.exception("POST /api/cron/jobs failed")
+-        raise HTTPException(status_code=400, detail=str(e))
+-
+-
+-@app.put("/api/cron/jobs/{job_id}")
+-async def update_cron_job(job_id: str, body: CronJobUpdate):
+-    from cron.jobs import update_job
+-    job = update_job(job_id, body.updates)
+-    if not job:
+-        raise HTTPException(status_code=404, detail="Job not found")
+-    return job
+-
+-
+-@app.post("/api/cron/jobs/{job_id}/pause")
+-async def pause_cron_job(job_id: str):
+-    from cron.jobs import pause_job
+-    job = pause_job(job_id)
+-    if not job:
+-        raise HTTPException(status_code=404, detail="Job not found")
+-    return job
+-
+-
+-@app.post("/api/cron/jobs/{job_id}/resume")
+-async def resume_cron_job(job_id: str):
+-    from cron.jobs import resume_job
+-    job = resume_job(job_id)
+-    if not job:
+-        raise HTTPException(status_code=404, detail="Job not found")
+-    return job
+-
+-
+-@app.post("/api/cron/jobs/{job_id}/trigger")
+-async def trigger_cron_job(job_id: str):
+-    from cron.jobs import trigger_job
+-    job = trigger_job(job_id)
+-    if not job:
+-        raise HTTPException(status_code=404, detail="Job not found")
+-    return job
+-
+-
+-@app.delete("/api/cron/jobs/{job_id}")
+-async def delete_cron_job(job_id: str):
+-    from cron.jobs import remove_job
+-    if not remove_job(job_id):
+-        raise HTTPException(status_code=404, detail="Job not found")
+-    return {"ok": True}
+-
+-
+-# ---------------------------------------------------------------------------
+-# Skills & Tools endpoints
+-# ---------------------------------------------------------------------------
+-
+-
+-class SkillToggle(BaseModel):
+-    name: str
+-    enabled: bool
+-
+-
+-@app.get("/api/skills")
+-async def get_skills():
+-    from tools.skills_tool import _find_all_skills
+-    from hermes_cli.skills_config import get_disabled_skills
+-    config = load_config()
+-    disabled = get_disabled_skills(config)
+-    skills = _find_all_skills(skip_disabled=True)
+-    for s in skills:
+-        s["enabled"] = s["name"] not in disabled
+-    return skills
+-
+-
+-@app.put("/api/skills/toggle")
+-async def toggle_skill(body: SkillToggle):
+-    from hermes_cli.skills_config import get_disabled_skills, save_disabled_skills
+-    config = load_config()
+-    disabled = get_disabled_skills(config)
+-    if body.enabled:
+-        disabled.discard(body.name)
+-    else:
+-        disabled.add(body.name)
+-    save_disabled_skills(config, disabled)
+-    return {"ok": True, "name": body.name, "enabled": body.enabled}
+-
+-
+-@app.get("/api/tools/toolsets")
+-async def get_toolsets():
+-    from hermes_cli.tools_config import (
+-        _get_effective_configurable_toolsets,
+-        _get_platform_tools,
+-        _toolset_has_keys,
+-    )
+-    from toolsets import resolve_toolset
+-
+-    config = load_config()
+-    enabled_toolsets = _get_platform_tools(
+-        config,
+-        "cli",
+-        include_default_mcp_servers=False,
+-    )
+-    result = []
+-    for name, label, desc in _get_effective_configurable_toolsets():
+-        try:
+-            tools = sorted(set(resolve_toolset(name)))
+-        except Exception:
+-            tools = []
+-        is_enabled = name in enabled_toolsets
+-        result.append({
+-            "name": name, "label": label, "description": desc,
+-            "enabled": is_enabled,
+-            "available": is_enabled,
+-            "configured": _toolset_has_keys(name, config),
+-            "tools": tools,
+-        })
+-    return result
+-
+-
+-# ---------------------------------------------------------------------------
+-# Raw YAML config endpoint
+-# ---------------------------------------------------------------------------
+-
+-
+-class RawConfigUpdate(BaseModel):
+-    yaml_text: str
+-
+-
+-@app.get("/api/config/raw")
+-async def get_config_raw():
+-    path = get_config_path()
+-    if not path.exists():
+-        return {"yaml": ""}
+-    return {"yaml": path.read_text(encoding="utf-8")}
+-
+-
+-@app.put("/api/config/raw")
+-async def update_config_raw(body: RawConfigUpdate):
+-    try:
+-        parsed = yaml.safe_load(body.yaml_text)
+-        if not isinstance(parsed, dict):
+-            raise HTTPException(status_code=400, detail="YAML must be a mapping")
+-        save_config(parsed)
+-        return {"ok": True}
+-    except yaml.YAMLError as e:
+-        raise HTTPException(status_code=400, detail=f"Invalid YAML: {e}")
+-
+-
+-# ---------------------------------------------------------------------------
+-# Token / cost analytics endpoint
+-# ---------------------------------------------------------------------------
+-
+-
+-@app.get("/api/analytics/usage")
+-async def get_usage_analytics(days: int = 30):
+-    from hermes_state import SessionDB
+-    db = SessionDB()
+-    try:
+-        cutoff = time.time() - (days * 86400)
+-        cur = db._conn.execute("""
+-            SELECT date(started_at, 'unixepoch') as day,
+-                   SUM(input_tokens) as input_tokens,
+-                   SUM(output_tokens) as output_tokens,
+-                   SUM(cache_read_tokens) as cache_read_tokens,
+-                   SUM(reasoning_tokens) as reasoning_tokens,
+-                   COALESCE(SUM(estimated_cost_usd), 0) as estimated_cost,
+-                   COALESCE(SUM(actual_cost_usd), 0) as actual_cost,
+-                   COUNT(*) as sessions
+-            FROM sessions WHERE started_at > ?
+-            GROUP BY day ORDER BY day
+-        """, (cutoff,))
+-        daily = [dict(r) for r in cur.fetchall()]
+-
+-        cur2 = db._conn.execute("""
+-            SELECT model,
+-                   SUM(input_tokens) as input_tokens,
+-                   SUM(output_tokens) as output_tokens,
+-                   COALESCE(SUM(estimated_cost_usd), 0) as estimated_cost,
+-                   COUNT(*) as sessions
+-            FROM sessions WHERE started_at > ? AND model IS NOT NULL
+-            GROUP BY model ORDER BY SUM(input_tokens) + SUM(output_tokens) DESC
+-        """, (cutoff,))
+-        by_model = [dict(r) for r in cur2.fetchall()]
+-
+-        cur3 = db._conn.execute("""
+-            SELECT SUM(input_tokens) as total_input,
+-                   SUM(output_tokens) as total_output,
+-                   SUM(cache_read_tokens) as total_cache_read,
+-                   SUM(reasoning_tokens) as total_reasoning,
+-                   COALESCE(SUM(estimated_cost_usd), 0) as total_estimated_cost,
+-                   COALESCE(SUM(actual_cost_usd), 0) as total_actual_cost,
+-                   COUNT(*) as total_sessions
+-            FROM sessions WHERE started_at > ?
+-        """, (cutoff,))
+-        totals = dict(cur3.fetchone())
+-
+-        return {"daily": daily, "by_model": by_model, "totals": totals, "period_days": days}
+-    finally:
+-        db.close()
++app.include_router(create_enterprise_router(_SESSION_TOKEN))
++app.include_router(create_config_env_router(_SESSION_TOKEN, sys.modules[__name__]))
++app.include_router(create_sessions_logs_router(_SESSION_TOKEN, sys.modules[__name__]))
++app.include_router(create_cron_skills_router(_SESSION_TOKEN, sys.modules[__name__]))
+ 
+ 
+ def mount_spa(application: FastAPI):
+-    """Mount the built SPA. Falls back to index.html for client-side routing.
+-
+-    The session token is injected into index.html via a ``<script>`` tag so
+-    the SPA can authenticate against protected API endpoints without a
+-    separate (unauthenticated) token-dispensing endpoint.
+-    """
++    """Mount the built SPA. Falls back to index.html for client-side routing."""
+     if not WEB_DIST.exists():
+         @application.get("/{full_path:path}")
+         async def no_frontend(full_path: str):
+@@ -2036,17 +150,14 @@ def mount_spa(application: FastAPI):
+                 {"error": "Frontend not built. Run: cd web && npm run build"},
+                 status_code=404,
+             )
++
+         return
+ 
+     _index_path = WEB_DIST / "index.html"
+ 
+     def _serve_index():
+-        """Return index.html with the session token injected."""
++        """Return index.html with no-store headers for the authenticated SPA."""
+         html = _index_path.read_text()
+-        token_script = (
+-            f'<script>window.__HERMES_SESSION_TOKEN__="{_SESSION_TOKEN}";</script>'
+-        )
+-        html = html.replace("</head>", f"{token_script}</head>", 1)
+         return HTMLResponse(
+             html,
+             headers={"Cache-Control": "no-store, no-cache, must-revalidate"},
+@@ -2057,7 +168,6 @@ def mount_spa(application: FastAPI):
+     @application.get("/{full_path:path}")
+     async def serve_spa(full_path: str):
+         file_path = WEB_DIST / full_path
+-        # Prevent path traversal via url-encoded sequences (%2e%2e/)
+         if (
+             full_path
+             and file_path.resolve().is_relative_to(WEB_DIST.resolve())
+@@ -2090,7 +200,8 @@ def start_server(
+     if host not in _LOCALHOST:
+         _log.warning(
+             "Binding to %s with --insecure — the dashboard has no robust "
+-            "authentication. Only use on trusted networks.", host,
++            "authentication. Only use on trusted networks.",
++            host,
+         )
+ 
+     if open_browser:
+@@ -2099,6 +210,7 @@ def start_server(
+ 
+         def _open():
+             import time as _t
++
+             _t.sleep(1.0)
+             webbrowser.open(f"http://{host}:{port}")
+ 
+diff --git a/hermes_state.py b/hermes_state.py
+index 5e563666..7d50e968 100644
+--- a/hermes_state.py
++++ b/hermes_state.py
+@@ -14,13 +14,18 @@ Key design decisions:
+ - Session source tagging ('cli', 'telegram', 'discord', etc.) for filtering
+ """
+ 
++import base64
++import hashlib
++import hmac
+ import json
+ import logging
+ import random
+ import re
++import secrets
+ import sqlite3
+ import threading
+ import time
++import uuid
+ from pathlib import Path
+ from hermes_constants import get_hermes_home
+ from typing import Any, Callable, Dict, List, Optional, TypeVar
+@@ -29,9 +34,123 @@ logger = logging.getLogger(__name__)
+ 
+ T = TypeVar("T")
+ 
+-DEFAULT_DB_PATH = get_hermes_home() / "state.db"
+-
+-SCHEMA_VERSION = 6
++def _default_db_path() -> Path:
++    return get_hermes_home() / "state.db"
++
++
++SCHEMA_VERSION = 9
++
++DEFAULT_ENTERPRISE_ROLES: Dict[str, Dict[str, Any]] = {
++    "platform_admin": {
++        "name": "Platform Administrator",
++        "description": "Full administrative access to the Hermes enterprise console.",
++        "permissions": [
++            "dashboard:view",
++            "sessions:view",
++            "sessions:delete",
++            "logs:view",
++            "analytics:view",
++            "config:view",
++            "config:edit",
++            "env:view",
++            "env:edit",
++            "env:reveal",
++            "cron:view",
++            "cron:edit",
++            "skills:view",
++            "skills:edit",
++            "users:view",
++            "users:edit",
++            "roles:view",
++            "roles:edit",
++            "teams:view",
++            "teams:edit",
++            "tokens:view",
++            "tokens:edit",
++            "audit:view",
++        ],
++    },
++    "org_admin": {
++        "name": "Organization Administrator",
++        "description": "Administrative access for day-to-day organization operations.",
++        "permissions": [
++            "dashboard:view",
++            "sessions:view",
++            "logs:view",
++            "analytics:view",
++            "config:view",
++            "config:edit",
++            "env:view",
++            "env:edit",
++            "env:reveal",
++            "cron:view",
++            "cron:edit",
++            "skills:view",
++            "skills:edit",
++            "users:view",
++            "roles:view",
++            "teams:view",
++            "teams:edit",
++            "tokens:view",
++            "tokens:edit",
++            "audit:view",
++        ],
++    },
++    "operator": {
++        "name": "Operator",
++        "description": "Operational access for monitoring and routine runtime changes.",
++        "permissions": [
++            "dashboard:view",
++            "sessions:view",
++            "logs:view",
++            "analytics:view",
++            "config:view",
++            "env:view",
++            "cron:view",
++            "cron:edit",
++            "skills:view",
++            "teams:view",
++            "audit:view",
++        ],
++    },
++    "analyst": {
++        "name": "Analyst",
++        "description": "Read-focused access for analytics, logs, and audit review.",
++        "permissions": [
++            "dashboard:view",
++            "sessions:view",
++            "logs:view",
++            "analytics:view",
++            "config:view",
++            "env:view",
++            "skills:view",
++            "teams:view",
++            "audit:view",
++        ],
++    },
++    "viewer": {
++        "name": "Viewer",
++        "description": "Read-only access to core enterprise dashboard areas.",
++        "permissions": [
++            "dashboard:view",
++            "sessions:view",
++            "logs:view",
++            "analytics:view",
++            "config:view",
++            "env:view",
++            "skills:view",
++            "teams:view",
++        ],
++    },
++}
++
++ALL_ENTERPRISE_PERMISSIONS: List[str] = sorted(
++    {
++        permission
++        for role in DEFAULT_ENTERPRISE_ROLES.values()
++        for permission in role["permissions"]
++    }
++)
+ 
+ SCHEMA_SQL = """
+ CREATE TABLE IF NOT EXISTS schema_version (
+@@ -88,6 +207,117 @@ CREATE INDEX IF NOT EXISTS idx_sessions_source ON sessions(source);
+ CREATE INDEX IF NOT EXISTS idx_sessions_parent ON sessions(parent_session_id);
+ CREATE INDEX IF NOT EXISTS idx_sessions_started ON sessions(started_at DESC);
+ CREATE INDEX IF NOT EXISTS idx_messages_session ON messages(session_id, timestamp);
++
++CREATE TABLE IF NOT EXISTS admin_users (
++    id TEXT PRIMARY KEY,
++    username TEXT NOT NULL UNIQUE,
++    password_hash TEXT NOT NULL,
++    role TEXT NOT NULL DEFAULT 'platform_admin',
++    display_name TEXT,
++    is_active INTEGER NOT NULL DEFAULT 1,
++    created_at REAL NOT NULL,
++    updated_at REAL NOT NULL,
++    last_login_at REAL
++);
++
++CREATE TABLE IF NOT EXISTS auth_sessions (
++    id TEXT PRIMARY KEY,
++    user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
++    session_token_hash TEXT NOT NULL UNIQUE,
++    expires_at REAL NOT NULL,
++    created_at REAL NOT NULL,
++    last_seen_at REAL NOT NULL,
++    created_ip TEXT,
++    user_agent TEXT
++);
++
++CREATE INDEX IF NOT EXISTS idx_auth_sessions_user ON auth_sessions(user_id);
++CREATE INDEX IF NOT EXISTS idx_auth_sessions_expires ON auth_sessions(expires_at);
++
++CREATE TABLE IF NOT EXISTS audit_events (
++    id TEXT PRIMARY KEY,
++    actor_user_id TEXT REFERENCES admin_users(id) ON DELETE SET NULL,
++    action TEXT NOT NULL,
++    resource_type TEXT NOT NULL,
++    resource_id TEXT,
++    detail TEXT,
++    created_at REAL NOT NULL,
++    ip_address TEXT
++);
++
++CREATE INDEX IF NOT EXISTS idx_audit_events_created ON audit_events(created_at DESC);
++CREATE INDEX IF NOT EXISTS idx_audit_events_actor ON audit_events(actor_user_id, created_at DESC);
++
++CREATE TABLE IF NOT EXISTS roles (
++    id TEXT PRIMARY KEY,
++    slug TEXT NOT NULL UNIQUE,
++    name TEXT NOT NULL,
++    description TEXT,
++    permissions TEXT NOT NULL,
++    is_system INTEGER NOT NULL DEFAULT 0,
++    created_at REAL NOT NULL,
++    updated_at REAL NOT NULL
++);
++
++CREATE TABLE IF NOT EXISTS user_roles (
++    user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
++    role_id TEXT NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
++    assigned_at REAL NOT NULL,
++    PRIMARY KEY (user_id, role_id)
++);
++
++CREATE INDEX IF NOT EXISTS idx_user_roles_role ON user_roles(role_id, user_id);
++
++CREATE TABLE IF NOT EXISTS teams (
++    id TEXT PRIMARY KEY,
++    slug TEXT NOT NULL UNIQUE,
++    name TEXT NOT NULL,
++    description TEXT,
++    created_at REAL NOT NULL,
++    updated_at REAL NOT NULL
++);
++
++CREATE TABLE IF NOT EXISTS team_members (
++    team_id TEXT NOT NULL REFERENCES teams(id) ON DELETE CASCADE,
++    user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
++    membership_role TEXT NOT NULL DEFAULT 'member',
++    joined_at REAL NOT NULL,
++    PRIMARY KEY (team_id, user_id)
++);
++
++CREATE INDEX IF NOT EXISTS idx_team_members_user ON team_members(user_id, team_id);
++
++CREATE TABLE IF NOT EXISTS team_roles (
++    team_id TEXT NOT NULL REFERENCES teams(id) ON DELETE CASCADE,
++    role_id TEXT NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
++    assigned_at REAL NOT NULL,
++    PRIMARY KEY (team_id, role_id)
++);
++
++CREATE INDEX IF NOT EXISTS idx_team_roles_role ON team_roles(role_id, team_id);
++
++CREATE TABLE IF NOT EXISTS api_tokens (
++    id TEXT PRIMARY KEY,
++    name TEXT NOT NULL,
++    description TEXT,
++    token_prefix TEXT NOT NULL,
++    token_hash TEXT NOT NULL UNIQUE,
++    created_by_user_id TEXT REFERENCES admin_users(id) ON DELETE SET NULL,
++    last_used_at REAL,
++    expires_at REAL,
++    revoked_at REAL,
++    created_at REAL NOT NULL,
++    updated_at REAL NOT NULL
++);
++
++CREATE INDEX IF NOT EXISTS idx_api_tokens_created_by ON api_tokens(created_by_user_id, created_at DESC);
++CREATE INDEX IF NOT EXISTS idx_api_tokens_active ON api_tokens(revoked_at, expires_at, created_at DESC);
++
++CREATE TABLE IF NOT EXISTS api_token_scopes (
++    token_id TEXT NOT NULL REFERENCES api_tokens(id) ON DELETE CASCADE,
++    scope TEXT NOT NULL,
++    PRIMARY KEY (token_id, scope)
++);
+ """
+ 
+ FTS_SQL = """
+@@ -136,7 +366,7 @@ class SessionDB:
+     _CHECKPOINT_EVERY_N_WRITES = 50
+ 
+     def __init__(self, db_path: Path = None):
+-        self.db_path = db_path or DEFAULT_DB_PATH
++        self.db_path = db_path or _default_db_path()
+         self.db_path.parent.mkdir(parents=True, exist_ok=True)
+ 
+         self._lock = threading.Lock()
+@@ -158,6 +388,7 @@ class SessionDB:
+         self._conn.execute("PRAGMA foreign_keys=ON")
+ 
+         self._init_schema()
++        self.bootstrap_enterprise_defaults()
+ 
+     # ── Core write helper ──
+ 
+@@ -329,6 +560,132 @@ class SessionDB:
+                     except sqlite3.OperationalError:
+                         pass  # Column already exists
+                 cursor.execute("UPDATE schema_version SET version = 6")
++            if current_version < 7:
++                cursor.executescript(
++                    """
++                    CREATE TABLE IF NOT EXISTS admin_users (
++                        id TEXT PRIMARY KEY,
++                        username TEXT NOT NULL UNIQUE,
++                        password_hash TEXT NOT NULL,
++                        role TEXT NOT NULL DEFAULT 'platform_admin',
++                        display_name TEXT,
++                        is_active INTEGER NOT NULL DEFAULT 1,
++                        created_at REAL NOT NULL,
++                        updated_at REAL NOT NULL,
++                        last_login_at REAL
++                    );
++
++                    CREATE TABLE IF NOT EXISTS auth_sessions (
++                        id TEXT PRIMARY KEY,
++                        user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
++                        session_token_hash TEXT NOT NULL UNIQUE,
++                        expires_at REAL NOT NULL,
++                        created_at REAL NOT NULL,
++                        last_seen_at REAL NOT NULL,
++                        created_ip TEXT,
++                        user_agent TEXT
++                    );
++
++                    CREATE INDEX IF NOT EXISTS idx_auth_sessions_user ON auth_sessions(user_id);
++                    CREATE INDEX IF NOT EXISTS idx_auth_sessions_expires ON auth_sessions(expires_at);
++
++                    CREATE TABLE IF NOT EXISTS audit_events (
++                        id TEXT PRIMARY KEY,
++                        actor_user_id TEXT REFERENCES admin_users(id) ON DELETE SET NULL,
++                        action TEXT NOT NULL,
++                        resource_type TEXT NOT NULL,
++                        resource_id TEXT,
++                        detail TEXT,
++                        created_at REAL NOT NULL,
++                        ip_address TEXT
++                    );
++
++                    CREATE INDEX IF NOT EXISTS idx_audit_events_created ON audit_events(created_at DESC);
++                    CREATE INDEX IF NOT EXISTS idx_audit_events_actor ON audit_events(actor_user_id, created_at DESC);
++                    """
++                )
++                cursor.execute("UPDATE schema_version SET version = 7")
++            if current_version < 8:
++                cursor.executescript(
++                    """
++                    CREATE TABLE IF NOT EXISTS roles (
++                        id TEXT PRIMARY KEY,
++                        slug TEXT NOT NULL UNIQUE,
++                        name TEXT NOT NULL,
++                        description TEXT,
++                        permissions TEXT NOT NULL,
++                        is_system INTEGER NOT NULL DEFAULT 0,
++                        created_at REAL NOT NULL,
++                        updated_at REAL NOT NULL
++                    );
++
++                    CREATE TABLE IF NOT EXISTS user_roles (
++                        user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
++                        role_id TEXT NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
++                        assigned_at REAL NOT NULL,
++                        PRIMARY KEY (user_id, role_id)
++                    );
++
++                    CREATE INDEX IF NOT EXISTS idx_user_roles_role ON user_roles(role_id, user_id);
++
++                    CREATE TABLE IF NOT EXISTS teams (
++                        id TEXT PRIMARY KEY,
++                        slug TEXT NOT NULL UNIQUE,
++                        name TEXT NOT NULL,
++                        description TEXT,
++                        created_at REAL NOT NULL,
++                        updated_at REAL NOT NULL
++                    );
++
++                    CREATE TABLE IF NOT EXISTS team_members (
++                        team_id TEXT NOT NULL REFERENCES teams(id) ON DELETE CASCADE,
++                        user_id TEXT NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
++                        membership_role TEXT NOT NULL DEFAULT 'member',
++                        joined_at REAL NOT NULL,
++                        PRIMARY KEY (team_id, user_id)
++                    );
++
++                    CREATE INDEX IF NOT EXISTS idx_team_members_user ON team_members(user_id, team_id);
++
++                    CREATE TABLE IF NOT EXISTS team_roles (
++                        team_id TEXT NOT NULL REFERENCES teams(id) ON DELETE CASCADE,
++                        role_id TEXT NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
++                        assigned_at REAL NOT NULL,
++                        PRIMARY KEY (team_id, role_id)
++                    );
++
++                    CREATE INDEX IF NOT EXISTS idx_team_roles_role ON team_roles(role_id, team_id);
++                    """
++                )
++                cursor.execute("UPDATE schema_version SET version = 8")
++            if current_version < 9:
++                cursor.executescript(
++                    """
++                    CREATE TABLE IF NOT EXISTS api_tokens (
++                        id TEXT PRIMARY KEY,
++                        name TEXT NOT NULL,
++                        description TEXT,
++                        token_prefix TEXT NOT NULL,
++                        token_hash TEXT NOT NULL UNIQUE,
++                        created_by_user_id TEXT REFERENCES admin_users(id) ON DELETE SET NULL,
++                        last_used_at REAL,
++                        expires_at REAL,
++                        revoked_at REAL,
++                        created_at REAL NOT NULL,
++                        updated_at REAL NOT NULL
++                    );
++
++                    CREATE INDEX IF NOT EXISTS idx_api_tokens_created_by ON api_tokens(created_by_user_id, created_at DESC);
++                    CREATE INDEX IF NOT EXISTS idx_api_tokens_active ON api_tokens(revoked_at, expires_at, created_at DESC);
++
++                    CREATE TABLE IF NOT EXISTS api_token_scopes (
++                        token_id TEXT NOT NULL REFERENCES api_tokens(id) ON DELETE CASCADE,
++                        scope TEXT NOT NULL,
++                        PRIMARY KEY (token_id, scope)
++                    );
++                    """
++                )
++                cursor.execute("UPDATE schema_version SET version = 9")
+ 
+         # Unique title index — always ensure it exists (safe to run after migrations
+         # since the title column is guaranteed to exist at this point)
+@@ -1236,3 +1593,1067 @@ class SessionDB:
+             return len(session_ids)
+ 
+         return self._execute_write(_do)
++
++    # =========================================================================
++    # Enterprise admin auth, roles, teams, and audit
++    # =========================================================================
++
++    def bootstrap_enterprise_defaults(self) -> None:
++        role_ids: Dict[str, str] = {}
++        for slug, spec in DEFAULT_ENTERPRISE_ROLES.items():
++            role = self.upsert_role(
++                slug=slug,
++                name=spec["name"],
++                description=spec.get("description"),
++                permissions=spec.get("permissions", []),
++                is_system=True,
++            )
++            role_ids[slug] = role["id"]
++
++        with self._lock:
++            cursor = self._conn.execute("SELECT id, role FROM admin_users")
++            users = [dict(row) for row in cursor.fetchall()]
++            missing_pairs = []
++            for user in users:
++                role_id = role_ids.get(self.normalize_slug(user["role"]))
++                if role_id is None:
++                    continue
++                exists = self._conn.execute(
++                    "SELECT 1 FROM user_roles WHERE user_id = ? AND role_id = ?",
++                    (user["id"], role_id),
++                ).fetchone()
++                if not exists:
++                    missing_pairs.append((user["id"], role_id))
++
++        if not missing_pairs:
++            return
++
++        assigned_at = time.time()
++
++        def _do(conn):
++            for user_id, role_id in missing_pairs:
++                conn.execute(
++                    "INSERT OR IGNORE INTO user_roles (user_id, role_id, assigned_at) VALUES (?, ?, ?)",
++                    (user_id, role_id, assigned_at),
++                )
++
++        self._execute_write(_do)
++
++    @staticmethod
++    def normalize_slug(value: str) -> str:
++        normalized = re.sub(r"[^a-z0-9_]+", "-", str(value or "").strip().lower()).strip("-")
++        if not normalized:
++            raise ValueError("A slug or name is required")
++        return normalized
++
++    @staticmethod
++    def _normalize_permissions(permissions: Any) -> List[str]:
++        if permissions is None:
++            return []
++        if isinstance(permissions, str):
++            permissions = [permissions]
++        cleaned = sorted({str(permission).strip() for permission in permissions if str(permission).strip()})
++        return cleaned
++
++    @classmethod
++    def _parse_permissions(cls, raw_permissions: Any) -> List[str]:
++        if raw_permissions in (None, ""):
++            return []
++        if isinstance(raw_permissions, list):
++            return cls._normalize_permissions(raw_permissions)
++        try:
++            parsed = json.loads(raw_permissions) if isinstance(raw_permissions, str) else raw_permissions
++        except Exception:
++            return []
++        return cls._normalize_permissions(parsed)
++
++    @classmethod
++    def _hydrate_role_row(cls, row: sqlite3.Row | Dict[str, Any] | None) -> Optional[Dict[str, Any]]:
++        if row is None:
++            return None
++        role = dict(row)
++        role["permissions"] = cls._parse_permissions(role.get("permissions"))
++        role["is_system"] = bool(role.get("is_system", 0))
++        role["user_count"] = int(role.get("user_count", 0) or 0)
++        role["is_primary"] = bool(role.get("is_primary", 0))
++        return role
++
++    @staticmethod
++    def hash_password(password: str, salt: Optional[str] = None) -> str:
++        if not isinstance(password, str) or len(password) < 8:
++            raise ValueError("Password must be at least 8 characters")
++        salt_bytes = secrets.token_bytes(16) if salt is None else base64.b64decode(salt)
++        derived = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt_bytes, 120000)
++        return f"pbkdf2_sha256$120000${base64.b64encode(salt_bytes).decode('ascii')}${base64.b64encode(derived).decode('ascii')}"
++
++    @staticmethod
++    def verify_password(password: str, stored_hash: str) -> bool:
++        try:
++            algorithm, iterations_raw, salt_b64, digest_b64 = stored_hash.split("$", 3)
++            if algorithm != "pbkdf2_sha256":
++                return False
++            iterations = int(iterations_raw)
++            salt_bytes = base64.b64decode(salt_b64)
++            expected = base64.b64decode(digest_b64)
++            actual = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt_bytes, iterations)
++            return hmac.compare_digest(actual, expected)
++        except Exception:
++            return False
++
++    @staticmethod
++    def hash_session_token(token: str) -> str:
++        return hashlib.sha256(token.encode("utf-8")).hexdigest()
++
++    @staticmethod
++    def hash_api_token(token: str) -> str:
++        return hashlib.sha256(token.encode("utf-8")).hexdigest()
++
++    @staticmethod
++    def build_api_token_prefix(token: str) -> str:
++        token = str(token or "")
++        if not token:
++            raise ValueError("Token is required")
++        return token[:12]
++
++    @classmethod
++    def _hydrate_api_token_row(cls, row: sqlite3.Row | Dict[str, Any] | None) -> Optional[Dict[str, Any]]:
++        if row is None:
++            return None
++        token = dict(row)
++        token["scopes"] = []
++        token["is_revoked"] = bool(token.get("revoked_at"))
++        token["is_expired"] = bool(token.get("expires_at") and token["expires_at"] <= time.time())
++        token["is_active"] = not token["is_revoked"] and not token["is_expired"]
++        return token
++
++    def _load_api_token_scopes(self, token_ids: List[str]) -> Dict[str, List[str]]:
++        if not token_ids:
++            return {}
++        placeholders = ",".join("?" for _ in token_ids)
++        with self._lock:
++            cursor = self._conn.execute(
++                f"SELECT token_id, scope FROM api_token_scopes WHERE token_id IN ({placeholders}) ORDER BY scope COLLATE NOCASE ASC",
++                token_ids,
++            )
++            rows = cursor.fetchall()
++        scopes: Dict[str, List[str]] = {token_id: [] for token_id in token_ids}
++        for row in rows:
++            scopes.setdefault(row["token_id"], []).append(row["scope"])
++        return scopes
++
++    def _attach_api_token_scopes(self, tokens: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
++        scope_map = self._load_api_token_scopes([token["id"] for token in tokens])
++        for token in tokens:
++            token["scopes"] = scope_map.get(token["id"], [])
++        return tokens
++
++    def create_role(
++        self,
++        name: str,
++        slug: Optional[str] = None,
++        description: Optional[str] = None,
++        permissions: Optional[List[str]] = None,
++        is_system: bool = False,
++    ) -> Dict[str, Any]:
++        role_name = str(name or "").strip()
++        if not role_name:
++            raise ValueError("Role name is required")
++        role_slug = self.normalize_slug(slug or role_name)
++        if self.get_role_by_slug(role_slug):
++            raise ValueError(f"Role already exists: {role_slug}")
++        now = time.time()
++        normalized_permissions = self._normalize_permissions(permissions)
++
++        def _do(conn):
++            conn.execute(
++                """INSERT INTO roles (
++                       id, slug, name, description, permissions, is_system,
++                       created_at, updated_at
++                   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
++                (
++                    uuid.uuid4().hex,
++                    role_slug,
++                    role_name,
++                    description.strip() if isinstance(description, str) and description.strip() else None,
++                    json.dumps(normalized_permissions, ensure_ascii=False),
++                    1 if is_system else 0,
++                    now,
++                    now,
++                ),
++            )
++
++        self._execute_write(_do)
++        created = self.get_role_by_slug(role_slug)
++        if created is None:
++            raise RuntimeError("Failed to create role")
++        return created
++
++    def upsert_role(
++        self,
++        slug: str,
++        name: str,
++        description: Optional[str] = None,
++        permissions: Optional[List[str]] = None,
++        is_system: bool = False,
++    ) -> Dict[str, Any]:
++        existing = self.get_role_by_slug(slug)
++        if existing is None:
++            return self.create_role(
++                name=name,
++                slug=slug,
++                description=description,
++                permissions=permissions,
++                is_system=is_system,
++            )
++
++        role_slug = self.normalize_slug(slug)
++        role_name = str(name or "").strip()
++        if not role_name:
++            raise ValueError("Role name is required")
++        normalized_permissions = self._normalize_permissions(permissions)
++        now = time.time()
++
++        def _do(conn):
++            conn.execute(
++                """UPDATE roles
++                   SET name = ?, description = ?, permissions = ?, is_system = ?, updated_at = ?
++                   WHERE slug = ?""",
++                (
++                    role_name,
++                    description.strip() if isinstance(description, str) and description.strip() else None,
++                    json.dumps(normalized_permissions, ensure_ascii=False),
++                    1 if is_system else 0,
++                    now,
++                    role_slug,
++                ),
++            )
++
++        self._execute_write(_do)
++        updated = self.get_role_by_slug(role_slug)
++        if updated is None:
++            raise RuntimeError("Failed to update role")
++        return updated
++
++    def get_role(self, role_id: str) -> Optional[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT r.*, (
++                          SELECT COUNT(*) FROM user_roles ur WHERE ur.role_id = r.id
++                       ) AS user_count
++                   FROM roles r
++                   WHERE r.id = ?""",
++                (role_id,),
++            )
++            row = cursor.fetchone()
++        return self._hydrate_role_row(row)
++
++    def get_role_by_slug(self, slug: str) -> Optional[Dict[str, Any]]:
++        role_slug = self.normalize_slug(slug)
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT r.*, (
++                          SELECT COUNT(*) FROM user_roles ur WHERE ur.role_id = r.id
++                       ) AS user_count
++                   FROM roles r
++                   WHERE r.slug = ?""",
++                (role_slug,),
++            )
++            row = cursor.fetchone()
++        return self._hydrate_role_row(row)
++
++    def list_roles(self) -> List[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT r.*,
++                          (
++                              SELECT COUNT(*) FROM user_roles ur WHERE ur.role_id = r.id
++                          ) AS user_count,
++                          (
++                              SELECT COUNT(*) FROM team_roles tr WHERE tr.role_id = r.id
++                          ) AS team_count
++                   FROM roles r
++                   ORDER BY r.is_system DESC, r.name COLLATE NOCASE ASC"""
++            )
++            rows = cursor.fetchall()
++        roles = [self._hydrate_role_row(row) for row in rows]
++        for role in roles:
++            role["team_count"] = int(role.get("team_count", 0) or 0)
++        return roles
++
++    def set_admin_primary_role(self, user_id: str, role_slug: str) -> None:
++        normalized_role = self.normalize_slug(role_slug)
++        now = time.time()
++
++        def _do(conn):
++            conn.execute(
++                "UPDATE admin_users SET role = ?, updated_at = ? WHERE id = ?",
++                (normalized_role, now, user_id),
++            )
++
++        self._execute_write(_do)
++
++    def assign_role_to_user(
++        self,
++        user_id: str,
++        role_slug: str,
++        *,
++        set_as_primary: bool = False,
++    ) -> List[Dict[str, Any]]:
++        user = self.get_admin_user(user_id)
++        if user is None:
++            raise ValueError("Admin user not found")
++        role = self.get_role_by_slug(role_slug)
++        if role is None:
++            raise ValueError("Role not found")
++        assigned_at = time.time()
++        update_primary = set_as_primary or not user.get("role")
++
++        def _do(conn):
++            conn.execute(
++                "INSERT OR IGNORE INTO user_roles (user_id, role_id, assigned_at) VALUES (?, ?, ?)",
++                (user_id, role["id"], assigned_at),
++            )
++            if update_primary:
++                conn.execute(
++                    "UPDATE admin_users SET role = ?, updated_at = ? WHERE id = ?",
++                    (role["slug"], assigned_at, user_id),
++                )
++
++        self._execute_write(_do)
++        return self.list_user_roles(user_id)
++
++    def list_user_roles(self, user_id: str) -> List[Dict[str, Any]]:
++        user = self.get_admin_user(user_id)
++        primary_role = user.get("role") if user else None
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT r.*, CASE WHEN r.slug = ? THEN 1 ELSE 0 END AS is_primary
++                   FROM user_roles ur
++                   JOIN roles r ON r.id = ur.role_id
++                   WHERE ur.user_id = ?
++                   ORDER BY is_primary DESC, ur.assigned_at ASC, r.name COLLATE NOCASE ASC""",
++                (primary_role, user_id),
++            )
++            rows = cursor.fetchall()
++        hydrated = [self._hydrate_role_row(row) for row in rows]
++        if hydrated:
++            return hydrated
++        return []
++
++    def remove_role_from_user(self, user_id: str, role_slug: str) -> bool:
++        normalized_role = self.normalize_slug(role_slug)
++        assigned_roles = self.list_user_roles(user_id)
++        assigned_slugs = [role["slug"] for role in assigned_roles]
++        if normalized_role not in assigned_slugs:
++            return False
++        if len(assigned_slugs) <= 1:
++            raise ValueError("Users must retain at least one role")
++        role = self.get_role_by_slug(normalized_role)
++        if role is None:
++            return False
++        current_user = self.get_admin_user(user_id)
++        current_primary = current_user.get("role") if current_user else None
++        now = time.time()
++
++        def _do(conn):
++            conn.execute(
++                "DELETE FROM user_roles WHERE user_id = ? AND role_id = ?",
++                (user_id, role["id"]),
++            )
++            if current_primary == normalized_role:
++                cursor = conn.execute(
++                    """SELECT r.slug
++                       FROM user_roles ur
++                       JOIN roles r ON r.id = ur.role_id
++                       WHERE ur.user_id = ?
++                       ORDER BY ur.assigned_at ASC, r.name COLLATE NOCASE ASC
++                       LIMIT 1""",
++                    (user_id,),
++                )
++                next_role = cursor.fetchone()
++                if next_role:
++                    conn.execute(
++                        "UPDATE admin_users SET role = ?, updated_at = ? WHERE id = ?",
++                        (next_role["slug"], now, user_id),
++                    )
++
++        self._execute_write(_do)
++        return True
++
++    def get_effective_permissions_for_user(self, user_id: str) -> List[str]:
++        permissions: set[str] = set()
++        for role in self.list_user_roles(user_id):
++            permissions.update(role.get("permissions", []))
++        return sorted(permissions)
++
++    def list_role_bindings_for_team(self, team_id: str) -> List[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT r.*, 0 AS is_primary,
++                          (
++                              SELECT COUNT(*) FROM user_roles ur WHERE ur.role_id = r.id
++                          ) AS user_count,
++                          (
++                              SELECT COUNT(*) FROM team_roles tr2 WHERE tr2.role_id = r.id
++                          ) AS team_count
++                   FROM team_roles tr
++                   JOIN roles r ON r.id = tr.role_id
++                   WHERE tr.team_id = ?
++                   ORDER BY r.name COLLATE NOCASE ASC""",
++                (team_id,),
++            )
++            rows = cursor.fetchall()
++        roles = [self._hydrate_role_row(row) for row in rows]
++        for role in roles:
++            role["team_count"] = int(role.get("team_count", 0) or 0)
++        return roles
++
++    def get_role_summary_for_user(self, user_id: str) -> Dict[str, Any]:
++        roles = self.list_user_roles(user_id)
++        primary_role = next((role["slug"] for role in roles if role.get("is_primary")), None)
++        if primary_role is None and roles:
++            primary_role = roles[0]["slug"]
++        return {
++            "primary_role": primary_role,
++            "role_slugs": [role["slug"] for role in roles],
++            "permissions": self.get_effective_permissions_for_user(user_id),
++        }
++
++    def create_team(
++        self,
++        name: str,
++        slug: Optional[str] = None,
++        description: Optional[str] = None,
++        role_slugs: Optional[List[str]] = None,
++        member_user_ids: Optional[List[str]] = None,
++    ) -> Dict[str, Any]:
++        team_name = str(name or "").strip()
++        if not team_name:
++            raise ValueError("Team name is required")
++        team_slug = self.normalize_slug(slug or team_name)
++        if self.get_team_by_slug(team_slug):
++            raise ValueError(f"Team already exists: {team_slug}")
++
++        normalized_role_slugs = [self.normalize_slug(role_slug) for role_slug in (role_slugs or [])]
++        normalized_member_ids = [str(user_id).strip() for user_id in (member_user_ids or []) if str(user_id).strip()]
++
++        for role_slug in normalized_role_slugs:
++            if self.get_role_by_slug(role_slug) is None:
++                raise ValueError(f"Role not found: {role_slug}")
++        for user_id in normalized_member_ids:
++            if self.get_admin_user(user_id) is None:
++                raise ValueError(f"Admin user not found: {user_id}")
++
++        now = time.time()
++        team_id = uuid.uuid4().hex
++
++        def _do(conn):
++            conn.execute(
++                """INSERT INTO teams (
++                       id, slug, name, description, created_at, updated_at
++                   ) VALUES (?, ?, ?, ?, ?, ?)""",
++                (
++                    team_id,
++                    team_slug,
++                    team_name,
++                    description.strip() if isinstance(description, str) and description.strip() else None,
++                    now,
++                    now,
++                ),
++            )
++            for role_slug in normalized_role_slugs:
++                role_row = conn.execute(
++                    "SELECT id FROM roles WHERE slug = ?",
++                    (role_slug,),
++                ).fetchone()
++                if role_row is None:
++                    raise ValueError(f"Role not found: {role_slug}")
++                conn.execute(
++                    "INSERT OR IGNORE INTO team_roles (team_id, role_id, assigned_at) VALUES (?, ?, ?)",
++                    (team_id, role_row["id"], now),
++                )
++            for user_id in normalized_member_ids:
++                conn.execute(
++                    "INSERT OR REPLACE INTO team_members (team_id, user_id, membership_role, joined_at) VALUES (?, ?, ?, ?)",
++                    (team_id, user_id, "member", now),
++                )
++
++        self._execute_write(_do)
++        created = self.get_team(team_id)
++        if created is None:
++            raise RuntimeError("Failed to create team")
++        return created
++
++    def get_team(self, team_id: str) -> Optional[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT t.*, (
++                          SELECT COUNT(*) FROM team_members tm WHERE tm.team_id = t.id
++                       ) AS member_count
++                   FROM teams t
++                   WHERE t.id = ?""",
++                (team_id,),
++            )
++            row = cursor.fetchone()
++        if not row:
++            return None
++        team = dict(row)
++        team["member_count"] = int(team.get("member_count", 0) or 0)
++        team["members"] = self.list_team_members(team["id"])
++        team["roles"] = self.list_role_bindings_for_team(team["id"])
++        return team
++
++    def get_team_by_slug(self, slug: str) -> Optional[Dict[str, Any]]:
++        team_slug = self.normalize_slug(slug)
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT t.*, (
++                          SELECT COUNT(*) FROM team_members tm WHERE tm.team_id = t.id
++                       ) AS member_count
++                   FROM teams t
++                   WHERE t.slug = ?""",
++                (team_slug,),
++            )
++            row = cursor.fetchone()
++        if not row:
++            return None
++        team = dict(row)
++        team["member_count"] = int(team.get("member_count", 0) or 0)
++        team["members"] = self.list_team_members(team["id"])
++        team["roles"] = self.list_role_bindings_for_team(team["id"])
++        return team
++
++    def list_team_members(self, team_id: str) -> List[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT u.id, u.username, u.role, u.display_name, u.is_active,
++                          tm.membership_role, tm.joined_at
++                   FROM team_members tm
++                   JOIN admin_users u ON u.id = tm.user_id
++                   WHERE tm.team_id = ?
++                   ORDER BY tm.joined_at ASC, u.username COLLATE NOCASE ASC""",
++                (team_id,),
++            )
++            return [dict(row) for row in cursor.fetchall()]
++
++    def list_user_team_memberships(self, user_id: str) -> List[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT t.id, t.slug, t.name, t.description, tm.membership_role, tm.joined_at
++                   FROM team_members tm
++                   JOIN teams t ON t.id = tm.team_id
++                   WHERE tm.user_id = ?
++                   ORDER BY tm.joined_at ASC, t.name COLLATE NOCASE ASC""",
++                (user_id,),
++            )
++            return [dict(row) for row in cursor.fetchall()]
++
++    def list_teams(self) -> List[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT t.*, COUNT(tm.user_id) AS member_count
++                   FROM teams t
++                   LEFT JOIN team_members tm ON tm.team_id = t.id
++                   GROUP BY t.id
++                   ORDER BY t.name COLLATE NOCASE ASC"""
++            )
++            rows = [dict(row) for row in cursor.fetchall()]
++        for team in rows:
++            team["member_count"] = int(team.get("member_count", 0) or 0)
++            team["members"] = self.list_team_members(team["id"])
++            team["roles"] = self.list_role_bindings_for_team(team["id"])
++        return rows
++
++    def add_team_member(
++        self,
++        team_id: str,
++        user_id: str,
++        membership_role: str = "member",
++    ) -> List[Dict[str, Any]]:
++        team = self.get_team(team_id)
++        if team is None:
++            raise ValueError("Team not found")
++        user = self.get_admin_user(user_id)
++        if user is None:
++            raise ValueError("Admin user not found")
++        normalized_membership_role = str(membership_role or "member").strip().lower() or "member"
++        joined_at = time.time()
++
++        def _do(conn):
++            existing = conn.execute(
++                "SELECT 1 FROM team_members WHERE team_id = ? AND user_id = ?",
++                (team_id, user_id),
++            ).fetchone()
++            if existing:
++                conn.execute(
++                    "UPDATE team_members SET membership_role = ? WHERE team_id = ? AND user_id = ?",
++                    (normalized_membership_role, team_id, user_id),
++                )
++            else:
++                conn.execute(
++                    "INSERT INTO team_members (team_id, user_id, membership_role, joined_at) VALUES (?, ?, ?, ?)",
++                    (team_id, user_id, normalized_membership_role, joined_at),
++                )
++
++        self._execute_write(_do)
++        return self.list_team_members(team_id)
++
++    def remove_team_member(self, team_id: str, user_id: str) -> bool:
++        def _do(conn):
++            cursor = conn.execute(
++                "DELETE FROM team_members WHERE team_id = ? AND user_id = ?",
++                (team_id, user_id),
++            )
++            return cursor.rowcount > 0
++
++        return self._execute_write(_do)
++
++    def create_admin_user(
++        self,
++        username: str,
++        password: str,
++        role: str = "platform_admin",
++        display_name: Optional[str] = None,
++        is_active: bool = True,
++    ) -> Dict[str, Any]:
++        username = username.strip().lower()
++        if not username:
++            raise ValueError("Username is required")
++        if self.get_admin_user_by_username(username) is not None:
++            raise ValueError(f"Admin user already exists: {username}")
++        role_slug = self.normalize_slug(role)
++        if self.get_role_by_slug(role_slug) is None:
++            raise ValueError(f"Role not found: {role_slug}")
++        password_hash = self.hash_password(password)
++        now = time.time()
++        normalized_display_name = str(display_name or "").strip() or username
++        user = {
++            "id": uuid.uuid4().hex,
++            "username": username,
++            "password_hash": password_hash,
++            "role": role_slug,
++            "display_name": normalized_display_name,
++            "is_active": 1 if is_active else 0,
++            "created_at": now,
++            "updated_at": now,
++            "last_login_at": None,
++        }
++
++        def _do(conn):
++            conn.execute(
++                """INSERT INTO admin_users (
++                       id, username, password_hash, role, display_name, is_active,
++                       created_at, updated_at, last_login_at
++                   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
++                (
++                    user["id"],
++                    user["username"],
++                    user["password_hash"],
++                    user["role"],
++                    user["display_name"],
++                    user["is_active"],
++                    user["created_at"],
++                    user["updated_at"],
++                    user["last_login_at"],
++                ),
++            )
++
++        self._execute_write(_do)
++        if self.get_role_by_slug(role_slug) is not None:
++            self.assign_role_to_user(user["id"], role_slug, set_as_primary=True)
++        created = self.get_admin_user_by_username(username)
++        if created is None:
++            raise RuntimeError("Failed to create admin user")
++        return created
++
++    def get_admin_user_by_username(self, username: str) -> Optional[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                "SELECT * FROM admin_users WHERE username = ?",
++                (username.strip().lower(),),
++            )
++            row = cursor.fetchone()
++        return dict(row) if row else None
++
++    def get_first_admin_user(self) -> Optional[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                "SELECT * FROM admin_users ORDER BY created_at ASC LIMIT 1"
++            )
++            row = cursor.fetchone()
++        return dict(row) if row else None
++
++    def get_admin_user(self, user_id: str) -> Optional[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                "SELECT * FROM admin_users WHERE id = ?",
++                (user_id,),
++            )
++            row = cursor.fetchone()
++        return dict(row) if row else None
++
++    def list_admin_users(self) -> List[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                "SELECT id, username, role, display_name, is_active, created_at, updated_at, last_login_at "
++                "FROM admin_users ORDER BY created_at ASC"
++            )
++            users = [dict(row) for row in cursor.fetchall()]
++        for user in users:
++            user["role_assignments"] = self.list_user_roles(user["id"])
++            user["teams"] = self.list_user_team_memberships(user["id"])
++        return users
++
++    def admin_user_count(self) -> int:
++        with self._lock:
++            cursor = self._conn.execute("SELECT COUNT(*) FROM admin_users")
++            return cursor.fetchone()[0]
++
++    def update_admin_last_login(self, user_id: str) -> None:
++        now = time.time()
++
++        def _do(conn):
++            conn.execute(
++                "UPDATE admin_users SET last_login_at = ?, updated_at = ? WHERE id = ?",
++                (now, now, user_id),
++            )
++
++        self._execute_write(_do)
++
++    def authenticate_admin(self, username: str, password: str) -> Optional[Dict[str, Any]]:
++        user = self.get_admin_user_by_username(username)
++        if not user or not user.get("is_active"):
++            return None
++        if not self.verify_password(password, user["password_hash"]):
++            return None
++        return user
++
++    def create_auth_session(
++        self,
++        user_id: str,
++        ttl_seconds: int = 60 * 60 * 12,
++        created_ip: Optional[str] = None,
++        user_agent: Optional[str] = None,
++    ) -> Dict[str, Any]:
++        token = secrets.token_urlsafe(32)
++        token_hash = self.hash_session_token(token)
++        now = time.time()
++        session = {
++            "id": uuid.uuid4().hex,
++            "user_id": user_id,
++            "session_token_hash": token_hash,
++            "expires_at": now + ttl_seconds,
++            "created_at": now,
++            "last_seen_at": now,
++            "created_ip": created_ip,
++            "user_agent": user_agent,
++            "token": token,
++        }
++
++        def _do(conn):
++            conn.execute(
++                """INSERT INTO auth_sessions (
++                       id, user_id, session_token_hash, expires_at, created_at,
++                       last_seen_at, created_ip, user_agent
++                   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
++                (
++                    session["id"],
++                    session["user_id"],
++                    session["session_token_hash"],
++                    session["expires_at"],
++                    session["created_at"],
++                    session["last_seen_at"],
++                    session["created_ip"],
++                    session["user_agent"],
++                ),
++            )
++
++        self._execute_write(_do)
++        stored = self.get_auth_session(token)
++        if stored is None:
++            raise RuntimeError("Failed to create auth session")
++        stored["token"] = token
++        return stored
++
++    def get_auth_session(self, token: str) -> Optional[Dict[str, Any]]:
++        token_hash = self.hash_session_token(token)
++        now = time.time()
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT s.*, u.username, u.role, u.display_name, u.is_active
++                   FROM auth_sessions s
++                   JOIN admin_users u ON u.id = s.user_id
++                   WHERE s.session_token_hash = ?""",
++                (token_hash,),
++            )
++            row = cursor.fetchone()
++        if not row:
++            return None
++        session = dict(row)
++        if session["expires_at"] <= now or not session.get("is_active"):
++            self.delete_auth_session(token)
++            return None
++        return session
++
++    def touch_auth_session(self, token: str) -> None:
++        token_hash = self.hash_session_token(token)
++        now = time.time()
++
++        def _do(conn):
++            conn.execute(
++                "UPDATE auth_sessions SET last_seen_at = ? WHERE session_token_hash = ?",
++                (now, token_hash),
++            )
++
++        self._execute_write(_do)
++
++    def delete_auth_session(self, token: str) -> bool:
++        token_hash = self.hash_session_token(token)
++
++        def _do(conn):
++            cursor = conn.execute(
++                "DELETE FROM auth_sessions WHERE session_token_hash = ?",
++                (token_hash,),
++            )
++            return cursor.rowcount > 0
++
++        return self._execute_write(_do)
++
++    def purge_expired_auth_sessions(self) -> int:
++        now = time.time()
++
++        def _do(conn):
++            cursor = conn.execute(
++                "DELETE FROM auth_sessions WHERE expires_at <= ?",
++                (now,),
++            )
++            return cursor.rowcount
++
++        return self._execute_write(_do)
++
++    def create_api_token(
++        self,
++        name: str,
++        scopes: Optional[List[str]] = None,
++        *,
++        description: Optional[str] = None,
++        created_by_user_id: Optional[str] = None,
++        expires_at: Optional[float] = None,
++    ) -> Dict[str, Any]:
++        token_name = str(name or "").strip()
++        if not token_name:
++            raise ValueError("Token name is required")
++        if created_by_user_id and self.get_admin_user(created_by_user_id) is None:
++            raise ValueError("Creator user not found")
++
++        normalized_scopes = self._normalize_permissions(scopes)
++        invalid_scopes = sorted(set(normalized_scopes) - set(ALL_ENTERPRISE_PERMISSIONS))
++        if invalid_scopes:
++            raise ValueError(f"Invalid token scopes: {', '.join(invalid_scopes)}")
++
++        now = time.time()
++        if expires_at is not None:
++            try:
++                expires_at = float(expires_at)
++            except (TypeError, ValueError) as exc:
++                raise ValueError("expires_at must be a unix timestamp") from exc
++            if expires_at <= now:
++                raise ValueError("expires_at must be in the future")
++
++        raw_token = f"hermes_pat_{secrets.token_urlsafe(32)}"
++        token_id = uuid.uuid4().hex
++        token_hash = self.hash_api_token(raw_token)
++        token_prefix = self.build_api_token_prefix(raw_token)
++
++        def _do(conn):
++            conn.execute(
++                """INSERT INTO api_tokens (
++                       id, name, description, token_prefix, token_hash,
++                       created_by_user_id, last_used_at, expires_at, revoked_at,
++                       created_at, updated_at
++                   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
++                (
++                    token_id,
++                    token_name,
++                    description.strip() if isinstance(description, str) and description.strip() else None,
++                    token_prefix,
++                    token_hash,
++                    created_by_user_id,
++                    None,
++                    expires_at,
++                    None,
++                    now,
++                    now,
++                ),
++            )
++            for scope in normalized_scopes:
++                conn.execute(
++                    "INSERT INTO api_token_scopes (token_id, scope) VALUES (?, ?)",
++                    (token_id, scope),
++                )
++
++        self._execute_write(_do)
++        created = self.get_api_token_by_id(token_id)
++        if created is None:
++            raise RuntimeError("Failed to create API token")
++        created["token"] = raw_token
++        return created
++
++    def get_api_token_by_id(self, token_id: str) -> Optional[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT t.*, u.username AS created_by_username,
++                          u.display_name AS created_by_display_name,
++                          u.is_active AS created_by_is_active
++                   FROM api_tokens t
++                   LEFT JOIN admin_users u ON u.id = t.created_by_user_id
++                   WHERE t.id = ?""",
++                (token_id,),
++            )
++            row = cursor.fetchone()
++        token = self._hydrate_api_token_row(row)
++        if token is None:
++            return None
++        return self._attach_api_token_scopes([token])[0]
++
++    def list_api_tokens(self, include_revoked: bool = True) -> List[Dict[str, Any]]:
++        with self._lock:
++            if include_revoked:
++                cursor = self._conn.execute(
++                    """SELECT t.*, u.username AS created_by_username,
++                              u.display_name AS created_by_display_name,
++                              u.is_active AS created_by_is_active
++                       FROM api_tokens t
++                       LEFT JOIN admin_users u ON u.id = t.created_by_user_id
++                       ORDER BY t.created_at DESC, t.name COLLATE NOCASE ASC"""
++                )
++            else:
++                cursor = self._conn.execute(
++                    """SELECT t.*, u.username AS created_by_username,
++                              u.display_name AS created_by_display_name,
++                              u.is_active AS created_by_is_active
++                       FROM api_tokens t
++                       LEFT JOIN admin_users u ON u.id = t.created_by_user_id
++                       WHERE t.revoked_at IS NULL
++                       ORDER BY t.created_at DESC, t.name COLLATE NOCASE ASC"""
++                )
++            rows = cursor.fetchall()
++        tokens = [self._hydrate_api_token_row(row) for row in rows]
++        return self._attach_api_token_scopes([token for token in tokens if token is not None])
++
++    def touch_api_token(self, token_id: str) -> None:
++        now = time.time()
++
++        def _do(conn):
++            conn.execute(
++                "UPDATE api_tokens SET last_used_at = ?, updated_at = ? WHERE id = ?",
++                (now, now, token_id),
++            )
++
++        self._execute_write(_do)
++
++    def authenticate_api_token(self, token: str) -> Optional[Dict[str, Any]]:
++        token_hash = self.hash_api_token(str(token or ""))
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT t.*, u.username AS created_by_username,
++                          u.display_name AS created_by_display_name,
++                          u.is_active AS created_by_is_active,
++                          u.role AS created_by_role
++                   FROM api_tokens t
++                   LEFT JOIN admin_users u ON u.id = t.created_by_user_id
++                   WHERE t.token_hash = ?""",
++                (token_hash,),
++            )
++            row = cursor.fetchone()
++        hydrated = self._hydrate_api_token_row(row)
++        if hydrated is None:
++            return None
++        hydrated = self._attach_api_token_scopes([hydrated])[0]
++        if hydrated.get("revoked_at") is not None:
++            return None
++        expires_at = hydrated.get("expires_at")
++        if expires_at is not None and float(expires_at) <= time.time():
++            return None
++        if hydrated.get("created_by_user_id") and not hydrated.get("created_by_is_active", 1):
++            return None
++        self.touch_api_token(hydrated["id"])
++        refreshed = self.get_api_token_by_id(hydrated["id"])
++        return refreshed or hydrated
++
++    def revoke_api_token(self, token_id: str) -> Optional[Dict[str, Any]]:
++        now = time.time()
++
++        def _do(conn):
++            cursor = conn.execute(
++                "UPDATE api_tokens SET revoked_at = COALESCE(revoked_at, ?), updated_at = ? WHERE id = ?",
++                (now, now, token_id),
++            )
++            return cursor.rowcount
++
++        updated = self._execute_write(_do)
++        if updated == 0:
++            return None
++        return self.get_api_token_by_id(token_id)
++
++    def record_audit_event(
++        self,
++        action: str,
++        resource_type: str,
++        resource_id: Optional[str] = None,
++        detail: Optional[Dict[str, Any]] = None,
++        actor_user_id: Optional[str] = None,
++        ip_address: Optional[str] = None,
++    ) -> Dict[str, Any]:
++        event = {
++            "id": uuid.uuid4().hex,
++            "actor_user_id": actor_user_id,
++            "action": action,
++            "resource_type": resource_type,
++            "resource_id": resource_id,
++            "detail": json.dumps(detail, ensure_ascii=False) if detail is not None else None,
++            "created_at": time.time(),
++            "ip_address": ip_address,
++        }
++
++        def _do(conn):
++            conn.execute(
++                """INSERT INTO audit_events (
++                       id, actor_user_id, action, resource_type, resource_id,
++                       detail, created_at, ip_address
++                   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
++                (
++                    event["id"],
++                    event["actor_user_id"],
++                    event["action"],
++                    event["resource_type"],
++                    event["resource_id"],
++                    event["detail"],
++                    event["created_at"],
++                    event["ip_address"],
++                ),
++            )
++
++        self._execute_write(_do)
++        return event
++
++    def list_audit_events(self, limit: int = 100) -> List[Dict[str, Any]]:
++        with self._lock:
++            cursor = self._conn.execute(
++                """SELECT e.id, e.actor_user_id, e.action, e.resource_type, e.resource_id,
++                          e.detail, e.created_at, e.ip_address,
++                          u.username AS actor_username, u.display_name AS actor_display_name
++                   FROM audit_events e
++                   LEFT JOIN admin_users u ON u.id = e.actor_user_id
++                   ORDER BY e.created_at DESC
++                   LIMIT ?""",
++                (limit,),
++            )
++            rows = [dict(row) for row in cursor.fetchall()]
++        for row in rows:
++            if row.get("detail"):
++                try:
++                    row["detail"] = json.loads(row["detail"])
++                except Exception:
++                    pass
++        return rows
+diff --git a/tests/hermes_cli/test_web_server.py b/tests/hermes_cli/test_web_server.py
+index 365e3d0f..568f1915 100644
+--- a/tests/hermes_cli/test_web_server.py
++++ b/tests/hermes_cli/test_web_server.py
+@@ -6,6 +6,8 @@ import tempfile
+ from pathlib import Path
+ from unittest.mock import patch, MagicMock
+ 
++from hermes_state import SessionDB
++
+ import pytest
+ 
+ from hermes_cli.config import (
+@@ -101,17 +103,26 @@ class TestWebServerEndpoints:
+     """Test the FastAPI REST endpoints using Starlette TestClient."""
+ 
+     @pytest.fixture(autouse=True)
+-    def _setup_test_client(self):
++    def _setup_test_client(self, tmp_path, monkeypatch):
+         """Create a TestClient — import is deferred to avoid requiring fastapi."""
+         try:
+             from starlette.testclient import TestClient
+         except ImportError:
+             pytest.skip("fastapi/starlette not installed")
+ 
++        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
++
+         from hermes_cli.web_server import app, _SESSION_TOKEN
+         self.client = TestClient(app)
+         self.client.headers["Authorization"] = f"Bearer {_SESSION_TOKEN}"
+ 
++        db = SessionDB()
++        try:
++            if db.admin_user_count() == 0:
++                db.create_admin_user("admin", "admin12345", role="platform_admin", display_name="Admin")
++        finally:
++            db.close()
++
+     def test_get_status(self):
+         resp = self.client.get("/api/status")
+         assert resp.status_code == 200
+@@ -308,6 +319,517 @@ class TestWebServerEndpoints:
+             assert "FastAPI" not in resp.text  # Should not serve the actual source
+ 
+ 
++# ---------------------------------------------------------------------------
++# Enterprise auth/admin/audit endpoint tests
++# ---------------------------------------------------------------------------
++
++
++class TestEnterpriseAuthAdminAudit:
++    """Focused coverage for enterprise auth, setup, admin user, roles, teams, and audit flows."""
++
++    @pytest.fixture(autouse=True)
++    def _setup(self, tmp_path, monkeypatch):
++        try:
++            from starlette.testclient import TestClient
++        except ImportError:
++            pytest.skip("fastapi/starlette not installed")
++
++        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
++
++        from hermes_cli.enterprise_auth import AUTH_COOKIE_NAME
++        from hermes_cli.web_server import app
++
++        self.TestClient = TestClient
++        self.app = app
++        self.auth_cookie_name = AUTH_COOKIE_NAME
++        self.admin_password = "admin12345"
++
++    def _create_admin(self, username="admin", password=None, role="platform_admin", display_name="Admin"):
++        db = SessionDB()
++        try:
++            return db.create_admin_user(
++                username,
++                password or self.admin_password,
++                role=role,
++                display_name=display_name,
++            )
++        finally:
++            db.close()
++
++    def _login(self, client, username="admin", password=None, headers=None):
++        return client.post(
++            "/api/auth/login",
++            json={"username": username, "password": password or self.admin_password},
++            headers=headers,
++        )
++
++    def test_first_run_setup_creates_admin_and_session(self):
++        with self.TestClient(self.app) as client:
++            bootstrap = client.get("/api/auth/bootstrap")
++            assert bootstrap.status_code == 200
++            payload = bootstrap.json()
++            assert payload["setup_required"] is True
++            assert payload["initialized"] is False
++            assert payload["default_username"] == "admin"
++            assert payload["available_permissions"]
++            assert payload["available_roles"]
++            setup_token = payload["setup_token"]
++
++            pre_status = client.get("/api/auth/status")
++            assert pre_status.status_code == 200
++            assert pre_status.json() == {"authenticated": False, "setup_required": True}
++
++            setup_resp = client.post(
++                "/api/auth/setup",
++                json={
++                    "setup_token": setup_token,
++                    "username": "FoundingAdmin",
++                    "password": "super-secure-pass-123",
++                    "display_name": "Founding Admin",
++                },
++            )
++            assert setup_resp.status_code == 200
++            setup_data = setup_resp.json()
++            assert setup_data["ok"] is True
++            assert setup_data["user"]["username"] == "foundingadmin"
++            assert setup_data["user"]["role"] == "platform_admin"
++            assert setup_data["user"]["role_slugs"] == ["platform_admin"]
++            assert "roles:edit" in setup_data["user"]["permissions"]
++            assert client.cookies.get(self.auth_cookie_name)
++
++            post_bootstrap = client.get("/api/auth/bootstrap")
++            assert post_bootstrap.status_code == 200
++            assert post_bootstrap.json()["setup_required"] is False
++            assert "setup_token" not in post_bootstrap.json()
++
++        db = SessionDB()
++        try:
++            user = db.get_admin_user_by_username("foundingadmin")
++            assert user is not None
++            assert db.authenticate_admin("foundingadmin", "super-secure-pass-123") is not None
++            roles = db.list_user_roles(user["id"])
++            assert [role["slug"] for role in roles] == ["platform_admin"]
++            events = db.list_audit_events(limit=10)
++            assert any(event["action"] == "auth.setup_completed" for event in events)
++        finally:
++            db.close()
++
++    def test_login_blocked_until_setup_complete(self):
++        with self.TestClient(self.app) as client:
++            resp = self._login(client, password="anything")
++            assert resp.status_code == 409
++            assert "Initial setup is required" in resp.text
++
++    def test_cookie_login_status_and_logout_flow(self):
++        self._create_admin()
++
++        with self.TestClient(self.app) as client:
++            initial_status = client.get("/api/auth/status")
++            assert initial_status.status_code == 200
++            assert initial_status.json() == {"authenticated": False, "setup_required": False}
++
++            login_resp = self._login(
++                client,
++                headers={
++                    "x-forwarded-for": "198.51.100.10",
++                    "user-agent": "enterprise-test/1.0",
++                },
++            )
++            assert login_resp.status_code == 200
++            login_data = login_resp.json()
++            assert login_data["ok"] is True
++            assert login_data["user"]["username"] == "admin"
++            assert login_data["user"]["role"] == "platform_admin"
++            assert "role_assignments" in login_data["user"]
++
++            cookie_header = login_resp.headers.get("set-cookie", "")
++            assert f"{self.auth_cookie_name}=" in cookie_header
++            assert "httponly" in cookie_header.lower()
++            assert "samesite=lax" in cookie_header.lower()
++
++            token = client.cookies.get(self.auth_cookie_name)
++            assert token
++
++            authed_status = client.get("/api/auth/status")
++            assert authed_status.status_code == 200
++            authed_data = authed_status.json()
++            assert authed_data["authenticated"] is True
++            assert authed_data["setup_required"] is False
++            assert authed_data["auth_method"] == "session"
++            assert authed_data["api_token"] is None
++            assert authed_data["user"]["username"] == "admin"
++            assert authed_data["user"]["role_slugs"] == ["platform_admin"]
++            assert "users:edit" in authed_data["permissions"]
++            assert "audit:view" in authed_data["permissions"]
++            assert "roles:edit" in authed_data["permissions"]
++            assert "teams:edit" in authed_data["permissions"]
++
++            db = SessionDB()
++            try:
++                session = db.get_auth_session(token)
++                assert session is not None
++                assert session["username"] == "admin"
++                assert session["created_ip"] == "198.51.100.10"
++                assert session["user_agent"] == "enterprise-test/1.0"
++                stored_admin = db.get_admin_user_by_username("admin")
++                assert stored_admin["last_login_at"] is not None
++            finally:
++                db.close()
++
++            logout_resp = client.post("/api/auth/logout")
++            assert logout_resp.status_code == 200
++            assert logout_resp.json() == {"ok": True}
++            assert client.cookies.get(self.auth_cookie_name) is None
++
++            final_status = client.get("/api/auth/status")
++            assert final_status.status_code == 200
++            assert final_status.json() == {"authenticated": False, "setup_required": False}
++
++            db = SessionDB()
++            try:
++                assert db.get_auth_session(token) is None
++                actions = [event["action"] for event in db.list_audit_events(limit=10)]
++                assert "auth.login" in actions
++                assert "auth.logout" in actions
++            finally:
++                db.close()
++
++    def test_login_failure_records_audit_event(self):
++        self._create_admin()
++
++        with self.TestClient(self.app) as client:
++            resp = self._login(
++                client,
++                password="wrong-password",
++                headers={"x-forwarded-for": "203.0.113.7"},
++            )
++            assert resp.status_code == 401
++            assert client.cookies.get(self.auth_cookie_name) is None
++
++        db = SessionDB()
++        try:
++            events = db.list_audit_events(limit=5)
++            assert events[0]["action"] == "auth.login_failed"
++            assert events[0]["detail"] == {"username": "admin"}
++            assert events[0]["actor_user_id"] is None
++            assert events[0]["ip_address"] == "203.0.113.7"
++        finally:
++            db.close()
++
++    def test_admin_user_creation_hides_password_hash_and_records_assignments(self):
++        admin_user = self._create_admin()
++
++        with self.TestClient(self.app) as client:
++            assert self._login(client).status_code == 200
++
++            resp = client.post(
++                "/api/admin/users",
++                json={
++                    "username": "OpsLead",
++                    "password": "ops-password-123",
++                    "role": "viewer",
++                },
++            )
++            assert resp.status_code == 200
++            data = resp.json()
++            assert data["ok"] is True
++            assert data["user"]["username"] == "opslead"
++            assert data["user"]["role"] == "viewer"
++            assert data["user"]["role_slugs"] == ["viewer"]
++            assert data["user"]["display_name"] == "OpsLead"
++            assert "password_hash" not in data["user"]
++
++            list_resp = client.get("/api/admin/users")
++            assert list_resp.status_code == 200
++            users_by_name = {item["username"]: item for item in list_resp.json()["items"]}
++            assert "opslead" in users_by_name
++            assert users_by_name["opslead"]["role_assignments"][0]["slug"] == "viewer"
++            assert "password_hash" not in users_by_name["opslead"]
++
++        db = SessionDB()
++        try:
++            stored_user = db.get_admin_user_by_username("opslead")
++            assert stored_user is not None
++            assert stored_user["password_hash"] != "ops-password-123"
++            assert db.authenticate_admin("opslead", "ops-password-123") is not None
++            roles = db.list_user_roles(stored_user["id"])
++            assert [role["slug"] for role in roles] == ["viewer"]
++
++            create_event = next(
++                event for event in db.list_audit_events(limit=10)
++                if event["action"] == "admin_user.create"
++            )
++            assert create_event["detail"] == {
++                "username": "opslead",
++                "role": "viewer",
++                "role_slugs": ["viewer"],
++            }
++            assert create_event["actor_user_id"] == admin_user["id"]
++        finally:
++            db.close()
++
++    def test_roles_and_team_management_endpoints_persist_relationships(self):
++        self._create_admin()
++
++        with self.TestClient(self.app) as client:
++            assert self._login(client).status_code == 200
++
++            create_role_resp = client.post(
++                "/api/admin/roles",
++                json={
++                    "name": "Incident Commander",
++                    "description": "Handles incidents",
++                    "permissions": ["logs:view", "teams:view", "audit:view"],
++                },
++            )
++            assert create_role_resp.status_code == 200
++            role = create_role_resp.json()["role"]
++            assert role["slug"] == "incident-commander"
++            assert role["permissions"] == ["audit:view", "logs:view", "teams:view"]
++
++            create_user_resp = client.post(
++                "/api/admin/users",
++                json={
++                    "username": "responder",
++                    "password": "responder-pass-123",
++                    "role": "viewer",
++                },
++            )
++            assert create_user_resp.status_code == 200
++            responder_id = create_user_resp.json()["user"]["id"]
++
++            assign_role_resp = client.post(
++                f"/api/admin/users/{responder_id}/roles",
++                json={"role_slug": "incident-commander", "set_as_primary": True},
++            )
++            assert assign_role_resp.status_code == 200
++            assigned_roles = assign_role_resp.json()["roles"]
++            assert {item["slug"] for item in assigned_roles} == {"viewer", "incident-commander"}
++            primary = next(item for item in assigned_roles if item["is_primary"])
++            assert primary["slug"] == "incident-commander"
++            assert set(assign_role_resp.json()["permissions"]) >= {"logs:view", "teams:view", "audit:view"}
++
++            list_roles_resp = client.get("/api/admin/roles")
++            assert list_roles_resp.status_code == 200
++            roles_by_slug = {item["slug"]: item for item in list_roles_resp.json()["items"]}
++            assert roles_by_slug["incident-commander"]["user_count"] == 1
++            assert "teams:edit" in list_roles_resp.json()["available_permissions"]
++
++            create_team_resp = client.post(
++                "/api/admin/teams",
++                json={
++                    "key": "incident_response",
++                    "name": "Incident Response",
++                    "description": "Handles incidents",
++                    "role_keys": ["incident-commander"],
++                    "member_user_ids": [responder_id],
++                },
++            )
++            assert create_team_resp.status_code == 200
++            team_payload = create_team_resp.json()["team"]
++            team_id = team_payload["id"]
++            assert team_payload["slug"] == "incident_response"
++            assert team_payload["key"] == "incident_response"
++            assert [role_item["slug"] for role_item in team_payload["roles"]] == ["incident-commander"]
++            assert [member_item["username"] for member_item in team_payload["members"]] == ["responder"]
++
++            add_member_resp = client.post(
++                f"/api/admin/teams/{team_id}/members",
++                json={"user_id": responder_id, "membership_role": "lead"},
++            )
++            assert add_member_resp.status_code == 200
++            members = add_member_resp.json()["members"]
++            assert len(members) == 1
++            assert members[0]["membership_role"] == "lead"
++            assert members[0]["role"] == "lead"
++            assert members[0]["username"] == "responder"
++
++            teams_resp = client.get("/api/admin/teams")
++            assert teams_resp.status_code == 200
++            teams_data = teams_resp.json()
++            assert teams_data["available_roles"]
++            assert teams_data["available_users"]
++            assert teams_data["items"][0]["member_count"] == 1
++            assert teams_data["items"][0]["key"] == "incident_response"
++            assert teams_data["items"][0]["members"][0]["username"] == "responder"
++            assert teams_data["items"][0]["members_preview"][0]["role"] == "lead"
++            assert teams_data["items"][0]["roles"][0]["key"] == "incident-commander"
++
++            remove_role_resp = client.delete(f"/api/admin/users/{responder_id}/roles/viewer")
++            assert remove_role_resp.status_code == 200
++            assert [item["slug"] for item in remove_role_resp.json()["roles"]] == ["incident-commander"]
++
++            remove_member_resp = client.delete(f"/api/admin/teams/{team_id}/members/{responder_id}")
++            assert remove_member_resp.status_code == 200
++            assert remove_member_resp.json()["members"] == []
++
++        db = SessionDB()
++        try:
++            responder = db.get_admin_user_by_username("responder")
++            assert responder is not None
++            assert responder["role"] == "incident-commander"
++            assert [item["slug"] for item in db.list_user_roles(responder["id"])] == ["incident-commander"]
++            teams = db.list_teams()
++            assert teams[0]["roles"][0]["slug"] == "incident-commander"
++            assert teams[0]["members"] == []
++            actions = [event["action"] for event in db.list_audit_events(limit=20)]
++            for action in ["role.create", "user_role.assign", "team.create", "team_member.add", "team_member.remove"]:
++                assert action in actions
++        finally:
++            db.close()
++
++    def test_api_token_management_and_bearer_auth(self):
++        admin_user = self._create_admin()
++
++        with self.TestClient(self.app) as client:
++            assert self._login(client).status_code == 200
++
++            create_resp = client.post(
++                "/api/admin/api-tokens",
++                json={
++                    "name": "Deploy Bot",
++                    "description": "Used by CI deploys",
++                    "scopes": ["teams:view", "tokens:view"],
++                },
++            )
++            assert create_resp.status_code == 200
++            token_payload = create_resp.json()["api_token"]
++            assert token_payload["name"] == "Deploy Bot"
++            assert token_payload["token"].startswith("hermes_pat_")
++            assert token_payload["scopes"] == ["teams:view", "tokens:view"]
++            assert token_payload["created_by_username"] == "admin"
++
++            list_resp = client.get("/api/admin/api-tokens")
++            assert list_resp.status_code == 200
++            listed = list_resp.json()["items"]
++            assert listed[0]["id"] == token_payload["id"]
++            assert "token" not in listed[0]
++            assert listed[0]["is_active"] is True
++            assert "tokens:edit" in list_resp.json()["available_permissions"]
++
++            bearer_client = self.TestClient(self.app)
++            bearer_client.headers["Authorization"] = f"Bearer {token_payload['token']}"
++            status_resp = bearer_client.get("/api/auth/status")
++            assert status_resp.status_code == 200
++            status_data = status_resp.json()
++            assert status_data["authenticated"] is True
++            assert status_data["auth_method"] == "api_token"
++            assert status_data["api_token"] == {"id": token_payload["id"], "name": "Deploy Bot"}
++            assert status_data["user"]["api_token_id"] == token_payload["id"]
++            assert status_data["user"]["api_token_name"] == "Deploy Bot"
++            assert set(status_data["permissions"]) == {"teams:view", "tokens:view"}
++
++            teams_resp = bearer_client.get("/api/admin/teams")
++            assert teams_resp.status_code == 200
++
++            forbidden_resp = bearer_client.get("/api/admin/users")
++            assert forbidden_resp.status_code == 403
++
++            revoke_resp = client.delete(f"/api/admin/api-tokens/{token_payload['id']}")
++            assert revoke_resp.status_code == 200
++            assert revoke_resp.json()["api_token"]["is_revoked"] is True
++
++            rejected_resp = bearer_client.get("/api/admin/teams")
++            assert rejected_resp.status_code == 401
++
++        db = SessionDB()
++        try:
++            events = db.list_audit_events(limit=20)
++            actions = [event["action"] for event in events]
++            assert "api_token.create" in actions
++            assert "api_token.revoke" in actions
++            create_event = next(event for event in events if event["action"] == "api_token.create")
++            assert create_event["actor_user_id"] == admin_user["id"]
++        finally:
++            db.close()
++
++    def test_audit_event_listing_returns_actor_details_and_limit(self):
++        admin_user = self._create_admin()
++        db = SessionDB()
++        try:
++            session = db.create_auth_session(user_id=admin_user["id"])
++            older = db.record_audit_event(
++                action="admin_user.create",
++                resource_type="admin_user",
++                resource_id="user-1",
++                detail={"index": 1},
++                actor_user_id=admin_user["id"],
++                ip_address="198.51.100.1",
++            )
++            newer = db.record_audit_event(
++                action="auth.login_failed",
++                resource_type="auth_session",
++                resource_id="session-2",
++                detail={"index": 2},
++                actor_user_id=None,
++                ip_address="198.51.100.2",
++            )
++        finally:
++            db.close()
++
++        with self.TestClient(self.app) as client:
++            client.cookies.set(self.auth_cookie_name, session["token"])
++
++            limited_resp = client.get("/api/audit/events?limit=1")
++            assert limited_resp.status_code == 200
++            limited_items = limited_resp.json()["items"]
++            assert len(limited_items) == 1
++            assert limited_items[0]["id"] == newer["id"]
++            assert limited_items[0]["action"] == "auth.login_failed"
++            assert limited_items[0]["detail"] == {"index": 2}
++            assert limited_items[0]["actor_username"] is None
++
++            full_resp = client.get("/api/audit/events?limit=10")
++            assert full_resp.status_code == 200
++            items_by_id = {item["id"]: item for item in full_resp.json()["items"]}
++            assert items_by_id[older["id"]]["actor_username"] == "admin"
++            assert items_by_id[older["id"]]["actor_display_name"] == admin_user["display_name"]
++            assert items_by_id[older["id"]]["detail"] == {"index": 1}
++
++    def test_viewer_cookie_cannot_manage_users_roles_teams_or_read_audit_events(self):
++        self._create_admin()
++        db = SessionDB()
++        try:
++            viewer = db.create_admin_user(
++                "viewer1",
++                "viewer-pass-123",
++                role="viewer",
++                display_name="Viewer One",
++            )
++            team = db.create_team("Read Only Team")
++            session = db.create_auth_session(user_id=viewer["id"])
++        finally:
++            db.close()
++
++        with self.TestClient(self.app) as client:
++            client.cookies.set(self.auth_cookie_name, session["token"])
++
++            create_resp = client.post(
++                "/api/admin/users",
++                json={
++                    "username": "blocked-user",
++                    "password": "blocked-pass-123",
++                    "role": "viewer",
++                },
++            )
++            assert create_resp.status_code == 403
++
++            audit_resp = client.get("/api/audit/events")
++            assert audit_resp.status_code == 403
++
++            role_resp = client.get("/api/admin/roles")
++            assert role_resp.status_code == 403
++
++            team_resp = client.post(
++                f"/api/admin/teams/{team['id']}/members",
++                json={"user_id": viewer["id"]},
++            )
++            assert team_resp.status_code == 403
++
++            token_resp = client.get("/api/admin/api-tokens")
++            assert token_resp.status_code == 403
++
++
+ # ---------------------------------------------------------------------------
+ # _build_schema_from_config tests
+ # ---------------------------------------------------------------------------
+@@ -378,15 +900,23 @@ class TestConfigRoundTrip:
+     """Verify config survives GET → edit → PUT without data loss."""
+ 
+     @pytest.fixture(autouse=True)
+-    def _setup(self):
++    def _setup(self, tmp_path, monkeypatch):
+         try:
+             from starlette.testclient import TestClient
+         except ImportError:
+             pytest.skip("fastapi/starlette not installed")
++        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+         from hermes_cli.web_server import app, _SESSION_TOKEN
+         self.client = TestClient(app)
+         self.client.headers["Authorization"] = f"Bearer {_SESSION_TOKEN}"
+ 
++        db = SessionDB()
++        try:
++            if db.admin_user_count() == 0:
++                db.create_admin_user("admin", "admin12345", role="platform_admin", display_name="Admin")
++        finally:
++            db.close()
++
+     def test_get_config_no_internal_keys(self):
+         """GET /api/config should not expose _config_version or _model_meta."""
+         config = self.client.get("/api/config").json()
+@@ -511,15 +1041,23 @@ class TestNewEndpoints:
+     """Tests for session detail, logs, cron, skills, tools, raw config, analytics."""
+ 
+     @pytest.fixture(autouse=True)
+-    def _setup(self):
++    def _setup(self, tmp_path, monkeypatch):
+         try:
+             from starlette.testclient import TestClient
+         except ImportError:
+             pytest.skip("fastapi/starlette not installed")
++        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+         from hermes_cli.web_server import app, _SESSION_TOKEN
+         self.client = TestClient(app)
+         self.client.headers["Authorization"] = f"Bearer {_SESSION_TOKEN}"
+ 
++        db = SessionDB()
++        try:
++            if db.admin_user_count() == 0:
++                db.create_admin_user("admin", "admin12345", role="platform_admin", display_name="Admin")
++        finally:
++            db.close()
++
+     def test_get_logs_default(self):
+         resp = self.client.get("/api/logs")
+         assert resp.status_code == 200
+@@ -863,11 +1401,12 @@ class TestModelInfoEndpoint:
+     """Tests for GET /api/model/info endpoint."""
+ 
+     @pytest.fixture(autouse=True)
+-    def _setup(self):
++    def _setup(self, tmp_path, monkeypatch):
+         try:
+             from starlette.testclient import TestClient
+         except ImportError:
+             pytest.skip("fastapi/starlette not installed")
++        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+         from hermes_cli.web_server import app
+         self.client = TestClient(app)
+ 
+@@ -1092,16 +1631,24 @@ class TestStatusRemoteGateway:
+     """Tests for /api/status with remote gateway health fallback."""
+ 
+     @pytest.fixture(autouse=True)
+-    def _setup_test_client(self):
++    def _setup_test_client(self, tmp_path, monkeypatch):
+         try:
+             from starlette.testclient import TestClient
+         except ImportError:
+             pytest.skip("fastapi/starlette not installed")
+ 
++        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+         from hermes_cli.web_server import app, _SESSION_TOKEN
+         self.client = TestClient(app)
+         self.client.headers["Authorization"] = f"Bearer {_SESSION_TOKEN}"
+ 
++        db = SessionDB()
++        try:
++            if db.admin_user_count() == 0:
++                db.create_admin_user("admin", "admin12345", role="platform_admin", display_name="Admin")
++        finally:
++            db.close()
++
+     def test_status_falls_back_to_remote_probe(self, monkeypatch):
+         """When local PID check fails and remote probe succeeds, gateway shows running."""
+         import hermes_cli.web_server as ws
+diff --git a/tests/test_hermes_state.py b/tests/test_hermes_state.py
+index 5f9a16a5..df8bbfb5 100644
+--- a/tests/test_hermes_state.py
++++ b/tests/test_hermes_state.py
+@@ -935,7 +935,7 @@ class TestSchemaInit:
+     def test_schema_version(self, db):
+         cursor = db._conn.execute("SELECT version FROM schema_version")
+         version = cursor.fetchone()[0]
+-        assert version == 6
++        assert version == 9
+ 
+     def test_title_column_exists(self, db):
+         """Verify the title column was created in the sessions table."""
+@@ -991,12 +991,12 @@ class TestSchemaInit:
+         conn.commit()
+         conn.close()
+ 
+-        # Open with SessionDB — should migrate to v6
++        # Open with SessionDB — should migrate to v9
+         migrated_db = SessionDB(db_path=db_path)
+ 
+         # Verify migration
+         cursor = migrated_db._conn.execute("SELECT version FROM schema_version")
+-        assert cursor.fetchone()[0] == 6
++        assert cursor.fetchone()[0] == 9
+ 
+         # Verify title column exists and is NULL for existing sessions
+         session = migrated_db.get_session("existing")
+@@ -1364,14 +1364,116 @@ class TestConcurrentWriteSafety:
+         assert len(msgs) == 1
+         assert msgs[0]["content"] == "hello after lock"
+ 
+-    def test_sqlite_timeout_is_at_least_30s(self, db):
+-        """Connection timeout should be >= 30s to survive CLI/gateway contention."""
+-        # Access the underlying connection timeout via sqlite3 introspection.
+-        # There is no public API, so we check the kwarg via the module default.
+-        import sqlite3
++    def test_sqlite_timeout_is_short_with_jitter_retry(self, db):
++        """Connection timeout stays short because application-level jitter handles contention."""
+         import inspect
+         from hermes_state import SessionDB as _SessionDB
+         src = inspect.getsource(_SessionDB.__init__)
+-        assert "30" in src, (
+-            "SQLite timeout should be at least 30s to handle CLI/gateway lock contention"
++        assert "timeout=1.0" in src
++
++
++class TestEnterpriseState:
++    def test_bootstrap_roles_and_assignments(self, db):
++        roles = db.list_roles()
++        role_slugs = {role["slug"] for role in roles}
++        assert {"platform_admin", "org_admin", "operator", "analyst", "viewer"}.issubset(role_slugs)
++        assert any(role["is_system"] for role in roles)
++
++        user = db.create_admin_user("alice", "password-123", role="viewer", display_name="Alice")
++        assignments = db.list_user_roles(user["id"])
++        assert [role["slug"] for role in assignments] == ["viewer"]
++        assert assignments[0]["is_primary"] is True
++        assert "teams:view" in db.get_effective_permissions_for_user(user["id"])
++
++    def test_role_assignment_updates_primary_and_permissions(self, db):
++        user = db.create_admin_user("operator1", "password-123", role="viewer", display_name="Operator One")
++        created = db.create_role(
++            name="Incident Commander",
++            permissions=["logs:view", "audit:view", "teams:view"],
++        )
++        assignments = db.assign_role_to_user(user["id"], created["slug"], set_as_primary=True)
++        assert {role["slug"] for role in assignments} == {"viewer", "incident-commander"}
++        primary = next(role for role in assignments if role["is_primary"])
++        assert primary["slug"] == "incident-commander"
++        assert db.get_admin_user(user["id"])["role"] == "incident-commander"
++        assert set(db.get_effective_permissions_for_user(user["id"])) >= {"logs:view", "audit:view", "teams:view"}
++
++    def test_remove_role_keeps_at_least_one_assignment(self, db):
++        user = db.create_admin_user("viewer2", "password-123", role="viewer", display_name="Viewer Two")
++        with pytest.raises(ValueError):
++            db.remove_role_from_user(user["id"], "viewer")
++
++        extra = db.create_role(name="Escalation", permissions=["logs:view"])
++        db.assign_role_to_user(user["id"], extra["slug"], set_as_primary=True)
++        assert db.remove_role_from_user(user["id"], "viewer") is True
++        assignments = db.list_user_roles(user["id"])
++        assert [role["slug"] for role in assignments] == ["escalation"]
++
++    def test_team_membership_round_trip(self, db):
++        owner = db.create_admin_user("owner1", "password-123", role="platform_admin", display_name="Owner")
++        member = db.create_admin_user("member1", "password-123", role="viewer", display_name="Member")
++        role = db.create_role(name="Reliability Lead", permissions=["teams:view", "logs:view"])
++        team = db.create_team(
++            "Reliability Engineering",
++            description="SRE team",
++            role_slugs=[role["slug"]],
++            member_user_ids=[member["id"]],
++        )
++        assert team["roles"][0]["slug"] == role["slug"]
++        assert team["members"][0]["username"] == "member1"
++        listed = db.list_teams()
++        assert listed[0]["member_count"] == 1
++        assert listed[0]["members"][0]["username"] == "member1"
++        assert listed[0]["roles"][0]["slug"] == role["slug"]
++        members = db.add_team_member(team["id"], owner["id"], membership_role="lead")
++        assert any(member_row["username"] == "owner1" and member_row["membership_role"] == "lead" for member_row in members)
++        assert db.list_user_team_memberships(member["id"])[0]["slug"] == "reliability-engineering"
++        assert db.remove_team_member(team["id"], member["id"]) is True
++        assert all(member_row["username"] != "member1" for member_row in db.list_team_members(team["id"]))
++
++    def test_bootstrap_backfills_legacy_primary_roles(self, db):
++        user = db.create_admin_user("legacy1", "password-123", role="operator", display_name="Legacy")
++        with db._lock:
++            db._conn.execute("DELETE FROM user_roles WHERE user_id = ?", (user["id"],))
++            db._conn.commit()
++        assert db.list_user_roles(user["id"]) == []
++        db.bootstrap_enterprise_defaults()
++        assignments = db.list_user_roles(user["id"])
++        assert [role["slug"] for role in assignments] == ["operator"]
++        assert assignments[0]["is_primary"] is True
++
++    def test_api_token_lifecycle_and_authentication(self, db):
++        creator = db.create_admin_user("tokenadmin", "password-123", role="platform_admin", display_name="Token Admin")
++        token = db.create_api_token(
++            name="Deploy Bot",
++            description="CI deploy automation",
++            scopes=["tokens:view", "teams:view"],
++            created_by_user_id=creator["id"],
++            expires_at=time.time() + 3600,
+         )
++        assert token["token"].startswith("hermes_pat_")
++        assert token["token_prefix"] == token["token"][:12]
++        assert token["scopes"] == ["teams:view", "tokens:view"]
++
++        listed = db.list_api_tokens()
++        assert listed[0]["id"] == token["id"]
++        assert "token" not in listed[0]
++        assert listed[0]["is_active"] is True
++
++        authed = db.authenticate_api_token(token["token"])
++        assert authed is not None
++        assert authed["id"] == token["id"]
++        assert authed["created_by_username"] == "tokenadmin"
++        assert authed["last_used_at"] is not None
++
++        revoked = db.revoke_api_token(token["id"])
++        assert revoked is not None
++        assert revoked["is_revoked"] is True
++        assert db.authenticate_api_token(token["token"]) is None
++
++    def test_api_token_rejects_invalid_scope_and_expiry(self, db):
++        creator = db.create_admin_user("scopeadmin", "password-123", role="platform_admin", display_name="Scope Admin")
++        with pytest.raises(ValueError, match="Invalid token scopes"):
++            db.create_api_token(name="Bad Scope", scopes=["totally:invalid"], created_by_user_id=creator["id"])
++        with pytest.raises(ValueError, match="expires_at must be in the future"):
++            db.create_api_token(name="Expired", scopes=["teams:view"], created_by_user_id=creator["id"], expires_at=time.time() - 1)

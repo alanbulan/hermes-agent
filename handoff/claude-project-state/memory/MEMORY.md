@@ -1,0 +1,1 @@
+- [Spec tracking preference](feedback_spec_tracking.md) — Keep large refactors tied to a living spec/progress tracker to avoid drift.

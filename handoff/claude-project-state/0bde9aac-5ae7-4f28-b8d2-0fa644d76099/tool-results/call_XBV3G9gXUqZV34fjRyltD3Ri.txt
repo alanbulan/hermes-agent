@@ -1,0 +1,202 @@
+NeoAsitop/IOReportDump/main.swift:3://  IOReportDump
+NeoAsitop/IOReportDump/main.swift:11:    case kIOReportInvalidFormat
+NeoAsitop/IOReportDump/main.swift:12:    case kIOReportFormatSimple
+NeoAsitop/IOReportDump/main.swift:13:    case kIOReportFormatState
+NeoAsitop/IOReportDump/main.swift:14:    case kIOReportFormatSimpleArray
+NeoAsitop/IOReportDump/main.swift:20:        case .kIOReportInvalidFormat:     return 0
+NeoAsitop/IOReportDump/main.swift:21:        case .kIOReportFormatSimple:      return 1
+NeoAsitop/IOReportDump/main.swift:22:        case .kIOReportFormatState:       return 2
+NeoAsitop/IOReportDump/main.swift:23:        case .kIOReportFormatSimpleArray: return 4
+NeoAsitop/IOReportDump/main.swift:33:// sensor reader
+NeoAsitop/IOReportDump/main.swift:36:if sd.fan_exist {
+NeoAsitop/IOReportDump/main.swift:37:    generateFanLimit(sd: &sd, sense: sens.value!.sensors)
+NeoAsitop/IOReportDump/main.swift:61:var chn = IOReportCopyAllChannels(0, 0)
+NeoAsitop/IOReportDump/main.swift:62:var sub = IOReportCreateSubscription(nil, chn?.takeRetainedValue(), &subchn, 0, nil)
+NeoAsitop/IOReportDump/main.swift:66:var samples_a = IOReportCreateSamples(sub, subchn?.takeUnretainedValue(), nil)
+NeoAsitop/IOReportDump/main.swift:70:var samples_b = IOReportCreateSamples(sub, subchn?.takeUnretainedValue(), nil)
+NeoAsitop/IOReportDump/main.swift:72:let samp_delta = IOReportCreateSamplesDelta(samples_a?.takeUnretainedValue(), samples_b?.takeUnretainedValue(), nil)
+NeoAsitop/IOReportDump/main.swift:79:IOReportIterate(samp_delta?.takeUnretainedValue(), { sample in
+NeoAsitop/IOReportDump/main.swift:81:        var group = IOReportChannelGetGroup(sample)
+NeoAsitop/IOReportDump/main.swift:82:        var subgroup = IOReportChannelGetSubGroup(sample)
+NeoAsitop/IOReportDump/main.swift:83:        var chann_name = IOReportChannelGetChannelName(sample)
+NeoAsitop/IOReportDump/main.swift:85:            switch IOReportChannelGetFormat(sample) {
+NeoAsitop/IOReportDump/main.swift:86:            case kIORep.kIOReportFormatSimple.rawValue:
+NeoAsitop/IOReportDump/main.swift:87:                var tmp: Int? = IOReportSimpleGetIntegerValue(sample, 0)
+NeoAsitop/IOReportDump/main.swift:90:            case kIORep.kIOReportFormatState.rawValue:
+NeoAsitop/IOReportDump/main.swift:91:                for i in 0..<IOReportStateGetCount(sample) {
+NeoAsitop/IOReportDump/main.swift:92:                    var tmp: UInt64? = IOReportStateGetResidency(sample, i)
+NeoAsitop/IOReportDump/main.swift:93:                    var idx = IOReportStateGetNameForIndex(sample, i)
+NeoAsitop/IOReportDump/main.swift:98:            case kIORep.kIOReportFormatSimpleArray.rawValue:
+NeoAsitop/IOReportDump/main.swift:100:                    var idx: UInt64? = IOReportArrayGetValueAtIndex(sample, Int32(2-i))
+NeoAsitop/IOReportDump/main.swift:111:    return Int32(kIOReportIterOk)
+NeoAsitop/socpowerbuddy_swift/reporter.swift:50:    if sd.fan_mode > 0 {
+NeoAsitop/socpowerbuddy_swift/reporter.swift:51:        if sd.fan_mode == 2 {
+NeoAsitop/socpowerbuddy_swift/reporter.swift:52:            vd.fan_speed["Left fan"] = 0
+NeoAsitop/socpowerbuddy_swift/reporter.swift:53:            vd.fan_speed["Right fan"] = 0
+NeoAsitop/socpowerbuddy_swift/reporter.swift:54:        } else if sd.fan_mode == 1 {
+NeoAsitop/socpowerbuddy_swift/reporter.swift:55:            vd.fan_speed["Fan #0"] = 0
+NeoAsitop/socpowerbuddy_swift/sampler.swift:11:let handle = dlopen("/System/Library/Frameworks/IOKit.framework/IOKit", 2);
+NeoAsitop/socpowerbuddy_swift/sampler.swift:13:@objc protocol IOHIDEvent: NSObjectProtocol {}
+NeoAsitop/socpowerbuddy_swift/sampler.swift:15:typealias IOHIDEventSystemClientCreate = @convention(c) (_ allocator: CFAllocator?) -> IOHIDEventSystemClient
+NeoAsitop/socpowerbuddy_swift/sampler.swift:16:typealias IOHIDEventSystemClientSetMatching = @convention(c) (_ client: IOHIDEventSystemClient?, _ matches: CFDictionary?) -> Void
+NeoAsitop/socpowerbuddy_swift/sampler.swift:17:typealias IOHIDServiceClientCopyEvent = @convention(c) (_ client: IOHIDServiceClient, Int64, Int32, Int64) -> IOHIDEvent
+NeoAsitop/socpowerbuddy_swift/sampler.swift:18:typealias IOHIDEventGetFloatValue = @convention(c) (_ event: IOHIDEvent, _ field: UInt32) -> Double
+NeoAsitop/socpowerbuddy_swift/sampler.swift:19:typealias IOHIDServiceClientCopyProperty = @convention(c) (_ service: IOHIDServiceClient, _ property: CFString) -> CFString
+NeoAsitop/socpowerbuddy_swift/sampler.swift:21:let eventSystemClientCreate = unsafeBitCast(dlsym(handle, "IOHIDEventSystemClientCreate"), to: IOHIDEventSystemClientCreate.self)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:22:let eventSystemClientSetMatching = unsafeBitCast(dlsym(handle, "IOHIDEventSystemClientSetMatching"), to: IOHIDEventSystemClientSetMatching.self)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:23:let serviceClientCopyEvent = unsafeBitCast(dlsym(handle, "IOHIDServiceClientCopyEvent"), to: IOHIDServiceClientCopyEvent.self)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:24:let eventGetFloatValue = unsafeBitCast(dlsym(handle, "IOHIDEventGetFloatValue"), to: IOHIDEventGetFloatValue.self)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:25:let serviceClientCopyProperty = unsafeBitCast(dlsym(handle, "IOHIDServiceClientCopyProperty"), to: IOHIDServiceClientCopyProperty.self)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:36:    let cpusamp_a  = IOReportCreateSamples(iorep.cpusub, iorep.cpusubchn?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:37:    let pwrsamp_a  = IOReportCreateSamples(iorep.pwrsub, iorep.pwrsubchn?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:38:    let clpcsamp_a = IOReportCreateSamples(iorep.clpcsub, iorep.clpcsubchn?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:39:    let bwsamp_a   = IOReportCreateSamples(iorep.bwsub, iorep.bwsubchn?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:45:    let cpusamp_b  = IOReportCreateSamples(iorep.cpusub, iorep.cpusubchn?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:46:    let pwrsamp_b  = IOReportCreateSamples(iorep.pwrsub, iorep.pwrsubchn?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:47:    let clpcsamp_b = IOReportCreateSamples(iorep.clpcsub, iorep.clpcsubchn?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:48:    let bwsamp_b   = IOReportCreateSamples(iorep.bwsub, iorep.bwsubchn?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:50:    let cpu_delta  = IOReportCreateSamplesDelta(cpusamp_a?.takeUnretainedValue(), cpusamp_b?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:51:    let pwr_delta  = IOReportCreateSamplesDelta(pwrsamp_a?.takeUnretainedValue(), pwrsamp_b?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:52:    let clpc_delta = IOReportCreateSamplesDelta(clpcsamp_a?.takeUnretainedValue(), clpcsamp_b?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:53:    let bw_delta   = IOReportCreateSamplesDelta(bwsamp_a?.takeUnretainedValue(), bwsamp_b?.takeUnretainedValue(), nil)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:66:    IOReportIterate(cpu_delta?.takeUnretainedValue(), { sample in
+NeoAsitop/socpowerbuddy_swift/sampler.swift:67:        for i in stride(from: 0, to: IOReportStateGetCount(sample), by: 1) {
+NeoAsitop/socpowerbuddy_swift/sampler.swift:68:            var subgroup   = IOReportChannelGetSubGroup(sample)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:69:            var idx_name   = IOReportStateGetNameForIndex(sample, i)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:70:            var chann_name = IOReportChannelGetChannelName(sample)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:71:            let residency  = IOReportStateGetResidency(sample, i)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:120:        return Int32(kIOReportIterOk)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:124:    IOReportIterate(pwr_delta?.takeUnretainedValue(), { sample in
+NeoAsitop/socpowerbuddy_swift/sampler.swift:125:        var chann_name  = IOReportChannelGetChannelName(sample)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:126:        var group       = IOReportChannelGetGroup(sample)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:127:        var value: Int? = IOReportSimpleGetIntegerValue(sample, 0)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:171:        return Int32(kIOReportIterOk)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:175:    IOReportIterate(clpc_delta?.takeUnretainedValue(), {sample in
+NeoAsitop/socpowerbuddy_swift/sampler.swift:176:        var chann_name = IOReportChannelGetChannelName(sample)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:179:            var value: UInt64? = IOReportArrayGetValueAtIndex(sample, Int32(i))
+NeoAsitop/socpowerbuddy_swift/sampler.swift:194:            return Int32(kIOReportIterFailed)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:199:        return Int32(kIOReportIterOk)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:204:    IOReportIterate(bw_delta?.takeUnretainedValue(), {sample in
+NeoAsitop/socpowerbuddy_swift/sampler.swift:205:        var chann_name: String? = IOReportChannelGetChannelName(sample).lowercased()
+NeoAsitop/socpowerbuddy_swift/sampler.swift:208:            var raw: Double? = (Double(IOReportSimpleGetIntegerValue(sample, 0))/Double(cmd.interval/1e3))/1e9
+NeoAsitop/socpowerbuddy_swift/sampler.swift:230:        return Int32(kIOReportIterOk)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:240:    var systm: IOHIDEventSystemClient? = eventSystemClientCreate(kCFAllocatorDefault)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:242:    var services: CFArray? = IOHIDEventSystemClientCopyServices(systm!)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:248:        for var srvice in services as! [IOHIDServiceClient?] {
+NeoAsitop/socpowerbuddy_swift/sampler.swift:250:                var event: IOHIDEvent? = serviceClientCopyEvent(srvice!, Int64(type), 0, 0)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:277:        // var sen: SensorsReader? = sens!.sensorsReader
+NeoAsitop/socpowerbuddy_swift/sampler.swift:287:            } else if snstype == SensorType.fan {
+NeoAsitop/socpowerbuddy_swift/sampler.swift:288:                vd.fan_speed[snsname!] = snsvalue!
+NeoAsitop/socpowerbuddy_swift/sampler.swift:520:        if sd.fan_mode > 0 {
+NeoAsitop/socpowerbuddy_swift/sampler.swift:521:            if sd.fan_mode == 2 {
+NeoAsitop/socpowerbuddy_swift/sampler.swift:522:                var left_ratio = (vd.fan_speed["Left fan"]!-sd.fan_limit[0][0])/(sd.fan_limit[0][1]-sd.fan_limit[0][0])*100
+NeoAsitop/socpowerbuddy_swift/sampler.swift:523:                var right_ratio = (vd.fan_speed["Right fan"]!-sd.fan_limit[1][0])/(sd.fan_limit[1][1]-sd.fan_limit[1][0])*100
+NeoAsitop/socpowerbuddy_swift/sampler.swift:532:                rvd.fan_usg.title = String(
+NeoAsitop/socpowerbuddy_swift/sampler.swift:537:                rvd.fan_usg.val[0] = Float(left_ratio)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:538:                rvd.fan_usg.val[1] = Float(right_ratio)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:542:                        format:"Left Fan: %.1f RPM (%.1f°C)", vd.fan_speed["Left fan"]!, vd.soc_temp["Airflow left"]!
+NeoAsitop/socpowerbuddy_swift/sampler.swift:547:                                format:"Right Fan: %.1f RPM (%.1f°C)", vd.fan_speed["Right fan"]!, vd.soc_temp["Airflow right"]!
+NeoAsitop/socpowerbuddy_swift/sampler.swift:552:                            format:"Right Fan: %.1f RPM (%.1f°C)", vd.fan_speed["Right fan"]!, vd.soc_temp["Airflow right"]!
+NeoAsitop/socpowerbuddy_swift/sampler.swift:557:                        format:"Left Fan: %.1f RPM (Front: %.1f°C Rear: %.1f°C)", vd.fan_speed["Left fan"]!, vd.soc_temp["Airflow front left"]!, vd.soc_temp["Airflow rear left"]!
+NeoAsitop/socpowerbuddy_swift/sampler.swift:561:                            format:"Right Fan: %.1f RPM (Front: %.1f°C Rear: %.1f°C)", vd.fan_speed["Right fan"]!, vd.soc_temp["Airflow front right"]!, vd.soc_temp["Airflow rear right"]!
+NeoAsitop/socpowerbuddy_swift/sampler.swift:565:            } else if sd.fan_mode == 1 {
+NeoAsitop/socpowerbuddy_swift/sampler.swift:566:                var ratio = (vd.fan_speed["Fan #0"]!-sd.fan_limit[0][0])/(sd.fan_limit[0][1]-sd.fan_limit[0][0])*100
+NeoAsitop/socpowerbuddy_swift/sampler.swift:571:                rvd.fan_usg.title = String(
+NeoAsitop/socpowerbuddy_swift/sampler.swift:575:                rvd.fan_usg.val[0] = Float(ratio)
+NeoAsitop/socpowerbuddy_swift/sampler.swift:579:                    vd.fan_speed["Fan #0"]!
+NeoAsitop/socpowerbuddy_swift/render.swift:76:    var fan_usg = chartInfo(
+NeoAsitop/socpowerbuddy_swift/render.swift:80:    var airflow_info = ["Left fan: "]
+NeoAsitop/socpowerbuddy_swift/render.swift:486:            if sd.fan_exist {
+NeoAsitop/socpowerbuddy_swift/render.swift:505:    if sd.fan_exist {
+NeoAsitop/socpowerbuddy_swift/render.swift:536:    if sd.fan_exist {
+NeoAsitop/socpowerbuddy_swift/render.swift:540:            [disp.fan_usg.title, ""]
+NeoAsitop/socpowerbuddy_swift/render.swift:555:    //print("fan gauge start")
+NeoAsitop/socpowerbuddy_swift/render.swift:557:        if sd.fan_mode > 0 {
+NeoAsitop/socpowerbuddy_swift/render.swift:559:                size: Int32(sd.fan_mode), title: ["", ""], border: 0,
+NeoAsitop/socpowerbuddy_swift/render.swift:563:            for i in 0...sd.fan_mode-1 {
+NeoAsitop/socpowerbuddy_swift/render.swift:565:                    value: disp.fan_usg.val[i],
+NeoAsitop/socpowerbuddy_swift/render.swift:574:    //print("fan gauge finish")
+NeoAsitop/socpowerbuddy_swift/render.swift:593:    if sd.fan_exist {
+NeoAsitop/socpowerbuddy_swift/render.swift:594:        let fan_label = scrn.items[0].items[2].items[1].t
+NeoAsitop/socpowerbuddy_swift/render.swift:595:        var mid = Int32((fan_label.h-1)/2)
+NeoAsitop/socpowerbuddy_swift/render.swift:596:        wattron(fan_label.win, COLOR_PAIR(1))
+NeoAsitop/socpowerbuddy_swift/render.swift:598:            wmove(fan_label.win, mid, 0)
+NeoAsitop/socpowerbuddy_swift/render.swift:599:            waddstr(fan_label.win, i)
+NeoAsitop/socpowerbuddy_swift/render.swift:602:        wattroff(fan_label.win, COLOR_PAIR(1))
+NeoAsitop/socpowerbuddy_swift/render.swift:604:            wrefresh(fan_label.win)
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:10:import IOKit.graphics
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:82:        iorep.cpuchn_cpu = IOReportCopyChannelsInGroup("CPU Stats", nil, 0, 0, 0)
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:83:        iorep.cpuchn_gpu = IOReportCopyChannelsInGroup("GPU Stats", nil, 0, 0, 0)
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:84:        iorep.pwrchn_eng = IOReportCopyChannelsInGroup("Energy Model", nil, 0, 0, 0)
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:85:        iorep.pwrchn_pmp = IOReportCopyChannelsInGroup("PMP", nil, 0, 0, 0)
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:86:        iorep.clpcchn = IOReportCopyChannelsInGroup("CLPC Stats", nil, 0, 0, 0)
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:87:        iorep.bwchn = IOReportCopyChannelsInGroup("AMC Stats", nil, 0, 0, 0)
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:89:        IOReportMergeChannels(
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:94:        IOReportMergeChannels(
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:100:        iorep.cpusub = IOReportCreateSubscription(
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:104:        iorep.pwrsub = IOReportCreateSubscription(
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:108:        iorep.clpcsub = IOReportCreateSubscription(
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:112:        iorep.bwsub = IOReportCreateSubscription(
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:125:        let fan_set = sd.fan_exist
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:143:        if fan_set {
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:144:            generateFanLimit(sd: &sd, sense: sens.value!.sensors)
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:152:                getSensorVal(vd: &vd!, sd: &sd, sense: sens.value!.sensors) // sensor value
+NeoAsitop/socpowerbuddy_swift/neoasitop.swift:227:                if sd.fan_exist {
+NeoAsitop/socpowerbuddy_swift/head.swift:17:    var pwrsub: IOReportSubscriptionRef? = nil
+NeoAsitop/socpowerbuddy_swift/head.swift:23:    var cpusub: IOReportSubscriptionRef? = nil
+NeoAsitop/socpowerbuddy_swift/head.swift:29:    var clpcsub: IOReportSubscriptionRef? = nil
+NeoAsitop/socpowerbuddy_swift/head.swift:34:    var bwsub: IOReportSubscriptionRef? = nil
+NeoAsitop/socpowerbuddy_swift/head.swift:54:    var fan_exist = true
+NeoAsitop/socpowerbuddy_swift/head.swift:55:    var fan_mode = 0
+NeoAsitop/socpowerbuddy_swift/head.swift:56:    var fan_limit: [[Double]] = [[0, 0], [0, 0]]
+NeoAsitop/socpowerbuddy_swift/head.swift:82:    var fan_speed: Dictionary<String, Double> = [:]
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:14:/* header for read sensor */
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:15:#include <IOKit/hidsystem/IOHIDEventSystemClient.h>
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:21:    kIOReportIterOk,
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:22:    kIOReportIterFailed,
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:23:    kIOReportIterSkipped
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:26:typedef struct IOReportSubscriptionRef* IOReportSubscriptionRef;
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:27:typedef CFDictionaryRef IOReportSampleRef;
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:29:extern IOReportSubscriptionRef IOReportCreateSubscription(void* a, CFMutableDictionaryRef desiredChannels, CFMutableDictionaryRef* subbedChannels, uint64_t channel_id, CFTypeRef b);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:30:extern CFDictionaryRef IOReportCreateSamples(IOReportSubscriptionRef iorsub, CFMutableDictionaryRef subbedChannels, CFTypeRef a);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:31:extern CFDictionaryRef IOReportCreateSamplesDelta(CFDictionaryRef prev, CFDictionaryRef current, CFTypeRef a);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:33:extern CFMutableDictionaryRef IOReportCopyChannelsInGroup(NSString*, NSString*, uint64_t, uint64_t, uint64_t);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:35:typedef int (^ioreportiterateblock)(IOReportSampleRef ch);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:36:extern void IOReportIterate(CFDictionaryRef samples, ioreportiterateblock);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:38:extern int IOReportStateGetCount(CFDictionaryRef);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:39:extern uint64_t IOReportStateGetResidency(CFDictionaryRef, int);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:40:extern uint64_t IOReportArrayGetValueAtIndex(CFDictionaryRef, int);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:41:extern long IOReportSimpleGetIntegerValue(CFDictionaryRef, int);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:42:extern NSString* IOReportChannelGetChannelName(CFDictionaryRef);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:43:extern NSString* IOReportChannelGetSubGroup(CFDictionaryRef);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:44:extern NSString* IOReportStateGetNameForIndex(CFDictionaryRef, int);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:46:extern void IOReportMergeChannels(CFMutableDictionaryRef, CFMutableDictionaryRef, CFTypeRef);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:47:extern NSString* IOReportChannelGetGroup(CFDictionaryRef);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:49:extern CFMutableDictionaryRef IOReportCopyAllChannels(uint64_t, uint64_t);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:50:extern int IOReportChannelGetFormat(CFDictionaryRef samples);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:52:/* typedef for sensor */
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:53:typedef struct __IOHIDEvent *IOHIDEventRef;
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:54:typedef struct __IOHIDServiceClient *IOHIDServiceClientRef;
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:56:typedef double IOHIDFloat;
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:58:typedef float IOHIDFloat;
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:61:#define IOHIDEventFieldBase(type)   (type << 16)
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:62:#define kIOHIDEventTypeTemperature  15
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:63:#define kIOHIDEventTypePower        25
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:65:/* Function for sensor */
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:66:IOHIDEventSystemClientRef IOHIDEventSystemClientCreate(CFAllocatorRef allocator);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:67:int IOHIDEventSystemClientSetMatching(IOHIDEventSystemClientRef client, CFDictionaryRef match);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:68:IOHIDEventRef IOHIDServiceClientCopyEvent(IOHIDServiceClientRef, int64_t , int32_t, int64_t);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:69:CFTypeRef IOHIDServiceClientCopyProperty(IOHIDServiceClientRef service, CFStringRef property);
+NeoAsitop/socpowerbuddy_swift/socpwrbud.h:70:IOHIDFloat IOHIDEventGetFloatValue(IOHIDEventRef event, int32_t field);
+NeoAsitop/socpowerbuddy_swift/static.swift:295:            let getfan = "hw.model"
+NeoAsitop/socpowerbuddy_swift/static.swift:296:            sysctlbyname(getfan, nil, &size, nil, 0)
+NeoAsitop/socpowerbuddy_swift/static.swift:298:            sysctlbyname(getfan, &model, &size, nil, 0)
+NeoAsitop/socpowerbuddy_swift/static.swift:310:                sd.fan_exist = false
+NeoAsitop/socpowerbuddy_swift/static.swift:312:                sd.fan_mode = 1
+NeoAsitop/socpowerbuddy_swift/static.swift:314:                sd.fan_mode = 2
+NeoAsitop/socpowerbuddy_swift/static.swift:317:            sd.fan_exist = false
+NeoAsitop/socpowerbuddy_swift/static.swift:727:            if snstype == SensorType.fan {
+NeoAsitop/socpowerbuddy_swift/static.swift:733:                    if sd.fan_mode == 2 {
+NeoAsitop/socpowerbuddy_swift/static.swift:734:                        if snsname == "Left fan" {
+
+[Showing results with pagination = limit: 200]

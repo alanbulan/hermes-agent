@@ -1,0 +1,493 @@
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-14-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-15-SESSION_TTL_SECONDS = 60 * 60 * 12
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:16:AUTH_COOKIE_NAME = "hermes_admin_session"
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-17-DEFAULT_ADMIN_USERNAME = os.getenv("HERMES_ADMIN_USERNAME", "admin")
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-18-DEFAULT_ADMIN_PASSWORD = os.getenv("HERMES_ADMIN_PASSWORD", "admin12345")
+--
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-126-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-127-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:128:def permissions_for_role(role: str) -> set[str]:
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-129-    return ROLE_PERMISSIONS.get(role, set())
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-130-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-131-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-132-def has_permission(identity: AdminIdentity, permission: str) -> bool:
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:133:    return permission in permissions_for_role(identity.role)
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-134-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-135-
+--
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-145-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-146-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:147:def record_audit(
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-148-    action: str,
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-149-    resource_type: str,
+--
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-156-        db = get_db()
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-157-        try:
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:158:            db.record_audit_event(
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-159-                action=action,
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-160-                resource_type=resource_type,
+--
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-170-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-171-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:172:async def resolve_identity_from_request(request: Request, legacy_session_token: str) -> Optional[AdminIdentity]:
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:173:    token = request.cookies.get(AUTH_COOKIE_NAME)
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-174-    if not token:
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-175-        auth = request.headers.get("authorization", "")
+--
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-210-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-211-
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:212:async def require_admin(
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-213-    request: Request,
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-214-    legacy_session_token: str,
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-215-    permission: Optional[str] = None,
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-216-) -> AdminIdentity:
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:217:    identity = await resolve_identity_from_request(request, legacy_session_token)
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-218-    if identity is None:
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py-219-        raise HTTPException(status_code=401, detail="Unauthorized")
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-31-from hermes_cli import __version__, __release_date__
+/Users/mac/dev/hermes/hermes_cli/web_server.py-32-from hermes_cli.enterprise_auth import (
+/Users/mac/dev/hermes/hermes_cli/web_server.py:33:    AUTH_COOKIE_NAME,
+/Users/mac/dev/hermes/hermes_cli/web_server.py-34-    DEFAULT_ADMIN_USERNAME,
+/Users/mac/dev/hermes/hermes_cli/web_server.py-35-    PUBLIC_API_PATHS,
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-39-    get_request_ip,
+/Users/mac/dev/hermes/hermes_cli/web_server.py-40-    get_request_user_agent,
+/Users/mac/dev/hermes/hermes_cli/web_server.py:41:    permissions_for_role,
+/Users/mac/dev/hermes/hermes_cli/web_server.py:42:    record_audit,
+/Users/mac/dev/hermes/hermes_cli/web_server.py:43:    require_admin,
+/Users/mac/dev/hermes/hermes_cli/web_server.py:44:    resolve_identity_from_request,
+/Users/mac/dev/hermes/hermes_cli/web_server.py-45-)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-46-from hermes_cli.config import (
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-113-    path = request.url.path
+/Users/mac/dev/hermes/hermes_cli/web_server.py-114-    if path.startswith("/api/") and path not in PUBLIC_API_PATHS:
+/Users/mac/dev/hermes/hermes_cli/web_server.py:115:        identity = await resolve_identity_from_request(request, _SESSION_TOKEN)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-116-        if identity is None:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-117-            return JSONResponse(
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-318-
+/Users/mac/dev/hermes/hermes_cli/web_server.py-319-
+/Users/mac/dev/hermes/hermes_cli/web_server.py:320:class LoginRequest(BaseModel):
+/Users/mac/dev/hermes/hermes_cli/web_server.py-321-    username: str
+/Users/mac/dev/hermes/hermes_cli/web_server.py-322-    password: str
+/Users/mac/dev/hermes/hermes_cli/web_server.py-323-
+/Users/mac/dev/hermes/hermes_cli/web_server.py-324-
+/Users/mac/dev/hermes/hermes_cli/web_server.py:325:class CreateAdminUserRequest(BaseModel):
+/Users/mac/dev/hermes/hermes_cli/web_server.py-326-    username: str
+/Users/mac/dev/hermes/hermes_cli/web_server.py-327-    password: str
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-387-@app.get("/api/auth/status")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-388-async def auth_status(request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:389:    identity = await resolve_identity_from_request(request, _SESSION_TOKEN)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-390-    if identity is None:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-391-        return {"authenticated": False}
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-398-            "display_name": identity.display_name,
+/Users/mac/dev/hermes/hermes_cli/web_server.py-399-        },
+/Users/mac/dev/hermes/hermes_cli/web_server.py:400:        "permissions": sorted(list(permissions_for_role(identity.role))),
+/Users/mac/dev/hermes/hermes_cli/web_server.py-401-    }
+/Users/mac/dev/hermes/hermes_cli/web_server.py-402-
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-409-        user = db.authenticate_admin(body.username, body.password)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-410-        if not user:
+/Users/mac/dev/hermes/hermes_cli/web_server.py:411:            record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-412-                action="auth.login_failed",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-413-                resource_type="auth_session",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-425-        db.update_admin_last_login(user["id"])
+/Users/mac/dev/hermes/hermes_cli/web_server.py-426-        response.set_cookie(
+/Users/mac/dev/hermes/hermes_cli/web_server.py:427:            key=AUTH_COOKIE_NAME,
+/Users/mac/dev/hermes/hermes_cli/web_server.py-428-            value=session["token"],
+/Users/mac/dev/hermes/hermes_cli/web_server.py-429-            httponly=True,
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-433-            path="/",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-434-        )
+/Users/mac/dev/hermes/hermes_cli/web_server.py:435:        record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-436-            action="auth.login",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-437-            resource_type="auth_session",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-456-@app.post("/api/auth/logout")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-457-async def auth_logout(request: Request, response: Response):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:458:    identity = await require_admin(request, _SESSION_TOKEN)
+/Users/mac/dev/hermes/hermes_cli/web_server.py:459:    token = request.cookies.get(AUTH_COOKIE_NAME)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-460-    db = get_db()
+/Users/mac/dev/hermes/hermes_cli/web_server.py-461-    try:
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-464-    finally:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-465-        db.close()
+/Users/mac/dev/hermes/hermes_cli/web_server.py:466:    response.delete_cookie(AUTH_COOKIE_NAME, path="/")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:467:    record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-468-        action="auth.logout",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-469-        resource_type="auth_session",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-475-
+/Users/mac/dev/hermes/hermes_cli/web_server.py-476-@app.get("/api/admin/users")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:477:async def list_admin_users(request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:478:    identity = await require_admin(request, _SESSION_TOKEN, "users:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-479-    db = get_db()
+/Users/mac/dev/hermes/hermes_cli/web_server.py-480-    try:
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-486-
+/Users/mac/dev/hermes/hermes_cli/web_server.py-487-@app.post("/api/admin/users")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:488:async def create_admin_user(request: Request, body: CreateAdminUserRequest):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:489:    identity = await require_admin(request, _SESSION_TOKEN, "users:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-490-    db = get_db()
+/Users/mac/dev/hermes/hermes_cli/web_server.py-491-    try:
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-498-    finally:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-499-        db.close()
+/Users/mac/dev/hermes/hermes_cli/web_server.py:500:    record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-501-        action="admin_user.create",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-502-        resource_type="admin_user",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-510-
+/Users/mac/dev/hermes/hermes_cli/web_server.py-511-@app.get("/api/audit/events")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:512:async def list_audit_events(request: Request, limit: int = 100):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:513:    await require_admin(request, _SESSION_TOKEN, "audit:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-514-    db = get_db()
+/Users/mac/dev/hermes/hermes_cli/web_server.py-515-    try:
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-627-@app.get("/api/sessions")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-628-async def get_sessions(request: Request, limit: int = 20, offset: int = 0):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:629:    await require_admin(request, _SESSION_TOKEN, "sessions:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-630-    try:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-631-        from hermes_state import SessionDB
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-650-@app.get("/api/sessions/search")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-651-async def search_sessions(request: Request, q: str = "", limit: int = 20):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:652:    await require_admin(request, _SESSION_TOKEN, "sessions:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-653-    """Full-text search across session message content using FTS5."""
+/Users/mac/dev/hermes/hermes_cli/web_server.py-654-    if not q or not q.strip():
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-716-@app.get("/api/config")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-717-async def get_config(request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:718:    await require_admin(request, _SESSION_TOKEN, "config:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-719-    config = _normalize_config_for_web(load_config())
+/Users/mac/dev/hermes/hermes_cli/web_server.py-720-    # Strip internal keys that the frontend shouldn't see or send back
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-874-@app.put("/api/config")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-875-async def update_config(body: ConfigUpdate, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:876:    identity = await require_admin(request, _SESSION_TOKEN, "config:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-877-    try:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-878-        save_config(_denormalize_config_from_web(body.config))
+/Users/mac/dev/hermes/hermes_cli/web_server.py:879:        record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-880-            action="config.update",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-881-            resource_type="config",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-892-@app.get("/api/env")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-893-async def get_env_vars(request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:894:    await require_admin(request, _SESSION_TOKEN, "env:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-895-    env_on_disk = load_env()
+/Users/mac/dev/hermes/hermes_cli/web_server.py-896-    result = {}
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-912-@app.put("/api/env")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-913-async def set_env_var(body: EnvVarUpdate, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:914:    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-915-    try:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-916-        save_env_value(body.key, body.value)
+/Users/mac/dev/hermes/hermes_cli/web_server.py:917:        record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-918-            action="env.set",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-919-            resource_type="env_var",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-931-@app.delete("/api/env")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-932-async def remove_env_var(body: EnvVarDelete, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:933:    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-934-    try:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-935-        removed = remove_env_value(body.key)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-936-        if not removed:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-937-            raise HTTPException(status_code=404, detail=f"{body.key} not found in .env")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:938:        record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-939-            action="env.delete",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-940-            resource_type="env_var",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-955-async def reveal_env_var(body: EnvVarReveal, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py-956-    """Return the real (unredacted) value of a single env var."""
+/Users/mac/dev/hermes/hermes_cli/web_server.py:957:    identity = await require_admin(request, _SESSION_TOKEN, "env:reveal")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-958-
+/Users/mac/dev/hermes/hermes_cli/web_server.py-959-    # --- Rate limit ---
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-972-
+/Users/mac/dev/hermes/hermes_cli/web_server.py-973-    _log.info("env/reveal: %s", body.key)
+/Users/mac/dev/hermes/hermes_cli/web_server.py:974:    record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-975-        action="env.reveal",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-976-        resource_type="env_var",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1201-@app.get("/api/providers/oauth")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1202-async def list_oauth_providers(request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1203:    await require_admin(request, _SESSION_TOKEN, "env:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1204-    """Enumerate every OAuth-capable LLM provider with current status.
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1205-
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1234-@app.delete("/api/providers/oauth/{provider_id}")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1235-async def disconnect_oauth_provider(provider_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1236:    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1237-
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1238-    valid_ids = {p["id"] for p in _OAUTH_PROVIDER_CATALOG}
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1262-            pass
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1263-        _log.info("oauth/disconnect: %s", provider_id)
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1264:        record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1265-            action="oauth.disconnect",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1266-            resource_type="oauth_provider",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1277-        _log.info("oauth/disconnect: %s (cleared=%s)", provider_id, cleared)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1278-        if cleared:
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1279:            record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1280-                action="oauth.disconnect",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1281-                resource_type="oauth_provider",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1822-@app.post("/api/providers/oauth/{provider_id}/start")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1823-async def start_oauth_login(provider_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1824:    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1825-    _gc_oauth_sessions()
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1826-    valid = {p["id"] for p in _OAUTH_PROVIDER_CATALOG}
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1836-        if catalog_entry["flow"] == "pkce":
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1837-            result = _start_anthropic_pkce()
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1838:            record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1839-                action="oauth.start",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1840-                resource_type="oauth_provider",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1847-        if catalog_entry["flow"] == "device_code":
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1848-            result = await _start_device_code_flow(provider_id)
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1849:            record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1850-                action="oauth.start",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1851-                resource_type="oauth_provider",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1871-@app.post("/api/providers/oauth/{provider_id}/submit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1872-async def submit_oauth_code(provider_id: str, body: OAuthSubmitBody, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1873:    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1874-    if provider_id == "anthropic":
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1875-        result = await asyncio.get_event_loop().run_in_executor(
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1877-        )
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1878-        if result.get("ok"):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1879:            record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1880-                action="oauth.submit",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1881-                resource_type="oauth_provider",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1908-@app.delete("/api/providers/oauth/sessions/{session_id}")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1909-async def cancel_oauth_session(session_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1910:    identity = await require_admin(request, _SESSION_TOKEN, "env:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1911-    with _oauth_sessions_lock:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1912-        sess = _oauth_sessions.pop(session_id, None)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1913-    if sess is None:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1914-        return {"ok": False, "message": "session not found"}
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1915:    record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1916-        action="oauth.cancel",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1917-        resource_type="oauth_session",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1931-@app.get("/api/sessions/{session_id}")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1932-async def get_session_detail(session_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1933:    await require_admin(request, _SESSION_TOKEN, "sessions:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1934-    from hermes_state import SessionDB
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1935-    db = SessionDB()
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1946-@app.get("/api/sessions/{session_id}/messages")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1947-async def get_session_messages(session_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1948:    await require_admin(request, _SESSION_TOKEN, "sessions:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1949-    from hermes_state import SessionDB
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1950-    db = SessionDB()
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1961-@app.delete("/api/sessions/{session_id}")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1962-async def delete_session_endpoint(session_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1963:    identity = await require_admin(request, _SESSION_TOKEN, "sessions:delete")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1964-    from hermes_state import SessionDB
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1965-    db = SessionDB()
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1967-        if not db.delete_session(session_id):
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1968-            raise HTTPException(status_code=404, detail="Session not found")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1969:        record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1970-            action="session.delete",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1971-            resource_type="session",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1994-    search: Optional[str] = None,
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1995-):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:1996:    await require_admin(request, _SESSION_TOKEN, "logs:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1997-    from hermes_cli.logs import _read_tail, LOG_FILES
+/Users/mac/dev/hermes/hermes_cli/web_server.py-1998-
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2058-@app.get("/api/cron/jobs")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2059-async def list_cron_jobs(request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2060:    await require_admin(request, _SESSION_TOKEN, "cron:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2061-    from cron.jobs import list_jobs
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2062-    return list_jobs(include_disabled=True)
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2065-@app.get("/api/cron/jobs/{job_id}")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2066-async def get_cron_job(job_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2067:    await require_admin(request, _SESSION_TOKEN, "cron:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2068-    from cron.jobs import get_job
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2069-    job = get_job(job_id)
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2075-@app.post("/api/cron/jobs")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2076-async def create_cron_job(body: CronJobCreate, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2077:    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2078-    from cron.jobs import create_job
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2079-    try:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2080-        job = create_job(prompt=body.prompt, schedule=body.schedule,
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2081-                         name=body.name, deliver=body.deliver)
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2082:        record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2083-            action="cron.create",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2084-            resource_type="cron_job",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2096-@app.put("/api/cron/jobs/{job_id}")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2097-async def update_cron_job(job_id: str, body: CronJobUpdate, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2098:    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2099-    from cron.jobs import update_job
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2100-    job = update_job(job_id, body.updates)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2101-    if not job:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2102-        raise HTTPException(status_code=404, detail="Job not found")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2103:    record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2104-        action="cron.update",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2105-        resource_type="cron_job",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2114-@app.post("/api/cron/jobs/{job_id}/pause")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2115-async def pause_cron_job(job_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2116:    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2117-    from cron.jobs import pause_job
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2118-    job = pause_job(job_id)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2119-    if not job:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2120-        raise HTTPException(status_code=404, detail="Job not found")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2121:    record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2122-        action="cron.pause",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2123-        resource_type="cron_job",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2131-@app.post("/api/cron/jobs/{job_id}/resume")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2132-async def resume_cron_job(job_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2133:    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2134-    from cron.jobs import resume_job
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2135-    job = resume_job(job_id)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2136-    if not job:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2137-        raise HTTPException(status_code=404, detail="Job not found")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2138:    record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2139-        action="cron.resume",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2140-        resource_type="cron_job",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2148-@app.post("/api/cron/jobs/{job_id}/trigger")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2149-async def trigger_cron_job(job_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2150:    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2151-    from cron.jobs import trigger_job
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2152-    job = trigger_job(job_id)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2153-    if not job:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2154-        raise HTTPException(status_code=404, detail="Job not found")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2155:    record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2156-        action="cron.trigger",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2157-        resource_type="cron_job",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2165-@app.delete("/api/cron/jobs/{job_id}")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2166-async def delete_cron_job(job_id: str, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2167:    identity = await require_admin(request, _SESSION_TOKEN, "cron:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2168-    from cron.jobs import remove_job
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2169-    if not remove_job(job_id):
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2170-        raise HTTPException(status_code=404, detail="Job not found")
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2171:    record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2172-        action="cron.delete",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2173-        resource_type="cron_job",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2191-@app.get("/api/skills")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2192-async def get_skills(request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2193:    await require_admin(request, _SESSION_TOKEN, "skills:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2194-    from tools.skills_tool import _find_all_skills
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2195-    from hermes_cli.skills_config import get_disabled_skills
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2204-@app.put("/api/skills/toggle")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2205-async def toggle_skill(body: SkillToggle, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2206:    identity = await require_admin(request, _SESSION_TOKEN, "skills:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2207-    from hermes_cli.skills_config import get_disabled_skills, save_disabled_skills
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2208-    config = load_config()
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2213-        disabled.add(body.name)
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2214-    save_disabled_skills(config, disabled)
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2215:    record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2216-        action="skill.toggle",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2217-        resource_type="skill",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2226-@app.get("/api/tools/toolsets")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2227-async def get_toolsets(request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2228:    await require_admin(request, _SESSION_TOKEN, "skills:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2229-    from hermes_cli.tools_config import (
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2230-        _get_effective_configurable_toolsets,
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2268-@app.get("/api/config/raw")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2269-async def get_config_raw(request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2270:    await require_admin(request, _SESSION_TOKEN, "config:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2271-    path = get_config_path()
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2272-    if not path.exists():
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2277-@app.put("/api/config/raw")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2278-async def update_config_raw(body: RawConfigUpdate, request: Request):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2279:    identity = await require_admin(request, _SESSION_TOKEN, "config:edit")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2280-    try:
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2281-        parsed = yaml.safe_load(body.yaml_text)
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2283-            raise HTTPException(status_code=400, detail="YAML must be a mapping")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2284-        save_config(parsed)
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2285:        record_audit(
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2286-            action="config.raw_update",
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2287-            resource_type="config",
+--
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2302-@app.get("/api/analytics/usage")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2303-async def get_usage_analytics(request: Request, days: int = 30):
+/Users/mac/dev/hermes/hermes_cli/web_server.py:2304:    await require_admin(request, _SESSION_TOKEN, "analytics:view")
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2305-    from hermes_state import SessionDB
+/Users/mac/dev/hermes/hermes_cli/web_server.py-2306-    db = SessionDB()
+--
+/Users/mac/dev/hermes/hermes_state.py-1360-        return hashlib.sha256(token.encode("utf-8")).hexdigest()
+/Users/mac/dev/hermes/hermes_state.py-1361-
+/Users/mac/dev/hermes/hermes_state.py:1362:    def create_admin_user(
+/Users/mac/dev/hermes/hermes_state.py-1363-        self,
+/Users/mac/dev/hermes/hermes_state.py-1364-        username: str,
+--
+/Users/mac/dev/hermes/hermes_state.py-1407-        return self.get_admin_user_by_username(username)
+/Users/mac/dev/hermes/hermes_state.py-1408-
+/Users/mac/dev/hermes/hermes_state.py:1409:    def get_admin_user_by_username(self, username: str) -> Optional[Dict[str, Any]]:
+/Users/mac/dev/hermes/hermes_state.py-1410-        with self._lock:
+/Users/mac/dev/hermes/hermes_state.py-1411-            cursor = self._conn.execute(
+--
+/Users/mac/dev/hermes/hermes_state.py-1425-        return dict(row) if row else None
+/Users/mac/dev/hermes/hermes_state.py-1426-
+/Users/mac/dev/hermes/hermes_state.py:1427:    def list_admin_users(self) -> List[Dict[str, Any]]:
+/Users/mac/dev/hermes/hermes_state.py-1428-        with self._lock:
+/Users/mac/dev/hermes/hermes_state.py-1429-            cursor = self._conn.execute(
+--
+/Users/mac/dev/hermes/hermes_state.py-1433-            return [dict(row) for row in cursor.fetchall()]
+/Users/mac/dev/hermes/hermes_state.py-1434-
+/Users/mac/dev/hermes/hermes_state.py:1435:    def admin_user_count(self) -> int:
+/Users/mac/dev/hermes/hermes_state.py-1436-        with self._lock:
+/Users/mac/dev/hermes/hermes_state.py-1437-            cursor = self._conn.execute("SELECT COUNT(*) FROM admin_users")
+/Users/mac/dev/hermes/hermes_state.py-1438-            return cursor.fetchone()[0]
+/Users/mac/dev/hermes/hermes_state.py-1439-
+/Users/mac/dev/hermes/hermes_state.py:1440:    def update_admin_last_login(self, user_id: str) -> None:
+/Users/mac/dev/hermes/hermes_state.py-1441-        now = time.time()
+/Users/mac/dev/hermes/hermes_state.py-1442-
+--
+/Users/mac/dev/hermes/hermes_state.py-1449-        self._execute_write(_do)
+/Users/mac/dev/hermes/hermes_state.py-1450-
+/Users/mac/dev/hermes/hermes_state.py:1451:    def authenticate_admin(self, username: str, password: str) -> Optional[Dict[str, Any]]:
+/Users/mac/dev/hermes/hermes_state.py-1452-        user = self.get_admin_user_by_username(username)
+/Users/mac/dev/hermes/hermes_state.py-1453-        if not user or not user.get("is_active"):
+--
+/Users/mac/dev/hermes/hermes_state.py-1457-        return user
+/Users/mac/dev/hermes/hermes_state.py-1458-
+/Users/mac/dev/hermes/hermes_state.py:1459:    def create_auth_session(
+/Users/mac/dev/hermes/hermes_state.py-1460-        self,
+/Users/mac/dev/hermes/hermes_state.py-1461-        user_id: str,
+--
+/Users/mac/dev/hermes/hermes_state.py-1536-        self._execute_write(_do)
+/Users/mac/dev/hermes/hermes_state.py-1537-
+/Users/mac/dev/hermes/hermes_state.py:1538:    def delete_auth_session(self, token: str) -> bool:
+/Users/mac/dev/hermes/hermes_state.py-1539-        token_hash = self.hash_session_token(token)
+/Users/mac/dev/hermes/hermes_state.py-1540-
+--
+/Users/mac/dev/hermes/hermes_state.py-1560-        return self._execute_write(_do)
+/Users/mac/dev/hermes/hermes_state.py-1561-
+/Users/mac/dev/hermes/hermes_state.py:1562:    def record_audit_event(
+/Users/mac/dev/hermes/hermes_state.py-1563-        self,
+/Users/mac/dev/hermes/hermes_state.py-1564-        action: str,
+--
+/Users/mac/dev/hermes/hermes_state.py-1601-        return event
+/Users/mac/dev/hermes/hermes_state.py-1602-
+/Users/mac/dev/hermes/hermes_state.py:1603:    def list_audit_events(self, limit: int = 100) -> List[Dict[str, Any]]:
+/Users/mac/dev/hermes/hermes_state.py-1604-        with self._lock:
+/Users/mac/dev/hermes/hermes_state.py-1605-            cursor = self._conn.execute(

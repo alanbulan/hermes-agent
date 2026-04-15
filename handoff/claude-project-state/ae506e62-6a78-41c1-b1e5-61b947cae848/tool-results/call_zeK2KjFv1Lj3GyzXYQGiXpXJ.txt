@@ -1,0 +1,202 @@
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:225:- **Switch managed browser provider** from Browserbase to Browser Use — @benbarclay ([#5750](https://github.com/NousResearch/hermes-agent/pull/5750))
+/Users/mac/dev/hermes/cli.py:164:            "chrome.exe", "msedge.exe", "brave.exe", "chromium.exe",
+/Users/mac/dev/hermes/cli.py:165:            "chrome", "msedge", "brave", "chromium",
+/Users/mac/dev/hermes/cli.py:178:                ("Chromium", "Application", "chromium.exe"),
+/Users/mac/dev/hermes/cli.py:185:            "google-chrome", "google-chrome-stable", "chromium-browser",
+/Users/mac/dev/hermes/cli.py:186:            "chromium", "brave-browser", "microsoft-edge",
+/Users/mac/dev/hermes/cli.py:591:from tools.browser_tool import _emergency_cleanup_all_sessions as _cleanup_all_browsers
+/Users/mac/dev/hermes/cli.py:5966:                from tools.browser_tool import cleanup_all_browsers
+/Users/mac/dev/hermes/cli.py:6067:                    from tools.browser_tool import cleanup_all_browsers
+/Users/mac/dev/hermes/cli.py:6073:                print("   Browser tools reverted to default mode (local headless or cloud provider)")
+/Users/mac/dev/hermes/cli.py:6079:                        "Browser tools are back to default mode (headless local browser or cloud provider).]"
+/Users/mac/dev/hermes/cli.py:6108:                    from tools.browser_tool import _get_cloud_provider
+/Users/mac/dev/hermes/cli.py:6116:                    print("🌐 Browser: local headless Chromium (agent-browser)")
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:93:- Auto-detect D-Bus session bus for `systemctl --user` on headless servers ([#1601](https://github.com/NousResearch/hermes-agent/pull/1601))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:94:- Auto-enable systemd linger during gateway install on headless servers ([#1334](https://github.com/NousResearch/hermes-agent/pull/1334))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:159:- Handle headless setup flows end-to-end ([#1274](https://github.com/NousResearch/hermes-agent/pull/1274))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:296:- **Setup wizard hanging on headless SSH** (Issue [#905](https://github.com/NousResearch/hermes-agent/issues/905), [#1274](https://github.com/NousResearch/hermes-agent/pull/1274))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:309:- **Gateway stops responding when terminal is closed on headless** (Issue [#1005](https://github.com/NousResearch/hermes-agent/issues/1005))
+/Users/mac/dev/hermes/AGENTS.md:50:│   ├── browser_tool.py   # Browserbase browser automation
+/Users/mac/dev/hermes/acp_adapter/server.py:469:    # ---- Slash commands (headless) -------------------------------------------
+/Users/mac/dev/hermes/gateway/run.py:710:        # Skip cron sessions — they run headless with no meaningful user
+/Users/mac/dev/hermes/gateway/run.py:2255:                from tools.browser_tool import cleanup_all_browsers
+/Users/mac/dev/hermes/plans/gemini-oauth-provider.md:17:- **Fallback:** Manual URL paste for remote/WSL/headless environments
+/Users/mac/dev/hermes/web/package-lock.json:2493:        "electron-to-chromium": "^1.5.263",
+/Users/mac/dev/hermes/web/package-lock.json:2702:    "node_modules/electron-to-chromium": {
+/Users/mac/dev/hermes/web/package-lock.json:2704:      "resolved": "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.313.tgz",
+/Users/mac/dev/hermes/hermes_cli/status.py:130:        "Browserbase": "BROWSERBASE_API_KEY",  # Optional — direct credentials only
+/Users/mac/dev/hermes/model_tools.py:147:        "tools.browser_tool",
+/Users/mac/dev/hermes/model_tools.py:211:    "browser_tools": [
+/Users/mac/dev/hermes/hermes_cli/doctor.py:80:    steps.append(f"{step}) npm install -g agent-browser")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:81:    steps.append(f"{step + 1}) agent-browser install")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:600:    # Node.js + agent-browser (for browser automation tools)
+/Users/mac/dev/hermes/hermes_cli/doctor.py:603:        # Check if agent-browser is installed
+/Users/mac/dev/hermes/hermes_cli/doctor.py:604:        agent_browser_path = PROJECT_ROOT / "node_modules" / "agent-browser"
+/Users/mac/dev/hermes/hermes_cli/doctor.py:606:            check_ok("agent-browser (Node.js)", "(browser automation)")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:609:                check_info("agent-browser is not installed (expected in the tested Termux path)")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:610:                check_info("Install it manually later with: npm install -g agent-browser && agent-browser install")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:615:                check_warn("agent-browser not installed", "(run: npm install)")
+/Users/mac/dev/hermes/hermes_cli/doctor.py:629:            (PROJECT_ROOT, "Browser tools (agent-browser)"),
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:123:    agent_browser_bin = shutil.which("agent-browser")
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:125:        Path(__file__).parent.parent / "node_modules" / ".bin" / "agent-browser"
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:132:        "browserbase": "Browserbase",
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:154:    browser_tool_enabled: bool,
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:166:        return "camofox", True, bool(browser_tool_enabled), False
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:172:            active = bool(browser_tool_enabled and available)
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:178:                browser_tool_enabled
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:183:            active = bool(browser_tool_enabled and available)
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:187:            active = bool(browser_tool_enabled and available)
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:194:        active = bool(browser_tool_enabled and available)
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:200:            browser_tool_enabled
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:205:        active = bool(browser_tool_enabled and available)
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:210:        active = bool(browser_tool_enabled and available)
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:214:    active = bool(browser_tool_enabled and available)
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:239:    browser_tool_enabled = _toolset_enabled(config, "browser")
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:324:        browser_tool_enabled=browser_tool_enabled,
+/Users/mac/dev/hermes/hermes_cli/nous_subscription.py:416:            toolset_enabled=browser_tool_enabled,
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.8.0.md:225:- **Switch managed browser provider** from Browserbase to Browser Use — @benbarclay ([#5750](https://github.com/NousResearch/hermes-agent/pull/5750))
+/Users/mac/dev/hermes/optional-skills/migration/openclaw-migration/scripts/openclaw_to_hermes.py:2332:        if browser.get("headless") is not None:
+/Users/mac/dev/hermes/optional-skills/migration/openclaw-migration/scripts/openclaw_to_hermes.py:2333:            browser_hermes["headless"] = browser["headless"]
+/Users/mac/dev/hermes/optional-skills/migration/openclaw-migration/scripts/openclaw_to_hermes.py:2346:                   if k not in ("cdpUrl", "headless") and v}
+/Users/mac/dev/hermes/CONTRIBUTING.md:37:- Examples: browser automation (Browserbase session management), TTS (audio encoding + platform delivery), vision analysis (base64 image handling)
+/Users/mac/dev/hermes/CONTRIBUTING.md:415:# Local browser fallback — shown when Browserbase is unavailable
+/Users/mac/dev/hermes/package.json:19:    "agent-browser": "^0.13.0",
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:278:                "name": "Browserbase",
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:282:                    {"key": "BROWSERBASE_API_KEY", "prompt": "Browserbase API key", "url": "https://browserbase.com"},
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:283:                    {"key": "BROWSERBASE_PROJECT_ID", "prompt": "Browserbase project ID"},
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:367:        node_modules = PROJECT_ROOT / "node_modules" / "agent-browser"
+/Users/mac/dev/hermes/hermes_cli/tools_config.py:1305:            # need API keys.  This ensures browser (Local vs Browserbase),
+/Users/mac/dev/hermes/optional-skills/creative/blender-mcp/SKILL.md:5:requires: Blender 4.3+ (desktop instance required, headless not supported)
+/Users/mac/dev/hermes/optional-skills/research/scrapling/SKILL.md:153:page = DynamicFetcher.fetch('https://example.com', headless=True)
+/Users/mac/dev/hermes/optional-skills/research/scrapling/SKILL.md:174:with DynamicSession(headless=True, disable_resources=True, network_idle=True) as session:
+/Users/mac/dev/hermes/optional-skills/research/scrapling/SKILL.md:182:from playwright.sync_api import Page
+/Users/mac/dev/hermes/optional-skills/research/scrapling/SKILL.md:204:    headless=True,
+/Users/mac/dev/hermes/optional-skills/research/scrapling/SKILL.md:217:with StealthySession(headless=True, solve_cloudflare=True) as session:
+/Users/mac/dev/hermes/optional-skills/research/scrapling/SKILL.md:311:        manager.add("stealth", AsyncStealthySession(headless=True), lazy=True)
+/Users/mac/dev/hermes/tools/__init__.py:11:    from tools import browser_tool
+/Users/mac/dev/hermes/hermes_cli/setup.py:177:    """Print guidance for headless/non-interactive setup flows."""
+/Users/mac/dev/hermes/hermes_cli/setup.py:386:    # Browser tools (local Chromium, Camofox, Browserbase, Browser Use, or Firecrawl)
+/Users/mac/dev/hermes/hermes_cli/setup.py:396:        missing_browser_hint = "npm install -g agent-browser, set CAMOFOX_URL, or configure Browser Use or Browserbase"
+/Users/mac/dev/hermes/hermes_cli/setup.py:397:        if browser_provider == "Browserbase":
+/Users/mac/dev/hermes/hermes_cli/setup.py:399:                "npm install -g agent-browser and set "
+/Users/mac/dev/hermes/hermes_cli/setup.py:404:                "npm install -g agent-browser and set BROWSER_USE_API_KEY"
+/Users/mac/dev/hermes/hermes_cli/setup.py:409:            missing_browser_hint = "npm install -g agent-browser"
+/Users/mac/dev/hermes/hermes_cli/setup.py:2775:    # Detect non-interactive environments (headless SSH, Docker, CI/CD)
+/Users/mac/dev/hermes/hermes_cli/tips.py:222:    "Five browser providers: local Chromium, Browserbase, Browser Use, Camofox, and Firecrawl.",
+/Users/mac/dev/hermes/tools/browser_camofox.py:9:tools route through this module instead of the ``agent-browser`` CLI.
+/Users/mac/dev/hermes/tools/browser_camofox.py:267:            from tools.browser_tool import (
+/Users/mac/dev/hermes/tools/browser_camofox.py:309:        from tools.browser_tool import (
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:135:later, even on headless systems:
+/Users/mac/dev/hermes/package-lock.json:14:        "agent-browser": "^0.13.0"
+/Users/mac/dev/hermes/package-lock.json:45:        "playwright": "^1.50.0",
+/Users/mac/dev/hermes/package-lock.json:46:        "playwright-core": "^1.58.0",
+/Users/mac/dev/hermes/package-lock.json:47:        "playwright-extra": "^4.3.6",
+/Users/mac/dev/hermes/package-lock.json:515:    "node_modules/agent-browser": {
+/Users/mac/dev/hermes/package-lock.json:517:      "resolved": "https://registry.npmjs.org/agent-browser/-/agent-browser-0.13.0.tgz",
+/Users/mac/dev/hermes/package-lock.json:523:        "playwright-core": "^1.57.0",
+/Users/mac/dev/hermes/package-lock.json:529:        "agent-browser": "bin/agent-browser.js"
+/Users/mac/dev/hermes/package-lock.json:1075:        "electron-to-chromium": "^1.5.328",
+/Users/mac/dev/hermes/package-lock.json:1197:        "playwright-core": "*"
+/Users/mac/dev/hermes/package-lock.json:1921:    "node_modules/electron-to-chromium": {
+/Users/mac/dev/hermes/package-lock.json:1923:      "resolved": "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.335.tgz",
+/Users/mac/dev/hermes/package-lock.json:3909:    "node_modules/playwright": {
+/Users/mac/dev/hermes/package-lock.json:3911:      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.59.1.tgz",
+/Users/mac/dev/hermes/package-lock.json:3915:        "playwright-core": "1.59.1"
+/Users/mac/dev/hermes/package-lock.json:3918:        "playwright": "cli.js"
+/Users/mac/dev/hermes/package-lock.json:3927:    "node_modules/playwright-core": {
+/Users/mac/dev/hermes/package-lock.json:3929:      "resolved": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.59.1.tgz",
+/Users/mac/dev/hermes/package-lock.json:3933:        "playwright-core": "cli.js"
+/Users/mac/dev/hermes/package-lock.json:3939:    "node_modules/playwright-extra": {
+/Users/mac/dev/hermes/package-lock.json:3941:      "resolved": "https://registry.npmjs.org/playwright-extra/-/playwright-extra-4.3.6.tgz",
+/Users/mac/dev/hermes/package-lock.json:3951:        "playwright": "*",
+/Users/mac/dev/hermes/package-lock.json:3952:        "playwright-core": "*"
+/Users/mac/dev/hermes/package-lock.json:3955:        "playwright": {
+/Users/mac/dev/hermes/package-lock.json:3958:        "playwright-core": {
+/Users/mac/dev/hermes/package-lock.json:3963:    "node_modules/playwright-extra/node_modules/debug": {
+/Users/mac/dev/hermes/package-lock.json:3980:    "node_modules/playwright-extra/node_modules/ms": {
+/Users/mac/dev/hermes/package-lock.json:4144:        "playwright-extra": "*",
+/Users/mac/dev/hermes/package-lock.json:4148:        "playwright-extra": {
+/Users/mac/dev/hermes/package-lock.json:4170:        "playwright-extra": "*",
+/Users/mac/dev/hermes/package-lock.json:4174:        "playwright-extra": {
+/Users/mac/dev/hermes/package-lock.json:4220:        "playwright-extra": "*",
+/Users/mac/dev/hermes/package-lock.json:4224:        "playwright-extra": {
+/Users/mac/dev/hermes/package-lock.json:4335:        "playwright-extra": "*",
+/Users/mac/dev/hermes/package-lock.json:4339:        "playwright-extra": {
+/Users/mac/dev/hermes/tools/mcp_oauth.py:290:    as a fallback for headless/SSH/gateway environments.
+/Users/mac/dev/hermes/hermes_cli/config.py:1052:        "description": "Browserbase API key for cloud browser (optional — local browser works without this)",
+/Users/mac/dev/hermes/hermes_cli/config.py:1053:        "prompt": "Browserbase API key",
+/Users/mac/dev/hermes/hermes_cli/config.py:1060:        "description": "Browserbase project ID (optional — only needed for cloud browser)",
+/Users/mac/dev/hermes/hermes_cli/config.py:1061:        "prompt": "Browserbase project ID",
+/Users/mac/dev/hermes/hermes_cli/config.py:2980:        ("BROWSERBASE_API_KEY", "Browserbase"),
+/Users/mac/dev/hermes/hermes_cli/gateway.py:459:    On headless servers (SSH sessions), these env vars may be missing even when
+/Users/mac/dev/hermes/hermes_cli/gateway.py:969:    print("  On headless servers (VPS, cloud instances) run:")
+/Users/mac/dev/hermes/hermes_cli/gateway.py:3033:                    print("  The gateway user service requires linger to function on headless servers.")
+/Users/mac/dev/hermes/skills/productivity/powerpoint/SKILL.md:212:python scripts/office/soffice.py --headless --convert-to pdf output.pptx
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:1:"""Browserbase cloud browser provider (direct credentials only)."""
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:15:class BrowserbaseProvider(CloudBrowserProvider):
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:16:    """Browserbase (https://browserbase.com) cloud browser backend.
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:24:        return "Browserbase"
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:48:                "Browserbase requires BROWSERBASE_API_KEY and BROWSERBASE_PROJECT_ID "
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:137:                f"Failed to create Browserbase session: "
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:154:        logger.info("Created Browserbase session %s with features: %s", session_name, feature_str)
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:167:            logger.warning("Cannot close Browserbase session %s — missing credentials", session_id)
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:184:                logger.debug("Successfully closed Browserbase session %s", session_id)
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:195:            logger.error("Exception closing Browserbase session %s: %s", session_id, e)
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:201:            logger.warning("Cannot emergency-cleanup Browserbase session %s — missing credentials", session_id)
+/Users/mac/dev/hermes/tools/browser_providers/browserbase.py:217:            logger.debug("Emergency cleanup failed for Browserbase session %s: %s", session_id, e)
+/Users/mac/dev/hermes/tools/browser_providers/base.py:8:    """Interface for cloud browser backends (Browserbase, Steel, etc.).
+/Users/mac/dev/hermes/tools/browser_providers/base.py:11:    ``browser_tool._PROVIDER_REGISTRY``.  The user selects a provider via
+/Users/mac/dev/hermes/tools/browser_providers/base.py:35:                "session_name": str,   # unique name for agent-browser --session
+/Users/mac/dev/hermes/tools/browser_providers/base.py:42:        the rest of browser_tool.py — it holds the provider's session ID
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/run.py:710:        # Skip cron sessions — they run headless with no meaningful user
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/run.py:2255:                from tools.browser_tool import cleanup_all_browsers
+/Users/mac/dev/hermes/tools/tts_tool.py:49:# crashing in headless environments (SSH, Docker, WSL, no PortAudio).
+/Users/mac/dev/hermes/tools/voice_mode.py:28:# in headless environments (SSH, Docker, WSL, no PortAudio).
+/Users/mac/dev/hermes/tools/voice_mode.py:35:    (e.g. PortAudio missing on headless servers).
+/Users/mac/dev/hermes/RELEASE_v0.7.0.md:167:- **Skip SSRF check for local backends** (Camofox, headless Chromium) ([#4292](https://github.com/NousResearch/hermes-agent/pull/4292))
+/Users/mac/dev/hermes/optional-skills/security/1password/SKILL.md:150:- If desktop app integration is unavailable (headless/CI), use service account token flow.
+/Users/mac/dev/hermes/tools/browser_tool.py:5:This module provides browser automation tools using agent-browser CLI.  It
+/Users/mac/dev/hermes/tools/browser_tool.py:7:subscribers), **Browserbase** (cloud, direct credentials), and **local
+/Users/mac/dev/hermes/tools/browser_tool.py:11:The tool uses agent-browser's accessibility tree (ariaSnapshot) for text-based
+/Users/mac/dev/hermes/tools/browser_tool.py:15:- **Local mode** (default): zero-cost headless Chromium via agent-browser.
+/Users/mac/dev/hermes/tools/browser_tool.py:17:  ``agent-browser install`` (downloads Chromium) or
+/Users/mac/dev/hermes/tools/browser_tool.py:18:  ``agent-browser install --with-deps`` (also installs system libraries for
+/Users/mac/dev/hermes/tools/browser_tool.py:20:- **Cloud mode**: Browserbase or Browser Use cloud execution when configured.
+/Users/mac/dev/hermes/tools/browser_tool.py:28:- BROWSERBASE_API_KEY: API key for direct Browserbase cloud mode
+/Users/mac/dev/hermes/tools/browser_tool.py:29:- BROWSERBASE_PROJECT_ID: Project ID for direct Browserbase cloud mode
+/Users/mac/dev/hermes/tools/browser_tool.py:40:    from tools.browser_tool import browser_navigate, browser_snapshot, browser_click
+/Users/mac/dev/hermes/tools/browser_tool.py:81:from tools.browser_providers.browserbase import BrowserbaseProvider
+/Users/mac/dev/hermes/tools/browser_tool.py:88:# camofox REST API instead of the agent-browser CLI.
+/Users/mac/dev/hermes/tools/browser_tool.py:97:# Includes Android/Termux and macOS Homebrew locations needed for agent-browser,
+/Users/mac/dev/hermes/tools/browser_tool.py:119:    /opt/homebrew/bin, agent-browser isn't discoverable on the default PATH.
+/Users/mac/dev/hermes/tools/browser_tool.py:266:    both Browserbase and the local headless launcher and connect directly to
+/Users/mac/dev/hermes/tools/browser_tool.py:277:    "browserbase": BrowserbaseProvider,
+/Users/mac/dev/hermes/tools/browser_tool.py:295:    fallback. If unset, fall back to Browserbase when direct or managed
+/Users/mac/dev/hermes/tools/browser_tool.py:296:    Browserbase credentials are available.
+/Users/mac/dev/hermes/tools/browser_tool.py:322:        # fall back to Browserbase (direct credentials only).
+/Users/mac/dev/hermes/tools/browser_tool.py:327:            fallback_provider = BrowserbaseProvider()
+/Users/mac/dev/hermes/tools/browser_tool.py:339:        return "npm install -g agent-browser && agent-browser install"
+/Users/mac/dev/hermes/tools/browser_tool.py:340:    return "npm install -g agent-browser && agent-browser install --with-deps"
+/Users/mac/dev/hermes/tools/browser_tool.py:344:    return _is_termux_environment() and _is_local_mode() and browser_cmd.strip() == "npx agent-browser"
+/Users/mac/dev/hermes/tools/browser_tool.py:350:        f"Install agent-browser explicitly first: {_browser_install_hint()}"
+/Users/mac/dev/hermes/tools/browser_tool.py:364:    SSRF protection is only meaningful for cloud backends (Browserbase,
+/Users/mac/dev/hermes/tools/browser_tool.py:366:    machine.  For local backends — Camofox, or the built-in headless
+/Users/mac/dev/hermes/tools/browser_tool.py:399:    append ``agent-browser-hermes_…`` the resulting socket path exceeds the
+/Users/mac/dev/hermes/tools/browser_tool.py:400:    104-byte macOS limit for ``AF_UNIX`` addresses, causing agent-browser to
+/Users/mac/dev/hermes/tools/browser_tool.py:486:    orphaned sessions (local or Browserbase) from accumulating.
+/Users/mac/dev/hermes/tools/browser_tool.py:509:    """Scan for orphaned agent-browser daemon processes from previous runs.
+/Users/mac/dev/hermes/tools/browser_tool.py:515:    This function scans the tmp directory for ``agent-browser-*`` socket dirs
+/Users/mac/dev/hermes/tools/browser_tool.py:525:    pattern = os.path.join(tmpdir, "agent-browser-h_*")
+/Users/mac/dev/hermes/tools/browser_tool.py:528:    socket_dirs += glob.glob(os.path.join(tmpdir, "agent-browser-cdp_*"))
+/Users/mac/dev/hermes/tools/browser_tool.py:544:        # dir_name is "agent-browser-{session_name}"
+/Users/mac/dev/hermes/tools/browser_tool.py:545:        session_name = dir_name.removeprefix("agent-browser-")
+/Users/mac/dev/hermes/tools/browser_tool.py:842:    In cloud mode, creates a Browserbase session with proxies enabled.
+/Users/mac/dev/hermes/tools/browser_tool.py:843:    In local mode, generates a session name for agent-browser --session.
+/Users/mac/dev/hermes/tools/browser_tool.py:897:    Find the agent-browser CLI executable.
+/Users/mac/dev/hermes/tools/browser_tool.py:903:        Path to agent-browser executable
+/Users/mac/dev/hermes/tools/browser_tool.py:906:        FileNotFoundError: If agent-browser is not installed
+/Users/mac/dev/hermes/tools/browser_tool.py:912:                "agent-browser CLI not found (cached). Install it with: "
+/Users/mac/dev/hermes/tools/browser_tool.py:924:    which_result = shutil.which("agent-browser")
+/Users/mac/dev/hermes/tools/browser_tool.py:934:        which_result = shutil.which("agent-browser", path=extended_path)
+
+[Showing results with pagination = limit: 200]

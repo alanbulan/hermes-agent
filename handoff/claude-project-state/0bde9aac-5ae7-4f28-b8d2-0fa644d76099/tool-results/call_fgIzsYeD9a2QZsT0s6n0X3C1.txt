@@ -1,0 +1,375 @@
+5:#[cfg(target_os = "macos")]
+9:#[cfg(target_os = "macos")]
+15:#[cfg(target_os = "macos")]
+22:#[cfg(target_os = "macos")]
+24:#[cfg(target_os = "macos")]
+26:#[cfg(target_os = "macos")]
+33:#[cfg(target_os = "macos")]
+34:unsafe extern "C" {
+38:#[cfg(target_os = "macos")]
+44:#[serde(tag = "state")]
+46:    #[serde(rename = "live")]
+50:        #[serde(rename = "numericValue", skip_serializing_if = "Option::is_none")]
+52:        #[serde(skip_serializing_if = "Option::is_none")]
+54:        #[serde(rename = "updatedAt")]
+58:    #[serde(rename = "unavailable")]
+87:    #[serde(rename = "primaryMetric")]
+89:    #[serde(rename = "secondaryMetrics")]
+109:    #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
+147:            "fresh"
+149:            "stale"
+164:    #[cfg(target_os = "macos")]
+166:    #[cfg(target_os = "macos")]
+168:    #[cfg(target_os = "macos")]
+203:#[cfg(target_os = "macos")]
+210:#[cfg(target_os = "macos")]
+218:#[cfg(target_os = "macos")]
+227:#[cfg(target_os = "macos")]
+242:#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+265:        source: "tauri-host",
+292:        source: "tauri-host",
+309:        status: "unavailable",
+344:        "critical"
+346:        "warning"
+348:        "healthy"
+359:        "critical" => vec![TelemetryAlert {
+361:            severity: "critical",
+362:            message: format!("{module_name} 当前处于严重状态：{value}。"),
+364:        "warning" => vec![TelemetryAlert {
+366:            severity: "warning",
+367:            message: format!("{module_name} 已超过警告阈值：{value}。"),
+382:    format!("{value:.0}%")
+386:    format!("{:.1} GB", value as f64 / 1024.0 / 1024.0 / 1024.0)
+391:        format!("{:.1} MB/s", bytes_per_second / 1024.0 / 1024.0)
+393:        format!("{:.0} KB/s", bytes_per_second / 1024.0)
+397:#[cfg(any(test, target_os = "macos"))]
+405:#[cfg(any(test, target_os = "macos"))]
+412:        if trimmed.starts_with("Fan:") {
+414:        } else if trimmed.starts_with("CPU Power:") {
+416:        } else if trimmed.starts_with("GPU Power:") {
+418:        } else if trimmed.starts_with("Combined Power") {
+420:        } else if trimmed.starts_with("GPU HW active residency:") {
+422:        } else if trimmed.starts_with("GPU HW active frequency:") {
+430:#[cfg(target_os = "macos")]
+435:        .map_err(|_| "powermetrics helper output is unavailable; run `npm run powermetrics:helper` with sudo in another terminal".to_string())?;
+437:        .map_err(|_| "powermetrics helper output is invalid JSON".to_string())?;
+441:            "powermetrics helper did not return a usable sample".to_string()
+456:#[cfg(target_os = "macos")]
+462:    let output = Command::new("/usr/bin/powermetrics")
+463:        .args(["-n", "1", "-i", "1000", "--samplers", "cpu_power,gpu_power"])
+465:        .map_err(|_| "powermetrics is not available on this Mac".to_string())?;
+469:        if stderr.contains("superuser") || stderr.to_ascii_lowercase().contains("permission") {
+470:            return Err("powermetrics requires elevated privileges for fan, power, and GPU telemetry; run `npm run powermetrics:helper` with sudo in another terminal".to_string());
+472:        if stderr.to_ascii_lowercase().contains("unrecognized sampler") {
+473:            return Err("powermetrics does not support the requested CPU/GPU power samplers on this host".to_string());
+476:        return Err("powermetrics returned no usable CPU/GPU power telemetry".to_string());
+483:#[cfg(not(target_os = "macos"))]
+485:    Err("powermetrics is only available on macOS".to_string())
+489:    std::env::var("HOME")
+490:        .map(|home| Path::new(&home).join(".local/state/macvdesktop/powermetrics.json"))
+491:        .map_err(|_| "HOME is unavailable for powermetrics helper lookup".to_string())
+554:#[cfg(target_os = "macos")]
+576:#[cfg(target_os = "macos")]
+615:#[cfg(target_os = "macos")]
+621:    let count: u32 = read_sysctl_value("hw.nperflevels")?;
+628:        let logical_cores = read_sysctl_value::<u32>(&format!("hw.perflevel{index}.logicalcpu"))?;
+629:        let name = read_sysctl_string(&format!("hw.perflevel{index}.name"))
+630:            .unwrap_or_else(|| format!("Perflevel {index}"));
+641:#[cfg(target_os = "macos")]
+658:        return Err(format!("host_processor_info failed with status {result}"));
+684:        return Err(format!("vm_deallocate failed with status {deallocate_result}"));
+690:#[cfg(target_os = "macos")]
+764:#[cfg(target_os = "macos")]
+770:                "cpu-cluster",
+771:                "CPU 簇",
+772:                "Apple Silicon cluster telemetry is unavailable because per-core host CPU ticks could not be read.",
+786:            "cpu-cluster",
+787:            "CPU 簇",
+788:            "Apple Silicon cluster telemetry remains unavailable because perf-level topology could not be detected.",
+789:            "Perf-level topology is unavailable on this host.",
+797:            "cpu-cluster",
+798:            "CPU 簇",
+799:            "Apple Silicon cluster telemetry is waiting for a second per-core CPU sample.",
+800:            "Cluster telemetry requires two host CPU tick samples before it can report live data.",
+809:        "cpu-host-usage",
+810:        "Host CPU usage",
+814:            Some("percent"),
+821:        let id = if index == 0 { "cpu-efficiency-cluster" } else { "cpu-additional-cluster" };
+822:        let label = format!("{} cluster", group.label);
+829:                Some("percent"),
+834:        let core_label = format!("{} cores", group.label);
+836:            "cpu-cluster-core-count",
+841:                Some("count"),
+849:        "cpu-logical-cores",
+850:        "Logical cores",
+854:            Some("count"),
+861:        id: "cpu-cluster",
+862:        name: "CPU 簇",
+864:            "{}簇使用率基于每核心 CPU tick 差值计算，覆盖 {} 个逻辑核心。",
+873:            Some("percent"),
+878:        alerts: alerts_for_status("cpu-cluster-alert", "CPU 簇", status, &primary_value),
+882:#[cfg(not(target_os = "macos"))]
+885:        "cpu-cluster",
+886:        "CPU 簇",
+887:        "Apple Silicon cluster telemetry is only available on macOS hosts that expose perf-level topology.",
+888:        "Perf-level cluster telemetry is not implemented for this platform.",
+894:#[cfg(target_os = "macos")]
+908:        return Err(format!("host_statistics64 failed with status {result}"));
+912:    let swap = read_sysctl_value::<xsw_usage>("vm.swapusage").ok_or_else(|| "vm.swapusage is unavailable".to_string())?;
+913:    let pressure_level = read_sysctl_value::<u32>("kern.memorystatus_level");
+930:#[cfg(target_os = "macos")]
+934:            "Critical",
+935:            "critical",
+936:            "System memorystatus level indicates critical pressure.",
+940:            "Warning",
+941:            "warning",
+942:            "System memorystatus level indicates elevated memory pressure.",
+946:            "Normal",
+947:            "healthy",
+948:            "System memorystatus level indicates normal memory pressure.",
+953:#[cfg(target_os = "macos")]
+959:                "memory-pressure",
+961:                "macOS memory pressure telemetry is unavailable because VM statistics could not be collected.",
+974:            "memory-used",
+975:            "Used memory",
+985:            "memory-wired",
+986:            "Wired memory",
+996:            "memory-compressed",
+997:            "Compressed memory",
+1007:            "memory-swap-used",
+1008:            "Swap used",
+1018:            "memory-free",
+1019:            "Free memory",
+1034:            "memory-pageins",
+1035:            "Pageins",
+1039:                Some("count"),
+1045:            "memory-pageouts",
+1046:            "Pageouts",
+1050:                Some("count"),
+1057:            "memory-page-delta",
+1058:            "Page delta telemetry",
+1059:            "Pagein/pageout telemetry requires two VM samples before it can report live deltas.",
+1065:            id: "memory-pressure",
+1067:            summary: "macOS VM statistics are live, but the host did not expose a trustworthy memorystatus pressure level.".to_string(),
+1068:            status: "unavailable",
+1071:            primary_metric: unavailable_metric("A trustworthy memorystatus pressure level is unavailable on this host."),
+1079:        id: "memory-pressure",
+1088:            Some("state"),
+1093:        alerts: alerts_for_status("memory-pressure-alert", "内存压力", status, label),
+1097:#[cfg(not(target_os = "macos"))]
+1100:        "memory-pressure",
+1102:        "macOS memory pressure telemetry is only available on hosts that expose VM statistics and memorystatus pressure levels.",
+1103:        "Memory pressure telemetry is not implemented for this platform.",
+1128:            "disk-usage",
+1130:            "Host disk telemetry is unavailable because no mounted volume was detected.",
+1131:            "No mounted disk volume was detected.",
+1150:        id: "disk-usage",
+1153:            "Startup volume {} has {} free.",
+1163:            Some("percent"),
+1169:                "disk-free",
+1170:                "Free space",
+1180:                "disk-volume",
+1181:                "Volume",
+1191:        alerts: alerts_for_status("disk-usage-alert", "磁盘占用", status, &primary_value),
+1214:            "network-throughput",
+1216:            "Host network throughput is waiting for a second cumulative interface sample.",
+1217:            "Network throughput requires two cumulative interface samples before it can report a live rate.",
+1226:            "network-throughput",
+1228:            "Host network throughput is waiting for a second cumulative interface sample.",
+1229:            "Network throughput requires two cumulative interface samples before it can report a live rate.",
+1244:            "network-throughput",
+1246:            "Host network throughput elapsed time was too small to compute a stable rate.",
+1247:            "Network throughput requires a positive sampling interval before it can report a live rate.",
+1258:        "warning"
+1260:        "healthy"
+1264:        id: "network-throughput",
+1266:        summary: format!("Host network throughput derived from cumulative interface counters over {:.1}s.", elapsed_seconds),
+1279:                "network-rx-rate",
+1280:                "RX rate",
+1290:                "network-tx-rate",
+1291:                "TX rate",
+1302:            "network-throughput-alert",
+1326:        ("No process data".to_string(), 0.0)
+1333:        id: "top-process",
+1335:        summary: format!("Highest CPU consumer: {process_name}"),
+1342:            Some("percent"),
+1347:            "top-process-name",
+1348:            "Process name",
+1351:        alerts: alerts_for_status("top-process-alert", "高占用进程", status, &primary_value),
+1355:#[cfg(target_os = "macos")]
+1363:            "Nominal".to_string(),
+1364:            "healthy",
+1365:            "Thermal pressure is nominal according to NSProcessInfo.thermalState.".to_string(),
+1369:            "Fair".to_string(),
+1370:            "warning",
+1371:            "Thermal pressure is elevated but still manageable according to NSProcessInfo.thermalState.".to_string(),
+1375:            "Serious".to_string(),
+1376:            "critical",
+1377:            "Thermal pressure is serious according to NSProcessInfo.thermalState.".to_string(),
+1381:            "Critical".to_string(),
+1382:            "critical",
+1383:            "Thermal pressure is critical according to NSProcessInfo.thermalState.".to_string(),
+1388:        id: "thermal-state",
+1397:            Some("state"),
+1402:        alerts: alerts_for_status("thermal-state-alert", "热状态", status, &value),
+1406:#[cfg(not(target_os = "macos"))]
+1409:        "thermal-state",
+1411:        "Thermal telemetry remains unavailable until a macOS NSProcessInfo thermal collector is available.",
+1412:        "Apple-specific native telemetry collector is not implemented yet.",
+1426:            "warning"
+1428:            "healthy"
+1430:        let primary_value = format!("{fan_rpm:.0} rpm");
+1432:            "fan-count",
+1437:                Some("count"),
+1445:                "fan-min-rpm",
+1448:                    format!("{min_rpm:.0} rpm"),
+1450:                    Some("rpm"),
+1459:                "fan-max-rpm",
+1462:                    format!("{max_rpm:.0} rpm"),
+1464:                    Some("rpm"),
+1472:            id: "fan-speed",
+1474:            summary: "风扇转速由 AppleSMC 风扇键值采样。".to_string(),
+1481:                Some("rpm"),
+1486:            alerts: alerts_for_status("fan-speed-alert", "风扇转速", status, &primary_value),
+1491:        "fan-speed",
+1493:        "当前主机未暴露可读的 AppleSMC 风扇转速。",
+1494:        failure_reason.unwrap_or("当前主机未暴露可读的 AppleSMC 风扇转速。"),
+1513:                "warning"
+1515:                "healthy"
+1517:            let primary_value = format!("{total_power_watts:.1} W");
+1519:                "cpu-power",
+1520:                "CPU power",
+1522:                    format!("{cpu_power_watts:.1} W"),
+1524:                    Some("watts"),
+1532:                    "gpu-power",
+1533:                    "GPU power",
+1535:                        format!("{gpu_power:.1} W"),
+1537:                        Some("watts"),
+1546:                    "combined-power-source",
+1547:                    "Combined power source",
+1549:                        "Reported directly by powermetrics".to_string(),
+1559:                id: "power-draw",
+1561:                summary: "Best-effort power telemetry sampled from cached powermetrics CPU/GPU power output.".to_string(),
+1568:                    Some("watts"),
+1573:                alerts: alerts_for_status("power-draw-alert", "功耗", status, &primary_value),
+1578:            "power-draw",
+1580:            "powermetrics did not expose CPU power in its CPU/GPU power output.",
+1581:            "powermetrics did not expose CPU power in its CPU/GPU power output.",
+1588:        "power-draw",
+1590:        "powermetrics power telemetry is unavailable.",
+1591:        failure_reason.unwrap_or("powermetrics power telemetry is unavailable."),
+1597:#[cfg(target_os = "macos")]
+1598:#[link(name = "CoreGraphics", kind = "framework")]
+1599:extern "C" {}
+1601:#[cfg(target_os = "macos")]
+1606:#[cfg(target_os = "macos")]
+1609:        .ok_or_else(|| "Metal is unavailable on this Mac.".to_string())?;
+1612:        return Err("This Mac does not support counter sampling at blit boundaries.".to_string());
+1617:        .ok_or_else(|| "Metal did not expose any counter sets for this device.".to_string())?;
+1620:        return Err("Metal did not expose any counter sets for this device.".to_string());
+1626:    descriptor.setLabel(&NSString::from_str("MacVdesktop placeholder counter pass"));
+1636:        .ok_or_else(|| "Metal failed to create a command queue for the placeholder pass.".to_string())?;
+1640:        .ok_or_else(|| "Metal failed to create a command buffer for the placeholder pass.".to_string())?;
+1644:        .ok_or_else(|| "Metal failed to create a blit encoder for the placeholder pass.".to_string())?;
+1654:        MTLCommandBufferStatus::Completed => Ok("Placeholder pass completed".to_string()),
+1658:            .unwrap_or_else(|| "Metal placeholder pass failed during command buffer execution.".to_string())),
+1659:        status => Err(format!("Metal placeholder pass ended in unexpected status {}.", status.0)),
+1663:#[cfg(target_os = "macos")]
+1688:#[cfg(not(target_os = "macos"))]
+1720:        "gpu-activity",
+1721:        "GPU 活动",
+1722:        "System-wide GPU activity is unavailable until powermetrics exposes GPU HW active residency or a trustworthy app-owned Metal collector is attached.",
+1723:        "System-wide GPU activity telemetry is unavailable until a trustworthy GPU activity source is available.",
+1730:            id: "gpu-counter-path",
+1731:            label: "GPU counter path",
+1733:                "Detected".to_string(),
+1742:            id: "gpu-counter-path",
+1743:            label: "GPU counter path",
+1744:            metric: unavailable_metric("Supported Metal counter sets were not detected on this host."),
+1750:            id: "gpu-collector-execution",
+1751:            label: "Collector execution",
+1765:            MetalCollectorExecutionState::Live(_) => "System-wide GPU activity remains unavailable, but an app-owned placeholder counter pass completed successfully on the Metal collector path.".to_string(),
+1766:            MetalCollectorExecutionState::Unavailable(_) => "System-wide GPU activity remains unavailable after attempting an app-owned Metal placeholder counter pass.".to_string(),
+1778:                    "gpu-active-frequency",
+1779:                    "GPU active frequency",
+1781:                        format!("{gpu_frequency_mhz:.0} MHz"),
+1793:                    "gpu-power",
+1794:                    "GPU power",
+1796:                        format!("{gpu_power_watts:.1} W"),
+1798:                        Some("watts"),
+1808:                id: "gpu-activity",
+1809:                name: "GPU 活动",
+1810:                summary: "System-wide GPU activity sampled from powermetrics GPU HW active residency.".to_string(),
+1817:                    Some("percent"),
+1822:                alerts: alerts_for_status("gpu-activity-alert", "GPU 活动", status, &primary_value),
+1829:                Some(MetalCollectorExecutionState::Live(_)) => "System-wide GPU activity remains unavailable, but GPU power was sampled from powermetrics while an app-owned placeholder counter pass completed successfully.".to_string(),
+1830:                Some(MetalCollectorExecutionState::Unavailable(_)) => "System-wide GPU activity remains unavailable, but GPU power was sampled from powermetrics after an app-owned Metal placeholder counter pass attempt failed.".to_string(),
+1831:                None => "System-wide GPU activity remains unavailable, but GPU power was sampled from powermetrics.".to_string(),
+1836:                    "gpu-power",
+1837:                    "GPU power",
+1839:                        format!("{gpu_power_watts:.1} W"),
+1841:                        Some("watts"),
+1852:            id: "gpu-power-source",
+1853:            label: "GPU power source",
+1897:        runtime: TelemetryRuntime { kind: "tauri" },
+1913:    Command::new("/bin/sh")
+1914:        .args(["-c", "ps -ef | egrep 'powermetrics_helper.py|npm run powermetrics:helper' | grep -v egrep >/dev/null"])
+1925:                state: "failed",
+1935:                let state = if helper_process_running() { "running" } else { "stale" };
+1938:                    message: if state == "running" {
+1941:                        "高权限遥测样本存在，但 helper 当前未运行。".to_string()
+1951:            state: "starting",
+1958:        state: "authorization_required",
+1959:        message: "需要启用高权限宿主遥测才能持续读取 GPU/功耗数据。".to_string(),
+1972:        "cd '{}' && nohup npm run powermetrics:helper >/tmp/macvdesktop-powermetrics-helper.log 2>&1 &",
+1978:    let status = Command::new("osascript")
+1980:            "-e",
+1981:            &format!("do shell script {} with administrator privileges", serde_json::to_string(&command).map_err(|_| "无法构造授权命令。".to_string())?),
+1984:        .map_err(|error| format!("无法触发系统授权流程：{error}"))?;
+1995:    let command = "pkill -f 'powermetrics_helper.py|npm run powermetrics:helper' || true";
+1996:    let status = Command::new("osascript")
+1998:            "-e",
+1999:            &format!("do shell script {} with administrator privileges", serde_json::to_string(command).map_err(|_| "无法构造停止命令。".to_string())?),
+2002:        .map_err(|error| format!("无法触发系统授权流程：{error}"))?;
+2013:    let mut state = state.lock().expect("telemetry collector state lock poisoned");
+2043:        assert!(ids.contains(&"cpu-cluster"));
+2044:        assert!(ids.contains(&"gpu-activity"));
+2045:        assert!(ids.contains(&"memory-pressure"));
+2046:        assert!(ids.contains(&"disk-usage"));
+2047:        assert!(ids.contains(&"network-throughput"));
+2048:        assert!(ids.contains(&"top-process"));
+2049:        assert!(ids.contains(&"thermal-state"));
+2050:        assert!(ids.contains(&"fan-speed"));
+2051:        assert!(ids.contains(&"power-draw"));
+2063:        let alerts = alerts_for_status("cpu-high-usage", "CPU 簇", "warning", "82%");
+2066:        assert_eq!(alerts[0].severity, "warning");
+2067:        assert!(alerts[0].message.contains("CPU 簇"));
+2073:            "CPU Power: 1234 mW\nGPU Power: 456 mW\nCombined Power (CPU + GPU + ANE): 1690 mW\nGPU HW active frequency: 817 MHz\nGPU HW active residency:  13.32%\n",
+2085:        assert_eq!(memory_pressure_state_label(80).0, "Normal");
+2086:        assert_eq!(memory_pressure_state_label(25).0, "Warning");
+2087:        assert_eq!(memory_pressure_state_label(5).0, "Critical");
+2106:                name: "Performance".to_string(),
+2110:                name: "Efficiency".to_string(),
+2116:        assert_eq!(sample.primary.label, "Performance");
+2129:                if reason == "当前主机未暴露可读的 AppleSMC 风扇转速。"
+2151:                if reason == "powermetrics did not expose CPU power in its CPU/GPU power output."
+2174:                unit: Some("watts"),
+2175:                freshness: "fresh",
+2183:                unit: Some("watts"),
+2191:                unit: Some("watts"),
+2201:            Some("powermetrics requires elevated privileges for fan, power, and GPU telemetry"),
+2213:                if reason == "System-wide GPU activity telemetry is unavailable until a trustworthy GPU activity source is available."
+2238:        assert!(matches!(gpu.primary_metric, MetricState::Unavailable { reason, .. } if reason == "System-wide GPU activity telemetry is unavailable until a trustworthy GPU activity source is available."));
+2240:        assert_eq!(gpu.secondary_metrics[0].label, "GPU power");
+2241:        assert_eq!(gpu.secondary_metrics[1].label, "GPU counter path");
+2242:        assert!(matches!(gpu.secondary_metrics[0].metric, MetricState::Live { numeric_value: Some(value), unit: Some("watts"), .. } if (value - 0.456).abs() < 0.0001));
+2243:        assert!(matches!(&gpu.secondary_metrics[1].metric, MetricState::Unavailable { reason, .. } if reason == "Supported Metal counter sets were not detected on this host."));
+2267:        assert!(matches!(gpu.primary_metric, MetricState::Live { numeric_value: Some(value), unit: Some("percent"), .. } if (value - 13.32).abs() < 0.0001));
+2268:        assert_eq!(gpu.secondary_metrics[0].label, "GPU active frequency");
+2269:        assert_eq!(gpu.secondary_metrics[1].label, "GPU power");
+2279:                execution_state: Some(MetalCollectorExecutionState::Live("Placeholder pass completed".to_string())),
+2286:        assert_eq!(gpu.secondary_metrics[0].label, "GPU counter path");
+2287:        assert!(matches!(&gpu.secondary_metrics[0].metric, MetricState::Live { value, .. } if value == "Detected"));
+2298:                    "Metal counter support is available, but the app-owned collector scaffold is not executing a command pass yet.".to_string(),
+2306:        assert_eq!(gpu.secondary_metrics[1].label, "Collector execution");
+2310:                if reason == "Metal counter support is available, but the app-owned collector scaffold is not executing a command pass yet."

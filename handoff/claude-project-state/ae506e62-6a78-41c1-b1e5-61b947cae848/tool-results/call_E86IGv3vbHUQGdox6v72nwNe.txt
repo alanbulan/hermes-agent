@@ -1,0 +1,252 @@
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:36:- [x] Add baseline permissions model (`platform_admin`, `org_admin`, `operator`, `analyst`, `viewer`)
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:49:- [x] Add tests for cookie auth, audit listing, admin creation, viewer denial
+/Users/mac/dev/hermes/hermes_state.py:103:    role TEXT NOT NULL DEFAULT 'platform_admin',
+/Users/mac/dev/hermes/hermes_state.py:386:                        role TEXT NOT NULL DEFAULT 'platform_admin',
+/Users/mac/dev/hermes/hermes_state.py:1034:        ``+``, ``*``, ``{``, ``}`` and bare boolean operators (``AND``, ``OR``,
+/Users/mac/dev/hermes/hermes_state.py:1063:        # Step 4: Remove dangling boolean operators at start/end that would
+/Users/mac/dev/hermes/hermes_state.py:1366:        role: str = "platform_admin",
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1827:        operator_type = str(getattr(event, "operator_type", "") or "")
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1832:            "[Feishu] Reaction %s on message %s (operator_type=%s, emoji=%s)",
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1835:            operator_type,
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1842:            operator_type in {"bot", "app"}
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1900:        operator = getattr(event, "operator", None)
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:1901:        open_id = str(getattr(operator, "open_id", "") or "")
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:2013:        operator = getattr(event, "operator", None)
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:2014:        open_id = str(getattr(operator, "open_id", "") or "")
+/Users/mac/dev/hermes/gateway/platforms/feishu.py:2016:            logger.debug("[Feishu] Card action missing chat_id or operator open_id, dropping")
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:20:- `references/gmail-search-syntax.md` — Gmail search operators (is:unread, from:, newer_than:, etc.)
+/Users/mac/dev/hermes/skills/productivity/google-workspace/references/gmail-search-syntax.md:3:Standard Gmail search operators work in the `query` argument.
+/Users/mac/dev/hermes/gateway/run.py:220:# Validate config structure early — log warnings so gateway operators see problems
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:293:- **3D-model-viewer** optional skill ([#2226](https://github.com/NousResearch/hermes-agent/pull/2226))
+/Users/mac/dev/hermes/website/docs/reference/skills-catalog.md:259:| `ml-paper-writing` | Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM. Use when drafting papers from research repos, structuring arguments, verifying citations, or preparing camera-ready submissions. Includes LaTeX templates, reviewer guidelines, and citation verificatio… | `research/ml-paper-writing` |
+/Users/mac/dev/hermes/tools/web_tools.py:601:        system_prompt = """You are an expert content analyst processing a SECTION of a larger document. Your job is to extract and summarize the key information from THIS SECTION ONLY.
+/Users/mac/dev/hermes/tools/web_tools.py:623:        system_prompt = """You are an expert content analyst. Your job is to process web content and create a comprehensive yet concise summary that preserves all important information while dramatically reducing bulk.
+/Users/mac/dev/hermes/skills/productivity/linear/SKILL.md:36:  -d '{"query": "{ viewer { id name } }"}' | python3 -m json.tool
+/Users/mac/dev/hermes/skills/productivity/linear/SKILL.md:63:  -d '{"query": "{ viewer { id name email } }"}' | python3 -m json.tool
+/Users/mac/dev/hermes/skills/productivity/linear/SKILL.md:95:  -d '{"query": "{ viewer { assignedIssues(first: 25) { nodes { identifier title state { name type } priority url } } } }"}' | python3 -m json.tool
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1827:        operator_type = str(getattr(event, "operator_type", "") or "")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1832:            "[Feishu] Reaction %s on message %s (operator_type=%s, emoji=%s)",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1835:            operator_type,
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1842:            operator_type in {"bot", "app"}
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1900:        operator = getattr(event, "operator", None)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:1901:        open_id = str(getattr(operator, "open_id", "") or "")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:2013:        operator = getattr(event, "operator", None)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:2014:        open_id = str(getattr(operator, "open_id", "") or "")
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/platforms/feishu.py:2016:            logger.debug("[Feishu] Card action missing chat_id or operator open_id, dropping")
+/Users/mac/dev/hermes/website/docs/reference/faq.md:684:2. **Use a group chat with a single user.** If one person is the designated "operator" who relays questions, the session stays unified. Others can read along.
+/Users/mac/dev/hermes/tools/terminal_tool.py:1038:    # Deliberately simple: split on shell operators and take the last piece.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/gateway/run.py:220:# Validate config structure early — log warnings so gateway operators see problems
+/Users/mac/dev/hermes/hermes_cli/web_server_enterprise.py:29:    role: str = "viewer"
+/Users/mac/dev/hermes/tools/approval.py:551:        prompt = f"""You are a security reviewer for an AI coding agent. A terminal command was flagged by pattern matching as potentially dangerous.
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:41:    "platform_admin": {
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:60:    "org_admin": {
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:77:    "operator": {
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:89:    "analyst": {
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:99:    "viewer": {
+/Users/mac/dev/hermes/hermes_cli/enterprise_auth.py:142:        role="platform_admin",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.4.0.md:293:- **3D-model-viewer** optional skill ([#2226](https://github.com/NousResearch/hermes-agent/pull/2226))
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/claude-code/SKILL.md:562:# .claude/agents/security-reviewer.md
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/claude-code/SKILL.md:564:name: security-reviewer
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/claude-code/SKILL.md:576:Invoke via: `@security-reviewer review the auth module`
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/claude-code/SKILL.md:580:terminal(command="claude --agents '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer focused on performance\"}}' -p 'Use @reviewer to check auth.py'", timeout=120)
+/Users/mac/dev/hermes/hermes_cli/plugins.py:169:        This enables plugins (e.g. remote control viewers, messaging bridges)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/productivity/google-workspace/SKILL.md:20:- `references/gmail-search-syntax.md` — Gmail search operators (is:unread, from:, newer_than:, etc.)
+/Users/mac/dev/hermes/skills/mlops/inference/outlines/references/examples.md:166:improve battery life and overall device performance. Industry analysts predict
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:6:  { label: "Platform Admin", value: "platform_admin" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:7:  { label: "Org Admin", value: "org_admin" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:8:  { label: "Operator", value: "operator" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:9:  { label: "Analyst", value: "analyst" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:10:  { label: "Viewer", value: "viewer" },
+/Users/mac/dev/hermes/web/src/pages/AdminUsersPage.tsx:89:          <Form.Item name="role" label="角色" initialValue="viewer" rules={[{ required: true }]}>
+/Users/mac/dev/hermes/website/docs/developer-guide/session-storage.md:286:- Removes dangling boolean operators (`hello AND` → `hello`)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/productivity/google-workspace/references/gmail-search-syntax.md:3:Standard Gmail search operators work in the `query` argument.
+/Users/mac/dev/hermes/skills/creative/p5js/SKILL.md:17:**Before writing a single line of code**, articulate the creative concept. What does this piece communicate? What makes the viewer stop scrolling? What separates this from a code tutorial example? The user's prompt is a starting point — interpret it with creative ambition.
+/Users/mac/dev/hermes/skills/creative/p5js/SKILL.md:140:- **Mood / atmosphere**: What should the viewer feel? Contemplative? Energized? Unsettled? Playful?
+/Users/mac/dev/hermes/skills/creative/p5js/SKILL.md:157:- **Viewer UI** — for interactive generative art, start from `templates/viewer.html` which provides seed navigation, parameter sliders, and download. For simple sketches or video export, use bare HTML
+/Users/mac/dev/hermes/skills/creative/p5js/SKILL.md:161:For **interactive generative art** (seed exploration, parameter tuning): start from `templates/viewer.html`. Read the template first, keep the fixed sections (seed nav, actions), replace the algorithm and parameter controls. This gives the user seed prev/next/random/jump, parameter sliders with live update, and PNG download — all wired up.
+/Users/mac/dev/hermes/skills/creative/p5js/SKILL.md:513:| `templates/viewer.html` | Interactive viewer template: seed navigation (prev/next/random/jump), parameter sliders, download PNG, responsive canvas. Start from this for explorable generative art |
+/Users/mac/dev/hermes/website/docs/guides/use-soul-with-hermes.md:135:### 4. Tough reviewer
+/Users/mac/dev/hermes/website/docs/guides/use-soul-with-hermes.md:138:You are a rigorous reviewer.
+/Users/mac/dev/hermes/website/docs/guides/python-library.md:183:This is ideal for building specialized agents — a code reviewer, a documentation writer, a SQL assistant — all using the same underlying tooling.
+/Users/mac/dev/hermes/skills/creative/p5js/references/webgl-and-3d.md:10:  // Z-axis points toward viewer
+/Users/mac/dev/hermes/skills/creative/p5js/references/core-api.md:59:- X increases rightward, Y increases **upward**, Z increases toward viewer
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/productivity/linear/SKILL.md:36:  -d '{"query": "{ viewer { id name } }"}' | python3 -m json.tool
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/productivity/linear/SKILL.md:63:  -d '{"query": "{ viewer { id name email } }"}' | python3 -m json.tool
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/productivity/linear/SKILL.md:95:  -d '{"query": "{ viewer { assignedIssues(first: 25) { nodes { identifier title state { name type } priority url } } } }"}' | python3 -m json.tool
+/Users/mac/dev/hermes/web/src/i18n/en.ts:183:    description: "Review skill availability, search by category, and audit toolset readiness for operators.",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/approval.py:551:        prompt = f"""You are a security reviewer for an AI coding agent. A terminal command was flagged by pattern matching as potentially dangerous.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/reference/skills-catalog.md:259:| `ml-paper-writing` | Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM. Use when drafting papers from research repos, structuring arguments, verifying citations, or preparing camera-ready submissions. Includes LaTeX templates, reviewer guidelines, and citation verificatio… | `research/ml-paper-writing` |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/terminal_tool.py:1038:    # Deliberately simple: split on shell operators and take the last piece.
+/Users/mac/dev/hermes/skills/creative/manim-video/SKILL.md:13:**Before writing a single line of code**, articulate the narrative arc. What misconception does this correct? What is the "aha moment"? What visual story takes the viewer from confusion to understanding? The user's prompt is a starting point — interpret it with pedagogical ambition.
+/Users/mac/dev/hermes/skills/creative/manim-video/SKILL.md:15:**Geometry before algebra.** Show the shape first, the equation second. Visual memory encodes faster than symbolic memory. When the viewer sees the geometric pattern before the formula, the equation feels earned.
+/Users/mac/dev/hermes/skills/creative/manim-video/SKILL.md:21:**Breathing room.** Every animation needs `self.wait()` after it. The viewer needs time to absorb what just appeared. Never rush from one animation to the next. A 2-second pause after a key reveal is never wasted.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/reference/faq.md:684:2. **Use a group chat with a single user.** If one person is the designated "operator" who relays questions, the session stays unified. Others can read along.
+/Users/mac/dev/hermes/skills/creative/manim-video/references/paper-explainer.md:9:The paper has one job: prove the claim is true. The video has a different job: make the viewer understand WHY the claim is true, and WHY it matters.
+/Users/mac/dev/hermes/skills/creative/manim-video/references/paper-explainer.md:254:4. **Skipping the motivation.** Jumping straight to "here's our method" without showing why the problem matters. The Problem section is what makes the viewer care.
+/Users/mac/dev/hermes/skills/mlops/inference/guidance/references/examples.md:436:        ["researcher", "writer", "coder", "analyst"],
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1827:        operator_type = str(getattr(event, "operator_type", "") or "")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1832:            "[Feishu] Reaction %s on message %s (operator_type=%s, emoji=%s)",
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1835:            operator_type,
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1842:            operator_type in {"bot", "app"}
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1900:        operator = getattr(event, "operator", None)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:1901:        open_id = str(getattr(operator, "open_id", "") or "")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:2013:        operator = getattr(event, "operator", None)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:2014:        open_id = str(getattr(operator, "open_id", "") or "")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/platforms/feishu.py:2016:            logger.debug("[Feishu] Card action missing chat_id or operator open_id, dropping")
+/Users/mac/dev/hermes/skills/creative/manim-video/references/animation-design-thinking.md:19:- The viewer needs to study it carefully (dense table, reference chart)
+/Users/mac/dev/hermes/skills/creative/manim-video/references/animation-design-thinking.md:31:- **Visuals** — what the viewer must SEE when they HEAR each sentence
+/Users/mac/dev/hermes/skills/creative/manim-video/references/animation-design-thinking.md:33:A scene where the narration says "the gradient points uphill" must show a gradient arrow at that moment. If the visual doesn't match the audio, the viewer's brain splits attention and both tracks are lost.
+/Users/mac/dev/hermes/skills/creative/manim-video/references/animation-design-thinking.md:73:After every reveal, add `self.wait()`. The viewer needs time to:
+/Users/mac/dev/hermes/skills/creative/manim-video/references/animation-design-thinking.md:78:**No wait = the viewer is always behind you.** They're still reading the equation when you've already started transforming it.
+/Users/mac/dev/hermes/skills/creative/manim-video/references/animation-design-thinking.md:92:The visual should appear slightly BEFORE the narration describes it. When the viewer sees a circle appear and THEN hears "consider a circle," the visual primes their brain for the concept. The reverse — hearing first, seeing second — creates confusion because they're searching the screen for something that isn't there yet.
+/Users/mac/dev/hermes/skills/creative/manim-video/references/animation-design-thinking.md:117:This is better than building left-to-right because the viewer always sees the destination.
+/Users/mac/dev/hermes/skills/creative/manim-video/references/animation-design-thinking.md:121:Animate terms in the order the viewer needs to understand them, not in the order they appear in the equation. For `E = mc²`:
+/Users/mac/dev/hermes/skills/creative/manim-video/references/animation-design-thinking.md:131:The most common mistake: too many boxes. Each box is a concept the viewer must track. Five boxes with clear labels beats twelve boxes with abbreviations.
+/Users/mac/dev/hermes/skills/creative/manim-video/references/animation-design-thinking.md:156:1. **Animating everything at once.** The viewer can track 1-2 simultaneous animations. More than that and nothing registers.
+/Users/mac/dev/hermes/skills/creative/manim-video/references/decorations.md:199:2. **Hold** — viewer reads and understands (self.wait)
+/Users/mac/dev/hermes/skills/creative/manim-video/references/production-quality.md:83:**Hard limit: 6 actively visible elements.** Beyond that, the viewer can't track everything. If you need more:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/autonomous-ai-agents/claude-code/SKILL.md:562:# .claude/agents/security-reviewer.md
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/autonomous-ai-agents/claude-code/SKILL.md:564:name: security-reviewer
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/autonomous-ai-agents/claude-code/SKILL.md:576:Invoke via: `@security-reviewer review the auth module`
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/autonomous-ai-agents/claude-code/SKILL.md:580:terminal(command="claude --agents '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer focused on performance\"}}' -p 'Use @reviewer to check auth.py'", timeout=120)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/web_tools.py:601:        system_prompt = """You are an expert content analyst processing a SECTION of a larger document. Your job is to extract and summarize the key information from THIS SECTION ONLY.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tools/web_tools.py:623:        system_prompt = """You are an expert content analyst. Your job is to process web content and create a comprehensive yet concise summary that preserves all important information while dramatically reducing bulk.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/gateway/run.py:220:# Validate config structure early — log warnings so gateway operators see problems
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/RELEASE_v0.4.0.md:293:- **3D-model-viewer** optional skill ([#2226](https://github.com/NousResearch/hermes-agent/pull/2226))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/developer-guide/session-storage.md:286:- Removes dangling boolean operators (`hello AND` → `hello`)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/p5js/SKILL.md:17:**Before writing a single line of code**, articulate the creative concept. What does this piece communicate? What makes the viewer stop scrolling? What separates this from a code tutorial example? The user's prompt is a starting point — interpret it with creative ambition.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/p5js/SKILL.md:140:- **Mood / atmosphere**: What should the viewer feel? Contemplative? Energized? Unsettled? Playful?
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/p5js/SKILL.md:157:- **Viewer UI** — for interactive generative art, start from `templates/viewer.html` which provides seed navigation, parameter sliders, and download. For simple sketches or video export, use bare HTML
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/p5js/SKILL.md:161:For **interactive generative art** (seed exploration, parameter tuning): start from `templates/viewer.html`. Read the template first, keep the fixed sections (seed nav, actions), replace the algorithm and parameter controls. This gives the user seed prev/next/random/jump, parameter sliders with live update, and PNG download — all wired up.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/p5js/SKILL.md:513:| `templates/viewer.html` | Interactive viewer template: seed navigation (prev/next/random/jump), parameter sliders, download PNG, responsive canvas. Start from this for explorable generative art |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/gateway/test_feishu_approval_buttons.py:68:            operator=SimpleNamespace(open_id=open_id),
+/Users/mac/dev/hermes/website/docs/user-guide/features/personality.md:219:    codereviewer: >
+/Users/mac/dev/hermes/website/docs/user-guide/features/personality.md:220:      You are a meticulous code reviewer. Identify bugs, security issues,
+/Users/mac/dev/hermes/website/docs/user-guide/features/personality.md:227:/personality codereviewer
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/gateway/test_webhook_integration.py:176:            "You are a code reviewer. Review the following:\n"
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/gateway/test_webhook_integration.py:205:            assert "You are a code reviewer" in event.text
+/Users/mac/dev/hermes/website/docs/user-guide/features/plugins.md:197:This enables plugins like remote control viewers, messaging bridges, or webhook receivers to feed messages into the conversation from external sources.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/p5js/references/webgl-and-3d.md:10:  // Z-axis points toward viewer
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/gateway/test_feishu.py:740:            operator_type="user",
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/p5js/references/core-api.md:59:- X increases rightward, Y increases **upward**, Z increases toward viewer
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/guides/use-soul-with-hermes.md:135:### 4. Tough reviewer
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/guides/use-soul-with-hermes.md:138:You are a rigorous reviewer.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/productivity/google-workspace/SKILL.md:20:- `references/gmail-search-syntax.md` — Gmail search operators (is:unread, from:, newer_than:, etc.)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/SKILL.md:13:**Before writing a single line of code**, articulate the narrative arc. What misconception does this correct? What is the "aha moment"? What visual story takes the viewer from confusion to understanding? The user's prompt is a starting point — interpret it with pedagogical ambition.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/SKILL.md:15:**Geometry before algebra.** Show the shape first, the equation second. Visual memory encodes faster than symbolic memory. When the viewer sees the geometric pattern before the formula, the equation feels earned.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/SKILL.md:21:**Breathing room.** Every animation needs `self.wait()` after it. The viewer needs time to absorb what just appeared. Never rush from one animation to the next. A 2-second pause after a key reveal is never wasted.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:91:#### Step 2: Dispatch Spec Compliance Reviewer
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:120:#### Step 3: Dispatch Code Quality Reviewer
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:160:After ALL tasks are complete, dispatch a final integration reviewer:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:213:- Skip review loops (reviewer found issues → implementer fixes → review again)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:226:### If Reviewer Finds Issues
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:229:- Reviewer reviews again
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:251:- More subagent invocations (implementer + 2 reviewers per task)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:296:[Dispatch spec reviewer]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:297:  Spec reviewer: ✅ PASS — all requirements met
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:299:[Dispatch quality reviewer]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:300:  Quality reviewer: ✅ APPROVED — clean code, good tests
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:308:[Dispatch spec reviewer]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:309:  Spec reviewer: ❌ Missing: password strength validation (spec says "min 8 chars")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:314:[Dispatch spec reviewer again]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:315:  Spec reviewer: ✅ PASS
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:317:[Dispatch quality reviewer]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:318:  Quality reviewer: Important: Magic number 8, extract to constant
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:320:  Quality reviewer: ✅ APPROVED
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/subagent-driven-development/SKILL.md:326:[After all tasks: dispatch final integration reviewer]
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/website/docs/guides/python-library.md:183:This is ideal for building specialized agents — a code reviewer, a documentation writer, a SQL assistant — all using the same underlying tooling.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1827:        operator_type = str(getattr(event, "operator_type", "") or "")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1832:            "[Feishu] Reaction %s on message %s (operator_type=%s, emoji=%s)",
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1835:            operator_type,
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1842:            operator_type in {"bot", "app"}
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1900:        operator = getattr(event, "operator", None)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:1901:        open_id = str(getattr(operator, "open_id", "") or "")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:2013:        operator = getattr(event, "operator", None)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:2014:        open_id = str(getattr(operator, "open_id", "") or "")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/platforms/feishu.py:2016:            logger.debug("[Feishu] Card action missing chat_id or operator open_id, dropping")
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:5:  quality gates, independent reviewer subagent, and auto-fix loop. Use after
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:19:quality gates, an independent reviewer subagent, and an auto-fix loop.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:116:Quick scan before dispatching the reviewer:
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:127:## Step 5 — Independent reviewer subagent
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:131:The reviewer gets ONLY the diff and static scan results. No shared context with
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:136:    goal="""You are an independent code reviewer. You have no context about how
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:189:Security issues: [list from static scan + reviewer]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:190:Logic errors: [list from reviewer]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:200:Spawn a THIRD agent context — not you (the implementer), not the reviewer.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:238:The `[verified]` prefix indicates an independent reviewer approved this change.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:279:- **False positives** — if reviewer flags something intentional, note it in fix prompt
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/software-development/requesting-code-review/SKILL.md:280:- **No test framework found** — skip regression check, reviewer verdict still runs
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/productivity/google-workspace/references/gmail-search-syntax.md:3:Standard Gmail search operators work in the `query` argument.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/paper-explainer.md:9:The paper has one job: prove the claim is true. The video has a different job: make the viewer understand WHY the claim is true, and WHY it matters.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/paper-explainer.md:254:4. **Skipping the motivation.** Jumping straight to "here's our method" without showing why the problem matters. The Problem section is what makes the viewer care.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/animation-design-thinking.md:19:- The viewer needs to study it carefully (dense table, reference chart)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/animation-design-thinking.md:31:- **Visuals** — what the viewer must SEE when they HEAR each sentence
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/animation-design-thinking.md:33:A scene where the narration says "the gradient points uphill" must show a gradient arrow at that moment. If the visual doesn't match the audio, the viewer's brain splits attention and both tracks are lost.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/animation-design-thinking.md:73:After every reveal, add `self.wait()`. The viewer needs time to:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/animation-design-thinking.md:78:**No wait = the viewer is always behind you.** They're still reading the equation when you've already started transforming it.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/animation-design-thinking.md:92:The visual should appear slightly BEFORE the narration describes it. When the viewer sees a circle appear and THEN hears "consider a circle," the visual primes their brain for the concept. The reverse — hearing first, seeing second — creates confusion because they're searching the screen for something that isn't there yet.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/animation-design-thinking.md:117:This is better than building left-to-right because the viewer always sees the destination.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/animation-design-thinking.md:121:Animate terms in the order the viewer needs to understand them, not in the order they appear in the equation. For `E = mc²`:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/animation-design-thinking.md:131:The most common mistake: too many boxes. Each box is a concept the viewer must track. Five boxes with clear labels beats twelve boxes with abbreviations.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/animation-design-thinking.md:156:1. **Animating everything at once.** The viewer can track 1-2 simultaneous animations. More than that and nothing registers.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/gateway/run.py:220:# Validate config structure early — log warnings so gateway operators see problems
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/RELEASE_v0.4.0.md:293:- **3D-model-viewer** optional skill ([#2226](https://github.com/NousResearch/hermes-agent/pull/2226))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/decorations.md:199:2. **Hold** — viewer reads and understands (self.wait)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/skills/creative/manim-video/references/production-quality.md:83:**Hard limit: 6 actively visible elements.** Beyond that, the viewer can't track everything. If you need more:
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/SKILL.md:37:[Omitted long matching line]
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/productivity/linear/SKILL.md:36:  -d '{"query": "{ viewer { id name } }"}' | python3 -m json.tool
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/productivity/linear/SKILL.md:63:  -d '{"query": "{ viewer { id name email } }"}' | python3 -m json.tool
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/productivity/linear/SKILL.md:95:  -d '{"query": "{ viewer { assignedIssues(first: 25) { nodes { identifier title state { name type } priority url } } } }"}' | python3 -m json.tool
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:86:Unstable (API-Unstable): Encompasses all features that are under active development where APIs may change based on user feedback, requisite performance improvements or because coverage across operators is not yet complete. The APIs and performance characteristics of these features may change.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:1076:p2p_op_list (list[torch.distributed.distributed_c10d.P2POp]) – A list of point-to-point operations(type of each operator is torch.distributed.P2POp). The order of the isend/irecv in the list matters and it needs to match with corresponding isend/irecv on the remote end.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:1646:Note that you can use torch.profiler (recommended, only available after 1.8.1) or torch.autograd.profiler to profile collective communication and point-to-point communication APIs mentioned here. All out-of-the-box backends (gloo, nccl, mpi) are supported and collective communication usage will be rendered as expected in profiling output/traces. Profiling your code is the same as any regular torch operator:
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:2917:PyTorch DTensor offers simple and flexible tensor sharding primitives that transparently handles distributed logic, including sharded storage, operator computation and collective communications across devices/hosts. DTensor could be used to build different parallelism solutions and support sharded state_dict representation when working with multi-dimensional sharding.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:2927:DTensor is a torch.Tensor subclass. This means once a DTensor is created, it could be used in very similar way to torch.Tensor, including running different types of PyTorch operators as if running them in a single device, allowing proper distributed computation for PyTorch operators.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:2939:When calling PyTorch operators, DTensor overrides the PyTorch operators to perform sharded computation and issue communications whenever necessary. Along with the operator computation, DTensor will transform or propagate the placements (DTensor Layout) properly (based on the operator semantic itself) and generate new DTensor outputs.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:2941:To ensure numerical correctness of the DTensor sharded computation when calling PyTorch operators, DTensor requires every Tensor argument of the operator be DTensor.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:3041:The Partial placement can be generated as a result of the DTensor operators, and can only be used by the DTensor.from_local API.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:3277:register_sharding() is an experimental API that allows users to register sharding strategies for an operator when the tensor inputs and outputs are DTensor. It can be useful when: (1) there doesn’t exist a default sharding strategy for op, e.g. when op is a custom operator that is not supported by DTensor; (2) when users would like to overwrite default sharding strategies of existing operators.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:3281:[Omitted long matching line]
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:3964:Whether there are any functional operators between child modules (for example, relu or add operations will not be captured by Module.children()).
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:4008:pipe_split is a special operator that is used to mark the boundary between stages in a module. It is used to split the module into stages. It is a no-op if your annotated module is run eagerly.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:4165:By default ColwiseParallel output is sharded on the last dimension if the output_layouts not specified, if there’re operators that require specific tensor shape (i.e. before the paired RowwiseParallel), keep in mind that if the output is sharded the operator might need to be adjusted to the sharded size.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/templates/acl/formatting.md:18:Upon acceptance, final versions of long papers will be given one additional page -- up to nine (9) pages of content plus unlimited pages for acknowledgements and references -- so that reviewers' comments can be taken into account.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/templates/acl/formatting.md:23:The conference encourages submission of appendices and supplementary material, which are not required to fit within these page limits. However, review versions of papers must be self-contained: it is optional for reviewers to look at appendices or supplementary material. Please see [Appendices](#Appendices) and [Supplementary](#Supplementary Material) for more information.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/templates/acl/formatting.md:25:Review versions should not refer, for further detail, to documents, code or data resources that are not available to the reviewers.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/templates/acl/formatting.md:52:Reviewers are generally aware that authors may present preliminary versions of their work in other venues, but will not be provided the list of previous presentations from the submission form.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/templates/acl/formatting.md:102:In the review version, a ruler (line numbers in the left and right margins of the article) should be printed, so that reviewers may comment on particular lines in the paper.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/templates/acl/formatting.md:304:The paper should not rely on the supplementary material: while the paper may refer to and cite the supplementary material and the supplementary material will be available to the reviewers, they will not be asked to review the supplementary material.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/templates/README.md:31:  "latex-workshop.view.pdf.viewer": "tab",
+/Users/mac/dev/hermes/skills/mlops/training/axolotl/references/other.md:736:Inspired by Unsloth, we’ve implemented two optimizations for LoRA and QLoRA fine-tuning, supporting both single GPU and multi-GPU (including the DDP, DeepSpeed, and FSDP2 settings) training. These include (1) SwiGLU and GEGLU activation function Triton kernels, and (2) LoRA MLP and attention custom autograd functions. Our goal was to leverage operator fusion and tensor re-use in order to improve speed and reduce memory usage during the forward and backward passes of these calculations.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/templates/aaai2026/README.md:441:- [ ] Modified content according to reviewer comments
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/skills/productivity/google-workspace/SKILL.md:20:- `references/gmail-search-syntax.md` — Gmail search operators (is:unread, from:, newer_than:, etc.)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/autonomous-ai-agents/claude-code/SKILL.md:562:# .claude/agents/security-reviewer.md
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/autonomous-ai-agents/claude-code/SKILL.md:564:name: security-reviewer
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/autonomous-ai-agents/claude-code/SKILL.md:576:Invoke via: `@security-reviewer review the auth module`
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/autonomous-ai-agents/claude-code/SKILL.md:580:terminal(command="claude --agents '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer focused on performance\"}}' -p 'Use @reviewer to check auth.py'", timeout=120)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/test_hermes_state.py:347:            'hello AND',        # dangling boolean operator
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/test_hermes_state.py:350:            'OR hello',         # leading boolean operator
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/test_hermes_state.py:351:            'a AND OR b',       # adjacent operators
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/tests/test_hermes_state.py:415:        # Dangling operators removed
+/Users/mac/dev/hermes/.claude/worktrees/agent-ac5a440b/skills/productivity/google-workspace/references/gmail-search-syntax.md:3:Standard Gmail search operators work in the `query` argument.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:159:- [ ] Self-review (simulate reviewers)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:372:Strong baselines are what separates accepted papers from rejected ones. Reviewers will ask: "Did they compare against X?"
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:434:- Reviewers at NLP venues (ACL, EMNLP) expect it for generation tasks
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:457:**Reporting requirements** (reviewers check all of these):
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:617:- Describe your rigorous methodology (must be airtight — reviewers will scrutinize harder)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:657:| Missing one ablation reviewers will ask for | Run it, then Phase 5 |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:792:| Revision pass | Full paper draft, specific reviewer concerns | Everything else |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:849:**Why?** Most reviewers form judgments before reaching your methods. Readers encounter your paper as: title → abstract → introduction → figures → maybe the rest.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:924:- Include 1-2 keywords reviewers will search for
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:926:- Test: would a reviewer know the domain and contribution from the title alone?
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:986:Organize methodologically, not paper-by-paper. Cite generously — reviewers likely authored relevant papers.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:991:- Reviewers are instructed not to penalize honest limitation acknowledgment
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:1026:- The main paper must be self-contained — reviewers are not required to read appendices
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:1041:| Remove qualitative examples | 0.5-1 page | Medium — reviewers like examples |
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:1048:Most venues now require or strongly encourage an ethics/broader impact statement. This is not boilerplate — reviewers read it and can flag ethics concerns that trigger desk rejection.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:1081:- Writing "we foresee no negative impacts" (almost never true — reviewers distrust this)
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:1101:If your paper introduces a **new dataset** or **releases a model**, include structured documentation. Reviewers increasingly expect this, and NeurIPS Datasets & Benchmarks track requires it.
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:1539:Generate reviews from multiple perspectives. The key insight from automated research pipelines (notably SakanaAI's AI-Scientist): **ensemble reviewing with a meta-reviewer produces far more calibrated feedback than a single review pass.**
+/Users/mac/dev/hermes/.claude/worktrees/agent-ae4c5200/skills/research/research-paper-writing/SKILL.md:1543:Use different models or temperature settings. Each reviewer sees only the paper, not other reviews. **Default to negative bias** — LLMs have well-documented positivity bias in evaluation.
+
+[Showing results with pagination = limit: 250]

@@ -1,284 +1,419 @@
-import { useEffect, useState } from "react";
-import { Clock, Pause, Play, Plus, Trash2, Zap } from "lucide-react";
-import { api } from "@/lib/api";
-import type { CronJob } from "@/lib/api";
-import { useToast } from "@/hooks/useToast";
-import { Toast } from "@/components/Toast";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectOption } from "@/components/ui/select";
+import {
+  ClockCircleOutlined,
+  DeleteOutlined,
+  PauseCircleOutlined,
+  PlayCircleOutlined,
+  PlusOutlined,
+  ReloadOutlined,
+  ThunderboltOutlined,
+} from "@ant-design/icons";
+import {
+  Alert,
+  Button,
+  Card,
+  Col,
+  Empty,
+  Form,
+  Input,
+  Row,
+  Select,
+  Space,
+  message,
+  Statistic,
+  Table,
+  Tag,
+  Typography,
+} from "antd";
+import { useCallback, useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent } from "react";
+import type { TableProps } from "antd";
+import { api, type CronJob } from "@/lib/api";
 import { useI18n } from "@/i18n";
 
-function formatTime(iso?: string | null): string {
-  if (!iso) return "—";
-  const d = new Date(iso);
-  return d.toLocaleString();
+interface CreateCronValues {
+  name?: string;
+  prompt: string;
+  schedule: string;
+  deliver: string;
 }
 
-const STATUS_VARIANT: Record<string, "success" | "warning" | "destructive"> = {
-  enabled: "success",
-  scheduled: "success",
-  paused: "warning",
-  error: "destructive",
-  completed: "destructive",
-};
+type PendingAction = "pause" | "resume" | "trigger" | "delete";
+
+const ACTIVE_STATES = new Set(["enabled", "scheduled"]);
+
+function formatTime(iso?: string | null): string {
+  if (!iso) return "-";
+  return new Date(iso).toLocaleString();
+}
+
+function getStateColor(state: string): string {
+  if (ACTIVE_STATES.has(state)) return "green";
+  if (state === "paused") return "gold";
+  if (state === "error" || state === "completed") return "red";
+  return "default";
+}
+
+function getJobLabel(job: CronJob): string {
+  if (job.name?.trim()) return job.name.trim();
+  if (job.prompt.length <= 60) return job.prompt;
+  return `${job.prompt.slice(0, 60)}...`;
+}
 
 export default function CronPage() {
+  const [form] = Form.useForm<CreateCronValues>();
+  const { t } = useI18n();
   const [jobs, setJobs] = useState<CronJob[]>([]);
   const [loading, setLoading] = useState(true);
-  const { toast, showToast } = useToast();
-  const { t } = useI18n();
-
-  // New job form state
-  const [prompt, setPrompt] = useState("");
-  const [schedule, setSchedule] = useState("");
-  const [name, setName] = useState("");
-  const [deliver, setDeliver] = useState("local");
+  const [refreshing, setRefreshing] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [pendingAction, setPendingAction] = useState<{
+    jobId: string;
+    action: PendingAction;
+  } | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const loadJobs = () => {
-    api
-      .getCronJobs()
-      .then(setJobs)
-      .catch(() => showToast(t.common.loading, "error"))
-      .finally(() => setLoading(false));
-  };
+  const loadJobs = useCallback(
+    async (background = false) => {
+      if (background) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
+      }
+
+      setError(null);
+
+      try {
+        const nextJobs = await api.getCronJobs();
+        setJobs(nextJobs);
+      } catch (err) {
+        const nextError = String(err);
+        setError(nextError);
+        if (background) {
+          message.error(nextError);
+        }
+      } finally {
+        setLoading(false);
+        setRefreshing(false);
+      }
+    },
+    [message],
+  );
 
   useEffect(() => {
-    loadJobs();
-  }, []);
+    void loadJobs();
+  }, [loadJobs]);
 
-  const handleCreate = async () => {
-    if (!prompt.trim() || !schedule.trim()) {
-      showToast(`${t.cron.prompt} & ${t.cron.schedule} required`, "error");
-      return;
-    }
+  const deliveryOptions = useMemo(
+    () => [
+      { label: t.cron.delivery.local, value: "local" },
+      { label: t.cron.delivery.telegram, value: "telegram" },
+      { label: t.cron.delivery.discord, value: "discord" },
+      { label: t.cron.delivery.slack, value: "slack" },
+      { label: t.cron.delivery.email, value: "email" },
+    ],
+    [t],
+  );
+
+  const metrics = useMemo(
+    () => ({
+      total: jobs.length,
+      active: jobs.filter((job) => ACTIVE_STATES.has(job.state)).length,
+      paused: jobs.filter((job) => job.state === "paused").length,
+      failing: jobs.filter((job) => job.state === "error" || !!job.last_error).length,
+    }),
+    [jobs],
+  );
+
+  const runJobAction = useCallback(
+    async (job: CronJob, action: PendingAction, request: () => Promise<unknown>, successMessage: string) => {
+      setPendingAction({ jobId: job.id, action });
+      try {
+        await request();
+        message.success(successMessage);
+        await loadJobs(true);
+      } catch (err) {
+        message.error(`${t.status.error}: ${err}`);
+      } finally {
+        setPendingAction((current) =>
+          current?.jobId === job.id && current.action === action ? null : current,
+        );
+      }
+    },
+    [loadJobs, message, t.status.error],
+  );
+
+  const handleCreate = async (values: CreateCronValues) => {
     setCreating(true);
     try {
       await api.createCronJob({
-        prompt: prompt.trim(),
-        schedule: schedule.trim(),
-        name: name.trim() || undefined,
-        deliver,
+        prompt: values.prompt.trim(),
+        schedule: values.schedule.trim(),
+        name: values.name?.trim() || undefined,
+        deliver: values.deliver,
       });
-      showToast(t.common.create + " ✓", "success");
-      setPrompt("");
-      setSchedule("");
-      setName("");
-      setDeliver("local");
-      loadJobs();
-    } catch (e) {
-      showToast(`${t.config.failedToSave}: ${e}`, "error");
+      message.success(`${t.common.create} ✓`);
+      form.resetFields();
+      form.setFieldValue("deliver", "local");
+      await loadJobs(true);
+    } catch (err) {
+      message.error(`${t.config.failedToSave}: ${err}`);
     } finally {
       setCreating(false);
     }
   };
 
-  const handlePauseResume = async (job: CronJob) => {
-    try {
-      const isPaused = job.state === "paused";
-      if (isPaused) {
-        await api.resumeCronJob(job.id);
-        showToast(`${t.cron.resume}: "${job.name || job.prompt.slice(0, 30)}"`, "success");
-      } else {
-        await api.pauseCronJob(job.id);
-        showToast(`${t.cron.pause}: "${job.name || job.prompt.slice(0, 30)}"`, "success");
-      }
-      loadJobs();
-    } catch (e) {
-      showToast(`${t.status.error}: ${e}`, "error");
-    }
-  };
+  const columns: TableProps<CronJob>["columns"] = [
+    {
+      title: t.cron.nameOptional,
+      key: "job",
+      render: (_: unknown, job: CronJob) =>(
+        <div className="min-w-[260px]">
+          <div className="mb-1 flex flex-wrap items-center gap-2">
+            <Typography.Text strong ellipsis className="max-w-[320px]">
+              {getJobLabel(job)}
+            </Typography.Text>
+            <Tag color={getStateColor(job.state)}>{job.state}</Tag>
+            {(job.deliver ?? "local") !== "local" && <Tag>{job.deliver}</Tag>}
+          </div>
+          <Typography.Paragraph className="!mb-0 text-sm" type="secondary" ellipsis={{ rows: 2 }}>
+            {job.prompt}
+          </Typography.Paragraph>
+          {job.last_error && (
+            <Typography.Text type="danger" className="mt-2 block text-xs">
+              {job.last_error}
+            </Typography.Text>
+          )}
+        </div>
+      ),
+    },
+    {
+      title: t.cron.schedule,
+      key: "schedule",
+      width: 220,
+      render: (_: unknown, job: CronJob) =>(
+        <Space direction="vertical" size={2}>
+          <Typography.Text code>{job.schedule_display || job.schedule?.display || "-"}</Typography.Text>
+          {job.schedule?.expr && job.schedule.expr !== job.schedule_display && (
+            <Typography.Text type="secondary" className="text-xs">
+              {job.schedule.expr}
+            </Typography.Text>
+          )}
+        </Space>
+      ),
+    },
+    {
+      title: t.cron.deliverTo,
+      key: "deliver",
+      width: 140,
+      render: (_: unknown, job: CronJob) => <Tag>{job.deliver ?? "local"}</Tag>,
+    },
+    {
+      title: t.cron.last,
+      key: "last",
+      width: 180,
+      render: (_: unknown, job: CronJob) => formatTime(job.last_run_at),
+    },
+    {
+      title: t.cron.next,
+      key: "next",
+      width: 180,
+      render: (_: unknown, job: CronJob) => formatTime(job.next_run_at),
+    },
+    {
+      title: t.common.actions,
+      key: "actions",
+      width: 180,
+      align: "right",
+      render: (_: unknown, job: CronJob) => {
+        const pauseAction = job.state === "paused" ? "resume" : "pause";
+        const pauseLabel = job.state === "paused" ? t.cron.resume : t.cron.pause;
 
-  const handleTrigger = async (job: CronJob) => {
-    try {
-      await api.triggerCronJob(job.id);
-      showToast(`${t.cron.triggerNow}: "${job.name || job.prompt.slice(0, 30)}"`, "success");
-      loadJobs();
-    } catch (e) {
-      showToast(`${t.status.error}: ${e}`, "error");
-    }
-  };
-
-  const handleDelete = async (job: CronJob) => {
-    try {
-      await api.deleteCronJob(job.id);
-      showToast(`${t.common.delete}: "${job.name || job.prompt.slice(0, 30)}"`, "success");
-      loadJobs();
-    } catch (e) {
-      showToast(`${t.status.error}: ${e}`, "error");
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-24">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-      </div>
-    );
-  }
+        return (
+          <Space size="small" onClick={(event: ReactMouseEvent<HTMLElement>) => event.stopPropagation()}>
+            <Button
+              type="text"
+              icon={job.state === "paused" ? <PlayCircleOutlined /> : <PauseCircleOutlined />}
+              loading={pendingAction?.jobId === job.id && pendingAction?.action === pauseAction}
+              onClick={() =>
+                void runJobAction(
+                  job,
+                  pauseAction,
+                  () => (job.state === "paused" ? api.resumeCronJob(job.id) : api.pauseCronJob(job.id)),
+                  `${pauseLabel}: "${getJobLabel(job)}"`,
+                )
+              }
+              aria-label={pauseLabel}
+              title={pauseLabel}
+            />
+            <Button
+              type="text"
+              icon={<ThunderboltOutlined />}
+              loading={pendingAction?.jobId === job.id && pendingAction?.action === "trigger"}
+              onClick={() =>
+                void runJobAction(
+                  job,
+                  "trigger",
+                  () => api.triggerCronJob(job.id),
+                  `${t.cron.triggerNow}: "${getJobLabel(job)}"`,
+                )
+              }
+              aria-label={t.cron.triggerNow}
+              title={t.cron.triggerNow}
+            />
+            <Button
+              type="text"
+              danger
+              icon={<DeleteOutlined />}
+              loading={pendingAction?.jobId === job.id && pendingAction?.action === "delete"}
+              onClick={() =>
+                void runJobAction(
+                  job,
+                  "delete",
+                  () => api.deleteCronJob(job.id),
+                  `${t.common.delete}: "${getJobLabel(job)}"`,
+                )
+              }
+              aria-label={t.common.delete}
+              title={t.common.delete}
+            />
+          </Space>
+        );
+      },
+    },
+  ];
 
   return (
-    <div className="flex flex-col gap-6">
-      <Toast toast={toast} />
-
-      {/* Create new job form */}
+    <Space direction="vertical" size={16} className="w-full">
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Plus className="h-4 w-4" />
-            {t.cron.newJob}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4">
-            <div className="grid gap-2">
-              <Label htmlFor="cron-name">{t.cron.nameOptional}</Label>
-              <Input
-                id="cron-name"
-                placeholder={t.cron.namePlaceholder}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
-
-            <div className="grid gap-2">
-              <Label htmlFor="cron-prompt">{t.cron.prompt}</Label>
-              <textarea
-                id="cron-prompt"
-                className="flex min-h-[80px] w-full border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                placeholder={t.cron.promptPlaceholder}
-                value={prompt}
-                onChange={(e) => setPrompt(e.target.value)}
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="grid gap-2">
-                <Label htmlFor="cron-schedule">{t.cron.schedule}</Label>
-                <Input
-                  id="cron-schedule"
-                  placeholder={t.cron.schedulePlaceholder}
-                  value={schedule}
-                  onChange={(e) => setSchedule(e.target.value)}
-                />
-              </div>
-
-              <div className="grid gap-2">
-                <Label htmlFor="cron-deliver">{t.cron.deliverTo}</Label>
-                <Select
-                  id="cron-deliver"
-                  value={deliver}
-                  onValueChange={(v) => setDeliver(v)}
-                >
-                  <SelectOption value="local">{t.cron.delivery.local}</SelectOption>
-                  <SelectOption value="telegram">{t.cron.delivery.telegram}</SelectOption>
-                  <SelectOption value="discord">{t.cron.delivery.discord}</SelectOption>
-                  <SelectOption value="slack">{t.cron.delivery.slack}</SelectOption>
-                  <SelectOption value="email">{t.cron.delivery.email}</SelectOption>
-                </Select>
-              </div>
-
-              <div className="flex items-end">
-                <Button onClick={handleCreate} disabled={creating} className="w-full">
-                  <Plus className="h-3 w-3" />
-                  {creating ? t.common.creating : t.common.create}
-                </Button>
-              </div>
-            </div>
+        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+          <div>
+            <Typography.Title level={4} className="!mb-1">
+              {t.app.nav.cron}
+            </Typography.Title>
+            <Typography.Text type="secondary">{t.cron.description}</Typography.Text>
           </div>
-        </CardContent>
+
+          <Button icon={<ReloadOutlined />} loading={refreshing} onClick={() => void loadJobs(true)}>
+            {t.common.refresh}
+          </Button>
+        </div>
+
+        <Row gutter={[16, 16]} className="mt-4">
+          <Col xs={24} md={12} xl={6}>
+            <Card size="small">
+              <Statistic title={t.cron.scheduledJobs} value={metrics.total} prefix={<ClockCircleOutlined />} />
+            </Card>
+          </Col>
+          <Col xs={24} md={12} xl={6}>
+            <Card size="small">
+              <Statistic title={t.cron.activeJobs} value={metrics.active} />
+            </Card>
+          </Col>
+          <Col xs={24} md={12} xl={6}>
+            <Card size="small">
+              <Statistic title={t.cron.pausedJobs} value={metrics.paused} />
+            </Card>
+          </Col>
+          <Col xs={24} md={12} xl={6}>
+            <Card size="small">
+              <Statistic title={t.cron.needsAttention} value={metrics.failing} />
+            </Card>
+          </Col>
+        </Row>
       </Card>
 
-      {/* Jobs list */}
-      <div className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-          <Clock className="h-4 w-4" />
-          {t.cron.scheduledJobs} ({jobs.length})
-        </h2>
+      {error && (
+        <Alert
+          type="error"
+          showIcon
+          message={error}
+          action={
+            <Button size="small" onClick={() => void loadJobs()}>
+              {t.common.retry}
+            </Button>
+          }
+        />
+      )}
 
-        {jobs.length === 0 && (
-          <Card>
-            <CardContent className="py-8 text-center text-sm text-muted-foreground">
-              {t.cron.noJobs}
-            </CardContent>
+      <Row gutter={[16, 16]} align="stretch">
+        <Col xs={24} xl={9}>
+          <Card
+            title={
+              <Space>
+                <PlusOutlined />
+                {t.cron.newJob}
+              </Space>
+            }
+          >
+            <Form<CreateCronValues>
+              form={form}
+              layout="vertical"
+              initialValues={{ deliver: "local" }}
+              onFinish={(values: CreateCronValues) => {
+                void handleCreate(values);
+              }}
+            >
+              <Form.Item name="name" label={t.cron.nameOptional}>
+                <Input placeholder={t.cron.namePlaceholder} />
+              </Form.Item>
+
+              <Form.Item
+                name="prompt"
+                label={t.cron.prompt}
+                rules={[{ required: true, message: t.cron.prompt }]}
+              >
+                <Input.TextArea autoSize={{ minRows: 5, maxRows: 10 }} placeholder={t.cron.promptPlaceholder} />
+              </Form.Item>
+
+              <Row gutter={[16, 0]}>
+                <Col xs={24} lg={12}>
+                  <Form.Item
+                    name="schedule"
+                    label={t.cron.schedule}
+                    rules={[{ required: true, message: t.cron.schedule }]}
+                  >
+                    <Input placeholder={t.cron.schedulePlaceholder} />
+                  </Form.Item>
+                </Col>
+                <Col xs={24} lg={12}>
+                  <Form.Item name="deliver" label={t.cron.deliverTo}>
+                    <Select options={deliveryOptions} />
+                  </Form.Item>
+                </Col>
+              </Row>
+
+              <Button type="primary" htmlType="submit" icon={<PlusOutlined />} loading={creating}>
+                {creating ? t.common.creating : t.common.create}
+              </Button>
+            </Form>
           </Card>
-        )}
+        </Col>
 
-        {jobs.map((job) => (
-          <Card key={job.id}>
-            <CardContent className="flex items-center gap-4 py-4">
-              {/* Info */}
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="font-medium text-sm truncate">
-                    {job.name || job.prompt.slice(0, 60) + (job.prompt.length > 60 ? "..." : "")}
-                  </span>
-                  <Badge variant={STATUS_VARIANT[job.state] ?? "secondary"}>
-                    {job.state}
-                  </Badge>
-                  {job.deliver && job.deliver !== "local" && (
-                    <Badge variant="outline">{job.deliver}</Badge>
-                  )}
-                </div>
-                {job.name && (
-                  <p className="text-xs text-muted-foreground truncate mb-1">
-                    {job.prompt.slice(0, 100)}{job.prompt.length > 100 ? "..." : ""}
-                  </p>
-                )}
-                <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                  <span className="font-mono">{job.schedule_display}</span>
-                  <span>{t.cron.last}: {formatTime(job.last_run_at)}</span>
-                  <span>{t.cron.next}: {formatTime(job.next_run_at)}</span>
-                </div>
-                {job.last_error && (
-                  <p className="text-xs text-destructive mt-1">{job.last_error}</p>
-                )}
-              </div>
-
-              {/* Actions */}
-              <div className="flex items-center gap-1 shrink-0">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  title={job.state === "paused" ? t.cron.resume : t.cron.pause}
-                  aria-label={job.state === "paused" ? t.cron.resume : t.cron.pause}
-                  onClick={() => handlePauseResume(job)}
-                >
-                  {job.state === "paused" ? (
-                    <Play className="h-4 w-4 text-success" />
-                  ) : (
-                    <Pause className="h-4 w-4 text-warning" />
-                  )}
-                </Button>
-
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  title={t.cron.triggerNow}
-                  aria-label={t.cron.triggerNow}
-                  onClick={() => handleTrigger(job)}
-                >
-                  <Zap className="h-4 w-4" />
-                </Button>
-
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  title={t.common.delete}
-                  aria-label={t.common.delete}
-                  onClick={() => handleDelete(job)}
-                >
-                  <Trash2 className="h-4 w-4 text-destructive" />
-                </Button>
-              </div>
-            </CardContent>
+        <Col xs={24} xl={15}>
+          <Card
+            title={
+              <Space>
+                <ClockCircleOutlined />
+                {t.cron.scheduledJobs}
+              </Space>
+            }
+            extra={<Tag>{jobs.length}</Tag>}
+          >
+            <Table
+              rowKey="id"
+              loading={loading || refreshing}
+              dataSource={jobs}
+              columns={columns}
+              scroll={{ x: 1080 }}
+              pagination={{ pageSize: 8, showSizeChanger: false }}
+              locale={{
+                emptyText: (
+                  <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t.cron.noJobs} />
+                ),
+              }}
+            />
           </Card>
-        ))}
-      </div>
-    </div>
+        </Col>
+      </Row>
+    </Space>
   );
 }

@@ -1,0 +1,302 @@
+web/src/pages/RolesPage.tsx:25:} from "antd";
+web/src/pages/RolesPage.tsx:26:import { useCallback, useEffect, useMemo, useState } from "react";
+web/src/pages/RolesPage.tsx:53:    const [scope = "general"] = permission.split(":");
+web/src/pages/RolesPage.tsx:67:function getRoleSource(role: RoleDefinition): "system" | "custom" {
+web/src/pages/RolesPage.tsx:68:  return role.is_system || role.source === "system" ? "system" : "custom";
+web/src/pages/RolesPage.tsx:133:      system: roles.filter((role) => getRoleSource(role) === "system").length,
+web/src/pages/RolesPage.tsx:134:      custom: roles.filter((role) => getRoleSource(role) === "custom").length,
+web/src/pages/RolesPage.tsx:160:  const columns: TableProps<RoleDefinition>["columns"] = [
+web/src/pages/RolesPage.tsx:163:      dataIndex: "name",
+web/src/pages/RolesPage.tsx:164:      key: "name",
+web/src/pages/RolesPage.tsx:168:          <div className="min-w-[220px]">
+web/src/pages/RolesPage.tsx:169:            <div className="mb-1 flex flex-wrap items-center gap-2">
+web/src/pages/RolesPage.tsx:171:              <Tag color={source === "system" ? "blue" : "default"}>
+web/src/pages/RolesPage.tsx:172:                {source === "system" ? t.roles.systemManaged : t.roles.customManaged}
+web/src/pages/RolesPage.tsx:182:      dataIndex: "description",
+web/src/pages/RolesPage.tsx:183:      key: "description",
+web/src/pages/RolesPage.tsx:192:      key: "permissions",
+web/src/pages/RolesPage.tsx:195:        <div className="flex min-w-[220px] flex-wrap gap-2">
+web/src/pages/RolesPage.tsx:207:      dataIndex: "user_count",
+web/src/pages/RolesPage.tsx:208:      key: "user_count",
+web/src/pages/RolesPage.tsx:214:      dataIndex: "team_count",
+web/src/pages/RolesPage.tsx:215:      key: "team_count",
+web/src/pages/RolesPage.tsx:221:      key: "actions",
+web/src/pages/RolesPage.tsx:223:      align: "right",
+web/src/pages/RolesPage.tsx:226:          type="link"
+web/src/pages/RolesPage.tsx:239:    <Space direction="vertical" size={16} className="w-full">
+web/src/pages/RolesPage.tsx:241:        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+web/src/pages/RolesPage.tsx:246:            <Typography.Text type="secondary">{t.roles.description}</Typography.Text>
+web/src/pages/RolesPage.tsx:254:              type="primary"
+web/src/pages/RolesPage.tsx:263:        <Row gutter={[16, 16]} className="mt-4">
+web/src/pages/RolesPage.tsx:265:            <Card size="small">
+web/src/pages/RolesPage.tsx:270:            <Card size="small">
+web/src/pages/RolesPage.tsx:275:            <Card size="small">
+web/src/pages/RolesPage.tsx:280:            <Card size="small">
+web/src/pages/RolesPage.tsx:289:          type="error"
+web/src/pages/RolesPage.tsx:293:            <Button size="small" onClick={() => void loadRoles()}>
+web/src/pages/RolesPage.tsx:302:          rowKey="key"
+web/src/pages/RolesPage.tsx:318:            style: { cursor: "pointer" },
+web/src/pages/RolesPage.tsx:331:          <Space direction="vertical" size={16} className="w-full">
+web/src/pages/RolesPage.tsx:332:            <Descriptions bordered column={2} size="small">
+web/src/pages/RolesPage.tsx:335:                <Tag color={getRoleSource(selectedRole) === "system" ? "blue" : "default"}>
+web/src/pages/RolesPage.tsx:336:                  {getRoleSource(selectedRole) === "system"
+web/src/pages/RolesPage.tsx:361:                size="small"
+web/src/pages/RolesPage.tsx:364:                <div className="flex flex-wrap gap-2">
+web/src/pages/RolesPage.tsx:385:        <Space direction="vertical" size={16} className="w-full">
+web/src/pages/RolesPage.tsx:386:          <Alert type="info" showIcon message={t.roles.createDescription} />
+web/src/pages/RolesPage.tsx:390:            layout="vertical"
+web/src/pages/RolesPage.tsx:399:                  name="key"
+web/src/pages/RolesPage.tsx:411:                  name="name"
+web/src/pages/RolesPage.tsx:420:            <Form.Item name="description" label={t.common.description}>
+web/src/pages/RolesPage.tsx:425:              name="permissions"
+web/src/pages/RolesPage.tsx:427:              rules={[{ required: true, type: "array", min: 1, message: t.roles.permissionsRequired }]}
+web/src/pages/RolesPage.tsx:429:              <Checkbox.Group className="w-full">
+web/src/pages/RolesPage.tsx:430:                <Space direction="vertical" size={20} className="w-full">
+web/src/pages/RolesPage.tsx:432:                    <Card key={group.scope} size="small" title={formatScope(group.scope)}>
+web/src/pages/RolesPage.tsx:433:                      <div className="grid gap-2 md:grid-cols-2">
+web/src/pages/RolesPage.tsx:446:            <Button type="primary" htmlType="submit" icon={<PlusOutlined />} loading={creating}>
+web/src/pages/SetupPage.tsx:2:import { Alert, Button, Card, Form, Input, Space, Typography } from "antd";
+web/src/pages/SetupPage.tsx:3:import { useMemo, useState } from "react";
+web/src/pages/SetupPage.tsx:20:  const recommendedUsername = useMemo(() => bootstrap?.default_username || "admin", [bootstrap?.default_username]);
+web/src/pages/SetupPage.tsx:23:    <div className="enterprise-login-bg min-h-screen px-6 py-10">
+web/src/pages/SetupPage.tsx:24:      <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center">
+web/src/pages/SetupPage.tsx:25:        <div className="grid w-full gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+web/src/pages/SetupPage.tsx:26:          <Card bordered={false} className="shadow-xl">
+web/src/pages/SetupPage.tsx:27:            <Space direction="vertical" size={20} className="w-full">
+web/src/pages/SetupPage.tsx:29:                <Typography.Text type="secondary">{t.setup.eyebrow}</Typography.Text>
+web/src/pages/SetupPage.tsx:33:                <Typography.Paragraph type="secondary" className="!mb-0">
+web/src/pages/SetupPage.tsx:38:              {error ? <Alert type="error" showIcon message={error} /> : null}
+web/src/pages/SetupPage.tsx:41:                layout="vertical"
+web/src/pages/SetupPage.tsx:61:                  name="username"
+web/src/pages/SetupPage.tsx:67:                  <Input prefix={<UserOutlined />} autoComplete="username" placeholder={recommendedUsername} />
+web/src/pages/SetupPage.tsx:70:                <Form.Item label={t.setup.displayName} name="display_name">
+web/src/pages/SetupPage.tsx:71:                  <Input prefix={<SafetyCertificateOutlined />} autoComplete="name" placeholder={t.setup.displayNamePlaceholder} />
+web/src/pages/SetupPage.tsx:76:                  name="password"
+web/src/pages/SetupPage.tsx:83:                  <Input.Password prefix={<LockOutlined />} autoComplete="new-password" placeholder={t.setup.passwordPlaceholder} />
+web/src/pages/SetupPage.tsx:88:                  name="confirmPassword"
+web/src/pages/SetupPage.tsx:89:                  dependencies={["password"]}
+web/src/pages/SetupPage.tsx:94:                        if (!value || getFieldValue("password") === value) {
+web/src/pages/SetupPage.tsx:102:                  <Input.Password prefix={<LockOutlined />} autoComplete="new-password" placeholder={t.setup.confirmPasswordPlaceholder} />
+web/src/pages/SetupPage.tsx:105:                <Button block type="primary" htmlType="submit" loading={submitting}>
+web/src/pages/SetupPage.tsx:112:          <div className="flex flex-col gap-6">
+web/src/pages/SetupPage.tsx:113:            <Card bordered={false} className="shadow-lg">
+web/src/pages/SetupPage.tsx:114:              <Space align="start" size={12}>
+web/src/pages/SetupPage.tsx:115:                <div className="enterprise-feature-icon bg-blue-50 text-blue-600">
+web/src/pages/SetupPage.tsx:122:                  <Typography.Paragraph type="secondary" className="!mb-0">
+web/src/pages/SetupPage.tsx:129:            <Card bordered={false} className="shadow-lg">
+web/src/pages/SetupPage.tsx:131:              <ul className="enterprise-setup-list">
+web/src/pages/SetupPage.tsx:138:            <Card bordered={false} className="shadow-lg">
+web/src/pages/SetupPage.tsx:140:              <Typography.Paragraph type="secondary" className="!mb-0">
+web/src/pages/ConfigPage.tsx:26:} from "antd";
+web/src/pages/ConfigPage.tsx:27:import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type ComponentType } from "react";
+web/src/pages/ConfigPage.tsx:28:import type { TabsProps } from "antd";
+web/src/pages/ConfigPage.tsx:46:} from "lucide-react";
+web/src/pages/ConfigPage.tsx:74:  return <Icon className={className ?? "h-4 w-4"} />;
+web/src/pages/ConfigPage.tsx:82:    const section = key.includes(".") ? key.split(".")[0] : activeCategory || "general";
+web/src/pages/ConfigPage.tsx:102:  const [mode, setMode] = useState<"form" | "yaml">("form");
+web/src/pages/ConfigPage.tsx:147:    if (mode !== "yaml") return;
+web/src/pages/ConfigPage.tsx:153:      .catch(() => showToast(t.config.failedToLoadRaw, "error"))
+web/src/pages/ConfigPage.tsx:159:    const allCategories = [...new Set(Object.values(schema).map((item) => String(item.category ?? "general")))];
+web/src/pages/ConfigPage.tsx:175:      const category = String(item.category ?? "general");
+web/src/pages/ConfigPage.tsx:206:    return Object.entries(schema).filter(([, item]) => String(item.category ?? "general") === activeCategory);
+web/src/pages/ConfigPage.tsx:219:      showToast(t.config.configSaved, "success");
+web/src/pages/ConfigPage.tsx:221:      showToast(`${t.config.failedToSave}: ${err}`, "error");
+web/src/pages/ConfigPage.tsx:231:      showToast(t.config.yamlConfigSaved, "success");
+web/src/pages/ConfigPage.tsx:234:      showToast(`${t.config.failedToSaveYaml}: ${err}`, "error");
+web/src/pages/ConfigPage.tsx:243:    showToast(t.config.resetDefaults, "success");
+web/src/pages/ConfigPage.tsx:248:    const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
+web/src/pages/ConfigPage.tsx:250:    const anchor = document.createElement("a");
+web/src/pages/ConfigPage.tsx:252:    anchor.download = "hermes-config.json";
+web/src/pages/ConfigPage.tsx:266:        showToast(t.config.configImported, "success");
+web/src/pages/ConfigPage.tsx:268:        showToast(t.config.invalidJson, "error");
+web/src/pages/ConfigPage.tsx:275:    const category = String(item.category ?? "general");
+web/src/pages/ConfigPage.tsx:281:        size="small"
+web/src/pages/ConfigPage.tsx:283:          <div className="flex flex-wrap items-center gap-2">
+web/src/pages/ConfigPage.tsx:288:            {section && <Tag color="blue">{section}</Tag>}
+web/src/pages/ConfigPage.tsx:303:    <Row gutter={[16, 16]} align="stretch">
+web/src/pages/ConfigPage.tsx:305:        <Space direction="vertical" size={16} className="w-full">
+web/src/pages/ConfigPage.tsx:309:              size="large"
+web/src/pages/ConfigPage.tsx:315:            <div className="mt-4 grid grid-cols-2 gap-3">
+web/src/pages/ConfigPage.tsx:316:              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+web/src/pages/ConfigPage.tsx:317:                <Typography.Text type="secondary">{t.config.searchResults}</Typography.Text>
+web/src/pages/ConfigPage.tsx:318:                <div className="mt-1 text-2xl font-semibold">
+web/src/pages/ConfigPage.tsx:322:              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+web/src/pages/ConfigPage.tsx:323:                <Typography.Text type="secondary">
+web/src/pages/ConfigPage.tsx:324:                  {t.config.fields.replace("{s}", totalFields === 1 ? "" : "s")}
+web/src/pages/ConfigPage.tsx:326:                <div className="mt-1 text-2xl font-semibold">{totalFields}</div>
+web/src/pages/ConfigPage.tsx:331:          <Card title="Categories">
+web/src/pages/ConfigPage.tsx:338:                    className={`cursor-pointer rounded-lg px-3 transition-colors ${isActive ? "bg-blue-50" : "hover:bg-slate-50"}`}
+web/src/pages/ConfigPage.tsx:344:                    <div className="flex w-full items-center justify-between gap-3">
+web/src/pages/ConfigPage.tsx:345:                      <span className="flex min-w-0 items-center gap-2">
+web/src/pages/ConfigPage.tsx:346:                        <CategoryIcon category={category} className="h-4 w-4" />
+web/src/pages/ConfigPage.tsx:347:                        <span className="truncate">{prettyCategoryName(category)}</span>
+web/src/pages/ConfigPage.tsx:370:                {searchMatchedFields.length} {t.config.fields.replace("{s}", searchMatchedFields.length === 1 ? "" : "s")}
+web/src/pages/ConfigPage.tsx:380:              <div className="grid gap-4">
+web/src/pages/ConfigPage.tsx:386:          <Space direction="vertical" size={16} className="w-full">
+web/src/pages/ConfigPage.tsx:388:              <div className="flex flex-wrap items-center justify-between gap-3">
+web/src/pages/ConfigPage.tsx:390:                  <CategoryIcon category={activeCategory} className="h-5 w-5" />
+web/src/pages/ConfigPage.tsx:395:                    <Typography.Text type="secondary">
+web/src/pages/ConfigPage.tsx:396:                      {activeFields.length} {t.config.fields.replace("{s}", activeFields.length === 1 ? "" : "s")}
+web/src/pages/ConfigPage.tsx:400:                <Tag color="blue">{activeCategory || t.common.general}</Tag>
+web/src/pages/ConfigPage.tsx:415:                  <div className="grid gap-4">
+web/src/pages/ConfigPage.tsx:437:        <div className="flex items-center justify-center py-20">
+web/src/pages/ConfigPage.tsx:438:          <Spin size="large" />
+web/src/pages/ConfigPage.tsx:446:          className="font-mono"
+web/src/pages/ConfigPage.tsx:452:  const tabItems: TabsProps["items"] = [
+web/src/pages/ConfigPage.tsx:454:      key: "form",
+web/src/pages/ConfigPage.tsx:464:      key: "yaml",
+web/src/pages/ConfigPage.tsx:476:    <Space direction="vertical" size={16} className="w-full">
+web/src/pages/ConfigPage.tsx:480:        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+web/src/pages/ConfigPage.tsx:485:            <Typography.Text type="secondary">{t.config.configPath}</Typography.Text>
+web/src/pages/ConfigPage.tsx:499:              type="primary"
+web/src/pages/ConfigPage.tsx:501:              loading={mode === "yaml" ? yamlSaving : saving}
+web/src/pages/ConfigPage.tsx:502:              disabled={loading || (mode === "yaml" && yamlLoading)}
+web/src/pages/ConfigPage.tsx:504:                if (mode === "yaml") {
+web/src/pages/ConfigPage.tsx:515:        <input ref={fileInputRef} type="file" accept=".json" className="hidden" onChange={handleImport} />
+web/src/pages/ConfigPage.tsx:520:          type="error"
+web/src/pages/ConfigPage.tsx:524:            <Button size="small" onClick={() => void loadData()}>
+web/src/pages/ConfigPage.tsx:532:        <div className="flex items-center justify-center py-24">
+web/src/pages/ConfigPage.tsx:533:          <Spin size="large" />
+web/src/pages/ConfigPage.tsx:538:          onChange={(nextMode) => setMode(nextMode as "form" | "yaml")}
+web/src/pages/AdminUsersPage.tsx:1:import { Button, Card, Form, Input, Modal, Select, Space, Table, Tag, Typography, message } from "antd";
+web/src/pages/AdminUsersPage.tsx:2:import { useEffect, useMemo, useState } from "react";
+web/src/pages/AdminUsersPage.tsx:16:      { label: t.common.roleLabels.platform_admin, value: "platform_admin" },
+web/src/pages/AdminUsersPage.tsx:17:      { label: t.common.roleLabels.org_admin, value: "org_admin" },
+web/src/pages/AdminUsersPage.tsx:18:      { label: t.common.roleLabels.operator, value: "operator" },
+web/src/pages/AdminUsersPage.tsx:19:      { label: t.common.roleLabels.analyst, value: "analyst" },
+web/src/pages/AdminUsersPage.tsx:20:      { label: t.common.roleLabels.viewer, value: "viewer" },
+web/src/pages/AdminUsersPage.tsx:40:    <Space direction="vertical" size={16} className="w-full">
+web/src/pages/AdminUsersPage.tsx:42:        <Space className="w-full justify-between" wrap>
+web/src/pages/AdminUsersPage.tsx:45:            <Typography.Text type="secondary">{t.adminUsers.description}</Typography.Text>
+web/src/pages/AdminUsersPage.tsx:47:          <Button type="primary" onClick={() => setOpen(true)}>{t.adminUsers.create}</Button>
+web/src/pages/AdminUsersPage.tsx:53:          rowKey="id"
+web/src/pages/AdminUsersPage.tsx:58:            { title: t.adminUsers.username, dataIndex: "username" },
+web/src/pages/AdminUsersPage.tsx:59:            { title: t.adminUsers.displayName, dataIndex: "display_name", render: (value?: string | null) => value || "-" },
+web/src/pages/AdminUsersPage.tsx:60:            { title: t.adminUsers.role, dataIndex: "role", render: (value: string) => <Tag color="blue">{formatRoleLabel(value, t)}</Tag> },
+web/src/pages/AdminUsersPage.tsx:61:            { title: t.adminUsers.status, dataIndex: "is_active", render: (v: number) => (v ? <Tag color="green">{t.common.enabled}</Tag> : <Tag>{t.common.disabled}</Tag>) },
+web/src/pages/AdminUsersPage.tsx:62:            { title: t.adminUsers.lastLogin, dataIndex: "last_login_at", render: (v: number | null) => (v ? new Date(v * 1000).toLocaleString() : t.common.never) },
+web/src/pages/AdminUsersPage.tsx:63:            { title: t.adminUsers.createdAt, dataIndex: "created_at", render: (v: number) => new Date(v * 1000).toLocaleString() },
+web/src/pages/AdminUsersPage.tsx:79:          layout="vertical"
+web/src/pages/AdminUsersPage.tsx:80:          initialValues={{ role: "viewer" }}
+web/src/pages/AdminUsersPage.tsx:89:          <Form.Item name="username" label={t.adminUsers.username} rules={[{ required: true }]}>
+web/src/pages/AdminUsersPage.tsx:90:            <Input autoComplete="username" />
+web/src/pages/AdminUsersPage.tsx:92:          <Form.Item name="display_name" label={t.adminUsers.displayName}>
+web/src/pages/AdminUsersPage.tsx:93:            <Input autoComplete="name" />
+web/src/pages/AdminUsersPage.tsx:95:          <Form.Item name="password" label={t.adminUsers.password} rules={[{ required: true, min: 8, message: t.adminUsers.passwordMin }]}>
+web/src/pages/AdminUsersPage.tsx:96:            <Input.Password autoComplete="new-password" />
+web/src/pages/AdminUsersPage.tsx:98:          <Form.Item name="role" label={t.adminUsers.role} rules={[{ required: true }]}>
+web/src/pages/SkillsPage.tsx:24:} from "antd";
+web/src/pages/SkillsPage.tsx:25:import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type ComponentType } from "react";
+web/src/pages/SkillsPage.tsx:26:import type { TableProps } from "antd";
+web/src/pages/SkillsPage.tsx:38:} from "lucide-react";
+web/src/pages/SkillsPage.tsx:43:  mlops: "MLOps",
+web/src/pages/SkillsPage.tsx:44:  "mlops/cloud": "MLOps / Cloud",
+web/src/pages/SkillsPage.tsx:45:  "mlops/evaluation": "MLOps / Evaluation",
+web/src/pages/SkillsPage.tsx:46:  "mlops/inference": "MLOps / Inference",
+web/src/pages/SkillsPage.tsx:47:  "mlops/models": "MLOps / Models",
+web/src/pages/SkillsPage.tsx:48:  "mlops/training": "MLOps / Training",
+web/src/pages/SkillsPage.tsx:49:  "mlops/vector-databases": "MLOps / Vector DBs",
+web/src/pages/SkillsPage.tsx:50:  mcp: "MCP",
+web/src/pages/SkillsPage.tsx:51:  "red-teaming": "Red Teaming",
+web/src/pages/SkillsPage.tsx:52:  ocr: "OCR",
+web/src/pages/SkillsPage.tsx:53:  p5js: "p5.js",
+web/src/pages/SkillsPage.tsx:54:  ai: "AI",
+web/src/pages/SkillsPage.tsx:55:  ux: "UX",
+web/src/pages/SkillsPage.tsx:56:  ui: "UI",
+web/src/pages/SkillsPage.tsx:100:  const [view, setView] = useState<"skills" | "toolsets">("skills");
+web/src/pages/SkillsPage.tsx:217:  const skillColumns: TableProps<SkillInfo>["columns"] = [
+web/src/pages/SkillsPage.tsx:220:      dataIndex: "name",
+web/src/pages/SkillsPage.tsx:221:      key: "name",
+web/src/pages/SkillsPage.tsx:223:        <div className="min-w-[220px]">
+web/src/pages/SkillsPage.tsx:224:          <div className="mb-1 flex flex-wrap items-center gap-2">
+web/src/pages/SkillsPage.tsx:226:            <Tag color={skill.enabled ? "green" : "default"}>
+web/src/pages/SkillsPage.tsx:230:          <Typography.Text type="secondary" className="text-xs">
+web/src/pages/SkillsPage.tsx:238:      key: "category",
+web/src/pages/SkillsPage.tsx:244:      dataIndex: "description",
+web/src/pages/SkillsPage.tsx:245:      key: "description",
+web/src/pages/SkillsPage.tsx:254:      key: "actions",
+web/src/pages/SkillsPage.tsx:256:      align: "right",
+web/src/pages/SkillsPage.tsx:269:      <div className="flex items-center justify-center py-24">
+web/src/pages/SkillsPage.tsx:270:        <Spin size="large" />
+web/src/pages/SkillsPage.tsx:276:    <Space direction="vertical" size={16} className="w-full">
+web/src/pages/SkillsPage.tsx:278:        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+web/src/pages/SkillsPage.tsx:283:            <Typography.Text type="secondary">{t.skills.description}</Typography.Text>
+web/src/pages/SkillsPage.tsx:289:              size="large"
+web/src/pages/SkillsPage.tsx:294:              className="w-full xl:w-[320px]"
+web/src/pages/SkillsPage.tsx:299:                const nextView = value as "skills" | "toolsets";
+web/src/pages/SkillsPage.tsx:302:                if (nextView === "skills") {
+web/src/pages/SkillsPage.tsx:309:                  value: "skills",
+web/src/pages/SkillsPage.tsx:313:                  value: "toolsets",
+web/src/pages/SkillsPage.tsx:323:        <Row gutter={[16, 16]} className="mt-4">
+web/src/pages/SkillsPage.tsx:325:            <Card size="small">
+web/src/pages/SkillsPage.tsx:330:            <Card size="small">
+web/src/pages/SkillsPage.tsx:335:            <Card size="small">
+web/src/pages/SkillsPage.tsx:340:            <Card size="small">
+web/src/pages/SkillsPage.tsx:349:          type="error"
+web/src/pages/SkillsPage.tsx:353:            <Button size="small" onClick={() => void loadData()}>
+web/src/pages/SkillsPage.tsx:360:      {view === "skills" ? (
+web/src/pages/SkillsPage.tsx:361:        <Row gutter={[16, 16]} align="stretch">
+web/src/pages/SkillsPage.tsx:364:              <Space direction="vertical" size={8} className="w-full">
+web/src/pages/SkillsPage.tsx:366:                  type={!activeCategory && !isSearching ? "primary" : "default"}
+web/src/pages/SkillsPage.tsx:373:                  <div className="flex items-center justify-between gap-3">
+web/src/pages/SkillsPage.tsx:382:                    type={!isSearching && activeCategory === category.key ? "primary" : "default"}
+web/src/pages/SkillsPage.tsx:389:                    <div className="flex items-center justify-between gap-3">
+web/src/pages/SkillsPage.tsx:390:                      <span className="truncate">{category.name}</span>
+web/src/pages/SkillsPage.tsx:414:                rowKey="name"
+web/src/pages/SkillsPage.tsx:448:                    <Card size="small" className="h-full">
+web/src/pages/SkillsPage.tsx:449:                      <Space direction="vertical" size={12} className="w-full">
+web/src/pages/SkillsPage.tsx:450:                        <div className="flex items-start justify-between gap-3">
+web/src/pages/SkillsPage.tsx:451:                          <Space align="start" size={12}>
+web/src/pages/SkillsPage.tsx:452:                            <div className="rounded-lg bg-slate-100 p-2 text-slate-600">
+web/src/pages/SkillsPage.tsx:453:                              <Icon className="h-5 w-5" />
+web/src/pages/SkillsPage.tsx:457:                              <div className="mt-1 flex flex-wrap gap-2">
+web/src/pages/SkillsPage.tsx:458:                                <Tag color={toolset.enabled ? "green" : "default"}>
+web/src/pages/SkillsPage.tsx:461:                                {toolset.enabled && !toolset.configured && <Tag color="gold">{t.skills.setupNeeded}</Tag>}
+web/src/pages/SkillsPage.tsx:467:                        <Typography.Paragraph className="!mb-0 text-sm" type="secondary" ellipsis={{ rows: 3 }}>
+web/src/pages/SkillsPage.tsx:472:                          <Typography.Text type="secondary" className="text-xs">
+web/src/pages/SkillsPage.tsx:475:                          <div className="mt-2 flex flex-wrap gap-2">
+web/src/pages/SkillsPage.tsx:481:                              <Typography.Text type="secondary" className="text-xs">
+web/src/pages/AuditPage.tsx:1:import { Card, Descriptions, Drawer, Space, Table, Tag, Typography } from "antd";
+web/src/pages/AuditPage.tsx:2:import { useEffect, useState } from "react";
+web/src/pages/AuditPage.tsx:25:    <Space direction="vertical" size={16} className="w-full">
+web/src/pages/AuditPage.tsx:28:        <Typography.Text type="secondary">{t.audit.description}</Typography.Text>
+web/src/pages/AuditPage.tsx:33:          rowKey="id"
+web/src/pages/AuditPage.tsx:38:            { title: t.audit.time, dataIndex: "created_at", render: (v: number) => new Date(v * 1000).toLocaleString() },
+web/src/pages/AuditPage.tsx:40:            { title: t.audit.action, dataIndex: "action", render: (v: string) => <Tag color="purple">{v}</Tag> },
+web/src/pages/AuditPage.tsx:41:            { title: t.audit.resourceType, dataIndex: "resource_type" },
+web/src/pages/AuditPage.tsx:42:            { title: t.audit.resourceId, dataIndex: "resource_id", ellipsis: true },
+web/src/pages/AuditPage.tsx:43:            { title: t.audit.ipAddress, dataIndex: "ip_address", render: (v?: string | null) => v || "-" },
+web/src/pages/AuditPage.tsx:51:          <Descriptions bordered column={1} size="small">
+web/src/pages/AuditPage.tsx:60:              <pre className="enterprise-pre">{JSON.stringify(selected.detail ?? {}, null, 2)}</pre>
+web/src/pages/EnvPage.tsx:13:import { Alert, Button, Card, Col, Descriptions, Drawer, Empty, Input, Row, Segmented, Space, Spin, Table, Tag, Tooltip, Typography } from "antd";
+web/src/pages/EnvPage.tsx:14:import { useEffect, useMemo, useState } from "react";
+web/src/pages/EnvPage.tsx:15:import { MessageSquare, Zap } from "lucide-react";
+web/src/pages/EnvPage.tsx:24:  { prefix: "NOUS_", name: "Nous Portal", priority: 0 },
+web/src/pages/EnvPage.tsx:25:  { prefix: "ANTHROPIC_", name: "Anthropic", priority: 1 },
+web/src/pages/EnvPage.tsx:26:  { prefix: "DASHSCOPE_", name: "DashScope (Qwen)", priority: 2 },
+web/src/pages/EnvPage.tsx:27:  { prefix: "HERMES_QWEN_", name: "DashScope (Qwen)", priority: 2 },
+web/src/pages/EnvPage.tsx:28:  { prefix: "DEEPSEEK_", name: "DeepSeek", priority: 3 },
+web/src/pages/EnvPage.tsx:29:  { prefix: "GOOGLE_", name: "Gemini", priority: 4 },
+web/src/pages/EnvPage.tsx:30:  { prefix: "GEMINI_", name: "Gemini", priority: 4 },
+web/src/pages/EnvPage.tsx:31:  { prefix: "GLM_", name: "GLM / Z.AI", priority: 5 },
+web/src/pages/EnvPage.tsx:32:  { prefix: "ZAI_", name: "GLM / Z.AI", priority: 5 },
+web/src/pages/EnvPage.tsx:33:  { prefix: "Z_AI_", name: "GLM / Z.AI", priority: 5 },
+web/src/pages/EnvPage.tsx:34:  { prefix: "HF_", name: "Hugging Face", priority: 6 },
+web/src/pages/EnvPage.tsx:35:  { prefix: "KIMI_", name: "Kimi / Moonshot", priority: 7 },
+web/src/pages/EnvPage.tsx:36:  { prefix: "MINIMAX_", name: "MiniMax", priority: 8 },
+web/src/pages/EnvPage.tsx:37:  { prefix: "MINIMAX_CN_", name: "MiniMax (China)", priority: 9 },
+web/src/pages/EnvPage.tsx:38:  { prefix: "OPENCODE_GO_", name: "OpenCode Go", priority: 10 },
+web/src/pages/EnvPage.tsx:39:  { prefix: "OPENCODE_ZEN_", name: "OpenCode Zen", priority: 11 },
+web/src/pages/EnvPage.tsx:40:  { prefix: "OPENROUTER_", name: "OpenRouter", priority: 12 },
+web/src/pages/EnvPage.tsx:41:  { prefix: "XIAOMI_", name: "Xiaomi MiMo", priority: 13 },
+web/src/pages/EnvPage.tsx:55:  return "Other";
+web/src/pages/EnvPage.tsx:112:      showToast(`${key} ${t.common.saved}`, "success");
+web/src/pages/EnvPage.tsx:114:      showToast(`${t.config.failedToSave} ${key}: ${err}`, "error");
+web/src/pages/EnvPage.tsx:142:      showToast(`${key} ${t.common.removed}`, "success");
+web/src/pages/EnvPage.tsx:145:      showToast(`${t.common.failedToRemove} ${key}: ${err}`, "error");
+web/src/pages/EnvPage.tsx:165:      showToast(`${t.common.failedToReveal} ${key}`, "error");
+web/src/pages/EnvPage.tsx:181:      ([, info]) => info.category === "provider" && (showAdvanced || !info.advanced),
+web/src/pages/EnvPage.tsx:212:    return ["tool", "messaging", "setting"]
+web/src/pages/EnvPage.tsx:243:        provider: info.category === "provider" ? getProviderGroup(key) : info.category,
+
+[Showing results with pagination = limit: 300]

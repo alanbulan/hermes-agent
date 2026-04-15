@@ -1,0 +1,122 @@
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AEADefs.h:54:  AEA_CONTEXT_FIELD_BLOCKS_PER_CLUSTER            = 17, // uint, number of blocks per AEA cluster
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AAFlagSet.h:31:    for each instance of a hard link cluster (same HLC field) / clone cluster (same CLC field) / files with same
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AAFlagSet.h:32:    data cluster (same SLC field).
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AAFlagSet.h:33:    If this flag is set, it lowers the requirement to only have at least one entry with DAT in each HLC/CLC/SLC cluster.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AAFlagSet.h:34:    There may still be some duplicate DAT in the archive, in case a file belongs to different HLC/CLC/SLC clusters.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AAFlagSet.h:37:    a subset of the archive, if the file carrying the DAT blob in a cluster is excluded, extracting other files of the same
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AAFlagSet.h:38:    cluster will fail.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AAFlagSet.h:62:    By default, files with identical data (archived with the same SLC cluster ID) are extracted as clones if the filesystem supports it.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AAFlagSet.h:89:    By default, when auto-deduplication is enabled, files with identical data (archived with the same SLC cluster ID)
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AAFlagSet.h:93:    file in the SLC cluster will be reflected in all other members of the cluster.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AADefs.h:87:#define AA_FIELD_CLC AA_FIELD_C("CLC")    ///< UINT     clone cluster id (regular files only)
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AADefs.h:96:#define AA_FIELD_HLC AA_FIELD_C("HLC")    ///< UINT     hard link cluster id (regular files only)
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/AppleArchive/AADefs.h:110:#define AA_FIELD_SLC AA_FIELD_C("SLC")    ///< UINT     identical data cluster id (regular files only)
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/kern/kcdata.h:1245:	int32_t  cluster_type;
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/kern/kcdata.h:1255:	uint64_t intercluster_buf_used;
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/kern/kcdata.h:1260:	int32_t  cluster_type;
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__cxx03/module.modulemap:1289:module cxx03_std_private_format_extended_grapheme_cluster_table [system] { header "__format/extended_grapheme_cluster_table.h" }
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__cxx03/module.modulemap:1325:  export std_private_format_extended_grapheme_cluster_table
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/unicode/uchar.h:245:        For programmatic determination of grapheme cluster boundaries.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/unicode/uchar.h:249:        For programmatic determination of grapheme cluster boundaries.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/unicode/uchar.h:253:        For programmatic determination of grapheme cluster boundaries. @stable ICU 2.1 */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/unicode/uchar.h:685:     * Used in the grapheme cluster break algorithm in UAX #29.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/libcxx.imp:382:  { include: [ "<__format/extended_grapheme_cluster_table.h>", "private", "<format>", "public" ] },
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/arm/param.h:79: * clusters (MAPPED_MBUFS), MCLBYTES must also be an integral multiple
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/arm/param.h:85:#define MCLBYTES        (1 << MCLSHIFT)         /* size of an mbuf cluster */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/arm/param.h:87:#define MBIGCLBYTES     (1 << MBIGCLSHIFT)      /* size of a big cluster */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/arm/param.h:89:#define M16KCLBYTES     (1 << M16KCLSHIFT)      /* size of a jumbo cluster */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/parser_std_format_spec.h:1033:_LIBCPP_HIDE_FROM_ABI constexpr __column_width_result<_Iterator> __estimate_column_width_grapheme_clustering(
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/parser_std_format_spec.h:1036:  __unicode::__extended_grapheme_cluster_view<_CharT> __view{__first, __last};
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/parser_std_format_spec.h:1040:    typename __unicode::__extended_grapheme_cluster_view<_CharT>::__cluster __cluster = __view.__consume();
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/parser_std_format_spec.h:1041:    int __width = __width_estimation_table::__estimated_width(__cluster.__code_point_);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/parser_std_format_spec.h:1052:    __result.__last_ = __cluster.__last_;
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/parser_std_format_spec.h:1076:// Another thing to be taken into account is Grapheme clustering. This means
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/parser_std_format_spec.h:1112:  // - When needed it will a Unicode Grapheme clustering algorithm to find
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/parser_std_format_spec.h:1119:  // character they might be part of an extended grapheme cluster. For example:
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/parser_std_format_spec.h:1124:  // clustering algorithm do its work.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/parser_std_format_spec.h:1146:      __detail::__estimate_column_width_grapheme_clustering(__it, __str.end(), __maximum, __rounding);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/write_escaped.h:19:#include <__format/extended_grapheme_cluster_table.h>
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:17:#include <__format/extended_grapheme_cluster_table.h>
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:59:/// Implements the grapheme cluster boundary rules
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:77:// not participate in the grapheme clustering, so grapheme clustering code can
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:302:class __extended_grapheme_cluster_break {
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:307:  _LIBCPP_HIDE_FROM_ABI constexpr explicit __extended_grapheme_cluster_break(char32_t __first_code_point)
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:523:/// Helper class to extract an extended grapheme cluster from a Unicode character range.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:526:/// cluster. In order to do that only the first code point is evaluated.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:529:class __extended_grapheme_cluster_view {
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:533:  _LIBCPP_HIDE_FROM_ABI constexpr explicit __extended_grapheme_cluster_view(_Iterator __first, _Iterator __last)
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:536:  struct __cluster {
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:537:    /// The first code point of the extended grapheme cluster.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:540:    /// grapheme cluster.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:543:    /// Points one beyond the last code unit in the extended grapheme cluster.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:546:    /// the code unit range of the extended grapheme cluster.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:550:  [[nodiscard]] _LIBCPP_HIDE_FROM_ABI constexpr __cluster __consume() {
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:563:  __extended_grapheme_cluster_break __at_break_;
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/unicode.h:567:__extended_grapheme_cluster_view(_Iterator, _Iterator) -> __extended_grapheme_cluster_view<iter_value_t<_Iterator>>;
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/extended_grapheme_cluster_table.h:11:// utils/generate_extended_grapheme_cluster_table.py
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/extended_grapheme_cluster_table.h:107:/// The entries of the extended grapheme cluster bondary property table.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/__format/extended_grapheme_cluster_table.h:1632:/// Returns the extended grapheme cluster bondary property of a code point.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/format:205:#    include <__format/extended_grapheme_cluster_table.h>
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/c++/v1/module.modulemap:1343:    module extended_grapheme_cluster_table    { header "__format/extended_grapheme_cluster_table.h" }
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/net-snmp/net-snmp-config.h:858:/* Define to 1 if `m_clusters' is member of `struct mbstat'. */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/i386/param.h:103: * clusters (MAPPED_MBUFS), MCLBYTES must also be an integral multiple
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/i386/param.h:109:#define MCLBYTES        (1 << MCLSHIFT)         /* size of an mbuf cluster */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/i386/param.h:111:#define MBIGCLBYTES     (1 << MBIGCLSHIFT)      /* size of a big cluster */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/i386/param.h:113:#define M16KCLBYTES     (1 << M16KCLSHIFT)      /* size of a jumbo cluster */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/mach/host_priv.defs:119: *	Also sets the default cluster size used for pagein/pageout
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/mach/host_priv.defs:127:		cluster_size	: memory_object_cluster_size_t);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:70:/* cluster IO routines */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:71:void    cluster_update_state(vnode_t, vm_object_offset_t, vm_object_offset_t, boolean_t);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:76:int     cluster_read(vnode_t, struct uio *, off_t, int);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:77:int     cluster_read_ext(vnode_t, struct uio *, off_t, int, int (*)(buf_t, void *), void *);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:79:int     cluster_write(vnode_t, struct uio *, off_t, off_t, off_t, off_t, int);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:80:int     cluster_write_ext(vnode_t, struct uio *, off_t, off_t, off_t, off_t, int, int (*)(buf_t, void *), void *);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:82:int     cluster_pageout(vnode_t, upl_t, upl_offset_t, off_t, int, off_t, int);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:83:int     cluster_pageout_ext(vnode_t, upl_t, upl_offset_t, off_t, int, off_t, int, int (*)(buf_t, void *), void *);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:85:int     cluster_pagein(vnode_t, upl_t, upl_offset_t, off_t, int, off_t, int);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:86:int     cluster_pagein_ext(vnode_t, upl_t, upl_offset_t, off_t, int, off_t, int, int (*)(buf_t, void *), void *);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:88:int     cluster_push(vnode_t, int);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:89:int     cluster_push_ext(vnode_t, int, int (*)(buf_t, void *), void *);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:90:int     cluster_push_err(vnode_t, int, int (*)(buf_t, void *), void *, int *);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:92:int     cluster_bp(buf_t);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:93:int     cluster_bp_ext(buf_t, int (*)(buf_t, void *), void *);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:95:void    cluster_zero(upl_t, upl_offset_t, int, buf_t);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:97:int     cluster_copy_upl_data(uio_t, upl_t, int, int *);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:98:int     cluster_copy_ubc_data(vnode_t, uio_t, int *, int);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:101:cl_direct_read_lock_t *cluster_lock_direct_read(vnode_t vp, lck_rw_type_t exclusive);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/ubc.h:102:void cluster_unlock_direct_read(cl_direct_read_lock_t *lck);
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/pthread/qos.h:24:#ifndef _PTHREAD_QOS_H
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/pthread/qos.h:25:#define _PTHREAD_QOS_H
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/pthread/qos.h:304:#endif // _PTHREAD_QOS_H
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/vnode.h:122:#define VNODE_CLUSTER_VERIFY 0x08 // Verification will be performed in the cluster layer
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/buf.h:85:#define B_CLUSTER       0x00000040      /* UPL based I/O generated by cluster layer */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/buf.h:315: *  with an underlying "real" buffer through cluster_bp(), the mapping of the "real" buffer is returned.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/buf.h:358: *  with an underlying "real" buffer through cluster_bp(), buf_unmap() does nothing; buf_brelse() on the
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/buf.h:417: *  block number is normally set by the cluster layer or by buf_getblk().
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/buf.h:446: *  @discussion Physical block number is generally set by the cluster layer or by buf_getblk().
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/buf.h:889: *  in size; use cluster routines for large reads.  Indeed, the cluster layer is a more efficient choice for reading DATA
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/buf.h:905: *  It should not be used to read blocks of greater than 4K (one VM page) in size; use cluster
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/buf.h:906: *  routines for large reads.  Indeed, the cluster layer is a more efficient choice for reading DATA
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/buf.h:926: *  in size; use cluster routines for large reads.  Reading meta-data through the traditional buffer cache, unlike
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/buf.h:942: *  It should not be used to read blocks of greater than 4K (one VM page) in size; use cluster
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:514:#define KIPC_NMBCLUSTERS        9       /* int: maximum mbuf clusters */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:679: *   hw.nperflevels            - Number of core types in the system. See the parameters below, which can be used to get
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:682: *   The following parameters apply to perflevel N, where N is a number between 0 and the number of core types in the system minus one.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:683: *   perflevel 0 always refers to the highest performance core type in the system.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:685: *   hw.perflevelN.physicalcpu      - The number of physical processors available in the current power management mode.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:686: *   hw.perflevelN.physicalcpumax   - The maximum number of physical processors that could be available this boot.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:687: *   hw.perflevelN.logicalcpu       - The number of logical processors available in the current power management mode.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:688: *   hw.perflevelN.logicalcpumax    - The maximum number of logical processors that could be available this boot.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:690: *   hw.perflevelN.l1dcachesize     - These values provide the size in bytes of the L1, L2 and L3 caches.  If a cache is not present
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:691: *   hw.perflevelN.l1icachesize     - then the selector will return and error.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:692: *   hw.perflevelN.l2cachesize      -
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:693: *   hw.perflevelN.l3cachesize      -
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:695: *   hw.perflevelN.cpusperl2        - These values provide the number of CPUs of the same type that share L2 and L3 caches.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:696: *   hw.perflevelN.cpusperl3        - If a cache is not present then the selector will return and error.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:698: *   hw.perflevelN.l2perflevels     - These values provide a bitmap, where bit  number of CPUs of the same type that share L2 and L3 caches.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/sysctl.h:699: *   hw.perflevelN.l3perflevels     - If a cache is not present then the selector will return and error.
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/param.h:149:#define CLOFSET         (CLSIZE*NBPG-1) /* for clusters, like PGOFSET */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/param.h:160:/* Round a number of clicks up to a whole cluster. */
+/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/usr/include/sys/kdebug.h:265:#define MACH_AMP_PERFCTL_POLICY_CHANGE 0x3b /* AMP policy for perfctl cluster recommendation */
+
+[Showing results with pagination = limit: 120]

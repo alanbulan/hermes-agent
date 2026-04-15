@@ -1,14 +1,8 @@
-import { useEffect, useState, useCallback } from "react";
-import {
-  BarChart3,
-  Cpu,
-  Hash,
-  TrendingUp,
-} from "lucide-react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Alert, Button, Card, Col, Empty, Row, Space, Spin, Statistic, Table, Tag, Typography, type TableColumnsType } from "antd";
+import { BarChart3, Cpu, Hash, TrendingUp } from "lucide-react";
 import { api } from "@/lib/api";
 import type { AnalyticsResponse, AnalyticsDailyEntry, AnalyticsModelEntry } from "@/lib/api";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 
 const PERIODS = [
@@ -17,212 +11,103 @@ const PERIODS = [
   { label: "90d", days: 90 },
 ] as const;
 
-const CHART_HEIGHT_PX = 160;
+const CHART_HEIGHT_PX = 240;
 
-function formatTokens(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
-  return String(n);
+function formatTokens(value: number): string {
+  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
+  if (value >= 1_000) return `${(value / 1_000).toFixed(1)}K`;
+  return String(value);
 }
 
 function formatDate(day: string): string {
   try {
-    const d = new Date(day + "T00:00:00");
-    return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    const date = new Date(`${day}T00:00:00`);
+    return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
   } catch {
     return day;
   }
 }
 
-function SummaryCard({
-  icon: Icon,
-  label,
+function SummaryMetric({
+  title,
   value,
-  sub,
+  icon,
+  subtitle,
 }: {
-  icon: React.ComponentType<{ className?: string }>;
-  label: string;
-  value: string;
-  sub?: string;
+  title: string;
+  value: string | number;
+  icon: ReactNode;
+  subtitle?: string;
 }) {
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium">{label}</CardTitle>
-        <Icon className="h-4 w-4 text-muted-foreground" />
-      </CardHeader>
-      <CardContent>
-        <div className="text-2xl font-bold">{value}</div>
-        {sub && <p className="text-xs text-muted-foreground mt-1">{sub}</p>}
-      </CardContent>
+    <Card size="small">
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <Typography.Text type="secondary">{title}</Typography.Text>
+          <div className="mt-2 text-3xl font-semibold leading-none">{value}</div>
+          {subtitle ? (
+            <Typography.Text type="secondary" className="mt-2 block text-sm">
+              {subtitle}
+            </Typography.Text>
+          ) : null}
+        </div>
+        <span className="rounded-xl bg-slate-100 p-3 text-slate-600">{icon}</span>
+      </div>
     </Card>
   );
 }
 
-function TokenBarChart({ daily }: { daily: AnalyticsDailyEntry[] }) {
+function TokenUsageChart({ daily }: { daily: AnalyticsDailyEntry[] }) {
   const { t } = useI18n();
-  if (daily.length === 0) return null;
 
-  const maxTokens = Math.max(...daily.map((d) => d.input_tokens + d.output_tokens), 1);
+  const maxTokens = Math.max(...daily.map((entry) => entry.input_tokens + entry.output_tokens), 1);
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-2">
-          <BarChart3 className="h-5 w-5 text-muted-foreground" />
-          <CardTitle className="text-base">{t.analytics.dailyTokenUsage}</CardTitle>
-        </div>
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-1.5">
-            <div className="h-2.5 w-2.5 bg-[#ffe6cb]" />
-            {t.analytics.input}
-          </div>
-          <div className="flex items-center gap-1.5">
-            <div className="h-2.5 w-2.5 bg-emerald-500" />
-            {t.analytics.output}
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="flex items-end gap-[2px]" style={{ height: CHART_HEIGHT_PX }}>
-          {daily.map((d) => {
-            const total = d.input_tokens + d.output_tokens;
-            const inputH = Math.round((d.input_tokens / maxTokens) * CHART_HEIGHT_PX);
-            const outputH = Math.round((d.output_tokens / maxTokens) * CHART_HEIGHT_PX);
+    <Card
+      title={
+        <Space size={8}>
+          <BarChart3 className="h-4 w-4 text-slate-500" />
+          <span>{t.analytics.dailyTokenUsage}</span>
+        </Space>
+      }
+      extra={
+        <Space size={[8, 8]} wrap>
+          <Tag color="orange">{t.analytics.input}</Tag>
+          <Tag color="green">{t.analytics.output}</Tag>
+        </Space>
+      }
+    >
+      <div className="overflow-x-auto pb-2">
+        <div className="flex min-w-[640px] items-end gap-2" style={{ height: CHART_HEIGHT_PX }}>
+          {daily.map((entry) => {
+            const total = entry.input_tokens + entry.output_tokens;
+            const inputHeight = Math.max(Math.round((entry.input_tokens / maxTokens) * CHART_HEIGHT_PX), total > 0 ? 6 : 0);
+            const outputHeight = Math.max(Math.round((entry.output_tokens / maxTokens) * CHART_HEIGHT_PX), entry.output_tokens > 0 ? 6 : 0);
+
             return (
-              <div
-                key={d.day}
-                className="flex-1 min-w-0 group relative flex flex-col justify-end"
-                style={{ height: CHART_HEIGHT_PX }}
-              >
-                {/* Tooltip */}
-                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block z-10 pointer-events-none">
-                  <div className="bg-card border border-border px-2.5 py-1.5 text-[10px] text-foreground shadow-lg whitespace-nowrap">
-                    <div className="font-medium">{formatDate(d.day)}</div>
-                    <div>{t.analytics.input}: {formatTokens(d.input_tokens)}</div>
-                    <div>{t.analytics.output}: {formatTokens(d.output_tokens)}</div>
-                    <div>{t.analytics.total}: {formatTokens(total)}</div>
-                  </div>
+              <div key={entry.day} className="flex min-w-0 flex-1 flex-col items-center gap-3">
+                <div
+                  title={`${formatDate(entry.day)} · ${t.analytics.input}: ${formatTokens(entry.input_tokens)} · ${t.analytics.output}: ${formatTokens(entry.output_tokens)} · ${t.analytics.total}: ${formatTokens(total)}`}
+                  className="flex w-full items-end justify-center gap-[3px] rounded-xl bg-slate-50 px-1 py-2"
+                  style={{ height: CHART_HEIGHT_PX }}
+                >
+                  <div
+                    className="w-full rounded-t-md bg-orange-300 transition-all"
+                    style={{ height: inputHeight }}
+                  />
+                  <div
+                    className="w-full rounded-t-md bg-emerald-500 transition-all"
+                    style={{ height: outputHeight }}
+                  />
                 </div>
-                {/* Input bar */}
-                <div
-                  className="w-full bg-[#ffe6cb]/70"
-                  style={{ height: Math.max(inputH, total > 0 ? 1 : 0) }}
-                />
-                {/* Output bar */}
-                <div
-                  className="w-full bg-emerald-500/70"
-                  style={{ height: Math.max(outputH, d.output_tokens > 0 ? 1 : 0) }}
-                />
+                <Typography.Text type="secondary" className="text-[11px]">
+                  {formatDate(entry.day)}
+                </Typography.Text>
               </div>
             );
           })}
         </div>
-        {/* X-axis labels */}
-        <div className="flex justify-between mt-2 text-[10px] text-muted-foreground">
-          <span>{daily.length > 0 ? formatDate(daily[0].day) : ""}</span>
-          {daily.length > 2 && (
-            <span>{formatDate(daily[Math.floor(daily.length / 2)].day)}</span>
-          )}
-          <span>{daily.length > 1 ? formatDate(daily[daily.length - 1].day) : ""}</span>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-function DailyTable({ daily }: { daily: AnalyticsDailyEntry[] }) {
-  const { t } = useI18n();
-  if (daily.length === 0) return null;
-
-  const sorted = [...daily].reverse();
-
-  return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-2">
-          <TrendingUp className="h-5 w-5 text-muted-foreground" />
-          <CardTitle className="text-base">{t.analytics.dailyBreakdown}</CardTitle>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-muted-foreground text-xs">
-                <th className="text-left py-2 pr-4 font-medium">{t.analytics.date}</th>
-                <th className="text-right py-2 px-4 font-medium">{t.sessions.title}</th>
-                <th className="text-right py-2 px-4 font-medium">{t.analytics.input}</th>
-                <th className="text-right py-2 pl-4 font-medium">{t.analytics.output}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sorted.map((d) => {
-                return (
-                  <tr key={d.day} className="border-b border-border/50 hover:bg-secondary/20 transition-colors">
-                    <td className="py-2 pr-4 font-medium">{formatDate(d.day)}</td>
-                    <td className="text-right py-2 px-4 text-muted-foreground">{d.sessions}</td>
-                    <td className="text-right py-2 px-4">
-                      <span className="text-[#ffe6cb]">{formatTokens(d.input_tokens)}</span>
-                    </td>
-                    <td className="text-right py-2 pl-4">
-                      <span className="text-emerald-400">{formatTokens(d.output_tokens)}</span>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-function ModelTable({ models }: { models: AnalyticsModelEntry[] }) {
-  const { t } = useI18n();
-  if (models.length === 0) return null;
-
-  const sorted = [...models].sort(
-    (a, b) => b.input_tokens + b.output_tokens - (a.input_tokens + a.output_tokens),
-  );
-
-  return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-2">
-          <Cpu className="h-5 w-5 text-muted-foreground" />
-          <CardTitle className="text-base">{t.analytics.perModelBreakdown}</CardTitle>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-muted-foreground text-xs">
-                <th className="text-left py-2 pr-4 font-medium">{t.analytics.model}</th>
-                <th className="text-right py-2 px-4 font-medium">{t.sessions.title}</th>
-                <th className="text-right py-2 pl-4 font-medium">{t.analytics.tokens}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sorted.map((m) => (
-                <tr key={m.model} className="border-b border-border/50 hover:bg-secondary/20 transition-colors">
-                  <td className="py-2 pr-4">
-                    <span className="font-mono-ui text-xs">{m.model}</span>
-                  </td>
-                  <td className="text-right py-2 px-4 text-muted-foreground">{m.sessions}</td>
-                  <td className="text-right py-2 pl-4">
-                    <span className="text-[#ffe6cb]">{formatTokens(m.input_tokens)}</span>
-                    {" / "}
-                    <span className="text-emerald-400">{formatTokens(m.output_tokens)}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -234,96 +119,255 @@ export default function AnalyticsPage() {
   const [error, setError] = useState<string | null>(null);
   const { t } = useI18n();
 
-  const load = useCallback(() => {
+  const loadAnalytics = useCallback(async () => {
     setLoading(true);
     setError(null);
-    api
-      .getAnalytics(days)
-      .then(setData)
-      .catch((err) => setError(String(err)))
-      .finally(() => setLoading(false));
+
+    try {
+      const response = await api.getAnalytics(days);
+      setData(response);
+    } catch (err) {
+      setError(String(err));
+    } finally {
+      setLoading(false);
+    }
   }, [days]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    void loadAnalytics();
+  }, [loadAnalytics]);
+
+  const totalApiCalls = useMemo(
+    () => data?.daily.reduce((sum, entry) => sum + entry.sessions, 0) ?? 0,
+    [data],
+  );
+
+  const averageSessions = useMemo(() => {
+    if (!data || days === 0) return `~0${t.analytics.perDayAvg}`;
+    return `~${(data.totals.total_sessions / days).toFixed(1)}${t.analytics.perDayAvg}`;
+  }, [data, days, t.analytics.perDayAvg]);
+
+  const hasUsageData = !!data && (data.daily.length > 0 || data.by_model.length > 0);
+
+  const dailyColumns = useMemo<TableColumnsType<AnalyticsDailyEntry>>(
+    () => [
+      {
+        title: t.analytics.date,
+        dataIndex: "day",
+        key: "day",
+        render: (value: string) => formatDate(value),
+      },
+      {
+        title: t.sessions.title,
+        dataIndex: "sessions",
+        key: "sessions",
+        align: "right",
+      },
+      {
+        title: t.analytics.input,
+        dataIndex: "input_tokens",
+        key: "input_tokens",
+        align: "right",
+        render: (value: number) => formatTokens(value),
+      },
+      {
+        title: t.analytics.output,
+        dataIndex: "output_tokens",
+        key: "output_tokens",
+        align: "right",
+        render: (value: number) => formatTokens(value),
+      },
+      {
+        title: t.analytics.total,
+        key: "total_tokens",
+        align: "right",
+        render: (_, row) => formatTokens(row.input_tokens + row.output_tokens),
+      },
+    ],
+    [t.analytics.date, t.analytics.input, t.analytics.output, t.analytics.total, t.sessions.title],
+  );
+
+  const modelColumns = useMemo<TableColumnsType<AnalyticsModelEntry>>(
+    () => [
+      {
+        title: t.analytics.model,
+        dataIndex: "model",
+        key: "model",
+        render: (value: string) => <Typography.Text code>{value}</Typography.Text>,
+      },
+      {
+        title: t.sessions.title,
+        dataIndex: "sessions",
+        key: "sessions",
+        align: "right",
+      },
+      {
+        title: t.analytics.input,
+        dataIndex: "input_tokens",
+        key: "input_tokens",
+        align: "right",
+        render: (value: number) => formatTokens(value),
+      },
+      {
+        title: t.analytics.output,
+        dataIndex: "output_tokens",
+        key: "output_tokens",
+        align: "right",
+        render: (value: number) => formatTokens(value),
+      },
+      {
+        title: t.analytics.tokens,
+        key: "combined_tokens",
+        align: "right",
+        render: (_, row) => formatTokens(row.input_tokens + row.output_tokens),
+      },
+    ],
+    [t.analytics.input, t.analytics.model, t.analytics.output, t.analytics.tokens, t.sessions.title],
+  );
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* Period selector */}
-      <div className="flex items-center gap-2">
-        <span className="text-sm text-muted-foreground font-medium">{t.analytics.period}</span>
-        {PERIODS.map((p) => (
-          <Button
-            key={p.label}
-            variant={days === p.days ? "default" : "outline"}
-            size="sm"
-            className="text-xs h-7"
-            onClick={() => setDays(p.days)}
-          >
-            {p.label}
-          </Button>
-        ))}
-      </div>
-
-      {loading && !data && (
-        <div className="flex items-center justify-center py-24">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-        </div>
-      )}
-
-      {error && (
-        <Card>
-          <CardContent className="py-6">
-            <p className="text-sm text-destructive text-center">{error}</p>
-          </CardContent>
-        </Card>
-      )}
-
-      {data && (
-        <>
-          {/* Summary cards */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <SummaryCard
-              icon={Hash}
-              label={t.analytics.totalTokens}
-              value={formatTokens(data.totals.total_input + data.totals.total_output)}
-              sub={t.analytics.inOut.replace("{input}", formatTokens(data.totals.total_input)).replace("{output}", formatTokens(data.totals.total_output))}
-            />
-            <SummaryCard
-              icon={BarChart3}
-              label={t.analytics.totalSessions}
-              value={String(data.totals.total_sessions)}
-              sub={`~${(data.totals.total_sessions / days).toFixed(1)}${t.analytics.perDayAvg}`}
-            />
-            <SummaryCard
-              icon={TrendingUp}
-              label={t.analytics.apiCalls}
-              value={String(data.daily.reduce((sum, d) => sum + d.sessions, 0))}
-              sub={t.analytics.acrossModels.replace("{count}", String(data.by_model.length))}
-            />
+    <Space direction="vertical" size={16} className="w-full">
+      <Card>
+        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
+          <div>
+            <Typography.Title level={4} className="!mb-1">
+              {t.app.nav.analytics}
+            </Typography.Title>
+            <Typography.Text type="secondary">{t.analytics.period}</Typography.Text>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {PERIODS.map((period) => (
+                <Button
+                  key={period.label}
+                  type={days === period.days ? "primary" : "default"}
+                  onClick={() => setDays(period.days)}
+                >
+                  {period.label}
+                </Button>
+              ))}
+            </div>
           </div>
 
-          {/* Bar chart */}
-          <TokenBarChart daily={data.daily} />
+          <Space wrap size={[12, 12]}>
+            <Tag color="blue">{`${days}d`}</Tag>
+            <Button loading={loading} onClick={() => void loadAnalytics()}>
+              {t.common.refresh}
+            </Button>
+          </Space>
+        </div>
 
-          {/* Tables */}
-          <DailyTable daily={data.daily} />
-          <ModelTable models={data.by_model} />
-        </>
+        <Row gutter={[16, 16]} className="mt-4">
+          <Col xs={24} sm={12} xl={6}>
+            <SummaryMetric
+              title={t.analytics.totalTokens}
+              value={formatTokens((data?.totals.total_input ?? 0) + (data?.totals.total_output ?? 0))}
+              subtitle={t.analytics.inOut
+                .replace("{input}", formatTokens(data?.totals.total_input ?? 0))
+                .replace("{output}", formatTokens(data?.totals.total_output ?? 0))}
+              icon={<Hash className="h-5 w-5" />}
+            />
+          </Col>
+          <Col xs={24} sm={12} xl={6}>
+            <SummaryMetric
+              title={t.analytics.totalSessions}
+              value={String(data?.totals.total_sessions ?? 0)}
+              subtitle={averageSessions}
+              icon={<BarChart3 className="h-5 w-5" />}
+            />
+          </Col>
+          <Col xs={24} sm={12} xl={6}>
+            <SummaryMetric
+              title={t.analytics.apiCalls}
+              value={String(totalApiCalls)}
+              subtitle={t.analytics.acrossModels.replace("{count}", String(data?.by_model.length ?? 0))}
+              icon={<TrendingUp className="h-5 w-5" />}
+            />
+          </Col>
+          <Col xs={24} sm={12} xl={6}>
+            <Card size="small">
+              <Statistic
+                title={t.analytics.model}
+                value={data?.by_model.length ?? 0}
+                prefix={<Cpu className="h-4 w-4 text-slate-500" />}
+              />
+            </Card>
+          </Col>
+        </Row>
+      </Card>
+
+      {error && (
+        <Alert
+          type="error"
+          showIcon
+          message={error}
+          action={
+            <Button size="small" onClick={() => void loadAnalytics()}>
+              {t.common.retry}
+            </Button>
+          }
+        />
       )}
 
-      {data && data.daily.length === 0 && data.by_model.length === 0 && (
+      {loading && !data ? (
+        <div className="flex items-center justify-center py-24">
+          <Spin size="large" />
+        </div>
+      ) : hasUsageData && data ? (
+        <Space direction="vertical" size={16} className="w-full">
+          <TokenUsageChart daily={data.daily} />
+
+          <Row gutter={[16, 16]} align="stretch">
+            <Col xs={24} xl={14}>
+              <Card
+                title={
+                  <Space size={8}>
+                    <TrendingUp className="h-4 w-4 text-slate-500" />
+                    <span>{t.analytics.dailyBreakdown}</span>
+                  </Space>
+                }
+                extra={<Tag>{data.daily.length}</Tag>}
+              >
+                <Table<AnalyticsDailyEntry>
+                  rowKey="day"
+                  dataSource={[...data.daily].reverse()}
+                  columns={dailyColumns}
+                  pagination={false}
+                  scroll={{ x: 640 }}
+                />
+              </Card>
+            </Col>
+            <Col xs={24} xl={10}>
+              <Card
+                title={
+                  <Space size={8}>
+                    <Cpu className="h-4 w-4 text-slate-500" />
+                    <span>{t.analytics.perModelBreakdown}</span>
+                  </Space>
+                }
+                extra={<Tag>{data.by_model.length}</Tag>}
+              >
+                <Table<AnalyticsModelEntry>
+                  rowKey="model"
+                  dataSource={[...data.by_model].sort(
+                    (left, right) => right.input_tokens + right.output_tokens - (left.input_tokens + left.output_tokens),
+                  )}
+                  columns={modelColumns}
+                  pagination={false}
+                  scroll={{ x: 620 }}
+                />
+              </Card>
+            </Col>
+          </Row>
+        </Space>
+      ) : (
         <Card>
-          <CardContent className="py-12">
-            <div className="flex flex-col items-center text-muted-foreground">
-              <BarChart3 className="h-8 w-8 mb-3 opacity-40" />
-              <p className="text-sm font-medium">{t.analytics.noUsageData}</p>
-              <p className="text-xs mt-1 text-muted-foreground/60">{t.analytics.startSession}</p>
-            </div>
-          </CardContent>
+          <Empty
+            image={Empty.PRESENTED_IMAGE_SIMPLE}
+            description={t.analytics.noUsageData}
+          >
+            <Typography.Text type="secondary">{t.analytics.startSession}</Typography.Text>
+          </Empty>
         </Card>
       )}
-    </div>
+    </Space>
   );
 }

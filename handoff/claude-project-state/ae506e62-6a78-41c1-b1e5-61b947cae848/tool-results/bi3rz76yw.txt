@@ -1,0 +1,2893 @@
+diff --git a/web/package-lock.json b/web/package-lock.json
+index 71ca2c7a..c308c909 100644
+--- a/web/package-lock.json
++++ b/web/package-lock.json
+@@ -8,7 +8,9 @@
+       "name": "web",
+       "version": "0.0.0",
+       "dependencies": {
++        "@ant-design/icons": "^6.1.0",
+         "@tailwindcss/vite": "^4.2.1",
++        "antd": "^5.28.0",
+         "class-variance-authority": "^0.7.1",
+         "clsx": "^2.1.1",
+         "lucide-react": "^0.577.0",
+@@ -33,6 +35,99 @@
+         "vite": "^7.3.1"
+       }
+     },
++    "node_modules/@ant-design/colors": {
++      "version": "8.0.1",
++      "resolved": "https://registry.npmjs.org/@ant-design/colors/-/colors-8.0.1.tgz",
++      "integrity": "sha512-foPVl0+SWIslGUtD/xBr1p9U4AKzPhNYEseXYRRo5QSzGACYZrQbe11AYJbYfAWnWSpGBx6JjBmSeugUsD9vqQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@ant-design/fast-color": "^3.0.0"
++      }
++    },
++    "node_modules/@ant-design/cssinjs": {
++      "version": "1.24.0",
++      "resolved": "https://registry.npmjs.org/@ant-design/cssinjs/-/cssinjs-1.24.0.tgz",
++      "integrity": "sha512-K4cYrJBsgvL+IoozUXYjbT6LHHNt+19a9zkvpBPxLjFHas1UpPM2A5MlhROb0BT8N8WoavM5VsP9MeSeNK/3mg==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.11.1",
++        "@emotion/hash": "^0.8.0",
++        "@emotion/unitless": "^0.7.5",
++        "classnames": "^2.3.1",
++        "csstype": "^3.1.3",
++        "rc-util": "^5.35.0",
++        "stylis": "^4.3.4"
++      },
++      "peerDependencies": {
++        "react": ">=16.0.0",
++        "react-dom": ">=16.0.0"
++      }
++    },
++    "node_modules/@ant-design/cssinjs-utils": {
++      "version": "1.1.3",
++      "resolved": "https://registry.npmjs.org/@ant-design/cssinjs-utils/-/cssinjs-utils-1.1.3.tgz",
++      "integrity": "sha512-nOoQMLW1l+xR1Co8NFVYiP8pZp3VjIIzqV6D6ShYF2ljtdwWJn5WSsH+7kvCktXL/yhEtWURKOfH5Xz/gzlwsg==",
++      "license": "MIT",
++      "dependencies": {
++        "@ant-design/cssinjs": "^1.21.0",
++        "@babel/runtime": "^7.23.2",
++        "rc-util": "^5.38.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/@ant-design/fast-color": {
++      "version": "3.0.1",
++      "resolved": "https://registry.npmjs.org/@ant-design/fast-color/-/fast-color-3.0.1.tgz",
++      "integrity": "sha512-esKJegpW4nckh0o6kV3Tkb7NPIZYbPnnFxmQDUmL08ukXZAvV85TZBr70eGuke/CIArLaP6aw8lt9KILjnWuOw==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=8.x"
++      }
++    },
++    "node_modules/@ant-design/icons": {
++      "version": "6.1.1",
++      "resolved": "https://registry.npmjs.org/@ant-design/icons/-/icons-6.1.1.tgz",
++      "integrity": "sha512-AMT4N2y++TZETNHiM77fs4a0uPVCJGuL5MTonk13Pvv7UN7sID1cNEZOc1qNqx6zLKAOilTEFAdAoAFKa0U//Q==",
++      "license": "MIT",
++      "dependencies": {
++        "@ant-design/colors": "^8.0.0",
++        "@ant-design/icons-svg": "^4.4.0",
++        "@rc-component/util": "^1.3.0",
++        "clsx": "^2.1.1"
++      },
++      "engines": {
++        "node": ">=8"
++      },
++      "peerDependencies": {
++        "react": ">=16.0.0",
++        "react-dom": ">=16.0.0"
++      }
++    },
++    "node_modules/@ant-design/icons-svg": {
++      "version": "4.4.2",
++      "resolved": "https://registry.npmjs.org/@ant-design/icons-svg/-/icons-svg-4.4.2.tgz",
++      "integrity": "sha512-vHbT+zJEVzllwP+CM+ul7reTEfBR0vgxFe7+lREAsAA7YGsYpboiq2sQNeQeRvh09GfQgs/GyFEvZpJ9cLXpXA==",
++      "license": "MIT"
++    },
++    "node_modules/@ant-design/react-slick": {
++      "version": "1.1.2",
++      "resolved": "https://registry.npmjs.org/@ant-design/react-slick/-/react-slick-1.1.2.tgz",
++      "integrity": "sha512-EzlvzE6xQUBrZuuhSAFTdsr4P2bBBHGZwKFemEfq8gIGyIQCxalYfZW/T2ORbtQx5rU69o+WycP3exY/7T1hGA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.4",
++        "classnames": "^2.2.5",
++        "json2mq": "^0.2.0",
++        "resize-observer-polyfill": "^1.5.1",
++        "throttle-debounce": "^5.0.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0"
++      }
++    },
+     "node_modules/@babel/code-frame": {
+       "version": "7.29.0",
+       "resolved": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.0.tgz",
+@@ -267,6 +362,15 @@
+         "@babel/core": "^7.0.0-0"
+       }
+     },
++    "node_modules/@babel/runtime": {
++      "version": "7.29.2",
++      "resolved": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.2.tgz",
++      "integrity": "sha512-JiDShH45zKHWyGe4ZNVRrCjBz8Nh9TMmZG1kh4QTK8hCBTWBi8Da+i7s1fJw7/lYpM4ccepSNfqzZ/QvABBi5g==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=6.9.0"
++      }
++    },
+     "node_modules/@babel/template": {
+       "version": "7.28.6",
+       "resolved": "https://registry.npmjs.org/@babel/template/-/template-7.28.6.tgz",
+@@ -315,6 +419,18 @@
+         "node": ">=6.9.0"
+       }
+     },
++    "node_modules/@emotion/hash": {
++      "version": "0.8.0",
++      "resolved": "https://registry.npmjs.org/@emotion/hash/-/hash-0.8.0.tgz",
++      "integrity": "sha512-kBJtf7PH6aWwZ6fka3zQ0p6SBYzx4fl1LoZXE2RrnYST9Xljm7WfKJrU4g/Xr3Beg72MLrp1AWNUmuYJTL7Cow==",
++      "license": "MIT"
++    },
++    "node_modules/@emotion/unitless": {
++      "version": "0.7.5",
++      "resolved": "https://registry.npmjs.org/@emotion/unitless/-/unitless-0.7.5.tgz",
++      "integrity": "sha512-OWORNpfjMsSSUBVrRBVGECkhWcULOAJz9ZW8uK9qgxD+87M7jHRcvh/A96XXNhXTLmKcoYSQtBEX7lHMO7YRwg==",
++      "license": "MIT"
++    },
+     "node_modules/@esbuild/aix-ppc64": {
+       "version": "0.27.4",
+       "resolved": "https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.27.4.tgz",
+@@ -985,6 +1101,179 @@
+         "@jridgewell/sourcemap-codec": "^1.4.14"
+       }
+     },
++    "node_modules/@rc-component/async-validator": {
++      "version": "5.1.0",
++      "resolved": "https://registry.npmjs.org/@rc-component/async-validator/-/async-validator-5.1.0.tgz",
++      "integrity": "sha512-n4HcR5siNUXRX23nDizbZBQPO0ZM/5oTtmKZ6/eqL0L2bo747cklFdZGRN2f+c9qWGICwDzrhW0H7tE9PptdcA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.24.4"
++      },
++      "engines": {
++        "node": ">=14.x"
++      }
++    },
++    "node_modules/@rc-component/color-picker": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/@rc-component/color-picker/-/color-picker-2.0.1.tgz",
++      "integrity": "sha512-WcZYwAThV/b2GISQ8F+7650r5ZZJ043E57aVBFkQ+kSY4C6wdofXgB0hBx+GPGpIU0Z81eETNoDUJMr7oy/P8Q==",
++      "license": "MIT",
++      "dependencies": {
++        "@ant-design/fast-color": "^2.0.6",
++        "@babel/runtime": "^7.23.6",
++        "classnames": "^2.2.6",
++        "rc-util": "^5.38.1"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/@rc-component/color-picker/node_modules/@ant-design/fast-color": {
++      "version": "2.0.6",
++      "resolved": "https://registry.npmjs.org/@ant-design/fast-color/-/fast-color-2.0.6.tgz",
++      "integrity": "sha512-y2217gk4NqL35giHl72o6Zzqji9O7vHh9YmhUVkPtAOpoTCH4uWxo/pr4VE8t0+ChEPs0qo4eJRC5Q1eXWo3vA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.24.7"
++      },
++      "engines": {
++        "node": ">=8.x"
++      }
++    },
++    "node_modules/@rc-component/context": {
++      "version": "1.4.0",
++      "resolved": "https://registry.npmjs.org/@rc-component/context/-/context-1.4.0.tgz",
++      "integrity": "sha512-kFcNxg9oLRMoL3qki0OMxK+7g5mypjgaaJp/pkOis/6rVxma9nJBF/8kCIuTYHUQNr0ii7MxqE33wirPZLJQ2w==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "rc-util": "^5.27.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/@rc-component/mini-decimal": {
++      "version": "1.1.3",
++      "resolved": "https://registry.npmjs.org/@rc-component/mini-decimal/-/mini-decimal-1.1.3.tgz",
++      "integrity": "sha512-bk/FJ09fLf+NLODMAFll6CfYrHPBioTedhW6lxDBuuWucJEqFUd4l/D/5JgIi3dina6sYahB8iuPAZTNz2pMxw==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.18.0"
++      },
++      "engines": {
++        "node": ">=8.x"
++      }
++    },
++    "node_modules/@rc-component/mutate-observer": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@rc-component/mutate-observer/-/mutate-observer-1.1.0.tgz",
++      "integrity": "sha512-QjrOsDXQusNwGZPf4/qRQasg7UFEj06XiCJ8iuiq/Io7CrHrgVi6Uuetw60WAMG1799v+aM8kyc+1L/GBbHSlw==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.18.0",
++        "classnames": "^2.3.2",
++        "rc-util": "^5.24.4"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/@rc-component/portal": {
++      "version": "1.1.2",
++      "resolved": "https://registry.npmjs.org/@rc-component/portal/-/portal-1.1.2.tgz",
++      "integrity": "sha512-6f813C0IsasTZms08kfA8kPAGxbbkYToa8ALaiDIGGECU4i9hj8Plgbx0sNJDrey3EtHO30hmdaxtT0138xZcg==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.18.0",
++        "classnames": "^2.3.2",
++        "rc-util": "^5.24.4"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/@rc-component/qrcode": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/@rc-component/qrcode/-/qrcode-1.1.1.tgz",
++      "integrity": "sha512-LfLGNymzKdUPjXUbRP+xOhIWY4jQ+YMj5MmWAcgcAq1Ij8XP7tRmAXqyuv96XvLUBE/5cA8hLFl9eO1JQMujrA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.24.7"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/@rc-component/tour": {
++      "version": "1.15.1",
++      "resolved": "https://registry.npmjs.org/@rc-component/tour/-/tour-1.15.1.tgz",
++      "integrity": "sha512-Tr2t7J1DKZUpfJuDZWHxyxWpfmj8EZrqSgyMZ+BCdvKZ6r1UDsfU46M/iWAAFBy961Ssfom2kv5f3UcjIL2CmQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.18.0",
++        "@rc-component/portal": "^1.0.0-9",
++        "@rc-component/trigger": "^2.0.0",
++        "classnames": "^2.3.2",
++        "rc-util": "^5.24.4"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/@rc-component/trigger": {
++      "version": "2.3.1",
++      "resolved": "https://registry.npmjs.org/@rc-component/trigger/-/trigger-2.3.1.tgz",
++      "integrity": "sha512-ORENF39PeXTzM+gQEshuk460Z8N4+6DkjpxlpE7Q3gYy1iBpLrx0FOJz3h62ryrJZ/3zCAUIkT1Pb/8hHWpb3A==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.23.2",
++        "@rc-component/portal": "^1.1.0",
++        "classnames": "^2.3.2",
++        "rc-motion": "^2.0.0",
++        "rc-resize-observer": "^1.3.1",
++        "rc-util": "^5.44.0"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/@rc-component/util": {
++      "version": "1.10.1",
++      "resolved": "https://registry.npmjs.org/@rc-component/util/-/util-1.10.1.tgz",
++      "integrity": "sha512-q++9S6rUa5Idb/xIBNz6jtvumw5+O5YV5V0g4iK9mn9jWs4oGJheE3ZN1kAnE723AXyaD8v95yeOASmdk8Jnng==",
++      "license": "MIT",
++      "dependencies": {
++        "is-mobile": "^5.0.0",
++        "react-is": "^18.2.0"
++      },
++      "peerDependencies": {
++        "react": ">=18.0.0",
++        "react-dom": ">=18.0.0"
++      }
++    },
+     "node_modules/@rolldown/pluginutils": {
+       "version": "1.0.0-rc.3",
+       "resolved": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.0-rc.3.tgz",
+@@ -2034,6 +2323,112 @@
+         "url": "https://github.com/chalk/ansi-styles?sponsor=1"
+       }
+     },
++    "node_modules/antd": {
++      "version": "5.29.3",
++      "resolved": "https://registry.npmjs.org/antd/-/antd-5.29.3.tgz",
++      "integrity": "sha512-3DdbGCa9tWAJGcCJ6rzR8EJFsv2CtyEbkVabZE14pfgUHfCicWCj0/QzQVLDYg8CPfQk9BH7fHCoTXHTy7MP/A==",
++      "license": "MIT",
++      "dependencies": {
++        "@ant-design/colors": "^7.2.1",
++        "@ant-design/cssinjs": "^1.23.0",
++        "@ant-design/cssinjs-utils": "^1.1.3",
++        "@ant-design/fast-color": "^2.0.6",
++        "@ant-design/icons": "^5.6.1",
++        "@ant-design/react-slick": "~1.1.2",
++        "@babel/runtime": "^7.26.0",
++        "@rc-component/color-picker": "~2.0.1",
++        "@rc-component/mutate-observer": "^1.1.0",
++        "@rc-component/qrcode": "~1.1.0",
++        "@rc-component/tour": "~1.15.1",
++        "@rc-component/trigger": "^2.3.0",
++        "classnames": "^2.5.1",
++        "copy-to-clipboard": "^3.3.3",
++        "dayjs": "^1.11.11",
++        "rc-cascader": "~3.34.0",
++        "rc-checkbox": "~3.5.0",
++        "rc-collapse": "~3.9.0",
++        "rc-dialog": "~9.6.0",
++        "rc-drawer": "~7.3.0",
++        "rc-dropdown": "~4.2.1",
++        "rc-field-form": "~2.7.1",
++        "rc-image": "~7.12.0",
++        "rc-input": "~1.8.0",
++        "rc-input-number": "~9.5.0",
++        "rc-mentions": "~2.20.0",
++        "rc-menu": "~9.16.1",
++        "rc-motion": "^2.9.5",
++        "rc-notification": "~5.6.4",
++        "rc-pagination": "~5.1.0",
++        "rc-picker": "~4.11.3",
++        "rc-progress": "~4.0.0",
++        "rc-rate": "~2.13.1",
++        "rc-resize-observer": "^1.4.3",
++        "rc-segmented": "~2.7.0",
++        "rc-select": "~14.16.8",
++        "rc-slider": "~11.1.9",
++        "rc-steps": "~6.0.1",
++        "rc-switch": "~4.1.0",
++        "rc-table": "~7.54.0",
++        "rc-tabs": "~15.7.0",
++        "rc-textarea": "~1.10.2",
++        "rc-tooltip": "~6.4.0",
++        "rc-tree": "~5.13.1",
++        "rc-tree-select": "~5.27.0",
++        "rc-upload": "~4.11.0",
++        "rc-util": "^5.44.4",
++        "scroll-into-view-if-needed": "^3.1.0",
++        "throttle-debounce": "^5.0.2"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/ant-design"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/antd/node_modules/@ant-design/colors": {
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/@ant-design/colors/-/colors-7.2.1.tgz",
++      "integrity": "sha512-lCHDcEzieu4GA3n8ELeZ5VQ8pKQAWcGGLRTQ50aQM2iqPpq2evTxER84jfdPvsPAtEcZ7m44NI45edFMo8oOYQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@ant-design/fast-color": "^2.0.6"
++      }
++    },
++    "node_modules/antd/node_modules/@ant-design/fast-color": {
++      "version": "2.0.6",
++      "resolved": "https://registry.npmjs.org/@ant-design/fast-color/-/fast-color-2.0.6.tgz",
++      "integrity": "sha512-y2217gk4NqL35giHl72o6Zzqji9O7vHh9YmhUVkPtAOpoTCH4uWxo/pr4VE8t0+ChEPs0qo4eJRC5Q1eXWo3vA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.24.7"
++      },
++      "engines": {
++        "node": ">=8.x"
++      }
++    },
++    "node_modules/antd/node_modules/@ant-design/icons": {
++      "version": "5.6.1",
++      "resolved": "https://registry.npmjs.org/@ant-design/icons/-/icons-5.6.1.tgz",
++      "integrity": "sha512-0/xS39c91WjPAZOWsvi1//zjx6kAp4kxWwctR6kuU6p133w8RU0D2dSCvZC19uQyharg/sAvYxGYWl01BbZZfg==",
++      "license": "MIT",
++      "dependencies": {
++        "@ant-design/colors": "^7.0.0",
++        "@ant-design/icons-svg": "^4.4.0",
++        "@babel/runtime": "^7.24.8",
++        "classnames": "^2.2.6",
++        "rc-util": "^5.31.1"
++      },
++      "engines": {
++        "node": ">=8"
++      },
++      "peerDependencies": {
++        "react": ">=16.0.0",
++        "react-dom": ">=16.0.0"
++      }
++    },
+     "node_modules/argparse": {
+       "version": "2.0.1",
+       "resolved": "https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz",
+@@ -2166,6 +2561,12 @@
+         "url": "https://polar.sh/cva"
+       }
+     },
++    "node_modules/classnames": {
++      "version": "2.5.1",
++      "resolved": "https://registry.npmjs.org/classnames/-/classnames-2.5.1.tgz",
++      "integrity": "sha512-saHYOzhIQs6wy2sVxTM6bUDsQO4F50V9RQ22qBpEdCW+I+/Wmke2HOl6lS6dTpdxVhb88/I6+Hs+438c3lfUow==",
++      "license": "MIT"
++    },
+     "node_modules/clsx": {
+       "version": "2.1.1",
+       "resolved": "https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz",
+@@ -2195,6 +2596,12 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/compute-scroll-into-view": {
++      "version": "3.1.1",
++      "resolved": "https://registry.npmjs.org/compute-scroll-into-view/-/compute-scroll-into-view-3.1.1.tgz",
++      "integrity": "sha512-VRhuHOLoKYOy4UbilLbUzbYg93XLjv2PncJC50EuTWPA3gaja1UjBsUP/D/9/juV3vQFr6XBEzn9KCAHdUvOHw==",
++      "license": "MIT"
++    },
+     "node_modules/concat-map": {
+       "version": "0.0.1",
+       "resolved": "https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz",
+@@ -2222,6 +2629,15 @@
+         "url": "https://opencollective.com/express"
+       }
+     },
++    "node_modules/copy-to-clipboard": {
++      "version": "3.3.3",
++      "resolved": "https://registry.npmjs.org/copy-to-clipboard/-/copy-to-clipboard-3.3.3.tgz",
++      "integrity": "sha512-2KV8NhB5JqC3ky0r9PMCAZKbUHSwtEo4CwCs0KXgruG43gX5PMqDEBbVU4OUzw2MuAWUfsuFmWvEKG5QRfSnJA==",
++      "license": "MIT",
++      "dependencies": {
++        "toggle-selection": "^1.0.6"
++      }
++    },
+     "node_modules/cross-spawn": {
+       "version": "7.0.6",
+       "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+@@ -2241,7 +2657,12 @@
+       "version": "3.2.3",
+       "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz",
+       "integrity": "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==",
+-      "dev": true,
++      "license": "MIT"
++    },
++    "node_modules/dayjs": {
++      "version": "1.11.20",
++      "resolved": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.20.tgz",
++      "integrity": "sha512-YbwwqR/uYpeoP4pu043q+LTDLFBLApUP6VxRihdfNTqu4ubqMlGDLd6ErXhEgsyvY0K6nCs7nggYumAN+9uEuQ==",
+       "license": "MIT"
+     },
+     "node_modules/debug": {
+@@ -2778,6 +3199,12 @@
+         "node": ">=0.10.0"
+       }
+     },
++    "node_modules/is-mobile": {
++      "version": "5.0.0",
++      "resolved": "https://registry.npmjs.org/is-mobile/-/is-mobile-5.0.0.tgz",
++      "integrity": "sha512-Tz/yndySvLAEXh+Uk8liFCxOwVH6YutuR74utvOcu7I9Di+DwM0mtdPVZNaVvvBUM2OXxne/NhOs1zAO7riusQ==",
++      "license": "MIT"
++    },
+     "node_modules/isexe": {
+       "version": "2.0.0",
+       "resolved": "https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz",
+@@ -2848,6 +3275,15 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/json2mq": {
++      "version": "0.2.0",
++      "resolved": "https://registry.npmjs.org/json2mq/-/json2mq-0.2.0.tgz",
++      "integrity": "sha512-SzoRg7ux5DWTII9J2qkrZrqV1gt+rTaoufMxEzXbS26Uid0NwaJd123HcoB80TgubEppxxIGdNxCx50fEoEWQA==",
++      "license": "MIT",
++      "dependencies": {
++        "string-convert": "^0.2.0"
++      }
++    },
+     "node_modules/json5": {
+       "version": "2.2.3",
+       "resolved": "https://registry.npmjs.org/json5/-/json5-2.2.3.tgz",
+@@ -3386,6 +3822,612 @@
+         "node": ">=6"
+       }
+     },
++    "node_modules/rc-cascader": {
++      "version": "3.34.0",
++      "resolved": "https://registry.npmjs.org/rc-cascader/-/rc-cascader-3.34.0.tgz",
++      "integrity": "sha512-KpXypcvju9ptjW9FaN2NFcA2QH9E9LHKq169Y0eWtH4e/wHQ5Wh5qZakAgvb8EKZ736WZ3B0zLLOBsrsja5Dag==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.25.7",
++        "classnames": "^2.3.1",
++        "rc-select": "~14.16.2",
++        "rc-tree": "~5.13.0",
++        "rc-util": "^5.43.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-checkbox": {
++      "version": "3.5.0",
++      "resolved": "https://registry.npmjs.org/rc-checkbox/-/rc-checkbox-3.5.0.tgz",
++      "integrity": "sha512-aOAQc3E98HteIIsSqm6Xk2FPKIER6+5vyEFMZfo73TqM+VVAIqOkHoPjgKLqSNtVLWScoaM7vY2ZrGEheI79yg==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "classnames": "^2.3.2",
++        "rc-util": "^5.25.2"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-collapse": {
++      "version": "3.9.0",
++      "resolved": "https://registry.npmjs.org/rc-collapse/-/rc-collapse-3.9.0.tgz",
++      "integrity": "sha512-swDdz4QZ4dFTo4RAUMLL50qP0EY62N2kvmk2We5xYdRwcRn8WcYtuetCJpwpaCbUfUt5+huLpVxhvmnK+PHrkA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "classnames": "2.x",
++        "rc-motion": "^2.3.4",
++        "rc-util": "^5.27.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-dialog": {
++      "version": "9.6.0",
++      "resolved": "https://registry.npmjs.org/rc-dialog/-/rc-dialog-9.6.0.tgz",
++      "integrity": "sha512-ApoVi9Z8PaCQg6FsUzS8yvBEQy0ZL2PkuvAgrmohPkN3okps5WZ5WQWPc1RNuiOKaAYv8B97ACdsFU5LizzCqg==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "@rc-component/portal": "^1.0.0-8",
++        "classnames": "^2.2.6",
++        "rc-motion": "^2.3.0",
++        "rc-util": "^5.21.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-drawer": {
++      "version": "7.3.0",
++      "resolved": "https://registry.npmjs.org/rc-drawer/-/rc-drawer-7.3.0.tgz",
++      "integrity": "sha512-DX6CIgiBWNpJIMGFO8BAISFkxiuKitoizooj4BDyee8/SnBn0zwO2FHrNDpqqepj0E/TFTDpmEBCyFuTgC7MOg==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.23.9",
++        "@rc-component/portal": "^1.1.1",
++        "classnames": "^2.2.6",
++        "rc-motion": "^2.6.1",
++        "rc-util": "^5.38.1"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-dropdown": {
++      "version": "4.2.1",
++      "resolved": "https://registry.npmjs.org/rc-dropdown/-/rc-dropdown-4.2.1.tgz",
++      "integrity": "sha512-YDAlXsPv3I1n42dv1JpdM7wJ+gSUBfeyPK59ZpBD9jQhK9jVuxpjj3NmWQHOBceA1zEPVX84T2wbdb2SD0UjmA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.18.3",
++        "@rc-component/trigger": "^2.0.0",
++        "classnames": "^2.2.6",
++        "rc-util": "^5.44.1"
++      },
++      "peerDependencies": {
++        "react": ">=16.11.0",
++        "react-dom": ">=16.11.0"
++      }
++    },
++    "node_modules/rc-field-form": {
++      "version": "2.7.1",
++      "resolved": "https://registry.npmjs.org/rc-field-form/-/rc-field-form-2.7.1.tgz",
++      "integrity": "sha512-vKeSifSJ6HoLaAB+B8aq/Qgm8a3dyxROzCtKNCsBQgiverpc4kWDQihoUwzUj+zNWJOykwSY4dNX3QrGwtVb9A==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.18.0",
++        "@rc-component/async-validator": "^5.0.3",
++        "rc-util": "^5.32.2"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-image": {
++      "version": "7.12.0",
++      "resolved": "https://registry.npmjs.org/rc-image/-/rc-image-7.12.0.tgz",
++      "integrity": "sha512-cZ3HTyyckPnNnUb9/DRqduqzLfrQRyi+CdHjdqgsyDpI3Ln5UX1kXnAhPBSJj9pVRzwRFgqkN7p9b6HBDjmu/Q==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.11.2",
++        "@rc-component/portal": "^1.0.2",
++        "classnames": "^2.2.6",
++        "rc-dialog": "~9.6.0",
++        "rc-motion": "^2.6.2",
++        "rc-util": "^5.34.1"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-input": {
++      "version": "1.8.0",
++      "resolved": "https://registry.npmjs.org/rc-input/-/rc-input-1.8.0.tgz",
++      "integrity": "sha512-KXvaTbX+7ha8a/k+eg6SYRVERK0NddX8QX7a7AnRvUa/rEH0CNMlpcBzBkhI0wp2C8C4HlMoYl8TImSN+fuHKA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.11.1",
++        "classnames": "^2.2.1",
++        "rc-util": "^5.18.1"
++      },
++      "peerDependencies": {
++        "react": ">=16.0.0",
++        "react-dom": ">=16.0.0"
++      }
++    },
++    "node_modules/rc-input-number": {
++      "version": "9.5.0",
++      "resolved": "https://registry.npmjs.org/rc-input-number/-/rc-input-number-9.5.0.tgz",
++      "integrity": "sha512-bKaEvB5tHebUURAEXw35LDcnRZLq3x1k7GxfAqBMzmpHkDGzjAtnUL8y4y5N15rIFIg5IJgwr211jInl3cipag==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "@rc-component/mini-decimal": "^1.0.1",
++        "classnames": "^2.2.5",
++        "rc-input": "~1.8.0",
++        "rc-util": "^5.40.1"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-mentions": {
++      "version": "2.20.0",
++      "resolved": "https://registry.npmjs.org/rc-mentions/-/rc-mentions-2.20.0.tgz",
++      "integrity": "sha512-w8HCMZEh3f0nR8ZEd466ATqmXFCMGMN5UFCzEUL0bM/nGw/wOS2GgRzKBcm19K++jDyuWCOJOdgcKGXU3fXfbQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.22.5",
++        "@rc-component/trigger": "^2.0.0",
++        "classnames": "^2.2.6",
++        "rc-input": "~1.8.0",
++        "rc-menu": "~9.16.0",
++        "rc-textarea": "~1.10.0",
++        "rc-util": "^5.34.1"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-menu": {
++      "version": "9.16.1",
++      "resolved": "https://registry.npmjs.org/rc-menu/-/rc-menu-9.16.1.tgz",
++      "integrity": "sha512-ghHx6/6Dvp+fw8CJhDUHFHDJ84hJE3BXNCzSgLdmNiFErWSOaZNsihDAsKq9ByTALo/xkNIwtDFGIl6r+RPXBg==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "@rc-component/trigger": "^2.0.0",
++        "classnames": "2.x",
++        "rc-motion": "^2.4.3",
++        "rc-overflow": "^1.3.1",
++        "rc-util": "^5.27.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-motion": {
++      "version": "2.9.5",
++      "resolved": "https://registry.npmjs.org/rc-motion/-/rc-motion-2.9.5.tgz",
++      "integrity": "sha512-w+XTUrfh7ArbYEd2582uDrEhmBHwK1ZENJiSJVb7uRxdE7qJSYjbO2eksRXmndqyKqKoYPc9ClpPh5242mV1vA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.11.1",
++        "classnames": "^2.2.1",
++        "rc-util": "^5.44.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-notification": {
++      "version": "5.6.4",
++      "resolved": "https://registry.npmjs.org/rc-notification/-/rc-notification-5.6.4.tgz",
++      "integrity": "sha512-KcS4O6B4qzM3KH7lkwOB7ooLPZ4b6J+VMmQgT51VZCeEcmghdeR4IrMcFq0LG+RPdnbe/ArT086tGM8Snimgiw==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "classnames": "2.x",
++        "rc-motion": "^2.9.0",
++        "rc-util": "^5.20.1"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-overflow": {
++      "version": "1.5.0",
++      "resolved": "https://registry.npmjs.org/rc-overflow/-/rc-overflow-1.5.0.tgz",
++      "integrity": "sha512-Lm/v9h0LymeUYJf0x39OveU52InkdRXqnn2aYXfWmo8WdOonIKB2kfau+GF0fWq6jPgtdO9yMqveGcK6aIhJmg==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.11.1",
++        "classnames": "^2.2.1",
++        "rc-resize-observer": "^1.0.0",
++        "rc-util": "^5.37.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-pagination": {
++      "version": "5.1.0",
++      "resolved": "https://registry.npmjs.org/rc-pagination/-/rc-pagination-5.1.0.tgz",
++      "integrity": "sha512-8416Yip/+eclTFdHXLKTxZvn70duYVGTvUUWbckCCZoIl3jagqke3GLsFrMs0bsQBikiYpZLD9206Ej4SOdOXQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "classnames": "^2.3.2",
++        "rc-util": "^5.38.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-picker": {
++      "version": "4.11.3",
++      "resolved": "https://registry.npmjs.org/rc-picker/-/rc-picker-4.11.3.tgz",
++      "integrity": "sha512-MJ5teb7FlNE0NFHTncxXQ62Y5lytq6sh5nUw0iH8OkHL/TjARSEvSHpr940pWgjGANpjCwyMdvsEV55l5tYNSg==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.24.7",
++        "@rc-component/trigger": "^2.0.0",
++        "classnames": "^2.2.1",
++        "rc-overflow": "^1.3.2",
++        "rc-resize-observer": "^1.4.0",
++        "rc-util": "^5.43.0"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "date-fns": ">= 2.x",
++        "dayjs": ">= 1.x",
++        "luxon": ">= 3.x",
++        "moment": ">= 2.x",
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      },
++      "peerDependenciesMeta": {
++        "date-fns": {
++          "optional": true
++        },
++        "dayjs": {
++          "optional": true
++        },
++        "luxon": {
++          "optional": true
++        },
++        "moment": {
++          "optional": true
++        }
++      }
++    },
++    "node_modules/rc-progress": {
++      "version": "4.0.0",
++      "resolved": "https://registry.npmjs.org/rc-progress/-/rc-progress-4.0.0.tgz",
++      "integrity": "sha512-oofVMMafOCokIUIBnZLNcOZFsABaUw8PPrf1/y0ZBvKZNpOiu5h4AO9vv11Sw0p4Hb3D0yGWuEattcQGtNJ/aw==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "classnames": "^2.2.6",
++        "rc-util": "^5.16.1"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-rate": {
++      "version": "2.13.1",
++      "resolved": "https://registry.npmjs.org/rc-rate/-/rc-rate-2.13.1.tgz",
++      "integrity": "sha512-QUhQ9ivQ8Gy7mtMZPAjLbxBt5y9GRp65VcUyGUMF3N3fhiftivPHdpuDIaWIMOTEprAjZPC08bls1dQB+I1F2Q==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "classnames": "^2.2.5",
++        "rc-util": "^5.0.1"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-resize-observer": {
++      "version": "1.4.3",
++      "resolved": "https://registry.npmjs.org/rc-resize-observer/-/rc-resize-observer-1.4.3.tgz",
++      "integrity": "sha512-YZLjUbyIWox8E9i9C3Tm7ia+W7euPItNWSPX5sCcQTYbnwDb5uNpnLHQCG1f22oZWUhLw4Mv2tFmeWe68CDQRQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.20.7",
++        "classnames": "^2.2.1",
++        "rc-util": "^5.44.1",
++        "resize-observer-polyfill": "^1.5.1"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-segmented": {
++      "version": "2.7.1",
++      "resolved": "https://registry.npmjs.org/rc-segmented/-/rc-segmented-2.7.1.tgz",
++      "integrity": "sha512-izj1Nw/Dw2Vb7EVr+D/E9lUTkBe+kKC+SAFSU9zqr7WV2W5Ktaa9Gc7cB2jTqgk8GROJayltaec+DBlYKc6d+g==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.11.1",
++        "classnames": "^2.2.1",
++        "rc-motion": "^2.4.4",
++        "rc-util": "^5.17.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.0.0",
++        "react-dom": ">=16.0.0"
++      }
++    },
++    "node_modules/rc-select": {
++      "version": "14.16.8",
++      "resolved": "https://registry.npmjs.org/rc-select/-/rc-select-14.16.8.tgz",
++      "integrity": "sha512-NOV5BZa1wZrsdkKaiK7LHRuo5ZjZYMDxPP6/1+09+FB4KoNi8jcG1ZqLE3AVCxEsYMBe65OBx71wFoHRTP3LRg==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "@rc-component/trigger": "^2.1.1",
++        "classnames": "2.x",
++        "rc-motion": "^2.0.1",
++        "rc-overflow": "^1.3.1",
++        "rc-util": "^5.16.1",
++        "rc-virtual-list": "^3.5.2"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": "*",
++        "react-dom": "*"
++      }
++    },
++    "node_modules/rc-slider": {
++      "version": "11.1.9",
++      "resolved": "https://registry.npmjs.org/rc-slider/-/rc-slider-11.1.9.tgz",
++      "integrity": "sha512-h8IknhzSh3FEM9u8ivkskh+Ef4Yo4JRIY2nj7MrH6GQmrwV6mcpJf5/4KgH5JaVI1H3E52yCdpOlVyGZIeph5A==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "classnames": "^2.2.5",
++        "rc-util": "^5.36.0"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-steps": {
++      "version": "6.0.1",
++      "resolved": "https://registry.npmjs.org/rc-steps/-/rc-steps-6.0.1.tgz",
++      "integrity": "sha512-lKHL+Sny0SeHkQKKDJlAjV5oZ8DwCdS2hFhAkIjuQt1/pB81M0cA0ErVFdHq9+jmPmFw1vJB2F5NBzFXLJxV+g==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.16.7",
++        "classnames": "^2.2.3",
++        "rc-util": "^5.16.1"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-switch": {
++      "version": "4.1.0",
++      "resolved": "https://registry.npmjs.org/rc-switch/-/rc-switch-4.1.0.tgz",
++      "integrity": "sha512-TI8ufP2Az9oEbvyCeVE4+90PDSljGyuwix3fV58p7HV2o4wBnVToEyomJRVyTaZeqNPAp+vqeo4Wnj5u0ZZQBg==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.21.0",
++        "classnames": "^2.2.1",
++        "rc-util": "^5.30.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-table": {
++      "version": "7.54.0",
++      "resolved": "https://registry.npmjs.org/rc-table/-/rc-table-7.54.0.tgz",
++      "integrity": "sha512-/wDTkki6wBTjwylwAGjpLKYklKo9YgjZwAU77+7ME5mBoS32Q4nAwoqhA2lSge6fobLW3Tap6uc5xfwaL2p0Sw==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "@rc-component/context": "^1.4.0",
++        "classnames": "^2.2.5",
++        "rc-resize-observer": "^1.1.0",
++        "rc-util": "^5.44.3",
++        "rc-virtual-list": "^3.14.2"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-tabs": {
++      "version": "15.7.0",
++      "resolved": "https://registry.npmjs.org/rc-tabs/-/rc-tabs-15.7.0.tgz",
++      "integrity": "sha512-ZepiE+6fmozYdWf/9gVp7k56PKHB1YYoDsKeQA1CBlJ/POIhjkcYiv0AGP0w2Jhzftd3AVvZP/K+V+Lpi2ankA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.11.2",
++        "classnames": "2.x",
++        "rc-dropdown": "~4.2.0",
++        "rc-menu": "~9.16.0",
++        "rc-motion": "^2.6.2",
++        "rc-resize-observer": "^1.0.0",
++        "rc-util": "^5.34.1"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-textarea": {
++      "version": "1.10.2",
++      "resolved": "https://registry.npmjs.org/rc-textarea/-/rc-textarea-1.10.2.tgz",
++      "integrity": "sha512-HfaeXiaSlpiSp0I/pvWpecFEHpVysZ9tpDLNkxQbMvMz6gsr7aVZ7FpWP9kt4t7DB+jJXesYS0us1uPZnlRnwQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "classnames": "^2.2.1",
++        "rc-input": "~1.8.0",
++        "rc-resize-observer": "^1.0.0",
++        "rc-util": "^5.27.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-tooltip": {
++      "version": "6.4.0",
++      "resolved": "https://registry.npmjs.org/rc-tooltip/-/rc-tooltip-6.4.0.tgz",
++      "integrity": "sha512-kqyivim5cp8I5RkHmpsp1Nn/Wk+1oeloMv9c7LXNgDxUpGm+RbXJGL+OPvDlcRnx9DBeOe4wyOIl4OKUERyH1g==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.11.2",
++        "@rc-component/trigger": "^2.0.0",
++        "classnames": "^2.3.1",
++        "rc-util": "^5.44.3"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-tree": {
++      "version": "5.13.1",
++      "resolved": "https://registry.npmjs.org/rc-tree/-/rc-tree-5.13.1.tgz",
++      "integrity": "sha512-FNhIefhftobCdUJshO7M8uZTA9F4OPGVXqGfZkkD/5soDeOhwO06T/aKTrg0WD8gRg/pyfq+ql3aMymLHCTC4A==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.10.1",
++        "classnames": "2.x",
++        "rc-motion": "^2.0.1",
++        "rc-util": "^5.16.1",
++        "rc-virtual-list": "^3.5.1"
++      },
++      "engines": {
++        "node": ">=10.x"
++      },
++      "peerDependencies": {
++        "react": "*",
++        "react-dom": "*"
++      }
++    },
++    "node_modules/rc-tree-select": {
++      "version": "5.27.0",
++      "resolved": "https://registry.npmjs.org/rc-tree-select/-/rc-tree-select-5.27.0.tgz",
++      "integrity": "sha512-2qTBTzwIT7LRI1o7zLyrCzmo5tQanmyGbSaGTIf7sYimCklAToVVfpMC6OAldSKolcnjorBYPNSKQqJmN3TCww==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.25.7",
++        "classnames": "2.x",
++        "rc-select": "~14.16.2",
++        "rc-tree": "~5.13.0",
++        "rc-util": "^5.43.0"
++      },
++      "peerDependencies": {
++        "react": "*",
++        "react-dom": "*"
++      }
++    },
++    "node_modules/rc-upload": {
++      "version": "4.11.0",
++      "resolved": "https://registry.npmjs.org/rc-upload/-/rc-upload-4.11.0.tgz",
++      "integrity": "sha512-ZUyT//2JAehfHzjWowqROcwYJKnZkIUGWaTE/VogVrepSl7AFNbQf4+zGfX4zl9Vrj/Jm8scLO0R6UlPDKK4wA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.18.3",
++        "classnames": "^2.2.5",
++        "rc-util": "^5.2.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-util": {
++      "version": "5.44.4",
++      "resolved": "https://registry.npmjs.org/rc-util/-/rc-util-5.44.4.tgz",
++      "integrity": "sha512-resueRJzmHG9Q6rI/DfK6Kdv9/Lfls05vzMs1Sk3M2P+3cJa+MakaZyWY8IPfehVuhPJFKrIY1IK4GqbiaiY5w==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.18.3",
++        "react-is": "^18.2.0"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
++    "node_modules/rc-virtual-list": {
++      "version": "3.19.2",
++      "resolved": "https://registry.npmjs.org/rc-virtual-list/-/rc-virtual-list-3.19.2.tgz",
++      "integrity": "sha512-Ys6NcjwGkuwkeaWBDqfI3xWuZ7rDiQXlH1o2zLfFzATfEgXcqpk8CkgMfbJD81McqjcJVez25a3kPxCR807evA==",
++      "license": "MIT",
++      "dependencies": {
++        "@babel/runtime": "^7.20.0",
++        "classnames": "^2.2.6",
++        "rc-resize-observer": "^1.0.0",
++        "rc-util": "^5.36.0"
++      },
++      "engines": {
++        "node": ">=8.x"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0",
++        "react-dom": ">=16.9.0"
++      }
++    },
+     "node_modules/react": {
+       "version": "19.2.4",
+       "resolved": "https://registry.npmjs.org/react/-/react-19.2.4.tgz",
+@@ -3407,6 +4449,12 @@
+         "react": "^19.2.4"
+       }
+     },
++    "node_modules/react-is": {
++      "version": "18.3.1",
++      "resolved": "https://registry.npmjs.org/react-is/-/react-is-18.3.1.tgz",
++      "integrity": "sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==",
++      "license": "MIT"
++    },
+     "node_modules/react-refresh": {
+       "version": "0.18.0",
+       "resolved": "https://registry.npmjs.org/react-refresh/-/react-refresh-0.18.0.tgz",
+@@ -3455,6 +4503,12 @@
+         "react-dom": ">=18"
+       }
+     },
++    "node_modules/resize-observer-polyfill": {
++      "version": "1.5.1",
++      "resolved": "https://registry.npmjs.org/resize-observer-polyfill/-/resize-observer-polyfill-1.5.1.tgz",
++      "integrity": "sha512-LwZrotdHOo12nQuZlHEmtuXdqGoOD0OhaxopaNFxWzInpEgaLWoVuAMbTzixuosCx2nEG58ngzW3vxdWoxIgdg==",
++      "license": "MIT"
++    },
+     "node_modules/resolve-from": {
+       "version": "4.0.0",
+       "resolved": "https://registry.npmjs.org/resolve-from/-/resolve-from-4.0.0.tgz",
+@@ -3515,6 +4569,15 @@
+       "integrity": "sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==",
+       "license": "MIT"
+     },
++    "node_modules/scroll-into-view-if-needed": {
++      "version": "3.1.0",
++      "resolved": "https://registry.npmjs.org/scroll-into-view-if-needed/-/scroll-into-view-if-needed-3.1.0.tgz",
++      "integrity": "sha512-49oNpRjWRvnU8NyGVmUaYG4jtTkNonFZI86MmGRDqBphEK2EXT9gdEUoQPZhuBM8yWHxCWbobltqYO5M4XrUvQ==",
++      "license": "MIT",
++      "dependencies": {
++        "compute-scroll-into-view": "^3.0.2"
++      }
++    },
+     "node_modules/semver": {
+       "version": "6.3.1",
+       "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+@@ -3563,6 +4626,12 @@
+         "node": ">=0.10.0"
+       }
+     },
++    "node_modules/string-convert": {
++      "version": "0.2.1",
++      "resolved": "https://registry.npmjs.org/string-convert/-/string-convert-0.2.1.tgz",
++      "integrity": "sha512-u/1tdPl4yQnPBjnVrmdLo9gtuLvELKsAoRapekWggdiQNvvvum+jYF329d84NAa660KQw7pB2n36KrIKVoXa3A==",
++      "license": "MIT"
++    },
+     "node_modules/strip-json-comments": {
+       "version": "3.1.1",
+       "resolved": "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz",
+@@ -3576,6 +4645,12 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
++    "node_modules/stylis": {
++      "version": "4.3.6",
++      "resolved": "https://registry.npmjs.org/stylis/-/stylis-4.3.6.tgz",
++      "integrity": "sha512-yQ3rwFWRfwNUY7H5vpU0wfdkNSnvnJinhF9830Swlaxl03zsOjCfmX0ugac+3LtK0lYSgwL/KXc8oYL3mG4YFQ==",
++      "license": "MIT"
++    },
+     "node_modules/supports-color": {
+       "version": "7.2.0",
+       "resolved": "https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz",
+@@ -3618,6 +4693,15 @@
+         "url": "https://opencollective.com/webpack"
+       }
+     },
++    "node_modules/throttle-debounce": {
++      "version": "5.0.2",
++      "resolved": "https://registry.npmjs.org/throttle-debounce/-/throttle-debounce-5.0.2.tgz",
++      "integrity": "sha512-B71/4oyj61iNH0KeCamLuE2rmKuTO5byTOSVwECM5FA7TiAiAW+UqTKZ9ERueC4qvgSttUhdmq1mXC3kJqGX7A==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=12.22"
++      }
++    },
+     "node_modules/tinyglobby": {
+       "version": "0.2.15",
+       "resolved": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.15.tgz",
+@@ -3634,6 +4718,12 @@
+         "url": "https://github.com/sponsors/SuperchupuDev"
+       }
+     },
++    "node_modules/toggle-selection": {
++      "version": "1.0.6",
++      "resolved": "https://registry.npmjs.org/toggle-selection/-/toggle-selection-1.0.6.tgz",
++      "integrity": "sha512-BiZS+C1OS8g/q2RRbJmy59xpyghNBqrr6k5L/uKBGRsTfxmu3ffiRnd8mlGPUVayg8pvfi5urfnu8TU7DVOkLQ==",
++      "license": "MIT"
++    },
+     "node_modules/ts-api-utils": {
+       "version": "2.4.0",
+       "resolved": "https://registry.npmjs.org/ts-api-utils/-/ts-api-utils-2.4.0.tgz",
+diff --git a/web/package.json b/web/package.json
+index 09675d28..ddcd6c22 100644
+--- a/web/package.json
++++ b/web/package.json
+@@ -10,7 +10,9 @@
+     "preview": "vite preview"
+   },
+   "dependencies": {
++    "@ant-design/icons": "^6.1.0",
+     "@tailwindcss/vite": "^4.2.1",
++    "antd": "^5.28.0",
+     "class-variance-authority": "^0.7.1",
+     "clsx": "^2.1.1",
+     "lucide-react": "^0.577.0",
+diff --git a/web/src/i18n/en.ts b/web/src/i18n/en.ts
+index 3bf693f2..6e981017 100644
+--- a/web/src/i18n/en.ts
++++ b/web/src/i18n/en.ts
+@@ -42,6 +42,7 @@ export const en: Translations = {
+     expand: "Expand",
+     general: "General",
+     messaging: "Messaging",
++    actions: "Actions",
+   },
+ 
+   app: {
+@@ -97,6 +98,7 @@ export const en: Translations = {
+     noMessages: "No messages",
+     untitledSession: "Untitled session",
+     deleteSession: "Delete session",
++    details: "Details",
+     previousPage: "Previous page",
+     nextPage: "Next page",
+     roles: {
+@@ -148,6 +150,10 @@ export const en: Translations = {
+     schedulePlaceholder: "0 9 * * *",
+     deliverTo: "Deliver to",
+     scheduledJobs: "Scheduled Jobs",
++    description: "Create, monitor, and operate recurring automation jobs using existing cron APIs.",
++    activeJobs: "Active jobs",
++    pausedJobs: "Paused jobs",
++    needsAttention: "Needs attention",
+     noJobs: "No cron jobs configured. Create one above.",
+     last: "Last",
+     next: "Next",
+@@ -165,8 +171,10 @@ export const en: Translations = {
+ 
+   skills: {
+     title: "Skills",
++    description: "Review skill availability, search by category, and audit toolset readiness for operators.",
+     searchPlaceholder: "Search skills and toolsets...",
+     enabledOf: "{enabled}/{total} enabled",
++    categories: "Categories",
+     all: "All",
+     noSkills: "No skills found. Skills are loaded from ~/.hermes/skills/",
+     noSkillsMatch: "No skills match your search or filter.",
+diff --git a/web/src/i18n/types.ts b/web/src/i18n/types.ts
+index 34813c68..f0690b56 100644
+--- a/web/src/i18n/types.ts
++++ b/web/src/i18n/types.ts
+@@ -43,6 +43,7 @@ export interface Translations {
+     expand: string;
+     general: string;
+     messaging: string;
++    actions: string;
+   };
+ 
+   // ── App shell ──
+@@ -101,6 +102,7 @@ export interface Translations {
+     noMessages: string;
+     untitledSession: string;
+     deleteSession: string;
++    details: string;
+     previousPage: string;
+     nextPage: string;
+     roles: {
+@@ -155,6 +157,10 @@ export interface Translations {
+     schedulePlaceholder: string;
+     deliverTo: string;
+     scheduledJobs: string;
++    description: string;
++    activeJobs: string;
++    pausedJobs: string;
++    needsAttention: string;
+     noJobs: string;
+     last: string;
+     next: string;
+@@ -173,8 +179,10 @@ export interface Translations {
+   // ── Skills page ──
+   skills: {
+     title: string;
++    description: string;
+     searchPlaceholder: string;
+     enabledOf: string;
++    categories: string;
+     all: string;
+     noSkills: string;
+     noSkillsMatch: string;
+diff --git a/web/src/i18n/zh.ts b/web/src/i18n/zh.ts
+index 18cb3ee3..e078fbe8 100644
+--- a/web/src/i18n/zh.ts
++++ b/web/src/i18n/zh.ts
+@@ -42,6 +42,7 @@ export const zh: Translations = {
+     expand: "展开",
+     general: "通用",
+     messaging: "消息平台",
++    actions: "操作",
+   },
+ 
+   app: {
+@@ -97,6 +98,7 @@ export const zh: Translations = {
+     noMessages: "暂无消息",
+     untitledSession: "无标题会话",
+     deleteSession: "删除会话",
++    details: "详情",
+     previousPage: "上一页",
+     nextPage: "下一页",
+     roles: {
+@@ -148,6 +150,10 @@ export const zh: Translations = {
+     schedulePlaceholder: "0 9 * * *",
+     deliverTo: "投递至",
+     scheduledJobs: "已调度任务",
++    description: "通过现有 Cron API 创建、监控并操作周期性自动化任务。",
++    activeJobs: "运行中任务",
++    pausedJobs: "已暂停任务",
++    needsAttention: "需关注",
+     noJobs: "暂无定时任务。在上方创建一个。",
+     last: "上次",
+     next: "下次",
+@@ -165,8 +171,10 @@ export const zh: Translations = {
+ 
+   skills: {
+     title: "技能",
++    description: "查看技能启用状态、按分类检索，并审查工具集对运营人员的就绪情况。",
+     searchPlaceholder: "搜索技能和工具集...",
+     enabledOf: "已启用 {enabled}/{total}",
++    categories: "分类",
+     all: "全部",
+     noSkills: "未找到技能。技能从 ~/.hermes/skills/ 加载",
+     noSkillsMatch: "没有匹配的技能。",
+diff --git a/web/src/pages/CronPage.tsx b/web/src/pages/CronPage.tsx
+index 62dce200..f283937a 100644
+--- a/web/src/pages/CronPage.tsx
++++ b/web/src/pages/CronPage.tsx
+@@ -1,284 +1,419 @@
+-import { useEffect, useState } from "react";
+-import { Clock, Pause, Play, Plus, Trash2, Zap } from "lucide-react";
+-import { api } from "@/lib/api";
+-import type { CronJob } from "@/lib/api";
+-import { useToast } from "@/hooks/useToast";
+-import { Toast } from "@/components/Toast";
+-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+-import { Badge } from "@/components/ui/badge";
+-import { Button } from "@/components/ui/button";
+-import { Input } from "@/components/ui/input";
+-import { Label } from "@/components/ui/label";
+-import { Select, SelectOption } from "@/components/ui/select";
++import {
++  ClockCircleOutlined,
++  DeleteOutlined,
++  PauseCircleOutlined,
++  PlayCircleOutlined,
++  PlusOutlined,
++  ReloadOutlined,
++  ThunderboltOutlined,
++} from "@ant-design/icons";
++import {
++  Alert,
++  Button,
++  Card,
++  Col,
++  Empty,
++  Form,
++  Input,
++  Row,
++  Select,
++  Space,
++  message,
++  Statistic,
++  Table,
++  Tag,
++  Typography,
++} from "antd";
++import { useCallback, useEffect, useMemo, useState, type MouseEvent as ReactMouseEvent } from "react";
++import type { TableProps } from "antd";
++import { api, type CronJob } from "@/lib/api";
+ import { useI18n } from "@/i18n";
+ 
++interface CreateCronValues {
++  name?: string;
++  prompt: string;
++  schedule: string;
++  deliver: string;
++}
++
++type PendingAction = "pause" | "resume" | "trigger" | "delete";
++
++const ACTIVE_STATES = new Set(["enabled", "scheduled"]);
++
+ function formatTime(iso?: string | null): string {
+-  if (!iso) return "—";
+-  const d = new Date(iso);
+-  return d.toLocaleString();
++  if (!iso) return "-";
++  return new Date(iso).toLocaleString();
++}
++
++function getStateColor(state: string): string {
++  if (ACTIVE_STATES.has(state)) return "green";
++  if (state === "paused") return "gold";
++  if (state === "error" || state === "completed") return "red";
++  return "default";
+ }
+ 
+-const STATUS_VARIANT: Record<string, "success" | "warning" | "destructive"> = {
+-  enabled: "success",
+-  scheduled: "success",
+-  paused: "warning",
+-  error: "destructive",
+-  completed: "destructive",
+-};
++function getJobLabel(job: CronJob): string {
++  if (job.name?.trim()) return job.name.trim();
++  if (job.prompt.length <= 60) return job.prompt;
++  return `${job.prompt.slice(0, 60)}...`;
++}
+ 
+ export default function CronPage() {
++  const [form] = Form.useForm<CreateCronValues>();
++  const { t } = useI18n();
+   const [jobs, setJobs] = useState<CronJob[]>([]);
+   const [loading, setLoading] = useState(true);
+-  const { toast, showToast } = useToast();
+-  const { t } = useI18n();
+-
+-  // New job form state
+-  const [prompt, setPrompt] = useState("");
+-  const [schedule, setSchedule] = useState("");
+-  const [name, setName] = useState("");
+-  const [deliver, setDeliver] = useState("local");
++  const [refreshing, setRefreshing] = useState(false);
+   const [creating, setCreating] = useState(false);
++  const [pendingAction, setPendingAction] = useState<{
++    jobId: string;
++    action: PendingAction;
++  } | null>(null);
++  const [error, setError] = useState<string | null>(null);
+ 
+-  const loadJobs = () => {
+-    api
+-      .getCronJobs()
+-      .then(setJobs)
+-      .catch(() => showToast(t.common.loading, "error"))
+-      .finally(() => setLoading(false));
+-  };
++  const loadJobs = useCallback(
++    async (background = false) => {
++      if (background) {
++        setRefreshing(true);
++      } else {
++        setLoading(true);
++      }
++
++      setError(null);
++
++      try {
++        const nextJobs = await api.getCronJobs();
++        setJobs(nextJobs);
++      } catch (err) {
++        const nextError = String(err);
++        setError(nextError);
++        if (background) {
++          message.error(nextError);
++        }
++      } finally {
++        setLoading(false);
++        setRefreshing(false);
++      }
++    },
++    [message],
++  );
+ 
+   useEffect(() => {
+-    loadJobs();
+-  }, []);
++    void loadJobs();
++  }, [loadJobs]);
+ 
+-  const handleCreate = async () => {
+-    if (!prompt.trim() || !schedule.trim()) {
+-      showToast(`${t.cron.prompt} & ${t.cron.schedule} required`, "error");
+-      return;
+-    }
++  const deliveryOptions = useMemo(
++    () => [
++      { label: t.cron.delivery.local, value: "local" },
++      { label: t.cron.delivery.telegram, value: "telegram" },
++      { label: t.cron.delivery.discord, value: "discord" },
++      { label: t.cron.delivery.slack, value: "slack" },
++      { label: t.cron.delivery.email, value: "email" },
++    ],
++    [t],
++  );
++
++  const metrics = useMemo(
++    () => ({
++      total: jobs.length,
++      active: jobs.filter((job) => ACTIVE_STATES.has(job.state)).length,
++      paused: jobs.filter((job) => job.state === "paused").length,
++      failing: jobs.filter((job) => job.state === "error" || !!job.last_error).length,
++    }),
++    [jobs],
++  );
++
++  const runJobAction = useCallback(
++    async (job: CronJob, action: PendingAction, request: () => Promise<unknown>, successMessage: string) => {
++      setPendingAction({ jobId: job.id, action });
++      try {
++        await request();
++        message.success(successMessage);
++        await loadJobs(true);
++      } catch (err) {
++        message.error(`${t.status.error}: ${err}`);
++      } finally {
++        setPendingAction((current) =>
++          current?.jobId === job.id && current.action === action ? null : current,
++        );
++      }
++    },
++    [loadJobs, message, t.status.error],
++  );
++
++  const handleCreate = async (values: CreateCronValues) => {
+     setCreating(true);
+     try {
+       await api.createCronJob({
+-        prompt: prompt.trim(),
+-        schedule: schedule.trim(),
+-        name: name.trim() || undefined,
+-        deliver,
++        prompt: values.prompt.trim(),
++        schedule: values.schedule.trim(),
++        name: values.name?.trim() || undefined,
++        deliver: values.deliver,
+       });
+-      showToast(t.common.create + " ✓", "success");
+-      setPrompt("");
+-      setSchedule("");
+-      setName("");
+-      setDeliver("local");
+-      loadJobs();
+-    } catch (e) {
+-      showToast(`${t.config.failedToSave}: ${e}`, "error");
++      message.success(`${t.common.create} ✓`);
++      form.resetFields();
++      form.setFieldValue("deliver", "local");
++      await loadJobs(true);
++    } catch (err) {
++      message.error(`${t.config.failedToSave}: ${err}`);
+     } finally {
+       setCreating(false);
+     }
+   };
+ 
+-  const handlePauseResume = async (job: CronJob) => {
+-    try {
+-      const isPaused = job.state === "paused";
+-      if (isPaused) {
+-        await api.resumeCronJob(job.id);
+-        showToast(`${t.cron.resume}: "${job.name || job.prompt.slice(0, 30)}"`, "success");
+-      } else {
+-        await api.pauseCronJob(job.id);
+-        showToast(`${t.cron.pause}: "${job.name || job.prompt.slice(0, 30)}"`, "success");
+-      }
+-      loadJobs();
+-    } catch (e) {
+-      showToast(`${t.status.error}: ${e}`, "error");
+-    }
+-  };
+-
+-  const handleTrigger = async (job: CronJob) => {
+-    try {
+-      await api.triggerCronJob(job.id);
+-      showToast(`${t.cron.triggerNow}: "${job.name || job.prompt.slice(0, 30)}"`, "success");
+-      loadJobs();
+-    } catch (e) {
+-      showToast(`${t.status.error}: ${e}`, "error");
+-    }
+-  };
+-
+-  const handleDelete = async (job: CronJob) => {
+-    try {
+-      await api.deleteCronJob(job.id);
+-      showToast(`${t.common.delete}: "${job.name || job.prompt.slice(0, 30)}"`, "success");
+-      loadJobs();
+-    } catch (e) {
+-      showToast(`${t.status.error}: ${e}`, "error");
+-    }
+-  };
++  const columns: TableProps<CronJob>["columns"] = [
++    {
++      title: t.cron.nameOptional,
++      key: "job",
++      render: (_: unknown, job: CronJob) =>(
++        <div className="min-w-[260px]">
++          <div className="mb-1 flex flex-wrap items-center gap-2">
++            <Typography.Text strong ellipsis className="max-w-[320px]">
++              {getJobLabel(job)}
++            </Typography.Text>
++            <Tag color={getStateColor(job.state)}>{job.state}</Tag>
++            {(job.deliver ?? "local") !== "local" && <Tag>{job.deliver}</Tag>}
++          </div>
++          <Typography.Paragraph className="!mb-0 text-sm" type="secondary" ellipsis={{ rows: 2 }}>
++            {job.prompt}
++          </Typography.Paragraph>
++          {job.last_error && (
++            <Typography.Text type="danger" className="mt-2 block text-xs">
++              {job.last_error}
++            </Typography.Text>
++          )}
++        </div>
++      ),
++    },
++    {
++      title: t.cron.schedule,
++      key: "schedule",
++      width: 220,
++      render: (_: unknown, job: CronJob) =>(
++        <Space direction="vertical" size={2}>
++          <Typography.Text code>{job.schedule_display || job.schedule?.display || "-"}</Typography.Text>
++          {job.schedule?.expr && job.schedule.expr !== job.schedule_display && (
++            <Typography.Text type="secondary" className="text-xs">
++              {job.schedule.expr}
++            </Typography.Text>
++          )}
++        </Space>
++      ),
++    },
++    {
++      title: t.cron.deliverTo,
++      key: "deliver",
++      width: 140,
++      render: (_: unknown, job: CronJob) => <Tag>{job.deliver ?? "local"}</Tag>,
++    },
++    {
++      title: t.cron.last,
++      key: "last",
++      width: 180,
++      render: (_: unknown, job: CronJob) => formatTime(job.last_run_at),
++    },
++    {
++      title: t.cron.next,
++      key: "next",
++      width: 180,
++      render: (_: unknown, job: CronJob) => formatTime(job.next_run_at),
++    },
++    {
++      title: t.common.actions,
++      key: "actions",
++      width: 180,
++      align: "right",
++      render: (_: unknown, job: CronJob) => {
++        const pauseAction = job.state === "paused" ? "resume" : "pause";
++        const pauseLabel = job.state === "paused" ? t.cron.resume : t.cron.pause;
+ 
+-  if (loading) {
+-    return (
+-      <div className="flex items-center justify-center py-24">
+-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+-      </div>
+-    );
+-  }
++        return (
++          <Space size="small" onClick={(event: ReactMouseEvent<HTMLElement>) => event.stopPropagation()}>
++            <Button
++              type="text"
++              icon={job.state === "paused" ? <PlayCircleOutlined /> : <PauseCircleOutlined />}
++              loading={pendingAction?.jobId === job.id && pendingAction?.action === pauseAction}
++              onClick={() =>
++                void runJobAction(
++                  job,
++                  pauseAction,
++                  () => (job.state === "paused" ? api.resumeCronJob(job.id) : api.pauseCronJob(job.id)),
++                  `${pauseLabel}: "${getJobLabel(job)}"`,
++                )
++              }
++              aria-label={pauseLabel}
++              title={pauseLabel}
++            />
++            <Button
++              type="text"
++              icon={<ThunderboltOutlined />}
++              loading={pendingAction?.jobId === job.id && pendingAction?.action === "trigger"}
++              onClick={() =>
++                void runJobAction(
++                  job,
++                  "trigger",
++                  () => api.triggerCronJob(job.id),
++                  `${t.cron.triggerNow}: "${getJobLabel(job)}"`,
++                )
++              }
++              aria-label={t.cron.triggerNow}
++              title={t.cron.triggerNow}
++            />
++            <Button
++              type="text"
++              danger
++              icon={<DeleteOutlined />}
++              loading={pendingAction?.jobId === job.id && pendingAction?.action === "delete"}
++              onClick={() =>
++                void runJobAction(
++                  job,
++                  "delete",
++                  () => api.deleteCronJob(job.id),
++                  `${t.common.delete}: "${getJobLabel(job)}"`,
++                )
++              }
++              aria-label={t.common.delete}
++              title={t.common.delete}
++            />
++          </Space>
++        );
++      },
++    },
++  ];
+ 
+   return (
+-    <div className="flex flex-col gap-6">
+-      <Toast toast={toast} />
+-
+-      {/* Create new job form */}
++    <Space direction="vertical" size={16} className="w-full">
+       <Card>
+-        <CardHeader>
+-          <CardTitle className="flex items-center gap-2 text-base">
+-            <Plus className="h-4 w-4" />
+-            {t.cron.newJob}
+-          </CardTitle>
+-        </CardHeader>
+-        <CardContent>
+-          <div className="grid gap-4">
+-            <div className="grid gap-2">
+-              <Label htmlFor="cron-name">{t.cron.nameOptional}</Label>
+-              <Input
+-                id="cron-name"
+-                placeholder={t.cron.namePlaceholder}
+-                value={name}
+-                onChange={(e) => setName(e.target.value)}
+-              />
+-            </div>
+-
+-            <div className="grid gap-2">
+-              <Label htmlFor="cron-prompt">{t.cron.prompt}</Label>
+-              <textarea
+-                id="cron-prompt"
+-                className="flex min-h-[80px] w-full border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+-                placeholder={t.cron.promptPlaceholder}
+-                value={prompt}
+-                onChange={(e) => setPrompt(e.target.value)}
+-              />
+-            </div>
+-
+-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+-              <div className="grid gap-2">
+-                <Label htmlFor="cron-schedule">{t.cron.schedule}</Label>
+-                <Input
+-                  id="cron-schedule"
+-                  placeholder={t.cron.schedulePlaceholder}
+-                  value={schedule}
+-                  onChange={(e) => setSchedule(e.target.value)}
+-                />
+-              </div>
++        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
++          <div>
++            <Typography.Title level={4} className="!mb-1">
++              {t.app.nav.cron}
++            </Typography.Title>
++            <Typography.Text type="secondary">{t.cron.description}</Typography.Text>
++          </div>
+ 
+-              <div className="grid gap-2">
+-                <Label htmlFor="cron-deliver">{t.cron.deliverTo}</Label>
+-                <Select
+-                  id="cron-deliver"
+-                  value={deliver}
+-                  onValueChange={(v) => setDeliver(v)}
+-                >
+-                  <SelectOption value="local">{t.cron.delivery.local}</SelectOption>
+-                  <SelectOption value="telegram">{t.cron.delivery.telegram}</SelectOption>
+-                  <SelectOption value="discord">{t.cron.delivery.discord}</SelectOption>
+-                  <SelectOption value="slack">{t.cron.delivery.slack}</SelectOption>
+-                  <SelectOption value="email">{t.cron.delivery.email}</SelectOption>
+-                </Select>
+-              </div>
++          <Button icon={<ReloadOutlined />} loading={refreshing} onClick={() => void loadJobs(true)}>
++            {t.common.refresh}
++          </Button>
++        </div>
+ 
+-              <div className="flex items-end">
+-                <Button onClick={handleCreate} disabled={creating} className="w-full">
+-                  <Plus className="h-3 w-3" />
+-                  {creating ? t.common.creating : t.common.create}
+-                </Button>
+-              </div>
+-            </div>
+-          </div>
+-        </CardContent>
++        <Row gutter={[16, 16]} className="mt-4">
++          <Col xs={24} md={12} xl={6}>
++            <Card size="small">
++              <Statistic title={t.cron.scheduledJobs} value={metrics.total} prefix={<ClockCircleOutlined />} />
++            </Card>
++          </Col>
++          <Col xs={24} md={12} xl={6}>
++            <Card size="small">
++              <Statistic title={t.cron.activeJobs} value={metrics.active} />
++            </Card>
++          </Col>
++          <Col xs={24} md={12} xl={6}>
++            <Card size="small">
++              <Statistic title={t.cron.pausedJobs} value={metrics.paused} />
++            </Card>
++          </Col>
++          <Col xs={24} md={12} xl={6}>
++            <Card size="small">
++              <Statistic title={t.cron.needsAttention} value={metrics.failing} />
++            </Card>
++          </Col>
++        </Row>
+       </Card>
+ 
+-      {/* Jobs list */}
+-      <div className="flex flex-col gap-3">
+-        <h2 className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+-          <Clock className="h-4 w-4" />
+-          {t.cron.scheduledJobs} ({jobs.length})
+-        </h2>
++      {error && (
++        <Alert
++          type="error"
++          showIcon
++          message={error}
++          action={
++            <Button size="small" onClick={() => void loadJobs()}>
++              {t.common.retry}
++            </Button>
++          }
++        />
++      )}
+ 
+-        {jobs.length === 0 && (
+-          <Card>
+-            <CardContent className="py-8 text-center text-sm text-muted-foreground">
+-              {t.cron.noJobs}
+-            </CardContent>
+-          </Card>
+-        )}
++      <Row gutter={[16, 16]} align="stretch">
++        <Col xs={24} xl={9}>
++          <Card
++            title={
++              <Space>
++                <PlusOutlined />
++                {t.cron.newJob}
++              </Space>
++            }
++          >
++            <Form<CreateCronValues>
++              form={form}
++              layout="vertical"
++              initialValues={{ deliver: "local" }}
++              onFinish={(values: CreateCronValues) => {
++                void handleCreate(values);
++              }}
++            >
++              <Form.Item name="name" label={t.cron.nameOptional}>
++                <Input placeholder={t.cron.namePlaceholder} />
++              </Form.Item>
+ 
+-        {jobs.map((job) => (
+-          <Card key={job.id}>
+-            <CardContent className="flex items-center gap-4 py-4">
+-              {/* Info */}
+-              <div className="flex-1 min-w-0">
+-                <div className="flex items-center gap-2 mb-1">
+-                  <span className="font-medium text-sm truncate">
+-                    {job.name || job.prompt.slice(0, 60) + (job.prompt.length > 60 ? "..." : "")}
+-                  </span>
+-                  <Badge variant={STATUS_VARIANT[job.state] ?? "secondary"}>
+-                    {job.state}
+-                  </Badge>
+-                  {job.deliver && job.deliver !== "local" && (
+-                    <Badge variant="outline">{job.deliver}</Badge>
+-                  )}
+-                </div>
+-                {job.name && (
+-                  <p className="text-xs text-muted-foreground truncate mb-1">
+-                    {job.prompt.slice(0, 100)}{job.prompt.length > 100 ? "..." : ""}
+-                  </p>
+-                )}
+-                <div className="flex items-center gap-4 text-xs text-muted-foreground">
+-                  <span className="font-mono">{job.schedule_display}</span>
+-                  <span>{t.cron.last}: {formatTime(job.last_run_at)}</span>
+-                  <span>{t.cron.next}: {formatTime(job.next_run_at)}</span>
+-                </div>
+-                {job.last_error && (
+-                  <p className="text-xs text-destructive mt-1">{job.last_error}</p>
+-                )}
+-              </div>
++              <Form.Item
++                name="prompt"
++                label={t.cron.prompt}
++                rules={[{ required: true, message: t.cron.prompt }]}
++              >
++                <Input.TextArea autoSize={{ minRows: 5, maxRows: 10 }} placeholder={t.cron.promptPlaceholder} />
++              </Form.Item>
+ 
+-              {/* Actions */}
+-              <div className="flex items-center gap-1 shrink-0">
+-                <Button
+-                  variant="ghost"
+-                  size="icon"
+-                  title={job.state === "paused" ? t.cron.resume : t.cron.pause}
+-                  aria-label={job.state === "paused" ? t.cron.resume : t.cron.pause}
+-                  onClick={() => handlePauseResume(job)}
+-                >
+-                  {job.state === "paused" ? (
+-                    <Play className="h-4 w-4 text-success" />
+-                  ) : (
+-                    <Pause className="h-4 w-4 text-warning" />
+-                  )}
+-                </Button>
++              <Row gutter={[16, 0]}>
++                <Col xs={24} lg={12}>
++                  <Form.Item
++                    name="schedule"
++                    label={t.cron.schedule}
++                    rules={[{ required: true, message: t.cron.schedule }]}
++                  >
++                    <Input placeholder={t.cron.schedulePlaceholder} />
++                  </Form.Item>
++                </Col>
++                <Col xs={24} lg={12}>
++                  <Form.Item name="deliver" label={t.cron.deliverTo}>
++                    <Select options={deliveryOptions} />
++                  </Form.Item>
++                </Col>
++              </Row>
+ 
+-                <Button
+-                  variant="ghost"
+-                  size="icon"
+-                  title={t.cron.triggerNow}
+-                  aria-label={t.cron.triggerNow}
+-                  onClick={() => handleTrigger(job)}
+-                >
+-                  <Zap className="h-4 w-4" />
+-                </Button>
++              <Button type="primary" htmlType="submit" icon={<PlusOutlined />} loading={creating}>
++                {creating ? t.common.creating : t.common.create}
++              </Button>
++            </Form>
++          </Card>
++        </Col>
+ 
+-                <Button
+-                  variant="ghost"
+-                  size="icon"
+-                  title={t.common.delete}
+-                  aria-label={t.common.delete}
+-                  onClick={() => handleDelete(job)}
+-                >
+-                  <Trash2 className="h-4 w-4 text-destructive" />
+-                </Button>
+-              </div>
+-            </CardContent>
++        <Col xs={24} xl={15}>
++          <Card
++            title={
++              <Space>
++                <ClockCircleOutlined />
++                {t.cron.scheduledJobs}
++              </Space>
++            }
++            extra={<Tag>{jobs.length}</Tag>}
++          >
++            <Table
++              rowKey="id"
++              loading={loading || refreshing}
++              dataSource={jobs}
++              columns={columns}
++              scroll={{ x: 1080 }}
++              pagination={{ pageSize: 8, showSizeChanger: false }}
++              locale={{
++                emptyText: (
++                  <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t.cron.noJobs} />
++                ),
++              }}
++            />
+           </Card>
+-        ))}
+-      </div>
+-    </div>
++        </Col>
++      </Row>
++    </Space>
+   );
+ }
+diff --git a/web/src/pages/SkillsPage.tsx b/web/src/pages/SkillsPage.tsx
+index 3fc462b1..cf6e4105 100644
+--- a/web/src/pages/SkillsPage.tsx
++++ b/web/src/pages/SkillsPage.tsx
+@@ -1,34 +1,44 @@
+-import { useEffect, useState, useMemo } from "react";
+ import {
+-  Package,
+-  Search,
+-  Wrench,
+-  ChevronRight,
+-  X,
++  AppstoreOutlined,
++  ReloadOutlined,
++  SearchOutlined,
++  ToolOutlined,
++} from "@ant-design/icons";
++import {
++  Alert,
++  Button,
++  Card,
++  Col,
++  Empty,
++  Input,
++  Row,
++  Segmented,
++  Space,
++  Spin,
++  Statistic,
++  Switch,
++  Table,
++  Tag,
++  Typography,
++  message,
++} from "antd";
++import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type ComponentType } from "react";
++import type { TableProps } from "antd";
++import {
++  Blocks,
++  Brain,
++  Code,
+   Cpu,
+-  Globe,
+-  Shield,
+   Eye,
++  Globe,
+   Paintbrush,
+-  Brain,
+-  Blocks,
+-  Code,
++  Shield,
++  Wrench,
+   Zap,
+ } from "lucide-react";
+-import { api } from "@/lib/api";
+-import type { SkillInfo, ToolsetInfo } from "@/lib/api";
+-import { useToast } from "@/hooks/useToast";
+-import { Toast } from "@/components/Toast";
+-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+-import { Badge } from "@/components/ui/badge";
+-import { Input } from "@/components/ui/input";
+-import { Switch } from "@/components/ui/switch";
++import { api, type SkillInfo, type ToolsetInfo } from "@/lib/api";
+ import { useI18n } from "@/i18n";
+ 
+-/* ------------------------------------------------------------------ */
+-/*  Types & helpers                                                    */
+-/* ------------------------------------------------------------------ */
+-
+ const CATEGORY_LABELS: Record<string, string> = {
+   mlops: "MLOps",
+   "mlops/cloud": "MLOps / Cloud",
+@@ -46,16 +56,7 @@ const CATEGORY_LABELS: Record<string, string> = {
+   ui: "UI",
+ };
+ 
+-function prettyCategory(raw: string | null | undefined, generalLabel: string): string {
+-  if (!raw) return generalLabel;
+-  if (CATEGORY_LABELS[raw]) return CATEGORY_LABELS[raw];
+-  return raw
+-    .split(/[-_/]/)
+-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+-    .join(" ");
+-}
+-
+-const TOOLSET_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
++const TOOLSET_ICONS: Record<string, ComponentType<{ className?: string }>> = {
+   computer: Cpu,
+   web: Globe,
+   security: Shield,
+@@ -67,7 +68,16 @@ const TOOLSET_ICONS: Record<string, React.ComponentType<{ className?: string }>>
+   automation: Zap,
+ };
+ 
+-function toolsetIcon(name: string): React.ComponentType<{ className?: string }> {
++function prettyCategory(raw: string | null | undefined, generalLabel: string): string {
++  if (!raw) return generalLabel;
++  if (CATEGORY_LABELS[raw]) return CATEGORY_LABELS[raw];
++  return raw
++    .split(/[-_/]/)
++    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
++    .join(" ");
++}
++
++function toolsetIcon(name: string): ComponentType<{ className?: string }> {
+   const lower = name.toLowerCase();
+   for (const [key, icon] of Object.entries(TOOLSET_ICONS)) {
+     if (lower.includes(key)) return icon;
+@@ -75,47 +85,66 @@ function toolsetIcon(name: string): React.ComponentType<{ className?: string }>
+   return Wrench;
+ }
+ 
+-/* ------------------------------------------------------------------ */
+-/*  Component                                                          */
+-/* ------------------------------------------------------------------ */
++function normalizedToolsetLabel(toolset: ToolsetInfo): string {
++  return toolset.label.replace(/^[\p{Emoji}\s]+/u, "").trim() || toolset.name;
++}
+ 
+ export default function SkillsPage() {
++  const { t } = useI18n();
+   const [skills, setSkills] = useState<SkillInfo[]>([]);
+   const [toolsets, setToolsets] = useState<ToolsetInfo[]>([]);
+   const [loading, setLoading] = useState(true);
++  const [refreshing, setRefreshing] = useState(false);
++  const [error, setError] = useState<string | null>(null);
+   const [search, setSearch] = useState("");
+   const [view, setView] = useState<"skills" | "toolsets">("skills");
+   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+   const [togglingSkills, setTogglingSkills] = useState<Set<string>>(new Set());
+-  const { toast, showToast } = useToast();
+-  const { t } = useI18n();
++
++  const loadData = useCallback(
++    async (background = false) => {
++      if (background) {
++        setRefreshing(true);
++      } else {
++        setLoading(true);
++      }
++
++      setError(null);
++
++      try {
++        const [nextSkills, nextToolsets] = await Promise.all([api.getSkills(), api.getToolsets()]);
++        setSkills(nextSkills);
++        setToolsets(nextToolsets);
++      } catch (err) {
++        const nextError = String(err);
++        setError(nextError);
++        if (background) {
++          message.error(nextError);
++        }
++      } finally {
++        setLoading(false);
++        setRefreshing(false);
++      }
++    },
++    [message],
++  );
+ 
+   useEffect(() => {
+-    Promise.all([api.getSkills(), api.getToolsets()])
+-      .then(([s, tsets]) => {
+-        setSkills(s);
+-        setToolsets(tsets);
+-      })
+-      .catch(() => showToast(t.common.loading, "error"))
+-      .finally(() => setLoading(false));
+-  }, []);
++    void loadData();
++  }, [loadData]);
+ 
+-  /* ---- Toggle skill ---- */
+   const handleToggleSkill = async (skill: SkillInfo) => {
+     setTogglingSkills((prev) => new Set(prev).add(skill.name));
+     try {
+       await api.toggleSkill(skill.name, !skill.enabled);
+       setSkills((prev) =>
+-        prev.map((s) =>
+-          s.name === skill.name ? { ...s, enabled: !s.enabled } : s
+-        )
+-      );
+-      showToast(
+-        `${skill.name} ${skill.enabled ? t.common.disabled : t.common.enabled}`,
+-        "success"
++        prev.map((item) =>
++          item.name === skill.name ? { ...item, enabled: !item.enabled } : item,
++        ),
+       );
++      message.success(`${skill.name} ${skill.enabled ? t.common.disabled : t.common.enabled}`);
+     } catch {
+-      showToast(`${t.common.failedToToggle} ${skill.name}`, "error");
++      message.error(`${t.common.failedToToggle} ${skill.name}`);
+     } finally {
+       setTogglingSkills((prev) => {
+         const next = new Set(prev);
+@@ -125,341 +154,345 @@ export default function SkillsPage() {
+     }
+   };
+ 
+-  /* ---- Derived data ---- */
+-  const lowerSearch = search.toLowerCase();
+-  const isSearching = search.trim().length > 0;
+-
+-  const searchMatchedSkills = useMemo(() => {
+-    if (!isSearching) return [];
+-    return skills.filter(
+-      (s) =>
+-        s.name.toLowerCase().includes(lowerSearch) ||
+-        s.description.toLowerCase().includes(lowerSearch) ||
+-        (s.category ?? "").toLowerCase().includes(lowerSearch)
+-    );
+-  }, [skills, isSearching, lowerSearch]);
+-
+-  const activeSkills = useMemo(() => {
+-    if (isSearching) return [];
+-    if (!activeCategory) return [...skills].sort((a, b) => a.name.localeCompare(b.name));
+-    return skills
+-      .filter((s) =>
+-        activeCategory === "__none__" ? !s.category : s.category === activeCategory
+-      )
+-      .sort((a, b) => a.name.localeCompare(b.name));
+-  }, [skills, activeCategory, isSearching]);
++  const lowerSearch = search.trim().toLowerCase();
++  const isSearching = lowerSearch.length > 0;
++  const enabledCount = skills.filter((skill) => skill.enabled).length;
++  const enabledToolsets = toolsets.filter((toolset) => toolset.enabled).length;
++  const configuredToolsets = toolsets.filter((toolset) => toolset.enabled && toolset.configured).length;
+ 
+   const allCategories = useMemo(() => {
+-    const cats = new Map<string, number>();
+-    for (const s of skills) {
+-      const key = s.category || "__none__";
+-      cats.set(key, (cats.get(key) || 0) + 1);
++    const counts = new Map<string, number>();
++    for (const skill of skills) {
++      const key = skill.category || "__none__";
++      counts.set(key, (counts.get(key) || 0) + 1);
+     }
+-    return [...cats.entries()]
++
++    return [...counts.entries()]
+       .sort((a, b) => {
+         if (a[0] === "__none__") return -1;
+         if (b[0] === "__none__") return 1;
+         return a[0].localeCompare(b[0]);
+       })
+-      .map(([key, count]) => ({ key, name: prettyCategory(key === "__none__" ? null : key, t.common.general), count }));
+-  }, [skills, t]);
+-
+-  const enabledCount = skills.filter((s) => s.enabled).length;
++      .map(([key, count]) => ({
++        key,
++        count,
++        name: prettyCategory(key === "__none__" ? null : key, t.common.general),
++      }));
++  }, [skills, t.common.general]);
+ 
+-  const filteredToolsets = useMemo(() => {
+-    return toolsets.filter(
+-      (ts) =>
+-        !search ||
+-        ts.name.toLowerCase().includes(lowerSearch) ||
+-        ts.label.toLowerCase().includes(lowerSearch) ||
+-        ts.description.toLowerCase().includes(lowerSearch)
++  const displayedSkills = useMemo(() => {
++    const byName = [...skills].sort((a, b) => a.name.localeCompare(b.name));
++    if (isSearching) {
++      return byName.filter(
++        (skill) =>
++          skill.name.toLowerCase().includes(lowerSearch) ||
++          skill.description.toLowerCase().includes(lowerSearch) ||
++          (skill.category ?? "").toLowerCase().includes(lowerSearch),
++      );
++    }
++    if (!activeCategory) {
++      return byName;
++    }
++    return byName.filter((skill) =>
++      activeCategory === "__none__" ? !skill.category : skill.category === activeCategory,
+     );
+-  }, [toolsets, search, lowerSearch]);
++  }, [skills, isSearching, lowerSearch, activeCategory]);
++
++  const displayedToolsets = useMemo(
++    () =>
++      toolsets.filter(
++        (toolset) =>
++          !isSearching ||
++          toolset.name.toLowerCase().includes(lowerSearch) ||
++          toolset.label.toLowerCase().includes(lowerSearch) ||
++          toolset.description.toLowerCase().includes(lowerSearch),
++      ),
++    [toolsets, isSearching, lowerSearch],
++  );
++
++  const selectedCategoryLabel = activeCategory
++    ? prettyCategory(activeCategory === "__none__" ? null : activeCategory, t.common.general)
++    : t.skills.all;
++
++  const skillColumns: TableProps<SkillInfo>["columns"] = [
++    {
++      title: t.skills.title,
++      dataIndex: "name",
++      key: "name",
++      render: (value: string, skill: SkillInfo) => (
++        <div className="min-w-[220px]">
++          <div className="mb-1 flex flex-wrap items-center gap-2">
++            <Typography.Text code>{value}</Typography.Text>
++            <Tag color={skill.enabled ? "green" : "default"}>
++              {skill.enabled ? t.common.enabled : t.common.disabled}
++            </Tag>
++          </div>
++          <Typography.Text type="secondary" className="text-xs">
++            {prettyCategory(skill.category, t.common.general)}
++          </Typography.Text>
++        </div>
++      ),
++    },
++    {
++      title: t.skills.categories,
++      key: "category",
++      width: 220,
++      render: (_: unknown, skill: SkillInfo) => <Tag>{prettyCategory(skill.category, t.common.general)}</Tag>,
++    },
++    {
++      title: t.sessions.details,
++      dataIndex: "description",
++      key: "description",
++      render: (value: string) => (
++        <Typography.Paragraph className="!mb-0 text-sm" ellipsis={{ rows: 2 }}>
++          {value || t.skills.noDescription}
++        </Typography.Paragraph>
++      ),
++    },
++    {
++      title: t.common.actions,
++      key: "actions",
++      width: 140,
++      align: "right",
++      render: (_: unknown, skill: SkillInfo) => (
++        <Switch
++          checked={skill.enabled}
++          loading={togglingSkills.has(skill.name)}
++          onChange={() => void handleToggleSkill(skill)}
++        />
++      ),
++    },
++  ];
+ 
+-  /* ---- Loading ---- */
+   if (loading) {
+     return (
+       <div className="flex items-center justify-center py-24">
+-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
++        <Spin size="large" />
+       </div>
+     );
+   }
+ 
+   return (
+-    <div className="flex flex-col gap-4">
+-      <Toast toast={toast} />
++    <Space direction="vertical" size={16} className="w-full">
++      <Card>
++        <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
++          <div>
++            <Typography.Title level={4} className="!mb-1">
++              {t.app.nav.skills}
++            </Typography.Title>
++            <Typography.Text type="secondary">{t.skills.description}</Typography.Text>
++          </div>
+ 
+-      {/* ═══════════════ Header ═══════════════ */}
+-      <div className="flex items-center justify-between gap-4">
+-        <div className="flex items-center gap-3">
+-          <Package className="h-5 w-5 text-muted-foreground" />
+-          <h1 className="text-base font-semibold">{t.skills.title}</h1>
+-          <span className="text-xs text-muted-foreground">
+-            {t.skills.enabledOf.replace("{enabled}", String(enabledCount)).replace("{total}", String(skills.length))}
+-          </span>
++          <Space wrap>
++            <Input
++              allowClear
++              size="large"
++              value={search}
++              onChange={(event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value)}
++              prefix={<SearchOutlined />}
++              placeholder={t.skills.searchPlaceholder}
++              className="w-full xl:w-[320px]"
++            />
++            <Segmented
++              value={view}
++              onChange={(value: string | number) => {
++                const nextView = value as "skills" | "toolsets";
++                setView(nextView);
++                setSearch("");
++                if (nextView === "skills") {
++                  setActiveCategory(null);
++                }
++              }}
++              options={[
++                {
++                  label: `${t.skills.title} (${skills.length})`,
++                  value: "skills",
++                },
++                {
++                  label: `${t.skills.toolsets} (${toolsets.length})`,
++                  value: "toolsets",
++                },
++              ]}
++            />
++            <Button icon={<ReloadOutlined />} loading={refreshing} onClick={() => void loadData(true)}>
++              {t.common.refresh}
++            </Button>
++          </Space>
+         </div>
+-      </div>
+-
+-      {/* ═══════════════ Sidebar + Content ═══════════════ */}
+-      <div className="flex flex-col sm:flex-row gap-4" style={{ minHeight: "calc(100vh - 180px)" }}>
+-        {/* ---- Sidebar ---- */}
+-        <div className="sm:w-52 sm:shrink-0">
+-          <div className="sm:sticky sm:top-[72px] flex flex-col gap-1">
+-            {/* Search */}
+-            <div className="relative mb-2 hidden sm:block">
+-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+-              <Input
+-                className="pl-8 h-8 text-xs"
+-                placeholder={t.common.search}
+-                value={search}
+-                onChange={(e) => setSearch(e.target.value)}
+-              />
+-              {search && (
+-                <button
+-                  type="button"
+-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+-                  onClick={() => setSearch("")}
+-                >
+-                  <X className="h-3 w-3" />
+-                </button>
+-              )}
+-            </div>
+-
+-            {/* Top-level nav */}
+-            <div className="flex sm:flex-col gap-1 overflow-x-auto sm:overflow-x-visible scrollbar-none pb-1 sm:pb-0">
+-              <button
+-                type="button"
+-                onClick={() => { setView("skills"); setActiveCategory(null); setSearch(""); }}
+-                className={`group flex items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+-                  view === "skills" && !isSearching
+-                    ? "bg-primary/10 text-primary font-medium"
+-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+-                }`}
+-              >
+-                <Package className="h-3.5 w-3.5 shrink-0" />
+-                <span className="flex-1 truncate">{t.skills.all} ({skills.length})</span>
+-                {view === "skills" && !isSearching && <ChevronRight className="h-3 w-3 text-primary/50 shrink-0" />}
+-              </button>
+ 
+-              {/* Skill categories (nested under All Skills) */}
+-              {view === "skills" && !isSearching && allCategories.map(({ key, name, count }) => {
+-                const isActive = activeCategory === key;
+-                return (
+-                  <button
+-                    key={key}
+-                    type="button"
+-                    onClick={() => setActiveCategory(activeCategory === key ? null : key)}
+-                    className={`group flex items-center gap-2 px-2.5 py-1 pl-7 text-left text-[11px] transition-colors cursor-pointer ${
+-                      isActive
+-                        ? "text-primary font-medium"
+-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+-                    }`}
+-                  >
+-                    <span className="flex-1 truncate">{name}</span>
+-                    <span className={`text-[10px] tabular-nums ${isActive ? "text-primary/60" : "text-muted-foreground/50"}`}>
+-                      {count}
+-                    </span>
+-                  </button>
+-                );
+-              })}
++        <Row gutter={[16, 16]} className="mt-4">
++          <Col xs={24} md={12} xl={6}>
++            <Card size="small">
++              <Statistic title={t.skills.title} value={skills.length} prefix={<AppstoreOutlined />} />
++            </Card>
++          </Col>
++          <Col xs={24} md={12} xl={6}>
++            <Card size="small">
++              <Statistic title={t.common.enabled} value={enabledCount} />
++            </Card>
++          </Col>
++          <Col xs={24} md={12} xl={6}>
++            <Card size="small">
++              <Statistic title={t.skills.categories} value={allCategories.length} />
++            </Card>
++          </Col>
++          <Col xs={24} md={12} xl={6}>
++            <Card size="small">
++              <Statistic title={t.skills.toolsets} value={enabledToolsets} suffix={`/ ${toolsets.length}`} prefix={<ToolOutlined />} />
++            </Card>
++          </Col>
++        </Row>
++      </Card>
+ 
+-              <button
+-                type="button"
+-                onClick={() => { setView("toolsets"); setSearch(""); }}
+-                className={`group flex items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+-                  view === "toolsets"
+-                    ? "bg-primary/10 text-primary font-medium"
+-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+-                }`}
+-              >
+-                <Wrench className="h-3.5 w-3.5 shrink-0" />
+-                <span className="flex-1 truncate">{t.skills.toolsets} ({toolsets.length})</span>
+-                {view === "toolsets" && <ChevronRight className="h-3 w-3 text-primary/50 shrink-0" />}
+-              </button>
+-            </div>
+-          </div>
+-        </div>
++      {error && (
++        <Alert
++          type="error"
++          showIcon
++          message={error}
++          action={
++            <Button size="small" onClick={() => void loadData()}>
++              {t.common.retry}
++            </Button>
++          }
++        />
++      )}
+ 
+-        {/* ---- Content ---- */}
+-        <div className="flex-1 min-w-0">
+-          {isSearching ? (
+-            /* Search results */
+-            <Card>
+-              <CardHeader className="py-3 px-4">
+-                <div className="flex items-center justify-between">
+-                  <CardTitle className="text-sm flex items-center gap-2">
+-                    <Search className="h-4 w-4" />
+-                    {t.skills.title}
+-                  </CardTitle>
+-                  <Badge variant="secondary" className="text-[10px]">
+-                    {t.skills.resultCount.replace("{count}", String(searchMatchedSkills.length)).replace("{s}", searchMatchedSkills.length !== 1 ? "s" : "")}
+-                  </Badge>
+-                </div>
+-              </CardHeader>
+-              <CardContent className="px-4 pb-4">
+-                {searchMatchedSkills.length === 0 ? (
+-                  <p className="text-sm text-muted-foreground text-center py-8">
+-                    {t.skills.noSkillsMatch}
+-                  </p>
+-                ) : (
+-                  <div className="grid gap-1">
+-                    {searchMatchedSkills.map((skill) => (
+-                      <SkillRow
+-                        key={skill.name}
+-                        skill={skill}
+-                        toggling={togglingSkills.has(skill.name)}
+-                        onToggle={() => handleToggleSkill(skill)}
+-                        noDescriptionLabel={t.skills.noDescription}
+-                      />
+-                    ))}
++      {view === "skills" ? (
++        <Row gutter={[16, 16]} align="stretch">
++          <Col xs={24} xl={7}>
++            <Card title={t.skills.categories} extra={<Tag>{allCategories.length}</Tag>}>
++              <Space direction="vertical" size={8} className="w-full">
++                <Button
++                  type={!activeCategory && !isSearching ? "primary" : "default"}
++                  block
++                  onClick={() => {
++                    setSearch("");
++                    setActiveCategory(null);
++                  }}
++                >
++                  <div className="flex items-center justify-between gap-3">
++                    <span>{t.skills.all}</span>
++                    <span>{skills.length}</span>
+                   </div>
+-                )}
+-              </CardContent>
++                </Button>
++
++                {allCategories.map((category) => (
++                  <Button
++                    key={category.key}
++                    type={!isSearching && activeCategory === category.key ? "primary" : "default"}
++                    block
++                    onClick={() => {
++                      setSearch("");
++                      setActiveCategory(category.key);
++                    }}
++                  >
++                    <div className="flex items-center justify-between gap-3">
++                      <span className="truncate">{category.name}</span>
++                      <span>{category.count}</span>
++                    </div>
++                  </Button>
++                ))}
++              </Space>
+             </Card>
+-          ) : view === "skills" ? (
+-            /* Skills list */
+-            <Card>
+-              <CardHeader className="py-3 px-4">
+-                <div className="flex items-center justify-between">
+-                  <CardTitle className="text-sm flex items-center gap-2">
+-                    <Package className="h-4 w-4" />
+-                    {activeCategory
+-                      ? prettyCategory(activeCategory === "__none__" ? null : activeCategory, t.common.general)
+-                      : t.skills.all}
+-                  </CardTitle>
+-                  <Badge variant="secondary" className="text-[10px]">
+-                    {activeSkills.length} {t.skills.skillCount.replace("{count}", String(activeSkills.length)).replace("{s}", activeSkills.length !== 1 ? "s" : "")}
+-                  </Badge>
+-                </div>
+-              </CardHeader>
+-              <CardContent className="px-4 pb-4">
+-                {activeSkills.length === 0 ? (
+-                  <p className="text-sm text-muted-foreground text-center py-8">
+-                    {skills.length === 0 ? t.skills.noSkills : t.skills.noSkillsMatch}
+-                  </p>
+-                ) : (
+-                  <div className="grid gap-1">
+-                    {activeSkills.map((skill) => (
+-                      <SkillRow
+-                        key={skill.name}
+-                        skill={skill}
+-                        toggling={togglingSkills.has(skill.name)}
+-                        onToggle={() => handleToggleSkill(skill)}
+-                        noDescriptionLabel={t.skills.noDescription}
+-                      />
+-                    ))}
+-                  </div>
+-                )}
+-              </CardContent>
++          </Col>
++
++          <Col xs={24} xl={17}>
++            <Card
++              title={isSearching ? t.config.searchResults : selectedCategoryLabel}
++              extra={
++                <Space size={8}>
++                  <Tag>
++                    {t.skills.enabledOf
++                      .replace("{enabled}", String(enabledCount))
++                      .replace("{total}", String(skills.length))}
++                  </Tag>
++                  <Tag>{displayedSkills.length}</Tag>
++                </Space>
++              }
++            >
++              <Table
++                rowKey="name"
++                dataSource={displayedSkills}
++                columns={skillColumns}
++                scroll={{ x: 960 }}
++                pagination={{ pageSize: 12, showSizeChanger: false }}
++                locale={{
++                  emptyText: (
++                    <Empty
++                      image={Empty.PRESENTED_IMAGE_SIMPLE}
++                      description={skills.length === 0 ? t.skills.noSkills : t.skills.noSkillsMatch}
++                    />
++                  ),
++                }}
++              />
+             </Card>
++          </Col>
++        </Row>
++      ) : (
++        <Card
++          title={t.skills.toolsets}
++          extra={
++            <Tag>
++              {configuredToolsets} / {toolsets.length} {t.common.configured}
++            </Tag>
++          }
++        >
++          {displayedToolsets.length === 0 ? (
++            <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t.skills.noToolsetsMatch} />
+           ) : (
+-            /* Toolsets grid */
+-            <>
+-              {filteredToolsets.length === 0 ? (
+-                <Card>
+-                  <CardContent className="py-8 text-center text-sm text-muted-foreground">
+-                    {t.skills.noToolsetsMatch}
+-                  </CardContent>
+-                </Card>
+-              ) : (
+-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+-                  {filteredToolsets.map((ts) => {
+-                    const TsIcon = toolsetIcon(ts.name);
+-                    const labelText = ts.label.replace(/^[\p{Emoji}\s]+/u, "").trim() || ts.name;
+-
+-                    return (
+-                      <Card key={ts.name} className="relative">
+-                        <CardContent className="py-4">
+-                          <div className="flex items-start gap-3">
+-                            <TsIcon className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
+-                            <div className="flex-1 min-w-0">
+-                              <div className="flex items-center gap-2 mb-1">
+-                                <span className="font-medium text-sm">{labelText}</span>
+-                                <Badge
+-                                  variant={ts.enabled ? "success" : "outline"}
+-                                  className="text-[10px]"
+-                                >
+-                                  {ts.enabled ? t.common.active : t.common.inactive}
+-                                </Badge>
++            <Row gutter={[16, 16]}>
++              {displayedToolsets.map((toolset) => {
++                const Icon = toolsetIcon(toolset.name);
++                return (
++                  <Col xs={24} md={12} xl={8} key={toolset.name}>
++                    <Card size="small" className="h-full">
++                      <Space direction="vertical" size={12} className="w-full">
++                        <div className="flex items-start justify-between gap-3">
++                          <Space align="start" size={12}>
++                            <div className="rounded-lg bg-slate-100 p-2 text-slate-600">
++                              <Icon className="h-5 w-5" />
++                            </div>
++                            <div>
++                              <Typography.Text strong>{normalizedToolsetLabel(toolset)}</Typography.Text>
++                              <div className="mt-1 flex flex-wrap gap-2">
++                                <Tag color={toolset.enabled ? "green" : "default"}>
++                                  {toolset.enabled ? t.common.active : t.common.inactive}
++                                </Tag>
++                                {toolset.enabled && !toolset.configured && <Tag color="gold">{t.skills.setupNeeded}</Tag>}
+                               </div>
+-                              <p className="text-xs text-muted-foreground mb-2">
+-                                {ts.description}
+-                              </p>
+-                              {ts.enabled && !ts.configured && (
+-                                <p className="text-[10px] text-amber-300/80 mb-2">
+-                                  {t.skills.setupNeeded}
+-                                </p>
+-                              )}
+-                              {ts.tools.length > 0 && (
+-                                <div className="flex flex-wrap gap-1">
+-                                  {ts.tools.map((tool) => (
+-                                    <Badge
+-                                      key={tool}
+-                                      variant="secondary"
+-                                      className="text-[10px] font-mono"
+-                                    >
+-                                      {tool}
+-                                    </Badge>
+-                                  ))}
+-                                </div>
+-                              )}
+-                              {ts.tools.length === 0 && (
+-                                <span className="text-[10px] text-muted-foreground/60">
+-                                  {ts.enabled ? t.skills.toolsetLabel.replace("{name}", ts.name) : t.skills.disabledForCli}
+-                                </span>
+-                              )}
+                             </div>
++                          </Space>
++                        </div>
++
++                        <Typography.Paragraph className="!mb-0 text-sm" type="secondary" ellipsis={{ rows: 3 }}>
++                          {toolset.description}
++                        </Typography.Paragraph>
++
++                        <div>
++                          <Typography.Text type="secondary" className="text-xs">
++                            {toolset.tools.length} {t.common.tools}
++                          </Typography.Text>
++                          <div className="mt-2 flex flex-wrap gap-2">
++                            {toolset.tools.length > 0 ? (
++                              toolset.tools.map((tool) => (
++                                <Tag key={tool}>{tool}</Tag>
++                              ))
++                            ) : (
++                              <Typography.Text type="secondary" className="text-xs">
++                                {toolset.enabled ? t.skills.toolsetLabel.replace("{name}", toolset.name) : t.skills.disabledForCli}
++                              </Typography.Text>
++                            )}
+                           </div>
+-                        </CardContent>
+-                      </Card>
+-                    );
+-                  })}
+-                </div>
+-              )}
+-            </>
++                        </div>
++                      </Space>
++                    </Card>
++                  </Col>
++                );
++              })}
++            </Row>
+           )}
+-        </div>
+-      </div>
+-    </div>
++        </Card>
++      )}
++    </Space>
+   );
+ }
+-
+-function SkillRow({
+-  skill,
+-  toggling,
+-  onToggle,
+-  noDescriptionLabel,
+-}: SkillRowProps) {
+-  return (
+-    <div className="group flex items-start gap-3 px-3 py-2.5 transition-colors hover:bg-muted/40">
+-      <div className="pt-0.5 shrink-0">
+-        <Switch
+-          checked={skill.enabled}
+-          onCheckedChange={onToggle}
+-          disabled={toggling}
+-        />
+-      </div>
+-      <div className="flex-1 min-w-0">
+-        <div className="flex items-center gap-2 mb-0.5">
+-          <span
+-            className={`font-mono-ui text-sm ${
+-              skill.enabled ? "text-foreground" : "text-muted-foreground"
+-            }`}
+-          >
+-            {skill.name}
+-          </span>
+-        </div>
+-        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
+-          {skill.description || noDescriptionLabel}
+-        </p>
+-      </div>
+-    </div>
+-  );
+-}
+-
+-interface SkillRowProps {
+-  skill: SkillInfo;
+-  toggling: boolean;
+-  onToggle: () => void;
+-  noDescriptionLabel: string;
+-}

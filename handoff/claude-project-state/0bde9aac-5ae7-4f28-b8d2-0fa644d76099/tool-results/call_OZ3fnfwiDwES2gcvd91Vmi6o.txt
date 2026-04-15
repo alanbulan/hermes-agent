@@ -1,0 +1,202 @@
+MacVdesktop/src/domain/telemetry/summary.test.ts:3:import type { TelemetryModuleSnapshot } from './types'
+MacVdesktop/src/domain/telemetry/summary.test.ts:5:function createModule(overrides: Partial<TelemetryModuleSnapshot> = {}): TelemetryModuleSnapshot {
+MacVdesktop/src/domain/telemetry/summary.test.ts:43:  it('returns richer real-telemetry detail lines for live modules', () => {
+MacVdesktop/src/domain/telemetry/summary.test.ts:67:          reason: 'GPU activity telemetry requires a Metal counter collector.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:77:        'GPU activity telemetry requires a Metal counter collector.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:84:  it('marks stale live secondary metrics as cached host telemetry in detail lines', () => {
+MacVdesktop/src/domain/telemetry/layout.ts:1:import type { TelemetryMetric, TelemetryModuleSnapshot } from './types'
+MacVdesktop/src/domain/telemetry/layout.ts:3:function createUnavailableMetric(reason: string): TelemetryMetric {
+MacVdesktop/src/domain/telemetry/layout.ts:19:): TelemetryModuleSnapshot {
+MacVdesktop/src/domain/telemetry/layout.ts:33:export const telemetryChamberLayout = {
+MacVdesktop/src/domain/telemetry/layout.ts:40:export const browserTelemetryModules: ReadonlyArray<TelemetryModuleSnapshot> = [
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:2:import { createTelemetryProvider } from '../../integrations/telemetry/provider'
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:3:import { createBrowserTelemetrySnapshot } from './browserSnapshot'
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:5:describe('createBrowserTelemetrySnapshot', () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:6:  it('marks mac-only telemetry modules as unavailable in browser mode', () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:7:    const snapshot = createBrowserTelemetrySnapshot()
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:8:    const cpuCluster = snapshot.modules.find((module) => module.id === 'cpu-cluster')
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:9:    const thermalState = snapshot.modules.find((module) => module.id === 'thermal-state')
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:11:    expect(snapshot.runtime.kind).toBe('browser')
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:37:    const snapshot = createBrowserTelemetrySnapshot()
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:38:    const cpuCluster = snapshot.modules.find((module) => module.id === 'cpu-cluster')
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:48:describe('createTelemetryProvider', () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:49:  it('loads the browser snapshot through an async-friendly contract', async () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:50:    const provider = createTelemetryProvider()
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:52:    await expect(provider.getSnapshot()).resolves.toMatchObject({
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:58:describe('browser telemetry module coverage', () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:59:  it('exposes the full truthful telemetry module layout', () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:60:    const snapshot = createBrowserTelemetrySnapshot()
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:61:    const moduleIds = snapshot.modules.map((module) => module.id)
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:76:    expect(snapshot.modules).toHaveLength(9)
+MacVdesktop/src/domain/telemetry/types.ts:1:export type TelemetryRuntimeKind = 'browser' | 'tauri'
+MacVdesktop/src/domain/telemetry/types.ts:3:export interface TelemetryRuntime {
+MacVdesktop/src/domain/telemetry/types.ts:4:  kind: TelemetryRuntimeKind
+MacVdesktop/src/domain/telemetry/types.ts:7:export type TelemetryMetricSource = 'browser-fallback' | 'tauri-host'
+MacVdesktop/src/domain/telemetry/types.ts:8:export type TelemetryMetricUnit = 'percent' | 'celsius' | 'watts' | 'rpm' | 'ghz' | 'count' | 'state'
+MacVdesktop/src/domain/telemetry/types.ts:9:export type TelemetryMetricFreshness = 'fresh' | 'stale' | 'unknown'
+MacVdesktop/src/domain/telemetry/types.ts:11:interface TelemetryMetricBase {
+MacVdesktop/src/domain/telemetry/types.ts:12:  source: TelemetryMetricSource
+MacVdesktop/src/domain/telemetry/types.ts:15:export interface TelemetryLiveMetric extends TelemetryMetricBase {
+MacVdesktop/src/domain/telemetry/types.ts:19:  unit?: TelemetryMetricUnit
+MacVdesktop/src/domain/telemetry/types.ts:21:  freshness: Exclude<TelemetryMetricFreshness, 'unknown'>
+MacVdesktop/src/domain/telemetry/types.ts:24:export interface TelemetryLoadingMetric extends TelemetryMetricBase {
+MacVdesktop/src/domain/telemetry/types.ts:29:export interface TelemetryUnavailableMetric extends TelemetryMetricBase {
+MacVdesktop/src/domain/telemetry/types.ts:34:export interface TelemetryErrorMetric extends TelemetryMetricBase {
+MacVdesktop/src/domain/telemetry/types.ts:38:  freshness?: TelemetryMetricFreshness
+MacVdesktop/src/domain/telemetry/types.ts:41:export type TelemetryMetric =
+MacVdesktop/src/domain/telemetry/types.ts:42:  | TelemetryLiveMetric
+MacVdesktop/src/domain/telemetry/types.ts:43:  | TelemetryLoadingMetric
+MacVdesktop/src/domain/telemetry/types.ts:44:  | TelemetryUnavailableMetric
+MacVdesktop/src/domain/telemetry/types.ts:45:  | TelemetryErrorMetric
+MacVdesktop/src/domain/telemetry/types.ts:47:export type TelemetryModuleStatus = 'healthy' | 'warning' | 'critical' | 'unavailable'
+MacVdesktop/src/domain/telemetry/types.ts:49:export interface TelemetrySecondaryMetric {
+MacVdesktop/src/domain/telemetry/types.ts:52:  metric: TelemetryMetric
+MacVdesktop/src/domain/telemetry/types.ts:55:export interface TelemetryAlert {
+MacVdesktop/src/domain/telemetry/types.ts:61:export interface TelemetryModuleSnapshot {
+MacVdesktop/src/domain/telemetry/types.ts:65:  status: TelemetryModuleStatus
+MacVdesktop/src/domain/telemetry/types.ts:68:  primaryMetric: TelemetryMetric
+MacVdesktop/src/domain/telemetry/types.ts:69:  secondaryMetrics: TelemetrySecondaryMetric[]
+MacVdesktop/src/domain/telemetry/types.ts:70:  alerts: TelemetryAlert[]
+MacVdesktop/src/domain/telemetry/types.ts:73:export interface TelemetrySnapshot {
+MacVdesktop/src/domain/telemetry/types.ts:74:  runtime: TelemetryRuntime
+MacVdesktop/src/domain/telemetry/types.ts:75:  modules: TelemetryModuleSnapshot[]
+MacVdesktop/src/domain/telemetry/summary.ts:1:import type { TelemetryMetric, TelemetryModuleSnapshot, TelemetrySnapshot } from './types'
+MacVdesktop/src/domain/telemetry/summary.ts:22:export interface TelemetryOverviewSummary {
+MacVdesktop/src/domain/telemetry/summary.ts:30:function formatMetricValue(metric: TelemetryMetric): string {
+MacVdesktop/src/domain/telemetry/summary.ts:46:export function getTelemetryOverviewSummary(snapshot: TelemetrySnapshot): TelemetryOverviewSummary {
+MacVdesktop/src/domain/telemetry/summary.ts:47:  const unavailableModuleCount = snapshot.modules.filter((module) => module.status === 'unavailable').length
+MacVdesktop/src/domain/telemetry/summary.ts:48:  const loadingModuleCount = snapshot.modules.filter((module) => module.primaryMetric.state === 'loading').length
+MacVdesktop/src/domain/telemetry/summary.ts:49:  const allUnavailable = unavailableModuleCount === snapshot.modules.length
+MacVdesktop/src/domain/telemetry/summary.ts:50:  const allLoading = loadingModuleCount === snapshot.modules.length && snapshot.modules.length > 0
+MacVdesktop/src/domain/telemetry/summary.ts:51:  const isBrowserRuntime = snapshot.runtime.kind === 'browser'
+MacVdesktop/src/domain/telemetry/summary.ts:62:    moduleCountLabel: `${snapshot.modules.length} 个遥测模块`,
+MacVdesktop/src/domain/telemetry/summary.ts:67:        : `${snapshot.modules.length - unavailableModuleCount} 个模块正在上报`,
+MacVdesktop/src/domain/telemetry/summary.ts:72:export function getModuleDetailLines(module: TelemetryModuleSnapshot): string[] {
+MacVdesktop/src/domain/telemetry/history.test.ts:2:import type { TelemetryMetric } from './types'
+MacVdesktop/src/domain/telemetry/history.test.ts:3:import { appendMetricHistory } from './history'
+MacVdesktop/src/domain/telemetry/history.test.ts:5:function createLiveMetric(overrides: Partial<Extract<TelemetryMetric, { state: 'live' }>> = {}): Extract<TelemetryMetric, { state: 'live' }> {
+MacVdesktop/src/domain/telemetry/history.test.ts:57:    let history = {}
+MacVdesktop/src/domain/telemetry/history.test.ts:60:      history = appendMetricHistory(
+MacVdesktop/src/domain/telemetry/history.test.ts:61:        history,
+MacVdesktop/src/domain/telemetry/history.test.ts:72:    expect(history['cpu-cluster:primary']).toHaveLength(20)
+MacVdesktop/src/domain/telemetry/history.test.ts:73:    expect(history['cpu-cluster:primary'][0]?.numericValue).toBe(2)
+MacVdesktop/src/domain/telemetry/history.test.ts:74:    expect(history['cpu-cluster:primary'][19]?.numericValue).toBe(21)
+MacVdesktop/src/domain/telemetry/browserSnapshot.ts:1:import { browserTelemetryModules } from './layout'
+MacVdesktop/src/domain/telemetry/browserSnapshot.ts:2:import type { TelemetrySnapshot } from './types'
+MacVdesktop/src/domain/telemetry/browserSnapshot.ts:4:export function createBrowserTelemetrySnapshot(): TelemetrySnapshot {
+MacVdesktop/src/domain/telemetry/browserSnapshot.ts:9:    modules: browserTelemetryModules.map((module) => ({
+MacVdesktop/src/domain/telemetry/history.ts:1:import type { TelemetryMetric } from './types'
+MacVdesktop/src/domain/telemetry/history.ts:2:import type { TelemetryHistorySample } from '../../types'
+MacVdesktop/src/domain/telemetry/history.ts:7:  history: Record<string, TelemetryHistorySample[]>,
+MacVdesktop/src/domain/telemetry/history.ts:10:  metric: TelemetryMetric,
+MacVdesktop/src/domain/telemetry/history.ts:11:): Record<string, TelemetryHistorySample[]> {
+MacVdesktop/src/domain/telemetry/history.ts:13:    return history
+MacVdesktop/src/domain/telemetry/history.ts:16:  const historyKey = `${moduleId}:${metricId}`
+MacVdesktop/src/domain/telemetry/history.ts:17:  const currentSamples = history[historyKey] ?? []
+MacVdesktop/src/domain/telemetry/history.ts:20:    return history
+MacVdesktop/src/domain/telemetry/history.ts:36:    ...history,
+MacVdesktop/src/domain/telemetry/history.ts:37:    [historyKey]: nextSamples,
+MacVdesktop/src/lib/inspectionAgents.test.ts:27:  it('moves patrol agents across phases for the same telemetry module', () => {
+MacVdesktop/src/lib/inspectionAgents.test.ts:37:  it('derives richer action detail from live module telemetry', () => {
+MacVdesktop/src/lib/inspectionAgents.ts:1:import { telemetryChamberLayout } from '../domain/telemetry/layout'
+MacVdesktop/src/lib/inspectionAgents.ts:93:      x: telemetryChamberLayout.anchorX + module.x * telemetryChamberLayout.spacing + patrolStep.x + spreadX,
+MacVdesktop/src/lib/inspectionAgents.ts:94:      y: telemetryChamberLayout.anchorY + module.y * telemetryChamberLayout.spacing + patrolStep.y + spreadY,
+MacVdesktop/src/hooks/useTelemetry.ts:2:import { createBrowserTelemetrySnapshot } from '../domain/telemetry/browserSnapshot'
+MacVdesktop/src/hooks/useTelemetry.ts:3:import { appendMetricHistory } from '../domain/telemetry/history'
+MacVdesktop/src/hooks/useTelemetry.ts:4:import type { TelemetrySnapshot } from '../domain/telemetry/types'
+MacVdesktop/src/hooks/useTelemetry.ts:5:import { createTelemetryProvider } from '../integrations/telemetry/provider'
+MacVdesktop/src/hooks/useTelemetry.ts:7:import type { UseTelemetryResult } from '../types'
+MacVdesktop/src/hooks/useTelemetry.ts:9:const provider = createTelemetryProvider()
+MacVdesktop/src/hooks/useTelemetry.ts:13:function createInitialSnapshot(): TelemetrySnapshot {
+MacVdesktop/src/hooks/useTelemetry.ts:15:    return createBrowserTelemetrySnapshot()
+MacVdesktop/src/hooks/useTelemetry.ts:18:  const browserSnapshot = createBrowserTelemetrySnapshot()
+MacVdesktop/src/hooks/useTelemetry.ts:37:export function useTelemetry(): UseTelemetryResult {
+MacVdesktop/src/hooks/useTelemetry.ts:39:  const [result, setResult] = useState<UseTelemetryResult>({
+MacVdesktop/src/hooks/useTelemetry.ts:40:    snapshot: initialSnapshot,
+MacVdesktop/src/hooks/useTelemetry.ts:41:    history: {},
+MacVdesktop/src/hooks/useTelemetry.ts:50:    async function loadTelemetry() {
+MacVdesktop/src/hooks/useTelemetry.ts:52:        const snapshot = await provider.getSnapshot()
+MacVdesktop/src/hooks/useTelemetry.ts:59:          const nextHistory = snapshot.modules.reduce((history, module) => {
+MacVdesktop/src/hooks/useTelemetry.ts:60:            return appendMetricHistory(history, module.id, 'primary', module.primaryMetric)
+MacVdesktop/src/hooks/useTelemetry.ts:61:          }, currentResult.history)
+MacVdesktop/src/hooks/useTelemetry.ts:64:            snapshot,
+MacVdesktop/src/hooks/useTelemetry.ts:65:            history: nextHistory,
+MacVdesktop/src/hooks/useTelemetry.ts:75:        const message = error instanceof Error ? error.message : 'Failed to load telemetry snapshot'
+MacVdesktop/src/hooks/useTelemetry.ts:78:          snapshot: currentResult.snapshot,
+MacVdesktop/src/hooks/useTelemetry.ts:79:          history: currentResult.history,
+MacVdesktop/src/hooks/useTelemetry.ts:86:    loadTelemetry()
+MacVdesktop/src/hooks/useTelemetry.ts:90:        void loadTelemetry()
+MacVdesktop/src/types.ts:2:  TelemetryMetric,
+MacVdesktop/src/types.ts:3:  TelemetryModuleSnapshot,
+MacVdesktop/src/types.ts:4:  TelemetrySnapshot,
+MacVdesktop/src/types.ts:5:} from './domain/telemetry/types'
+MacVdesktop/src/types.ts:7:export type DashboardModule = TelemetryModuleSnapshot
+MacVdesktop/src/types.ts:8:export type DashboardMetric = TelemetryMetric
+MacVdesktop/src/types.ts:9:export type DashboardSnapshot = TelemetrySnapshot
+MacVdesktop/src/types.ts:10:export type TelemetryLoadStatus = 'loading' | 'ready' | 'error'
+MacVdesktop/src/types.ts:23:export interface TelemetryHistorySample {
+MacVdesktop/src/types.ts:32:export interface UseTelemetryResult {
+MacVdesktop/src/types.ts:33:  snapshot: DashboardSnapshot
+MacVdesktop/src/types.ts:34:  history: Record<string, TelemetryHistorySample[]>
+MacVdesktop/src/types.ts:35:  status: TelemetryLoadStatus
+MacVdesktop/src/integrations/telemetry/provider.ts:1:import { createBrowserTelemetrySnapshot } from '../../domain/telemetry/browserSnapshot'
+MacVdesktop/src/integrations/telemetry/provider.ts:2:import type { TelemetrySnapshot } from '../../domain/telemetry/types'
+MacVdesktop/src/integrations/telemetry/provider.ts:4:import { createTauriTelemetryProvider } from './tauriProvider'
+MacVdesktop/src/integrations/telemetry/provider.ts:6:export interface TelemetryProvider {
+MacVdesktop/src/integrations/telemetry/provider.ts:7:  getSnapshot: () => Promise<TelemetrySnapshot>
+MacVdesktop/src/integrations/telemetry/provider.ts:10:export function createTelemetryProvider(): TelemetryProvider {
+MacVdesktop/src/integrations/telemetry/provider.ts:12:    return createTauriTelemetryProvider()
+MacVdesktop/src/integrations/telemetry/provider.ts:16:    getSnapshot: async () => createBrowserTelemetrySnapshot(),
+MacVdesktop/src/integrations/telemetry/tauriProvider.ts:2:import type { TelemetrySnapshot } from '../../domain/telemetry/types'
+MacVdesktop/src/integrations/telemetry/tauriProvider.ts:3:import type { TelemetryProvider } from './provider'
+MacVdesktop/src/integrations/telemetry/tauriProvider.ts:5:export interface TauriTelemetryProvider extends TelemetryProvider {
+MacVdesktop/src/integrations/telemetry/tauriProvider.ts:6:  getSnapshot: () => Promise<TelemetrySnapshot>
+MacVdesktop/src/integrations/telemetry/tauriProvider.ts:9:export function createTauriTelemetryProvider(): TauriTelemetryProvider {
+MacVdesktop/src/integrations/telemetry/tauriProvider.ts:11:    getSnapshot: async () => invoke<TelemetrySnapshot>('get_telemetry_snapshot'),
+MacVdesktop/src/components/ServerRack.tsx:3:import { telemetryChamberLayout } from '../domain/telemetry/layout'
+MacVdesktop/src/components/ServerRack.tsx:64:function getTelemetryAccent(module: DashboardModule) {
+MacVdesktop/src/components/ServerRack.tsx:91:  const telemetryAccent = getTelemetryAccent(module)
+MacVdesktop/src/components/ServerRack.tsx:98:        left: `${(telemetryChamberLayout.anchorX + module.x * telemetryChamberLayout.spacing) * telemetryChamberLayout.pixelUnit}px`,
+MacVdesktop/src/components/ServerRack.tsx:99:        top: `${(telemetryChamberLayout.anchorY + module.y * telemetryChamberLayout.spacing) * telemetryChamberLayout.pixelUnit}px`,
+MacVdesktop/src/components/ServerRack.tsx:106:          : Math.floor((telemetryChamberLayout.anchorY + module.y * telemetryChamberLayout.spacing) * telemetryChamberLayout.pixelUnit + 68),
+MacVdesktop/src/components/ServerRack.tsx:109:      aria-label={`Select telemetry module ${module.name}`}
+MacVdesktop/src/components/ServerRack.tsx:133:          <div className={`h-full rounded-md border ${telemetryAccent.borderClass} bg-black/60 flex items-center justify-center ${telemetryAccent.glowClass}`}>
+MacVdesktop/src/components/ServerRack.tsx:134:            <span className="text-[8px] font-mono tracking-[0.2em] text-white/75 uppercase">{telemetryAccent.label}</span>
+MacVdesktop/src/components/MetricsPanel.tsx:2:import { TelemetrySparkline } from './TelemetrySparkline'
+MacVdesktop/src/components/MetricsPanel.tsx:3:import type { TelemetryMetric } from '../domain/telemetry/types'
+MacVdesktop/src/components/MetricsPanel.tsx:4:import type { DashboardModule, TelemetryHistorySample } from '../types'
+MacVdesktop/src/components/MetricsPanel.tsx:9:  history: TelemetryHistorySample[]
+MacVdesktop/src/components/MetricsPanel.tsx:20:function formatPrimaryMetric(metric: TelemetryMetric): MetricDisplay {
+MacVdesktop/src/components/MetricsPanel.tsx:63:function formatSecondaryMetric(metric: TelemetryMetric, label: string): MetricDisplay {
+MacVdesktop/src/components/MetricsPanel.tsx:85:export const MetricsPanel: React.FC<Props> = ({ module, history }) => {
+MacVdesktop/src/components/MetricsPanel.tsx:136:            <TelemetrySparkline samples={history} label="主指标真实历史曲线" />
+MacVdesktop/src/components/MetricsPanel.tsx:137:            {history.length >= 2 ? null : <div className="mt-3 text-xs text-gray-400">尚无足够真实数值样本。</div>}
+MacVdesktop/src/components/Agent.test.tsx:3:import { telemetryChamberLayout } from '../domain/telemetry/layout'
+MacVdesktop/src/components/Agent.test.tsx:10:    expect(position).toEqual({ x: 10 * telemetryChamberLayout.pixelUnit, y: 10 * telemetryChamberLayout.pixelUnit })
+MacVdesktop/src/components/Agent.test.tsx:13:  it('shows richer working-state action copy for live telemetry modules', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:3:import type { TelemetryHistorySample } from '../types'
+MacVdesktop/src/components/MetricsPanel.test.tsx:6:const cpuHistory: TelemetryHistorySample[] = [
+MacVdesktop/src/components/MetricsPanel.test.tsx:41:        history={[]}
+MacVdesktop/src/components/MetricsPanel.test.tsx:64:  it('renders live secondary metrics and alerts for native telemetry', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:67:        history={cpuHistory}
+MacVdesktop/src/components/MetricsPanel.test.tsx:115:  it('renders GPU power as secondary telemetry while GPU activity stays unavailable', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:118:        history={[]}
+MacVdesktop/src/components/MetricsPanel.test.tsx:128:            reason: 'GPU activity telemetry requires a Metal counter collector.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:154:    expect(screen.getByText('GPU activity telemetry requires a Metal counter collector.')).toBeTruthy()
+MacVdesktop/src/components/MetricsPanel.test.tsx:157:  it('renders stale live metrics as cached host telemetry', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:160:        history={[]}
+MacVdesktop/src/components/MetricsPanel.test.tsx:164:          summary: 'Best-effort power telemetry sampled from cached powermetrics SMC output.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:187:  it('renders a truthful sparkline only when real numeric history exists', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:190:        history={cpuHistory}
+MacVdesktop/src/components/TelemetrySparkline.tsx:2:import type { TelemetryHistorySample } from '../types'
+MacVdesktop/src/components/TelemetrySparkline.tsx:5:  samples: TelemetryHistorySample[]
+MacVdesktop/src/components/TelemetrySparkline.tsx:9:export const TelemetrySparkline: React.FC<Props> = ({ samples, label }) => {
+MacVdesktop/src/components/Dashboard.tsx:3:import { getModuleDetailLines, getTelemetryOverviewSummary } from '../domain/telemetry/summary'
+MacVdesktop/src/components/Dashboard.tsx:4:import { useTelemetry } from '../hooks/useTelemetry'
+MacVdesktop/src/components/Dashboard.tsx:10:  const telemetryResult = useTelemetry()
+MacVdesktop/src/components/Dashboard.tsx:11:  const { snapshot, status, error } = telemetryResult
+MacVdesktop/src/components/Dashboard.tsx:12:  const history = telemetryResult.history ?? {}
+MacVdesktop/src/components/Dashboard.tsx:16:    () => snapshot.modules.find((module) => module.id === selectedModuleId) ?? null,
+MacVdesktop/src/components/Dashboard.tsx:17:    [selectedModuleId, snapshot.modules],
+
+[Showing results with pagination = limit: 200]

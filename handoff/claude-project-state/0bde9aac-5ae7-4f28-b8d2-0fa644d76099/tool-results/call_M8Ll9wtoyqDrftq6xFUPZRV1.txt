@@ -1,0 +1,252 @@
+MacVdesktop/src/domain/telemetry/summary.test.ts:8:    name: 'CPU Cluster',
+MacVdesktop/src/domain/telemetry/summary.test.ts:9:    summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:10:    status: 'healthy',
+MacVdesktop/src/domain/telemetry/summary.test.ts:14:      state: 'live',
+MacVdesktop/src/domain/telemetry/summary.test.ts:15:      source: 'tauri-host',
+MacVdesktop/src/domain/telemetry/summary.test.ts:20:      freshness: 'fresh',
+MacVdesktop/src/domain/telemetry/summary.test.ts:25:        label: 'Logical cores',
+MacVdesktop/src/domain/telemetry/summary.test.ts:27:          state: 'live',
+MacVdesktop/src/domain/telemetry/summary.test.ts:28:          source: 'tauri-host',
+MacVdesktop/src/domain/telemetry/summary.test.ts:33:          freshness: 'fresh',
+MacVdesktop/src/domain/telemetry/summary.test.ts:43:  it('returns richer real-telemetry detail lines for live modules', () => {
+MacVdesktop/src/domain/telemetry/summary.test.ts:48:        'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:50:        '主指标来源: tauri-host',
+MacVdesktop/src/domain/telemetry/summary.test.ts:53:        'Logical cores: 8 · tauri-host · 实时',
+MacVdesktop/src/domain/telemetry/summary.test.ts:63:        summary: 'GPU activity is unavailable.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:66:          source: 'tauri-host',
+MacVdesktop/src/domain/telemetry/summary.test.ts:67:          reason: 'GPU activity telemetry requires a Metal counter collector.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:75:        'GPU activity is unavailable.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:77:        'GPU activity telemetry requires a Metal counter collector.',
+MacVdesktop/src/domain/telemetry/summary.test.ts:84:  it('marks stale live secondary metrics as cached host telemetry in detail lines', () => {
+MacVdesktop/src/domain/telemetry/summary.test.ts:90:            label: 'GPU power',
+MacVdesktop/src/domain/telemetry/summary.test.ts:92:              state: 'live',
+MacVdesktop/src/domain/telemetry/summary.test.ts:93:              source: 'tauri-host',
+MacVdesktop/src/domain/telemetry/summary.test.ts:98:              freshness: 'stale',
+MacVdesktop/src/domain/telemetry/summary.test.ts:105:    expect(lines).toEqual(expect.arrayContaining(['GPU power: 0.5 W · tauri-host · 缓存']))
+MacVdesktop/src/domain/telemetry/history.test.ts:5:function createLiveMetric(overrides: Partial<Extract<TelemetryMetric, { state: 'live' }>> = {}): Extract<TelemetryMetric, { state: 'live' }> {
+MacVdesktop/src/domain/telemetry/history.test.ts:7:    state: 'live',
+MacVdesktop/src/domain/telemetry/history.test.ts:8:    source: 'tauri-host',
+MacVdesktop/src/domain/telemetry/history.test.ts:13:    freshness: 'fresh',
+MacVdesktop/src/domain/telemetry/history.test.ts:19:  it('records a new live numeric sample for a module metric', () => {
+MacVdesktop/src/domain/telemetry/history.test.ts:29:        freshness: 'fresh',
+MacVdesktop/src/domain/telemetry/history.test.ts:34:  it('ignores metrics that are not live numeric samples', () => {
+MacVdesktop/src/domain/telemetry/history.test.ts:41:        source: 'tauri-host',
+MacVdesktop/src/domain/telemetry/history.test.ts:42:        reason: 'GPU activity is unavailable.',
+MacVdesktop/src/domain/telemetry/layout.ts:6:    source: 'browser-fallback',
+MacVdesktop/src/domain/telemetry/layout.ts:41:  createUnavailableModule('cpu-cluster', 'CPU 簇', '需要 Tauri 桌面宿主才能提供实时处理器遥测。', 0, 0),
+MacVdesktop/src/domain/telemetry/layout.ts:42:  createUnavailableModule('gpu-activity', 'GPU 活动', '需要 Tauri 桌面宿主才能提供实时 GPU 遥测。', 1, 0),
+MacVdesktop/src/lib/inspectionAgents.test.ts:7:    name: 'CPU Cluster',
+MacVdesktop/src/lib/inspectionAgents.test.ts:8:    summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/lib/inspectionAgents.test.ts:9:    status: 'healthy' as const,
+MacVdesktop/src/lib/inspectionAgents.test.ts:13:      state: 'live' as const,
+MacVdesktop/src/lib/inspectionAgents.test.ts:14:      source: 'tauri-host' as const,
+MacVdesktop/src/lib/inspectionAgents.test.ts:19:      freshness: 'fresh' as const,
+MacVdesktop/src/lib/inspectionAgents.test.ts:37:  it('derives richer action detail from live module telemetry', () => {
+MacVdesktop/src/lib/inspectionAgents.test.ts:40:    expect(first.task).toBe('巡检 CPU Cluster')
+MacVdesktop/src/lib/inspectionAgents.test.ts:44:  it('varies healthy agent narration across patrol phases', () => {
+MacVdesktop/src/lib/inspectionAgents.test.ts:54:  it('cycles healthy agents through a richer choreography instead of only walking loops', () => {
+MacVdesktop/src/domain/telemetry/summary.ts:3:function formatFreshnessLabel(freshness: 'fresh' | 'stale'): string {
+MacVdesktop/src/domain/telemetry/summary.ts:4:  return freshness === 'fresh' ? '实时' : '缓存'
+MacVdesktop/src/domain/telemetry/summary.ts:31:  if (metric.state === 'live') {
+MacVdesktop/src/domain/telemetry/summary.ts:39:  if (metric.state === 'error') {
+MacVdesktop/src/domain/telemetry/summary.ts:75:  if (module.primaryMetric.state === 'live') {
+MacVdesktop/src/domain/telemetry/summary.ts:94:  if (module.primaryMetric.state === 'error') {
+MacVdesktop/src/domain/telemetry/summary.ts:102:        if (metric.metric.state === 'live') {
+MacVdesktop/src/domain/telemetry/summary.ts:103:          const freshnessSuffix = metric.metric.freshness === 'stale' ? ' · 缓存' : ' · 实时'
+MacVdesktop/src/lib/inspectionAgents.ts:4:function formatFreshnessLabel(freshness: 'fresh' | 'stale'): string {
+MacVdesktop/src/lib/inspectionAgents.ts:5:  return freshness === 'fresh' ? '实时' : '缓存'
+MacVdesktop/src/lib/inspectionAgents.ts:26:  if (module.primaryMetric.state === 'live') {
+MacVdesktop/src/lib/inspectionAgents.ts:39:  if (module.primaryMetric.state === 'live') {
+MacVdesktop/src/lib/inspectionAgents.ts:55:  if (module.primaryMetric.state === 'error') {
+MacVdesktop/src/lib/inspectionAgents.ts:67:  if (module.status === 'warning' || module.status === 'critical') {
+MacVdesktop/src/domain/telemetry/history.ts:12:  if (metric.state !== 'live' || metric.numericValue === undefined) {
+MacVdesktop/src/types.ts:11:export type TelemetryLoadStatus = 'loading' | 'ready' | 'error'
+MacVdesktop/src/types.ts:30:  freshness: 'fresh' | 'stale'
+MacVdesktop/src/types.ts:37:  error: string | null
+MacVdesktop/src/components/ServerRack.tsx:13:  if (status === 'critical') {
+MacVdesktop/src/components/ServerRack.tsx:23:  if (status === 'warning') {
+MacVdesktop/src/components/ServerRack.tsx:65:  if (module.primaryMetric.state === 'live') {
+MacVdesktop/src/components/ServerRack.tsx:68:      glowClass: module.status === 'critical' ? 'shadow-[0_0_20px_rgba(236,72,153,0.45)]' : module.status === 'warning' ? 'shadow-[0_0_20px_rgba(245,158,11,0.35)]' : 'shadow-[0_0_20px_rgba(34,211,238,0.3)]',
+MacVdesktop/src/components/ServerRack.tsx:69:      borderClass: module.status === 'critical' ? 'border-pink-500/40' : module.status === 'warning' ? 'border-amber-400/40' : 'border-cyan-400/40',
+MacVdesktop/src/components/ServerRack.tsx:75:      label: 'Loading',
+MacVdesktop/src/components/ServerRack.tsx:82:    label: 'Unavailable',
+MacVdesktop/src/components/ServerRack.tsx:109:      aria-label={`Select telemetry module ${module.name}`}
+MacVdesktop/src/components/ServerRack.tsx:119:          <div className={`${styles.icon} ${module.status === 'healthy' ? 'drop-shadow-[0_0_5px_currentColor]' : ''}`}>
+MacVdesktop/src/hooks/useTelemetry.ts:24:      status: 'warning',
+MacVdesktop/src/hooks/useTelemetry.ts:28:        source: 'tauri-host',
+MacVdesktop/src/hooks/useTelemetry.ts:43:    error: null,
+MacVdesktop/src/hooks/useTelemetry.ts:73:            error: null,
+MacVdesktop/src/hooks/useTelemetry.ts:79:      } catch (error) {
+MacVdesktop/src/hooks/useTelemetry.ts:84:        const message = error instanceof Error ? error.message : 'Failed to load telemetry snapshot'
+MacVdesktop/src/hooks/useTelemetry.ts:89:          status: 'error',
+MacVdesktop/src/hooks/useTelemetry.ts:90:          error: message,
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:14:      name: 'CPU 簇',
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:36:  it('adds truthful browser-fallback metadata to unavailable metrics', () => {
+MacVdesktop/src/domain/telemetry/browserSnapshot.test.ts:42:      source: 'browser-fallback',
+MacVdesktop/src/components/Dashboard.tsx:11:  const { snapshot, status, error, helperStatus, startHelper, stopHelper } = telemetryResult
+MacVdesktop/src/components/Dashboard.tsx:21:    status === 'error'
+MacVdesktop/src/components/Dashboard.tsx:46:    status === 'error'
+MacVdesktop/src/components/Dashboard.tsx:82:              {status === 'error' ? '加载失败' : status === 'loading' ? '加载中' : overview.statusLabel}
+MacVdesktop/src/components/Dashboard.tsx:158:              <div className="opacity-65">&gt; 界面状态: {status === 'loading' ? '加载中' : status === 'error' ? '加载失败' : '就绪'}</div>
+MacVdesktop/src/components/Dashboard.tsx:159:              {error ? <div className="opacity-90 text-pink-300">&gt; 错误: {error}</div> : null}
+MacVdesktop/src/domain/telemetry/types.ts:7:export type TelemetryMetricSource = 'browser-fallback' | 'tauri-host'
+MacVdesktop/src/domain/telemetry/types.ts:9:export type TelemetryMetricFreshness = 'fresh' | 'stale' | 'unknown'
+MacVdesktop/src/domain/telemetry/types.ts:16:  state: 'live'
+MacVdesktop/src/domain/telemetry/types.ts:35:  state: 'error'
+MacVdesktop/src/domain/telemetry/types.ts:47:export type TelemetryModuleStatus = 'healthy' | 'warning' | 'critical' | 'unavailable'
+MacVdesktop/src/domain/telemetry/types.ts:57:  severity: 'info' | 'warning' | 'critical'
+MacVdesktop/src/domain/telemetry/types.ts:78:export type PrivilegedHelperState = 'authorization_required' | 'starting' | 'running' | 'stale' | 'failed'
+MacVdesktop/src/components/MetricsPanel.tsx:23:  if (metric.state === 'live') {
+MacVdesktop/src/components/MetricsPanel.tsx:25:    const description = metric.freshness === 'fresh' ? '真实宿主遥测读数' : '真实宿主遥测读数（缓存，可能已过期）'
+MacVdesktop/src/components/MetricsPanel.tsx:46:  if (metric.state === 'error') {
+MacVdesktop/src/components/MetricsPanel.tsx:66:  if (metric.state === 'live') {
+MacVdesktop/src/components/MetricsPanel.tsx:67:    const freshnessDescription = metric.freshness === 'stale' ? '来源：tauri-host（缓存样本）' : `来源：${metric.source}`
+MacVdesktop/src/components/MetricsPanel.tsx:80:    value: metric.state === 'error' ? '错误' : metric.state === 'loading' ? '加载中' : '不可用',
+MacVdesktop/src/components/MetricsPanel.tsx:82:    colorClass: metric.state === 'error' ? 'text-pink-400' : metric.state === 'loading' ? 'text-amber-300' : 'text-gray-300',
+MacVdesktop/src/components/MetricsPanel.tsx:83:    icon: metric.state === 'error' ? CircleAlert : metric.state === 'loading' ? Activity : Info,
+MacVdesktop/src/components/MetricsPanel.tsx:121:        <span className={module.status === 'healthy' ? 'text-cyan-400 text-glow' : module.status === 'warning' ? 'text-amber-300' : module.status === 'critical' ? 'text-pink-400' : 'text-gray-300'}>
+MacVdesktop/src/components/MetricsPanel.tsx:122:          ● {module.status === 'healthy' ? '健康' : module.status === 'warning' ? '警告' : module.status === 'critical' ? '严重' : '不可用'}
+MacVdesktop/src/components/MetricsPanel.tsx:181:                    className={`rounded-md border px-3 py-2 text-xs ${alert.severity === 'critical' ? 'border-pink-500/40 text-pink-300' : alert.severity === 'warning' ? 'border-amber-400/40 text-amber-200' : 'border-cyan-500/30 text-cyan-200'}`}
+MacVdesktop/src/components/MetricsPanel.tsx:198:            <div className="opacity-70">&gt; 上报状态：{module.status === 'healthy' ? '健康' : module.status === 'warning' ? '警告' : module.status === 'critical' ? '严重' : '不可用'}</div>
+MacVdesktop/src/components/MetricsPanel.test.tsx:13:    freshness: 'fresh',
+MacVdesktop/src/components/MetricsPanel.test.tsx:21:    freshness: 'fresh',
+MacVdesktop/src/components/MetricsPanel.test.tsx:29:    freshness: 'fresh',
+MacVdesktop/src/components/MetricsPanel.test.tsx:52:            source: 'browser-fallback',
+MacVdesktop/src/components/MetricsPanel.test.tsx:64:  it('renders live secondary metrics and alerts for native telemetry', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:70:          name: 'CPU Cluster',
+MacVdesktop/src/components/MetricsPanel.test.tsx:71:          summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:72:          status: 'warning',
+MacVdesktop/src/components/MetricsPanel.test.tsx:76:            state: 'live',
+MacVdesktop/src/components/MetricsPanel.test.tsx:77:            source: 'tauri-host',
+MacVdesktop/src/components/MetricsPanel.test.tsx:82:            freshness: 'fresh',
+MacVdesktop/src/components/MetricsPanel.test.tsx:87:              label: 'Logical cores',
+MacVdesktop/src/components/MetricsPanel.test.tsx:89:                state: 'live',
+MacVdesktop/src/components/MetricsPanel.test.tsx:90:                source: 'tauri-host',
+MacVdesktop/src/components/MetricsPanel.test.tsx:95:                freshness: 'fresh',
+MacVdesktop/src/components/MetricsPanel.test.tsx:102:              severity: 'warning',
+MacVdesktop/src/components/MetricsPanel.test.tsx:103:              message: 'CPU usage is above the warning threshold.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:110:    expect(screen.getByText('Logical cores')).toBeTruthy()
+MacVdesktop/src/components/MetricsPanel.test.tsx:112:    expect(screen.getByText('CPU usage is above the warning threshold.')).toBeTruthy()
+MacVdesktop/src/components/MetricsPanel.test.tsx:115:  it('renders GPU power as secondary telemetry while GPU activity stays unavailable', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:121:          name: 'GPU Activity',
+MacVdesktop/src/components/MetricsPanel.test.tsx:122:          summary: 'GPU activity is unavailable, but GPU power was sampled from powermetrics SMC output.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:128:            reason: 'GPU activity telemetry requires a Metal counter collector.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:129:            source: 'tauri-host',
+MacVdesktop/src/components/MetricsPanel.test.tsx:134:              label: 'GPU power',
+MacVdesktop/src/components/MetricsPanel.test.tsx:136:                state: 'live',
+MacVdesktop/src/components/MetricsPanel.test.tsx:137:                source: 'tauri-host',
+MacVdesktop/src/components/MetricsPanel.test.tsx:142:                freshness: 'fresh',
+MacVdesktop/src/components/MetricsPanel.test.tsx:152:    expect(screen.getByText('GPU power')).toBeTruthy()
+MacVdesktop/src/components/MetricsPanel.test.tsx:154:    expect(screen.getByText('GPU activity telemetry requires a Metal counter collector.')).toBeTruthy()
+MacVdesktop/src/components/MetricsPanel.test.tsx:157:  it('renders stale live metrics as cached host telemetry', () => {
+MacVdesktop/src/components/MetricsPanel.test.tsx:163:          name: 'Power Draw',
+MacVdesktop/src/components/MetricsPanel.test.tsx:165:          status: 'healthy',
+MacVdesktop/src/components/MetricsPanel.test.tsx:169:            state: 'live',
+MacVdesktop/src/components/MetricsPanel.test.tsx:170:            source: 'tauri-host',
+MacVdesktop/src/components/MetricsPanel.test.tsx:175:            freshness: 'stale',
+MacVdesktop/src/components/MetricsPanel.test.tsx:193:          name: 'CPU Cluster',
+MacVdesktop/src/components/MetricsPanel.test.tsx:194:          summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/MetricsPanel.test.tsx:195:          status: 'healthy',
+MacVdesktop/src/components/MetricsPanel.test.tsx:199:            state: 'live',
+MacVdesktop/src/components/MetricsPanel.test.tsx:200:            source: 'tauri-host',
+MacVdesktop/src/components/MetricsPanel.test.tsx:205:            freshness: 'fresh',
+MacVdesktop/src/components/Agent.test.tsx:13:  it('shows richer working-state action copy for live telemetry modules', () => {
+MacVdesktop/src/components/Agent.test.tsx:18:          name: 'CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:19:          task: '巡检 CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:24:          detail: '主指标 42% · fresh · 无宿主告警',
+MacVdesktop/src/components/Agent.test.tsx:29:    expect(screen.getByText('巡检 CPU Cluster')).toBeTruthy()
+MacVdesktop/src/components/Agent.test.tsx:30:    expect(screen.getByText('主指标 42% · fresh · 无宿主告警')).toBeTruthy()
+MacVdesktop/src/components/Agent.test.tsx:39:            name: 'GPU Activity',
+MacVdesktop/src/components/Agent.test.tsx:40:            task: '同步 GPU Activity',
+MacVdesktop/src/components/Agent.test.tsx:45:            detail: '扫描 GPU Activity 协同路径 · 主指标 42%',
+MacVdesktop/src/components/Agent.test.tsx:51:            name: 'CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:52:            task: '复核 CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:57:            detail: '来源 tauri-host · 主指标 42%',
+MacVdesktop/src/components/Agent.test.tsx:63:    expect(screen.getByText('同步 GPU Activity')).toBeTruthy()
+MacVdesktop/src/components/Agent.test.tsx:64:    expect(screen.getByText('复核 CPU Cluster')).toBeTruthy()
+MacVdesktop/src/components/Agent.test.tsx:74:          name: 'CPU Cluster',
+MacVdesktop/src/components/Agent.test.tsx:75:          task: '巡检 CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:17:    error: null,
+MacVdesktop/src/components/Dashboard.test.tsx:34:  it('uses Chinese browser-mode warning copy instead of fake telemetry status', () => {
+MacVdesktop/src/components/Dashboard.test.tsx:50:              name: 'Disk Usage',
+MacVdesktop/src/components/Dashboard.test.tsx:51:              summary: 'Host storage telemetry is live.',
+MacVdesktop/src/components/Dashboard.test.tsx:52:              status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:56:                state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:57:                source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:62:                freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:85:              name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:87:              status: 'warning',
+MacVdesktop/src/components/Dashboard.test.tsx:92:                source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:102:        error: null,
+MacVdesktop/src/components/Dashboard.test.tsx:124:  it('shows a truthful error snapshot state label in Chinese', () => {
+MacVdesktop/src/components/Dashboard.test.tsx:125:    mockUseTelemetry.mockReturnValue(createTelemetryResult({ status: 'error', error: 'Timed out' }))
+MacVdesktop/src/components/Dashboard.test.tsx:132:  it('shows native host messaging in Chinese when live Tauri telemetry is available', () => {
+MacVdesktop/src/components/Dashboard.test.tsx:140:              name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:141:              summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/Dashboard.test.tsx:142:              status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:146:                state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:147:                source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:152:                freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:170:  it('keeps unavailable tauri telemetry visually marked as unavailable instead of healthy', () => {
+MacVdesktop/src/components/Dashboard.test.tsx:178:              name: 'GPU Activity',
+MacVdesktop/src/components/Dashboard.test.tsx:179:              summary: 'GPU activity is unavailable.',
+MacVdesktop/src/components/Dashboard.test.tsx:185:                source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:186:                reason: 'GPU activity telemetry requires a Metal counter collector.',
+MacVdesktop/src/components/Dashboard.test.tsx:212:            name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:213:            summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/Dashboard.test.tsx:214:            status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:218:              state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:219:              source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:224:              freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:244:            name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:245:            summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/Dashboard.test.tsx:246:            status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:250:              state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:251:              source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:256:              freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:278:            name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:279:            summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/Dashboard.test.tsx:280:            status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:284:              state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:285:              source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:290:              freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:311:            name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:312:            summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/Dashboard.test.tsx:313:            status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:317:              state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:318:              source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:323:              freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:345:            name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:346:            summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/Dashboard.test.tsx:347:            status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:351:              state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:352:              source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:357:              freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:379:            name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:380:            summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/Dashboard.test.tsx:381:            status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:385:              state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:386:              source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:391:              freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:415:            name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:416:            summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/Dashboard.test.tsx:417:            status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:421:              state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:422:              source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:427:              freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:449:            name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:450:            summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/Dashboard.test.tsx:451:            status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:455:              state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:456:              source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:461:              freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:483:            name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:484:            summary: 'Host CPU usage sampled across 8 logical cores.',
+MacVdesktop/src/components/Dashboard.test.tsx:485:            status: 'healthy',
+MacVdesktop/src/components/Dashboard.test.tsx:489:              state: 'live',
+MacVdesktop/src/components/Dashboard.test.tsx:490:              source: 'tauri-host',
+MacVdesktop/src/components/Dashboard.test.tsx:495:              freshness: 'fresh',
+MacVdesktop/src/components/Dashboard.test.tsx:520:            name: 'CPU Cluster',
+MacVdesktop/src/components/Dashboard.test.tsx:521:            summary: 'Host CPU usage sampled across 8 logical cores.',
+
+[Showing results with pagination = limit: 250]

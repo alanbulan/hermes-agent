@@ -1,0 +1,202 @@
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:33:- **Security Hardening Pass** — Consolidated SSRF protections, timing attack mitigations, tar traversal prevention, credential leakage guards, cron path traversal hardening, and cross-session isolation. Terminal workdir sanitization across all backends. ([#5944](https://github.com/NousResearch/hermes-agent/pull/5944), [#5613](https://github.com/NousResearch/hermes-agent/pull/5613), [#5629](https://github.com/NousResearch/hermes-agent/pull/5629))
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:213:- **Execute_code on remote backends** — code execution now works on Docker, SSH, Modal, and other remote terminal backends ([#5088](https://github.com/NousResearch/hermes-agent/pull/5088))
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:219:- **Workdir parameter sanitized** in terminal tool across all backends ([#5629](https://github.com/NousResearch/hermes-agent/pull/5629))
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:237:- **.zip document support** + auto-mount cache dirs into remote backends ([#4846](https://github.com/NousResearch/hermes-agent/pull/4846))
+/Users/mac/dev/hermes/RELEASE_v0.8.0.md:279:- **Workdir parameter sanitized** in terminal tool across all backends ([#5629](https://github.com/NousResearch/hermes-agent/pull/5629))
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:20:2. Prefer **extracting modules** over growing `hermes_cli/web_server.py` further.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:21:3. Prefer **standard enterprise admin patterns** over bespoke frontend styling.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:22:4. Keep backend/API compatibility unless the spec explicitly calls for a contract change.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:32:- [x] Switch frontend from injected token auth to cookie session auth
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:87:- [x] Backend tests passing (`tests/test_hermes_state.py`, `tests/hermes_cli/test_web_server.py`)
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:91:- [ ] Reduce large frontend bundle via route/component code splitting
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:99:- `hermes_cli/web_server_enterprise.py` contains auth/admin/audit plus setup/roles/teams enterprise routes.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:100:- `hermes_cli/web_server_config_env.py` contains config/env/provider routes.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:101:- `hermes_cli/web_server_sessions_logs.py` contains session/logs/analytics routes.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:102:- `hermes_cli/web_server_cron_skills.py` contains cron/skills/toolsets routes.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:103:- `hermes_cli/web_server.py` is now primarily entrypoint/wiring, not the main business-logic dump.
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:128:- [x] Re-run backend tests after the next batch
+/Users/mac/dev/hermes/.plans/enterprise-dashboard-progress.md:129:- [x] Re-run frontend build after the next batch
+/Users/mac/dev/hermes/hermes-already-has-routines.md:111:Your nightly triage can run on Claude. Your deploy verification can run on GPT. Your cost-sensitive monitors can run on DeepSeek or a local model. Same automation system, any backend.
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:20:- **Termux / Android Support** — Run Hermes natively on Android via Termux. Adapted install paths, TUI optimizations for mobile screens, voice backend support, and the `/image` command work on-device. ([#6834](https://github.com/NousResearch/hermes-agent/pull/6834))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:171:- **Bulk file sync** via tar pipe for SSH/Modal backends — @alt-glitch ([#8014](https://github.com/NousResearch/hermes-agent/pull/8014))
+/Users/mac/dev/hermes/RELEASE_v0.9.0.md:205:- **Google Workspace skill** migrated to GWS CLI backend ([#6788](https://github.com/NousResearch/hermes-agent/pull/6788))
+/Users/mac/dev/hermes/RELEASE_v0.7.0.md:11:[Omitted long matching line]
+/Users/mac/dev/hermes/RELEASE_v0.7.0.md:15:- **Camofox Anti-Detection Browser Backend** — New local browser backend using Camoufox for stealth browsing. Persistent sessions with VNC URL discovery for visual debugging, configurable SSRF bypass for local backends, auto-install via `hermes tools`. ([#4008](https://github.com/NousResearch/hermes-agent/pull/4008), [#4419](https://github.com/NousResearch/hermes-agent/pull/4419), [#4292](https://github.com/NousResearch/hermes-agent/pull/4292))
+/Users/mac/dev/hermes/RELEASE_v0.7.0.md:67:- **Pluggable memory provider interface** — ABC-based plugin system for custom memory backends with profile isolation ([#4623](https://github.com/NousResearch/hermes-agent/pull/4623))
+/Users/mac/dev/hermes/RELEASE_v0.7.0.md:144:- **Web backend priority** detection simplified ([#4036](https://github.com/NousResearch/hermes-agent/pull/4036))
+/Users/mac/dev/hermes/RELEASE_v0.7.0.md:165:- **Camofox anti-detection browser backend** — local stealth browsing with auto-install via `hermes tools` ([#4008](https://github.com/NousResearch/hermes-agent/pull/4008))
+/Users/mac/dev/hermes/RELEASE_v0.7.0.md:167:- **Skip SSRF check for local backends** (Camofox, headless Chromium) ([#4292](https://github.com/NousResearch/hermes-agent/pull/4292))
+/Users/mac/dev/hermes/RELEASE_v0.7.0.md:262:- **Terminal backends section** expanded + docs build fixes ([#4016](https://github.com/NousResearch/hermes-agent/pull/4016))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:89:- **OpenCode Zen and OpenCode Go** — New provider backends ([#1650](https://github.com/NousResearch/hermes-agent/pull/1650), [#2393](https://github.com/NousResearch/hermes-agent/pull/2393) by @0xbyt4)
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:90:- **NeuTTS** — Local TTS provider backend with built-in setup flow, replacing the old optional skill ([#1657](https://github.com/NousResearch/hermes-agent/pull/1657), [#1664](https://github.com/NousResearch/hermes-agent/pull/1664))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:246:- **Tavily** as web search/extract/crawl backend ([#1731](https://github.com/NousResearch/hermes-agent/pull/1731))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:247:- **Parallel** as alternative web search/extract backend ([#1696](https://github.com/NousResearch/hermes-agent/pull/1696))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:248:- **Configurable web backend** — Firecrawl/BeautifulSoup/Playwright selection ([#2256](https://github.com/NousResearch/hermes-agent/pull/2256))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:249:- Fix: whitespace-only env vars bypass web backend detection ([#2341](https://github.com/NousResearch/hermes-agent/pull/2341))
+/Users/mac/dev/hermes/RELEASE_v0.4.0.md:315:- **Block sandbox backend creds** from subprocess env ([#1658](https://github.com/NousResearch/hermes-agent/pull/1658))
+/Users/mac/dev/hermes/.plans/openai-api-server.md:5:Every major chat frontend (Open WebUI 126k★, LobeChat 73k★, LibreChat 34k★,
+/Users/mac/dev/hermes/.plans/openai-api-server.md:7:big-AGI 7k★) connects to backends via the OpenAI-compatible REST API with
+/Users/mac/dev/hermes/.plans/openai-api-server.md:9:usable as a backend for all of them — no custom adapters needed.
+/Users/mac/dev/hermes/.plans/openai-api-server.md:27:3. Point Open WebUI (or any frontend) at `http://localhost:8642/v1`
+/Users/mac/dev/hermes/.plans/openai-api-server.md:163:a single SSE chunk + `[DONE]`. This works with all frontends — they just see
+/Users/mac/dev/hermes/.plans/openai-api-server.md:171:as the agent works, giving frontends visibility into what the agent is doing.
+/Users/mac/dev/hermes/.plans/openai-api-server.md:179:  tool_call/tool_result messages in the stream. Useful for agent-aware frontends.
+/Users/mac/dev/hermes/.plans/openai-api-server.md:194:Optionally, allow model passthrough: if the frontend sends
+/Users/mac/dev/hermes/.plans/openai-api-server.md:259:5. CORS headers for browser-based frontends
+/Users/mac/dev/hermes/.plans/openai-api-server.md:276:Once implemented, hermes-agent works as a drop-in backend for:
+/Users/mac/dev/hermes/.plans/openai-api-server.md:284:| Oobabooga | 42k | Already a backend, not a frontend |
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:161:- Docker backend fix on macOS + subagent auth for Nous Portal ([#46](https://github.com/NousResearch/hermes-agent/pull/46)) — @rsavitt
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:176:- Local browser backend — zero-cost headless Chromium (no Browserbase needed)
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:183:- Daytona cloud sandbox backend ([#451](https://github.com/NousResearch/hermes-agent/pull/451)) — @rovle
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:184:- SSH backend fix ([#59](https://github.com/NousResearch/hermes-agent/pull/59)) — @deankerr
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:255:- Fix context overrun crash with local LLM backends ([#403](https://github.com/NousResearch/hermes-agent/pull/403)) — @ch3ronsa
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:293:- Fix Docker backend failing when docker not in PATH on macOS ([#889](https://github.com/NousResearch/hermes-agent/pull/889))
+/Users/mac/dev/hermes/RELEASE_v0.2.0.md:373:- **@rovle** — 1 PR: Daytona cloud sandbox backend (4 commits)
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:17:- **Native Modal SDK backend** — Replaced swe-rex dependency with native Modal SDK (`Sandbox.create.aio` + `exec.aio`), eliminating tunnels and simplifying the Modal terminal backend ([#3538](https://github.com/NousResearch/hermes-agent/pull/3538))
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:94:- **Remove mini-swe-agent dependency** — Inline Docker and Modal backends directly ([#2804](https://github.com/NousResearch/hermes-agent/pull/2804))
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:95:- **Replace swe-rex with native Modal SDK** for Modal backend ([#3538](https://github.com/NousResearch/hermes-agent/pull/3538))
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:193:- Reject relative cwd paths for container terminal backends ([untagged commit](https://github.com/NousResearch/hermes-agent))
+/Users/mac/dev/hermes/RELEASE_v0.5.0.md:327:- Fix Discord Public Bot setting for Discord-provided invite link ([#3519](https://github.com/NousResearch/hermes-agent/pull/3519)) by @mehmoodosman
+/Users/mac/dev/hermes/AGENTS.md:54:│   └── environments/     # Terminal backends (local, docker, ssh, modal, daytona, singularity)
+/Users/mac/dev/hermes/docs/honcho-integration-spec.md:75:| **QMD / local file search** | Not implemented. | Passthrough tools when QMD backend configured. |
+/Users/mac/dev/hermes/RELEASE_v0.6.0.md:27:- **Exa Search Backend** — Add Exa as an alternative web search and content extraction backend alongside Firecrawl and DuckDuckGo. Set `EXA_API_KEY` and configure as preferred backend. ([#3648](https://github.com/NousResearch/hermes-agent/pull/3648))
+/Users/mac/dev/hermes/RELEASE_v0.6.0.md:137:- **Exa search backend** — alternative to Firecrawl and DuckDuckGo for web search and extraction ([#3648](https://github.com/NousResearch/hermes-agent/pull/3648))
+/Users/mac/dev/hermes/RELEASE_v0.6.0.md:144:- **Mount credential files** into remote backends with mtime+size caching ([#3671](https://github.com/NousResearch/hermes-agent/pull/3671))
+/Users/mac/dev/hermes/RELEASE_v0.6.0.md:146:- **Stop marking persisted env vars as missing** on remote backends ([#3650](https://github.com/NousResearch/hermes-agent/pull/3650))
+/Users/mac/dev/hermes/RELEASE_v0.6.0.md:226:- **Credential file passthrough docs** — document how to forward credential files and env vars to remote backends ([#3677](https://github.com/NousResearch/hermes-agent/pull/3677))
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:46:   a. shutil.which(backend) → if None, print "{backend} not found on PATH" and sys.exit(1)
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:93:    backend = container_info["backend"]
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:98:    runtime = shutil.which(backend)
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:100:        print(f"Error: {backend} not found on PATH. Cannot route to container.",
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:117:            f"Error: timed out waiting for {backend} to respond.\n"
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:118:            f"The {backend} daemon may be unresponsive or starting up.",
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:133:                    f"Error: timed out waiting for sudo {backend} to respond.",
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:142:                    f"Error: container '{container_name}' not found via {backend}.\n"
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:145:                    f"see it because {backend} uses per-user namespaces.\n"
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:147:                    f"Fix: grant passwordless sudo for {backend}. The -n (non-interactive)\n"
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:162:                f"Error: container '{container_name}' not found via {backend}.\n"
+/Users/mac/dev/hermes/docs/specs/container-cli-review-fixes.md:303:- `test_get_container_exec_info_docker_backend` — unchanged
+/Users/mac/dev/hermes/CONTRIBUTING.md:149:│   ├── terminal_tool.py          # Terminal orchestration (sudo, env lifecycle, backends)
+/Users/mac/dev/hermes/CONTRIBUTING.md:158:│   └── environments/             # Terminal execution backends
+/Users/mac/dev/hermes/docs/plans/2026-03-16-pricing-accuracy-architecture-design.md:557:- preserve current UI with improved backend math
+/Users/mac/dev/hermes/README.md:24:<tr><td><b>Runs anywhere, not just your laptop</b></td><td>Six terminal backends — local, Docker, SSH, Daytona, Singularity, and Modal. Daytona and Modal offer serverless persistence — your agent's environment hibernates when idle and wakes on demand, costing nearly nothing between sessions. Run it on a $5 VPS or a GPU cluster.</td></tr>
+/Users/mac/dev/hermes/README.md:98:| [Tools & Toolsets](https://hermes-agent.nousresearch.com/docs/user-guide/features/tools) | 40+ tools, toolset system, terminal backends |
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:33:- **ACP Server (IDE Integration)** — VS Code, Zed, and JetBrains can now connect to Hermes as an agent backend, with full slash command support. ([#1254](https://github.com/NousResearch/hermes-agent/pull/1254), [#1532](https://github.com/NousResearch/hermes-agent/pull/1532))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:35:- **Persistent Shell Mode** — Local and SSH terminal backends can maintain shell state across tool calls — cd, env vars, and aliases persist. By @alt-glitch. ([#1067](https://github.com/NousResearch/hermes-agent/pull/1067), [#1483](https://github.com/NousResearch/hermes-agent/pull/1483))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:71:- Handle dict tool call arguments from Codex and local backends ([#1393](https://github.com/NousResearch/hermes-agent/pull/1393), [#1440](https://github.com/NousResearch/hermes-agent/pull/1440))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:173:- **Persistent shell mode** for local and SSH backends — maintain shell state across tool calls — by @alt-glitch ([#1067](https://github.com/NousResearch/hermes-agent/pull/1067), [#1483](https://github.com/NousResearch/hermes-agent/pull/1483))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:177:- Docker backend: make cwd workspace mount explicit opt-in ([#1534](https://github.com/NousResearch/hermes-agent/pull/1534))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:180:- Clearer docker backend preflight errors ([#1276](https://github.com/NousResearch/hermes-agent/pull/1276))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:193:- Unify vision backend gating ([#1367](https://github.com/NousResearch/hermes-agent/pull/1367))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:333:- Terminal backend and Windows troubleshooting ([#1297](https://github.com/NousResearch/hermes-agent/pull/1297))
+/Users/mac/dev/hermes/RELEASE_v0.3.0.md:359:- **@alt-glitch** (2 PRs) — Persistent shell mode for local/SSH backends, setuptools packaging fix
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.8.0.md:33:- **Security Hardening Pass** — Consolidated SSRF protections, timing attack mitigations, tar traversal prevention, credential leakage guards, cron path traversal hardening, and cross-session isolation. Terminal workdir sanitization across all backends. ([#5944](https://github.com/NousResearch/hermes-agent/pull/5944), [#5613](https://github.com/NousResearch/hermes-agent/pull/5613), [#5629](https://github.com/NousResearch/hermes-agent/pull/5629))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.8.0.md:213:- **Execute_code on remote backends** — code execution now works on Docker, SSH, Modal, and other remote terminal backends ([#5088](https://github.com/NousResearch/hermes-agent/pull/5088))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.8.0.md:219:- **Workdir parameter sanitized** in terminal tool across all backends ([#5629](https://github.com/NousResearch/hermes-agent/pull/5629))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.8.0.md:237:- **.zip document support** + auto-mount cache dirs into remote backends ([#4846](https://github.com/NousResearch/hermes-agent/pull/4846))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.8.0.md:279:- **Workdir parameter sanitized** in terminal tool across all backends ([#5629](https://github.com/NousResearch/hermes-agent/pull/5629))
+/Users/mac/dev/hermes/skills/research/research-paper-writing/references/citation-workflow.md:429:    backend=biber,
+/Users/mac/dev/hermes/skills/software-development/plan/SKILL.md:47:Treat that as relative to the active working directory / backend workspace. Hermes file tools are backend-aware, so using this relative path keeps the plan with the workspace on local, docker, ssh, modal, and daytona backends.
+/Users/mac/dev/hermes/skills/research/research-paper-writing/references/autoreason-methodology.md:269:| "Be comprehensive" | Anti-constraint | Invites scope creep |
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:5:Every major chat frontend (Open WebUI 126k★, LobeChat 73k★, LibreChat 34k★,
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:7:big-AGI 7k★) connects to backends via the OpenAI-compatible REST API with
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:9:usable as a backend for all of them — no custom adapters needed.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:27:3. Point Open WebUI (or any frontend) at `http://localhost:8642/v1`
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:163:a single SSE chunk + `[DONE]`. This works with all frontends — they just see
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:171:as the agent works, giving frontends visibility into what the agent is doing.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:179:  tool_call/tool_result messages in the stream. Useful for agent-aware frontends.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:194:Optionally, allow model passthrough: if the frontend sends
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:259:5. CORS headers for browser-based frontends
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:276:Once implemented, hermes-agent works as a drop-in backend for:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/.plans/openai-api-server.md:284:| Oobabooga | 42k | Already a backend, not a frontend |
+/Users/mac/dev/hermes/skills/mlops/vector-databases/DESCRIPTION.md:2:description: Vector similarity search and embedding databases for RAG, semantic search, and AI application backends.
+/Users/mac/dev/hermes/skills/research/research-paper-writing/references/paper-types.md:250:| **Foundations and Trends in ML** | Invited, but can be proposed |
+/Users/mac/dev/hermes/skills/productivity/google-workspace/SKILL.md:16:Gmail, Calendar, Drive, Contacts, Sheets, and Docs — through Hermes-managed OAuth and a thin CLI wrapper. When `gws` is installed, the skill uses it as the execution backend for broader Google Workspace coverage; otherwise it falls back to the bundled Python client implementation.
+/Users/mac/dev/hermes/skills/mlops/evaluation/lm-evaluation-harness/SKILL.md:336:Use vLLM backend for 5-10x faster evaluation.
+/Users/mac/dev/hermes/skills/mlops/evaluation/lm-evaluation-harness/SKILL.md:341:- [ ] Step 2: Configure vLLM backend
+/Users/mac/dev/hermes/skills/mlops/evaluation/lm-evaluation-harness/SKILL.md:351:**Step 2: Configure vLLM backend**
+/Users/mac/dev/hermes/skills/mlops/evaluation/lm-evaluation-harness/SKILL.md:397:Use vLLM backend:
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.4.0.md:89:- **OpenCode Zen and OpenCode Go** — New provider backends ([#1650](https://github.com/NousResearch/hermes-agent/pull/1650), [#2393](https://github.com/NousResearch/hermes-agent/pull/2393) by @0xbyt4)
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.4.0.md:90:- **NeuTTS** — Local TTS provider backend with built-in setup flow, replacing the old optional skill ([#1657](https://github.com/NousResearch/hermes-agent/pull/1657), [#1664](https://github.com/NousResearch/hermes-agent/pull/1664))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.4.0.md:246:- **Tavily** as web search/extract/crawl backend ([#1731](https://github.com/NousResearch/hermes-agent/pull/1731))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.4.0.md:247:- **Parallel** as alternative web search/extract backend ([#1696](https://github.com/NousResearch/hermes-agent/pull/1696))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.4.0.md:248:- **Configurable web backend** — Firecrawl/BeautifulSoup/Playwright selection ([#2256](https://github.com/NousResearch/hermes-agent/pull/2256))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.4.0.md:249:- Fix: whitespace-only env vars bypass web backend detection ([#2341](https://github.com/NousResearch/hermes-agent/pull/2341))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.4.0.md:315:- **Block sandbox backend creds** from subprocess env ([#1658](https://github.com/NousResearch/hermes-agent/pull/1658))
+/Users/mac/dev/hermes/skills/mlops/training/peft/references/troubleshooting.md:34:# Windows: Triton not supported, use CUDA backend
+/Users/mac/dev/hermes/skills/mlops/models/audiocraft/references/advanced-usage.md:397:# Run: uvicorn server:app --host 0.0.0.0 --port 8000
+/Users/mac/dev/hermes/skills/mlops/models/stable-diffusion/references/advanced-usage.md:581:CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8000"]
+/Users/mac/dev/hermes/skills/mlops/evaluation/lm-evaluation-harness/references/api-evaluation.md:94:- `tokenizer_backend`: `"tiktoken"` or `"huggingface"`
+/Users/mac/dev/hermes/skills/mlops/evaluation/lm-evaluation-harness/references/api-evaluation.md:481:    tokenizer_backend=huggingface
+/Users/mac/dev/hermes/website/docs/reference/skills-catalog.md:218:Vector similarity search and embedding databases for RAG, semantic search, and AI application backends.
+/Users/mac/dev/hermes/website/docs/reference/skills-catalog.md:291:| `plan` | Plan mode for Hermes — inspect context, write a markdown plan into `.hermes/plans/` in the active workspace/backend working directory, and do not execute the work. | `software-development/plan` |
+/Users/mac/dev/hermes/skills/mlops/inference/outlines/SKILL.md:34:# With specific backends
+/Users/mac/dev/hermes/skills/mlops/inference/outlines/SKILL.md:180:Outlines supports multiple local and API-based backends.
+/Users/mac/dev/hermes/skills/mlops/inference/outlines/SKILL.md:652:- `references/backends.md` - Backend-specific configuration
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.5.0.md:17:- **Native Modal SDK backend** — Replaced swe-rex dependency with native Modal SDK (`Sandbox.create.aio` + `exec.aio`), eliminating tunnels and simplifying the Modal terminal backend ([#3538](https://github.com/NousResearch/hermes-agent/pull/3538))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.5.0.md:94:- **Remove mini-swe-agent dependency** — Inline Docker and Modal backends directly ([#2804](https://github.com/NousResearch/hermes-agent/pull/2804))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.5.0.md:95:- **Replace swe-rex with native Modal SDK** for Modal backend ([#3538](https://github.com/NousResearch/hermes-agent/pull/3538))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.5.0.md:193:- Reject relative cwd paths for container terminal backends ([untagged commit](https://github.com/NousResearch/hermes-agent))
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/RELEASE_v0.5.0.md:327:- Fix Discord Public Bot setting for Discord-provided invite link ([#3519](https://github.com/NousResearch/hermes-agent/pull/3519)) by @mehmoodosman
+/Users/mac/dev/hermes/skills/mlops/training/unsloth/references/llms-full.md:2833:**Unsloth** makes finetuning much easier, and can automatically export the finetuned model to **Ollama** with integrated automatic `Modelfile` creation! If you need help, you can join our Discord server: <https://discord.com/invite/unsloth>
+/Users/mac/dev/hermes/skills/mlops/training/unsloth/references/llms-full.md:3906:  Applies **Truncated Importance Sampling (TIS)** to correct off-policy effects when generation (e.g., vLLM / fast\_inference) differs from training backend.\
+/Users/mac/dev/hermes/skills/mlops/training/unsloth/references/llms-full.md:7124:As always, feel free to drop by our [Discord](https://discord.com/invite/unsloth) or [Reddit](https://www.reddit.com/r/unsloth/) if you need any help.
+/Users/mac/dev/hermes/skills/mlops/training/unsloth/references/llms-full.md:7960:Our DeepSeek-V3.1 GGUFs include Unsloth [chat template fixes](#chat-template-bug-fixes) for llama.cpp supported backends.
+/Users/mac/dev/hermes/skills/mlops/training/unsloth/references/llms-full.md:13284:3. Using `llama.cpp` 's Flash Attention backend does result in somewhat faster decoding speeds. Use `-DGGML_CUDA_FA_ALL_QUANTS=ON` when compiling. Note it's also best to set your CUDA architecture as found in <https://developer.nvidia.com/cuda-gpus> to reduce compilation times, then set it via `-DCMAKE_CUDA_ARCHITECTURES="80"`&#x20;
+/Users/mac/dev/hermes/skills/mlops/training/unsloth/references/llms-full.md:13588:Our model uploads with our bug fixes work great for fine-tuning, vLLM and Transformers. If you're using llama.cpp and engines that use llama.cpp as backend, follow our [instructions here](#tutorial-how-to-run-qwq-32b) to fix endless generations.
+/Users/mac/dev/hermes/skills/mlops/training/unsloth/references/llms-full.md:14609:uv pip install -U vllm --torch-backend=auto
+/Users/mac/dev/hermes/skills/mlops/training/unsloth/references/llms-full.md:14620:--torch-backend=auto
+/Users/mac/dev/hermes/skills/mlops/training/unsloth/references/llms-full.md:15742:   uv pip install -U vllm --torch-backend=cu128
+/Users/mac/dev/hermes/skills/creative/architecture-diagram/SKILL.md:129:The template contains working examples of every component type (frontend, backend, database, cloud, security), arrow styles (standard, dashed, curved), security groups, region boundaries, and the legend — use it as your structural reference when generating diagrams.
+/Users/mac/dev/hermes/skills/mlops/inference/outlines/references/backends.md:3:Complete guide to configuring Outlines with different model backends.
+/Users/mac/dev/hermes/.claude/worktrees/agent-a8f3157b/AGENTS.md:54:│   └── environments/     # Terminal backends (local, docker, ssh, modal, daytona, singularity)
+/Users/mac/dev/hermes/website/docs/reference/faq.md:233:- Using `hermes chat --provider <alternative>` to route to a different backend
+/Users/mac/dev/hermes/website/docs/reference/faq.md:302:#### Docker backend not connecting
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/SKILL.md:37:[Omitted long matching line]
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/SKILL.md:43:[Omitted long matching line]
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/SKILL.md:58:[Omitted long matching line]
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/SKILL.md:64:[Omitted long matching line]
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:21:- **Persistent memory across sessions** — remembers who you are, your preferences, environment details, and lessons learned. Pluggable memory backends (built-in, Honcho, Mem0, and more) let you choose how memory works.
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:333:| `terminal` | `backend` (local/docker/ssh/modal), `cwd`, `timeout` (180) |
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:491:# Agent A: backend
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:492:terminal(command="tmux new-session -d -s backend -x 120 -y 40 'hermes -w'", timeout=10)
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:493:terminal(command="sleep 8 && tmux send-keys -t backend 'Build REST API for user management' Enter", timeout=15)
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:495:# Agent B: frontend
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:496:terminal(command="tmux new-session -d -s frontend -x 120 -y 40 'hermes -w'", timeout=10)
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:497:terminal(command="sleep 8 && tmux send-keys -t frontend 'Build React dashboard for user management' Enter", timeout=15)
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:500:terminal(command="tmux capture-pane -t backend -p | tail -30", timeout=5)
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:501:terminal(command="tmux send-keys -t frontend 'Here is the API schema from the backend agent: ...' Enter", timeout=5)
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md:570:If `auxiliary` tasks (vision, compression, session_search) fail silently, the `auto` provider can't find a backend. Either set `OPENROUTER_API_KEY` or `GOOGLE_API_KEY`, or explicitly configure each auxiliary task's provider:
+/Users/mac/dev/hermes/skills/creative/excalidraw/references/colors.md:35:| Blue zone | `#dbe4ff` | UI / frontend layer |
+/Users/mac/dev/hermes/website/docs/reference/cli-commands.md:175:| `terminal` | Terminal backend and sandbox setup. |
+/Users/mac/dev/hermes/website/docs/reference/cli-commands.md:755:**Archived for manual review:** Cron jobs, plugins, hooks/webhooks, memory backend (QMD), skills registry config, UI/identity, logging, multi-agent setup, channel bindings, IDENTITY.md, TOOLS.md, HEARTBEAT.md, BOOTSTRAP.md.
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/claude-code/SKILL.md:500:# Task 1: Fix backend
+/Users/mac/dev/hermes/skills/autonomous-ai-agents/claude-code/SKILL.md:521:- FastAPI backend with SQLAlchemy ORM
+/Users/mac/dev/hermes/skills/mlops/training/axolotl/references/other.md:214:Q: torch._inductor.exc.LoweringException: NoValidChoicesError: No choices to select, please consider adding ATEN into max_autotune_gemm_backends config (defined in torch/_inductor/config.py) to allow at least one choice.
+/Users/mac/dev/hermes/skills/mlops/training/axolotl/references/other.md:966:rdzv_backend: static
+/Users/mac/dev/hermes/skills/mlops/training/axolotl/references/other.md:994:axolotl train config.yaml --launcher torchrun -- --nnodes $num_nodes --nproc_per_node $gpu_per_node --rdzv_id $rdzv_id --rdzv_backend c10d --rdzv_endpoint "$head_node_ip:$head_node_port"
+/Users/mac/dev/hermes/skills/mlops/training/axolotl/references/other.md:2572:# Whether to use torch.compile and which backend to use. setting to `auto` will enable
+/Users/mac/dev/hermes/skills/mlops/training/axolotl/references/other.md:2576:torch_compile_backend: str | None
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:178:The type of the backend used for the process group.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:180:abort all operations and connections if supported by the backend
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:354:Create a new process group with the given backend and options. This group is independent and will not be globally registered and thus not usable via the standard torch.distributed.* APIs.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:356:backend (str) – The backend to use for the process group.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:362:**kwargs (object) – All remaining arguments are passed to the backend constructor. See the backend specific documentation for details.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:370:Register a new process group backend.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:372:name (str) – The name of the backend.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:422:The frontend API is fully_shard that can be called on a module:
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:584:  - Which backend to use?#
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:596:torch.distributed supports four built-in backends, each with different capabilities. The table below shows which functions are available for use with a CPU or GPU for each backend. For NCCL, GPU refers to CUDA GPU while for XCCL to XPU GPU.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:600:PyTorch distributed package supports Linux (stable), MacOS (stable), and Windows (prototype). By default for Linux, the Gloo and NCCL backends are built and included in PyTorch distributed (NCCL only when building with CUDA). MPI is an optional backend that can only be included if you build PyTorch from source. (e.g. building PyTorch on a host that has MPI installed.)
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:602:As of PyTorch v1.8, Windows supports all collective communications backend but NCCL, If the init_method argument of init_process_group() points to a file it must adhere to the following schema:
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:610:In the past, we were often asked: “which backend should I use?”.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:612:Use the NCCL backend for distributed training with CUDA GPU.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:614:Use the XCCL backend for distributed training with XPU GPU.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:616:Use the Gloo backend for distributed training with CPU.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:620:Use NCCL, since it’s the only backend that currently supports InfiniBand and GPUDirect.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:634:By default, both the NCCL and Gloo backends will try to find the right network interface to use. If the automatically detected interface is not correct, you can override it using the following environment variables (applicable to the respective backend):
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:640:If you’re using the Gloo backend, you can specify multiple interfaces by separating them by a comma, like this: export GLOO_SOCKET_IFNAME=eth0,eth1,eth2,eth3. The backend will dispatch operations in a round-robin fashion across these interfaces. It is imperative that all processes specify the same number of interfaces in this variable.
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:678:[Omitted long matching line]
+/Users/mac/dev/hermes/skills/mlops/training/pytorch-fsdp/references/other.md:688:[Omitted long matching line]
+
+[Showing results with pagination = limit: 200]

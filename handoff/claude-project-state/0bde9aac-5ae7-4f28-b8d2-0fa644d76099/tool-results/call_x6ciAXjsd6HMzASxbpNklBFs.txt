@@ -1,0 +1,112 @@
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:186:            filePath = "socpowerbuddy_swift/Sensors.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:202:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:234:            filePath = "socpowerbuddy_swift/Sensors.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:250:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/Sensors.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:264:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/Sensors.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:280:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:296:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:310:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:324:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:338:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:400:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:416:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:432:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:446:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:460:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:476:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:492:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:508:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:522:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:536:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:552:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:568:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:582:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:596:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:658:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:674:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:688:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:704:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:720:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:734:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:748:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:764:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:780:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:794:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:808:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:824:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:840:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:854:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:870:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:886:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:902:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:918:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:950:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:966:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:980:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:994:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1010:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1026:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1042:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1056:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1072:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1088:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1136:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1152:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1166:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1180:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1196:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1212:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1228:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1242:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1290:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1306:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1322:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1336:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1350:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1366:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1382:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1396:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1410:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1426:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1442:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:1456:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2190:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2206:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2222:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2238:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2254:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2382:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2398:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2412:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2426:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2440:                  urlString = "file:///Users/eomsehwan/XcodeProjects/socpowerbuddy_swift/socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2504:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2520:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/xcuserdata/eomsehwan.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist:2536:            filePath = "socpowerbuddy_swift/readers.swift"
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:16:		3A238EF328D5C64D0033A580 /* smc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A238EF228D5C64D0033A580 /* smc.swift */; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:17:		3A238EF528D5C6710033A580 /* readers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A238EF428D5C6710033A580 /* readers.swift */; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:20:		3A238EFB28D5C9360033A580 /* Sensors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A238EFA28D5C9360033A580 /* Sensors.swift */; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:29:		3AC974B5298184EF00DA67A8 /* readers.m in Sources */ = {isa = PBXBuildFile; fileRef = 3AC974B4298184EF00DA67A8 /* readers.m */; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:36:		3AEF37412B51451F00AF72FA /* smc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A238EF228D5C64D0033A580 /* smc.swift */; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:37:		3AEF37442B64D13800AF72FA /* readers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A238EF428D5C6710033A580 /* readers.swift */; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:47:		3AEF37582B64D55D00AF72FA /* Sensors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A238EFA28D5C9360033A580 /* Sensors.swift */; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:48:		3AEF37592B64D56000AF72FA /* readers.m in Sources */ = {isa = PBXBuildFile; fileRef = 3AC974B4298184EF00DA67A8 /* readers.m */; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:82:		3A238EF228D5C64D0033A580 /* smc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = smc.swift; sourceTree = "<group>"; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:83:		3A238EF428D5C6710033A580 /* readers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = readers.swift; sourceTree = "<group>"; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:86:		3A238EFA28D5C9360033A580 /* Sensors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sensors.swift; sourceTree = "<group>"; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:96:		3AC974B4298184EF00DA67A8 /* readers.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = readers.m; sourceTree = "<group>"; };
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:141:				3AEF37562B64D4EB00AF72FA /* SensorUtil */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:176:		3AEF37562B64D4EB00AF72FA /* SensorUtil */ = {
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:181:				3A238EF428D5C6710033A580 /* readers.swift */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:184:				3AC974B4298184EF00DA67A8 /* readers.m */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:186:				3A238EF228D5C64D0033A580 /* smc.swift */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:189:				3A238EFA28D5C9360033A580 /* Sensors.swift */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:192:			path = SensorUtil;
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:293:				3AEF37592B64D56000AF72FA /* readers.m in Sources */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:294:				3AEF37582B64D55D00AF72FA /* Sensors.swift in Sources */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:304:				3AEF37442B64D13800AF72FA /* readers.swift in Sources */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:305:				3AEF37412B51451F00AF72FA /* smc.swift in Sources */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:322:				3A238EF528D5C6710033A580 /* readers.swift in Sources */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:323:				3AC974B5298184EF00DA67A8 /* readers.m in Sources */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:325:				3A238EF328D5C64D0033A580 /* smc.swift in Sources */,
+NeoAsitop/socpowerbuddy_swift.xcodeproj/project.pbxproj:335:				3A238EFB28D5C9360033A580 /* Sensors.swift in Sources */,

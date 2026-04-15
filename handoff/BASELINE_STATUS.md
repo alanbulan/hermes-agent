@@ -14,6 +14,10 @@ Included handoff artifacts:
 - `handoff/approved-enterprise-roadmap.md`
 - `handoff/claude-project-state/` (Claude JSONL sessions, tool results, subagent traces, memory)
 - `/.plans/enterprise-dashboard-progress.md`
+- `handoff/NEXT_MACHINE_START_PROMPT.md`
+
+Important handoff rule:
+- On the next machine, start Claude with the instructions in `handoff/NEXT_MACHINE_START_PROMPT.md` first, before doing any new implementation work.
 
 ## Current implementation status
 
